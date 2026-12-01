@@ -51,9 +51,9 @@ Built for **KSA v2026.11.16.5901** with **StarMap 0.5.4**. KSA changes quickly; 
    enabled = true
    ```
 
-4. Optional: example craft are in `tools\testcraft\` in this repository (for instance `Showcase_Concordia_005`,
-   `Showcase_Viper`, `CabinFlyer_2m_Heron`). Copy a folder into `Documents\My Games\Kitten Space Agency\Vehicles\` to
-   load it in the vehicle editor.
+4. Optional: two example aircraft are in `tools\testcraft\`: `Showcase_Concordia_005` (a four-engine delta airliner)
+   and `SimplePassenger_004` (a small twin-jet passenger plane). Copy a folder into
+   `Documents\My Games\Kitten Space Agency\Vehicles\` to load it in the vehicle editor.
 
 ## Flying
 
