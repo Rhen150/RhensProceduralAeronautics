@@ -37,5 +37,5 @@ for clearance and checked by the collision check and tests/PartsTests.cs.
 | 2 Primary form | done |
 | 3 Detail | done: I-section legs, webs, bushings, grease fittings, pins with nuts and cotters or gear-pin hardware |
 | 4 Function | done: full stroke; collision check clean after the upper link's apex web was pulled out of the clevis slot and the apex grease fittings moved to the side the lower link never reaches |
-| owner review | waiting |
+| Rhen review | waiting |
 | 5 Game-ready | not started |

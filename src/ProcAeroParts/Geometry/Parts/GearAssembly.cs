@@ -3,7 +3,7 @@ using System.Numerics;
 namespace ProcAeroParts.Geometry.Parts;
 
 /// <summary>
-/// A complete retracting gear assembled from the detailed parts (owner, 2026-11-19: "can you
+/// A complete retracting gear assembled from the detailed parts (Rhen, 2026-11-19: "can you
 /// assemble it into all of the landing gear pieces?" - build the full gears). docs/parts/14_gear_assemblies.md.
 ///
 /// Every style is the same linkage: a strut swinging about a trunnion pin (Y), held down by the part 6
@@ -38,7 +38,7 @@ public sealed record GearAssemblySpec(GearStyle Style = GearStyle.NoseForward, d
     };
 }
 
-/// <summary>How a bogie gear stows its bogie (owner, 2026-11-19: "is there a way to get the 6 wheel and
+/// <summary>How a bogie gear stows its bogie (Rhen, 2026-11-19: "is there a way to get the 6 wheel and
 /// 4 wheel design to be more compact? the wheels stick out at 45 degrees").</summary>
 public enum BogieStow
 {

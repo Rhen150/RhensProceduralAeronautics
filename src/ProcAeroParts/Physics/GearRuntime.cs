@@ -17,7 +17,7 @@ namespace ProcAeroParts.Physics;
 /// the grip's torque, the brake and rolling resistance.
 /// </summary>
 /// <summary>
-/// What a player may change on one gear in flight, as on a KSP gear's right-click menu (owner,
+/// What a player may change on one gear in flight, as on a KSP gear's right-click menu (Rhen,
 /// 2026-11-22: "the same functionality as landing gear in KSP", lights excepted): brakes on or off and
 /// their strength, steering on or off, reversed, and how much of its travel it uses, and the spring,
 /// damper and tyre friction as multiples of the design values. All at 1 (the defaults) the gear
@@ -58,7 +58,7 @@ public sealed class GearRuntime
 
     /// <summary>
     /// The ground load at which the gear fails: 2.5 times the peak of its design drop (FAR 25.473's
-    /// limit load at 3.05 m/s of sink; the usual ultimate factor is 1.5, raised after the owner found
+    /// limit load at 3.05 m/s of sink; the usual ultimate factor is 1.5, raised after Rhen found
     /// the gear far too easy to break, 2026-11-23). Worked out on first use. A craft heavier than the
     /// gear was sized for raises it in proportion (see Step).
     /// </summary>
@@ -123,7 +123,7 @@ public sealed class GearRuntime
         Sequencer.Update(gearUp, dt);
         // A gear that locks down already pressed into the ground (extended under a craft lying on its
         // belly) takes the load up gradually: the squeeze it locked with is given back at an easing
-        // rate, so it lifts the craft instead of kicking it (owner, 2026-11-23: "when finishing their
+        // rate, so it lifts the craft instead of kicking it (Rhen, 2026-11-23: "when finishing their
         // extension they bounce").
         bool locked = Sequencer.Gear <= 0f;
         if (locked && !_locked) _engage = MathF.Max(0f, c.Squeeze);
@@ -183,7 +183,7 @@ public sealed class GearRuntime
         float vn = Vector3.Dot(c.ContactVelocity, nrm0);          // + moving away from the ground
         float share = c.MassShare > 0f ? c.MassShare : Model.StaticLoad / Units.G;
         // What this gear really carries, which is not an even share: a nose gear under the centre of
-        // mass can hold two thirds of the craft and the mains the rest between them (the owner's
+        // mass can hold two thirds of the craft and the mains the rest between them (Rhen's
         // FlyerTest_001, 2026-11-23: 320 kN on the nose gear of a 46 t craft whose even share is
         // 150 kN). The damping and the per-step limit below are sized to it, not to the even share:
         // limited to twice an even share's weight, that nose gear could not hold its own load and sat
@@ -194,12 +194,12 @@ public sealed class GearRuntime
         {
             // Taken implicitly (the force that holds at the end of the step, not at its start): a stiff
             // tyre under a light craft is past what an explicit 1/60 s step can follow, and it showed as
-            // the craft stuttering up and down while driving (owner, 2026-11-23).
+            // the craft stuttering up and down while driving (Rhen, 2026-11-23).
             float kTyre = 1.25f * fn / TyreDeflection;
             float kc = kTyre * dt + 2f * 0.4f * MathF.Sqrt(kTyre * carry);
             // The weight the gear stands under comes into it too: over the step that weight pushes the
             // contact down as the gear's force pushes it up, and left out, a gear at rest read a force
-            // well under its load (a third under on the owner's 46 t craft), so it sat deeper than its
+            // well under its load (a third under on Rhen's 46 t craft), so it sat deeper than its
             // true static stroke, on its stop, and two mains traded the load between them step by step.
             // Only as much weight as the gear's compression already answers for, so a tyre that barely
             // touches the ground is not handed its full share.
@@ -214,7 +214,7 @@ public sealed class GearRuntime
         // "Stops the closing speed in one step" is 6 g for every metre a second, and KSA destroys a
         // whole vehicle whose filtered g-load passes its limit (PhysicsBubble.DetectStructuralFailure:
         // 50 g for a 5 m craft, falling with its size to 5 g). A 46 t craft rolling at 30 m/s was
-        // destroyed outright by one such spike from a bump (owner, 2026-11-23: "the gear snags and
+        // destroyed outright by one such spike from a bump (Rhen, 2026-11-23: "the gear snags and
         // destroys the whole rocket"). A real gear's limit load factor is 2 to 3. Past it the strut and
         // tyre simply give way further; a blow too hard for them ends on the craft's own colliders.
         fn = MathF.Min(fn, MathF.Max(share, carry) * MaxLoadFactor * Units.G);
@@ -231,7 +231,7 @@ public sealed class GearRuntime
         {
             float over = Stroke / designStroke;
             // (From just past the design stroke: an oleo stands at most of its stroke under its design
-            // load, so a strut can be on its stop before it is 10 % deeper. The owner's wide-body nose
+            // load, so a strut can be on its stop before it is 10 % deeper. Rhen's wide-body nose
             // gear stood at 47 cm of 48 under 250 kN and its tyre, flattened 16 cm over a bump at
             // 30 m/s, let the tyre's collider reach the runway: the snag that destroyed the craft.)
             if (over > 1.02f) AutoSpring = MathF.Min(8f, AutoSpring * (1f + dt * (0.2f + 2f * (over - 1f))));

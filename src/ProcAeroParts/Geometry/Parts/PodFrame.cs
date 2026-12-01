@@ -3,7 +3,7 @@ using System.Numerics;
 namespace ProcAeroParts.Geometry.Parts;
 
 /// <summary>
-/// The pod's structure (owner, 2026-11-19: "a proper aluminium framed structure with joins and
+/// The pod's structure (Rhen, 2026-11-19: "a proper aluminium framed structure with joins and
 /// everything with a lowpoly bake in mind", then "the shell first and then the doors then finally add a
 /// frame after that, then details"). docs/parts/18_pod_frame.md. Replaces the box bay frame of
 /// BayFrame.cs (parked), which ignored the pod.

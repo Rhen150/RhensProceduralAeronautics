@@ -72,7 +72,7 @@ public static class AircraftWheel
         // The two points between the flange and the widest point stand 0.85 in above the one and
         // 0.75 in below the other. On a low section (the small nose wheel: 1.24 in between them)
         // they crossed, the sidewall doubled back on itself, and the smooth normals across the fold
-        // came out against the faces: dark triangles round the inner sidewall (owner, 2026-11-22:
+        // came out against the faces: dark triangles round the inner sidewall (Rhen, 2026-11-22:
         // "there are triangular patterns on the inside rim of the tire"). Both offsets shrink
         // together once the room is under 1.9 in; taller sections are as they were.
         float side = MathF.Min(1f, (rmax - rf) / 1.9f);
@@ -83,7 +83,7 @@ public static class AircraftWheel
         };
         var crown = new List<(float, float)> { (ro, -crownHalf) };
         float gw = (float)s.GrooveWidth / 2f, gd = ro - (float)s.GrooveDepth;
-        // The tread grooves are baked, not built (owner, 2026-11-22: "the grooves on the wheel i think
+        // The tread grooves are baked, not built (Rhen, 2026-11-22: "the grooves on the wheel i think
         // can be baked, though the highpoly will need some taper so the groove walls don't get
         // hidden"). The game tyre's crown is one plain band. The bake source's grooves have sloped
         // walls, 1.4 of the groove's width at the top and 0.6 at the bottom (the stated width at half

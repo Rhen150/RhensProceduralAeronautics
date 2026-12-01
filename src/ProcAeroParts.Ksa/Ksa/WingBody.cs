@@ -14,7 +14,7 @@ namespace ProcAeroParts.Ksa;
 ///
 /// The part file gives every wing the same stand-in, a 2 x 6 x 0.25 m box and 100 kg. KSA scales a
 /// part's colliders and mass from the template by the part's Scale, and a wing's Scale is a hair off
-/// 1 and only carries its shape. So, as the owner's Airships mod does for its wings (ScaleHooks):
+/// 1 and only carries its shape. So, as Rhen's Airships mod does for its wings (ScaleHooks):
 ///
 /// - a prefix on ColliderModule.SetScale gives the wing's collider a shape of its own, the convex hull
 ///   of the wing's mesh (sweep, taper, dihedral, the mirror), in place of the template's box;

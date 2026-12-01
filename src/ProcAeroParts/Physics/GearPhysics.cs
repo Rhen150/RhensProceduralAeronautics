@@ -5,7 +5,7 @@ using ProcAeroParts.Geometry.Parts;
 namespace ProcAeroParts.Physics;
 
 /// <summary>
-/// The gear's physics, game-free (owner, 2026-11-19: "usable and polished landing gear with proper
+/// The gear's physics, game-free (Rhen, 2026-11-19: "usable and polished landing gear with proper
 /// physics"; KSA itself stays closed until the GPU is free, so this is built and tested offline and
 /// the mod calls it). docs/parts/17_gear_physics.md. SI units throughout.
 ///
@@ -124,8 +124,8 @@ public sealed record TyreModel(float Radius, float LoadedRadius, float RatedLoad
 /// <summary>
 /// Brakes: torque up to the most that stops the wheel's share of the static load at 0.5 g (with margin 1.2), proportional to the command.
 ///
-/// Every gear has them now (owner, 2026-11-25: "the brakes need some work"). Before, the nose gears had none, and
-/// a craft that stands on nose gear all round, as his spaceplane does, had no wheel brakes at all. Fitted says
+/// Every gear has them now (Rhen, 2026-11-25: "the brakes need some work"). Before, the nose gears had none, and
+/// a craft that stands on nose gear all round, as Rhen's spaceplane does, had no wheel brakes at all. Fitted says
 /// whether the gear is one drawn with brakes; one that is not still brakes, except where it is a craft's
 /// steering gear at the front (GearParts.Step).
 ///

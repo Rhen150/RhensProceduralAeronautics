@@ -4,7 +4,7 @@ using KSA;
 namespace ProcAeroParts.Ksa;
 
 /// <summary>
-/// Closes a hole in the game's guard on its physics shapes, which crashed the owner's game twice in one
+/// Closes a hole in the game's guard on its physics shapes, which crashed Rhen's game twice in one
 /// afternoon (2026-11-25, 14:13 and 14:23, each time while building in the editor; the second cost
 /// twenty minutes of work):
 ///

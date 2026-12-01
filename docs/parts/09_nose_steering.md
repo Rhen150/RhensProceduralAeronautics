@@ -40,5 +40,5 @@ drawings.
 | 2 Primary form | done |
 | 3 Detail | done: split clamp and bolts, damper bracket, clevis arm and horns, fork, part 2 wheel, firewall fittings |
 | 4 Function | done: ±25 degrees with damper and bungees following; collision check clean once the firewall fittings lost their grease nipples, which pointed straight down the bungees |
-| owner review | waiting |
+| Rhen review | waiting |
 | 5 Game-ready | not started |

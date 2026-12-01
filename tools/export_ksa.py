@@ -78,7 +78,7 @@ def material(part):
 
 
 def fairing(gear, col):
-    """The owner's hand-made fairing for this gear, in place of the generated pod (owner, 2026-11-22:
+    """Rhen's hand-made fairing for this gear, in place of the generated pod (Rhen, 2026-11-22:
     "see if you can get them into the game"). From blender/bake/shell_asm_<gear>.blend (the baked
     targets of tools/shell_bake.py --frames, in the review scene's world) and
     blender/out/fairing_doors.json (the gear root's place in that scene, each door's hinge line and

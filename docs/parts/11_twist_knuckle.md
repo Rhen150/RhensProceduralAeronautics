@@ -43,5 +43,5 @@ frame, so the collision check no longer exempts the gear pair.
 | 2 Primary form | done |
 | 3 Detail | done: bevel gears with tapered teeth, gear bolts and spacer, pillow blocks, housing and stubs, axle stub, wheel |
 | 4 Function | done: swing and twist together; collision check clean, gears included |
-| owner review | waiting |
+| Rhen review | waiting |
 | 5 Game-ready | not started |

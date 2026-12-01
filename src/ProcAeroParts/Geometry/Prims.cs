@@ -109,7 +109,7 @@ public static class Prims
             var s = new float[b - a + 1];
             for (int k = a + 1; k <= b; k++)
                 s[k - a] = s[k - a - 1] + MathF.Sqrt(MathF.Pow(pts[k].R - pts[k - 1].R, 2) + MathF.Pow(pts[k].Z - pts[k - 1].Z, 2));
-            // How a band is laid out in the texture (owner, 2026-11-22: "a lot of improvement can be
+            // How a band is laid out in the texture (Rhen, 2026-11-22: "a lot of improvement can be
             // made with UV packmaster as well as straightening curved UVs and cutting strips that are
             // too long"; the gear's sheets were a third full).
             // The bake level, whose unwrap nobody uses, keeps the true unrolling: a cylinder to a
@@ -171,7 +171,7 @@ public static class Prims
     /// <summary>
     /// A capped cylinder from <paramref name="a"/> to <paramref name="b"/>. Six segments make a hex
     /// (nuts, bolt heads, fittings): those get flat faces, as a real hex has, not the rounded shading
-    /// a smooth cylinder would give them (owner, 2026-11-19: "weird normals on the hydraulic").
+    /// a smooth cylinder would give them (Rhen, 2026-11-19: "weird normals on the hydraulic").
     /// </summary>
     public static void Cylinder(Piece piece, Vector3 a, Vector3 b, float radius, int segments, Cell cell, Cell? capCell = null)
     {

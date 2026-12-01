@@ -31,7 +31,7 @@ internal sealed class HudPen
     /// The smallest box round everything drawn since <see cref="ResetBounds"/> (lines with their dark stroke, text
     /// with its edge, filled shapes): the flight panel's black backing is sized from it, so the black covers what
     /// is actually drawn. It had been worked out from the columns' nominal width, and text and buttons past that
-    /// width stood outside it (owner, 2026-11-30: "the black background for the proc aero menu doesn't cover the
+    /// width stood outside it (Rhen, 2026-11-30: "the black background for the proc aero menu doesn't cover the
     /// whole thing").
     /// </summary>
     public Vector2 BoundsMin, BoundsMax;

@@ -8,7 +8,7 @@ the reference model plus bake-only lines, clamps, rivets and placards) and the g
    "Bake": the generator's own unwrap (Piece.Uv2), packed into one atlas for the part by Atlas.Pack;
 2. bakes, piece by piece with every other piece hidden (so no piece shadows another in the AO),
    a tangent-space normal map and an ambient occlusion map from the bake source onto the game mesh;
-3. bakes the surface (owner, 2026-11-19: "procedural materials baked into textures"): the palette's
+3. bakes the surface (Rhen, 2026-11-19: "procedural materials baked into textures"): the palette's
    colour, roughness and metal (UV0) weathered procedurally, grime in the crevices (from the baked
    AO), paint worn to bare metal on exposed spots (noise, only where the AO is open), roughness
    and metal following both, into an albedo map and an ORM map (R occlusion, G roughness, B metal,
@@ -144,7 +144,7 @@ def piece_reach(oh, ol):
 
 def bake(scene, pairs):
     scene.render.engine = "CYCLES"
-    # --cpu: leave the GPU alone (owner, 2026-11-19: a Houdini render holds it).
+    # --cpu: leave the GPU alone (Rhen, 2026-11-19: a Houdini render holds it).
     dev = None if "--cpu" in ARGS else gpu()
     scene.cycles.device = "GPU" if dev else "CPU"
     scene.cycles.samples = SAMPLES

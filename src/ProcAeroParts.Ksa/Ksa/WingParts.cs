@@ -10,7 +10,7 @@ using RenderCore;
 namespace ProcAeroParts.Ksa;
 
 /// <summary>
-/// The procedural wing in the game (docs/SPIKES.md; the owner's Airships ProcWing, for KSA 2026.11.16).
+/// The procedural wing in the game (docs/SPIKES.md; Rhen's Airships ProcWing, for KSA 2026.11.16).
 /// Every ProcAeroParts_Wing part carries its shape in its Scale (WingCodec) and gets its own meshes:
 /// one for the fixed panel, one for the built-in control surface when it has one.
 ///
@@ -47,7 +47,7 @@ internal static class WingParts
     private static readonly Queue<(Slot Slot, string Piece, WingPanelShape Shape, double3 Scale)> Pending = new();
 
     /// <summary>
-    /// The all-moving wing (owner, 2026-11-25: "can you make another wing type where it moves along the root? it
+    /// The all-moving wing (Rhen, 2026-11-25: "can you make another wing type where it moves along the root? it
     /// should have all the same parameters but it should have a larger range of motion and no control surface
     /// because it is one obviously"). A wing in every way (Is), with the same shape numbers. Two things differ:
     /// it has no built-in surface (Read takes one out, whatever its Scale says), and the number a plain wing
@@ -85,7 +85,7 @@ internal static class WingParts
     /// After SetShape: tells the part's modules of the new Scale and refreshes its bounds. Not the
     /// game's RefreshScaleAndReposition, which also re-seats the part on its surface mount as if it
     /// had changed size: a wing's Scale only carries its shape, and that call nudged an already
-    /// placed wing every time it was selected (owner, 2026-11-23).
+    /// placed wing every time it was selected (Rhen, 2026-11-23).
     /// </summary>
     public static void Refresh(Part wing)
     {

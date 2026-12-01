@@ -57,10 +57,10 @@ ENGINES = {
     "bigjet": dict(id="ProcAeroParts_Jet_Large", name="Jet engine: supersonic cruise turbojet, methane, 2 m", controller="PAJ-20 Turbojet", diameter=2.0, mass=5100.0,
                    nozzles=["nozzle frame"], gimbal=8.0, slew=15.0, exit=(2.12, 1.70),
                    rockets=[("Burner", "ProcAero_MethaneAir", "ProcAero_JetDry", 2.0)]),
-    # The dual-mode engine at half and at twice the size (owner, 2026-11-24: the small one "a single large
+    # The dual-mode engine at half and at twice the size (Rhen, 2026-11-24: the small one "a single large
     # bell", the large one "4 of those large single bells"). Thrust goes by frontal area: a quarter and four
     # times the 1 m engine's. Mass goes as the turbojets' does, 3.1 times for twice the size (1650 kg at
-    # 1 m, 5100 kg at 2 m): at four times, 8400 kg, the 2 m engine outweighed the owner's flyer, whose gear
+    # 1 m, 5100 kg at 2 m): at four times, 8400 kg, the 2 m engine outweighed Rhen's flyer, whose gear
     # sank under it and which stood on its tail once off the ground (in-game tests, 2026-11-24). The oxygen side's thrust is the game's own sum from chamber
     # pressure and throat: the 1 m engine's four 0.30 m bells give 192 kN at 120 bar, and these bells
     # are 1.163 times as wide for their engine, so 89 bar should give them 48 and 768 kN. It gave 43 and
@@ -71,7 +71,7 @@ ENGINES = {
     "combined_large": dict(id="ProcAeroParts_Jet_CombinedLarge", name="Jet engine: air and oxygen dual mode, 2 m", controller="PAJ-20 Dual mode", diameter=2.0, mass=6500.0,
                            nozzles=["bell 1", "bell 2", "bell 3", "bell 4"], gimbal=5.0, slew=20.0, exit=(1.582, 0.698),
                            rockets=[("Air", "ProcAero_HydrogenAir", "ProcAero_CombinedAir", 2.0), ("Rocket", "Hydrolox", "ProcAero_CombinedRocket", 99.0)]),
-    # The hybrid: half the length of the long engines and a good deal lighter (owner, 2026-11-24). Its
+    # The hybrid: half the length of the long engines and a good deal lighter (Rhen, 2026-11-24). Its
     # nozzle is flat: two flaps that swing together, so the thrust is steered up and down only
     # (pitch_only), about the flaps' hinge line (pivot, in the nozzle body's frame), 20 degrees, fast.
     # The gimbal is on the fixed nozzle body; the mod's code swings the flaps to match (JetParts.ReadGimbals).
@@ -87,7 +87,7 @@ ENGINES = {
     "hybrid": dict(id="ProcAeroParts_Jet_Hybrid", name="Jet engine: electric-assisted fan, 1 m", controller="PAJ-10 Hybrid", diameter=1.0, mass=780.0,
                    nozzles=["nozzle"], gimbal=20.0, slew=60.0, exit=(2.30, 0.50), pivot=(-1.96, 0.0, 0.0), pitch_only=True, motor=True,
                    rockets=[("Burner", "ProcAero_KeroseneAir", "ProcAero_FanHaze", 2.0)]),
-    # The hybrid at half and at twice the size (owner, 2026-11-25: "make sure to make different scale ones").
+    # The hybrid at half and at twice the size (Rhen, 2026-11-25: "make sure to make different scale ones").
     # The same meshes scaled, wearing the 1 m engine's textures. Mass as the other families: 3.1 times for
     # twice the size. The battery goes with the mass (battery, J): 235 and 2259 MJ against the 1 m engine's 729
     # (2.024 times the first figures, 116, 1116 and 360 MJ, as the motors' powers are: JetModel.Electrics, 2026-11-25).
@@ -105,7 +105,7 @@ ENGINES = {
                         nozzles=["nozzle frame"], gimbal=8.0, slew=15.0, exit=(3.18, 2.55),
                         rockets=[("Burner", "ProcAero_MethaneAir", "ProcAero_JetDry", 2.0)]),
     "combined_huge": dict(id="ProcAeroParts_Jet_CombinedHuge", name="Jet engine: air and oxygen dual mode, 3 m", controller="PAJ-30 Dual mode", diameter=3.0, mass=12600.0,
-                          # seven 0.9 m bells (owner, 2026-11-25): seven of that size are 14.5 times the 1 m engine's four in throat
+                          # seven 0.9 m bells (Rhen, 2026-11-25): seven of that size are 14.5 times the 1 m engine's four in throat
                           # area, and nine times its oxygen thrust is wanted, so 83 bar in place of its 120
                           nozzles=["bell 1", "bell 2", "bell 3", "bell 4", "bell 5", "bell 6", "bell 7"], gimbal=5.0, slew=20.0, exit=(1.779, 0.863),
                           rockets=[("Air", "ProcAero_HydrogenAir", "ProcAero_CombinedAir", 2.0), ("Rocket", "Hydrolox", "ProcAero_CombinedRocket", 83.0)]),
@@ -125,7 +125,7 @@ def sized(source, factor, **over):
     return spec
 
 
-# Every family at every size (owner, 2026-11-25: "all engines and air intakes should be available at all
+# Every family at every size (Rhen, 2026-11-25: "all engines and air intakes should be available at all
 # sizes"): 0.5, 1, 2 and 3 m. These are the sizes the turbojet, the turbofan and the large turbojet did
 # not have; their meshes are their family's, scaled (blender/export_jet_engine.py, SIZED). Mass goes as
 # it does for the others, 3.1 times for twice the size: a third at half, six times at three times.
@@ -140,14 +140,14 @@ ENGINES.update({
     "bigjet_small": sized("bigjet", 0.25, id="ProcAeroParts_Jet_Large05m", name="Jet engine: supersonic cruise turbojet, methane, 0.5 m", controller="PAJ-05 Turbojet", diameter=0.5, mass=530.0),
     "bigjet_mid": sized("bigjet", 0.5, id="ProcAeroParts_Jet_Large1m", name="Jet engine: supersonic cruise turbojet, methane, 1 m", controller="PAJ-10 Turbojet", diameter=1.0, mass=1650.0),
 })
-# The engines' names in the parts list (owner, 2026-11-25: "can you come up with names for all of the engines?").
+# The engines' names in the parts list (Rhen, 2026-11-25: "can you come up with names for all of the engines?").
 # In the game's own style ("LR91 Vac", "VTR-10", "RAIR-1 Antimatter Ramjet"): a short designation, a name, and what
 # it is. The designation is the family's letters, the engine's width in metres, and its greatest thrust standing
-# still at sea level in kilonewtons, with the afterburner if it has one (the owner: "lets also use designations like
+# still at sea level in kilonewtons, with the afterburner if it has one (Rhen: "lets also use designations like
 # TJA1-200 to indicate 1m at 200KN for example (dont take that as values to change)"). The thrust is read from
 # JetModel.cs, the one place it is set, so a retuned engine renames itself the next time this script is run.
 #
-# The names go by SIZE (the owner again, of a first set that gave each family one cat: "are cat names too on the
+# The names go by SIZE (Rhen again, of a first set that gave each family one cat: "are cat names too on the
 # nose? what about rodent names for the small ones, small cat names, medium cats and big cats for the big ones?"):
 # rodents at 0.5 m, small wild cats at 1 m, the middle-sized cats at 2 m, the big cats at 3 m. So the animal says
 # how big the engine is, and the letters say what kind. Within a size each family has the animal that does what the
@@ -162,7 +162,7 @@ ENGINES.update({
 #   electric-assisted fan, the lifter      jerboa and serval (the two great upward jumpers), panther (a leopard,
 #                                          which carries its kill up a tree), jaguar (the strongest for its size)
 #
-# One word each (the owner, of "Flying Squirrel", "Snow Leopard" and "Clouded Leopard": "lets do less 2 word names").
+# One word each (Rhen, of "Flying Squirrel", "Snow Leopard" and "Clouded Leopard": "lets do less 2 word names").
 #
 # Keep JetModel.Title (JetModel.cs) in step: the mod's windows use it. A part's Id and its controller's name are NOT
 # changed: saved craft name both.
@@ -193,8 +193,8 @@ def display(kind, spec):
     return f"{letters}{spec['diameter']:g}-{math.floor(THRUST_KN[kind] + 0.5)} {animals[tenths]}, {what} {spec['diameter']:g} m"
 
 
-# Every jet burning in air has a contrail to leave (owner, 2026-11-25: "can you get conditional contrails working?";
-# until then only the turbofans had one, and the owner's turbojet could never trail). When it does is JetContrail's rule
+# Every jet burning in air has a contrail to leave (Rhen, 2026-11-25: "can you get conditional contrails working?";
+# until then only the turbofans had one, and Rhen's turbojet could never trail). When it does is JetContrail's rule
 # (JetModel.cs). The dual-mode engine's oxygen nozzles ("Rocket") have none: a rocket's own plume is the game's.
 def trails(rocket_key):
     return rocket_key != "Rocket"

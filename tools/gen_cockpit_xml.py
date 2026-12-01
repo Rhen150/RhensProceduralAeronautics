@@ -124,7 +124,7 @@ def assets(c):
     return out
 
 
-# THE PICTURE IN THE PARTS LIST (owner, 2026-11-28, with the editor open: "can you make icons for all the pieces").
+# THE PICTURE IN THE PARTS LIST (Rhen, 2026-11-28, with the editor open: "can you make icons for all the pieces").
 # The game takes each part's picture itself: it turns the part by the part's ThumbnailRotation, looks down on it by
 # 25 degrees and stands off far enough to fit it. In the picture's own axes +X is up, +Y is toward the camera and +Z is
 # to the right (read off the two pictures this mod already sets: a jet engine's, X -90 Z -90 degrees, shows its nozzle

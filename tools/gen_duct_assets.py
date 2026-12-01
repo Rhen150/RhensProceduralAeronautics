@@ -204,7 +204,7 @@ def main():
 """
     data = head + """  <!-- Mass and collider are stand-ins for a 1 m duct 3 m long. -->
   <Part Id="ProcAeroParts_Duct" Modify="Patch" DisplayName="Air intake and duct (procedural)">
-    <!-- Not in the parts list (owner, 2026-11-25: "right now the air intakes can go anywhere and the ducting doesn't have to
+    <!-- Not in the parts list (Rhen, 2026-11-25: "right now the air intakes can go anywhere and the ducting doesn't have to
          go to the engine"): a duct is put on a jet engine's front node from that engine's section of the mod's window. -->
     <EditorTags Modify="Extend"><EditorTag Ref="Hidden" /></EditorTags>
     <InertMasses Modify="Extend">

@@ -27,7 +27,7 @@ forward to +X, the aft-retracting mains to -X).
 The tail ratio is the trade between aerodynamic and conformal: 4 x (about 20 degrees) made the nose
 gear's pod 5.3 m long round a 1.3 m gear; 2.5 x gives 4.2 m. It is `PodSpec.TailRatio`, settled at
 2.5 (2026-11-20): the steepest tail slope stays near 30 degrees (attached flow on a closing body of
-this fineness) while the pod stays tight to its gear; one setting to change if the owner prefers.
+this fineness) while the pod stays tight to its gear; one setting to change if Rhen prefers.
 
 ## Fit
 

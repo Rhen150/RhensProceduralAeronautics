@@ -15,7 +15,7 @@ namespace ProcAeroParts.Ksa;
 /// its FootprintRadius (the game's own spawn rule, Vehicle.GetLaunchPadHeightAtDirCcf). That is right
 /// in the middle of the stock pad and wrong everywhere the pad is not that high: the stock pad's
 /// footprint is 108 m and most of that circle is open ground, ramps and paths, so a craft stood
-/// floating 1.75 m up beside the pad (owner, 2026-11-23: "it only appeared to work across the bounding
+/// floating 1.75 m up beside the pad (Rhen, 2026-11-23: "it only appeared to work across the bounding
 /// box or convex hull of the landing pad, it appeared to be floating").
 ///
 /// What a craft's colliders really meet is the pad's collision shape: a compound of the boxes and
@@ -38,7 +38,7 @@ internal static class PadSurface
     /// no further, because from higher up the ray would land on things over the wheel, a pipe or a
     /// rail a metre up. A fixed 0.6 m was too little for a wide-body gear under a 46 t craft: pressed
     /// in 0.6 m, the ray began inside the runway's slab, the slab was taken for a wall and ignored,
-    /// and that wheel lost its ground at 15 m/s (the owner's FlyerTest_001, 2026-11-23).
+    /// and that wheel lost its ground at 15 m/s (Rhen's FlyerTest_001, 2026-11-23).
     private const double DefaultLift = 0.6, Depth = 3.0;
 
     private readonly record struct Box(double3 Centre, double3 Ax, double3 Ay, double3 Az, double3 Half);

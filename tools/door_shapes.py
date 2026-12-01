@@ -1,4 +1,4 @@
-"""Minimum gear door shapes (owner, 2026-11-19: "the doors should be located slightly below the lowest
+"""Minimum gear door shapes (Rhen, 2026-11-19: "the doors should be located slightly below the lowest
 sticking out point with a flat plane laid against it, the minimum door shapes should be the path that
 the gear traces through it").
 
@@ -9,20 +9,20 @@ the gear has to clear anyway) and stamped on a grid. The union over all frames, 
 the smallest opening the gear passes through. It is added to the file as a flat mesh per gear
 ("<id> DoorOpening", collection "Door openings") and written as outlines to blender/out/doors.json.
 
-Door cuts (owner, 2026-11-19: "make door cut shapes for all of them? use mostly perpendicular and 45
+Door cuts (Rhen, 2026-11-19: "make door cut shapes for all of them? use mostly perpendicular and 45
 degree shapes and keep them simple but tight (but with good clearance too)"): the opening grown by
 `--cut-clear` more, on a coarse grid sized to the gear (about 1/30 of the opening's size, at least 4 cm),
 closed (notches, gaps and holes filled), traced, its staircases turned into 45
 degree edges through their outer corners, and every 90 degree corner cut back at 45 degrees as far
 as it can go without reaching the grown opening. Every step only adds area, so the cut always holds
 the whole opening. Then edges are removed greedily, each time the one whose neighbours, extended to
-meet, add the least area (owner: "keep the entire hole below 24 edges total ... i would think 12 is a
+meet, add the least area (Rhen: "keep the entire hole below 24 edges total ... i would think 12 is a
 good target, 24 is max"): the cut is the version with the fewest edges, down to 12, whose area stays
 within 20% of the best version with 24 or fewer. Failing all, the 45 degree octagon. One "<id> DoorCut" mesh (blue) per gear, just below the opening, and "cut_loops"
-in doors.json. Where the owner has drawn a gear's cut (blender/door_cuts_owner.json, 2026-11-19),
+in doors.json. Where Rhen has drawn a gear's cut (blender/door_cuts_owner.json, 2026-11-19),
 that cut is used as it is.
 
-Gear-mounted doors, `--gear-doors` only (owner, 2026-11-19: asked to mark them, then decided none of
+Gear-mounted doors, `--gear-doors` only (Rhen, 2026-11-19: asked to mark them, then decided none of
 these gears gets doors on the gear, so it is off by default): a part of the opening can be closed by a panel fixed to the gear's main strut if that
 panel, carried rigidly with the strut through the whole motion, only ever crosses the door plane
 inside the opening and keeps 0.6 x `--gap` from every other piece of the gear (the stowed gear is only `--gap` above the plane). Those cells are a second
@@ -485,7 +485,7 @@ def simplify_steps(loops, keep_pts):
 
 
 def door_cut(grid, origin, area, target=12, max_edges=24, slack=1.2):
-    """The simplified door cut(s) round an opening, world-space outlines (owner, 2026-11-19: 12 edges a
+    """The simplified door cut(s) round an opening, world-space outlines (Rhen, 2026-11-19: 12 edges a
     good target, 24 the most). From the detailed 90/45 degree outline, edges are removed greedily; the
     cut is the version with the fewest edges (not under the target) whose area is within `slack` of
     the best version at or under max_edges; failing everything, the 45 degree octagon."""
@@ -611,7 +611,7 @@ for root in [o for o in bpy.data.objects if o.type == "EMPTY" and o.name.endswit
         gob.matrix_parent_inverse = strut.matrix_world.inverted()
         gear_area = float(gd.sum() * CELL * CELL)
     area = grid.sum() * CELL * CELL
-    # The owner's own cuts (blender/door_cuts_owner.json, saved from the file) win over the generated ones.
+    # Rhen's own cuts (blender/door_cuts_owner.json, saved from the file) win over the generated ones.
     if gid in OWNER_CUTS:
         # Stored in the gear's own frame: carried to where the gear stands in this file.
         rx, ry = root.matrix_world.translation.x, root.matrix_world.translation.y

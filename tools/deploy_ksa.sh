@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # Builds the KSA mod (src/ProcAeroParts.Ksa) and installs it into KSA's user mods folder, and makes sure
-# the game's manifest enables it. The owner's Airships deploy, for this mod.
+# the game's manifest enables it. Rhen's Airships deploy, for this mod.
 #
 #   ./tools/deploy_ksa.sh
 #

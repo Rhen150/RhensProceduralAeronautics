@@ -6,7 +6,7 @@ using KSA;
 namespace ProcAeroParts.Ksa;
 
 /// <summary>
-/// The two-stage physics hook (the owner's Airships pattern, KSA 2026.11). Before each vehicle's worker
+/// The two-stage physics hook (Rhen's Airships pattern, KSA 2026.11). Before each vehicle's worker
 /// copy is made (a prefix on Vehicle.PrepareWorker, main thread), every gear part aboard is stepped and
 /// its ground force kept; on the worker threads (a postfix on the static
 /// PhysicsStates.ComputeDerivatives) the forces are added to the craft's derivatives.

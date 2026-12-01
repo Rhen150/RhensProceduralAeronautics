@@ -1,22 +1,22 @@
 # Hand-made fairings: doors, structure, hinges, bake
 
-The owner models each gear's fairing by hand in Blender (the shells "asm_nose (animated) NewFairing"
+Rhen models each gear's fairing by hand in Blender (the shells "asm_nose (animated) NewFairing"
 to ".007" in `blender/parts/asm2*.blend`, one per catalogue gear). Everything else on a fairing is made
-from the shell by four scripts. Three run inside the owner's open Blender over the Blender MCP, one
+from the shell by four scripts. Three run inside Rhen's open Blender over the Blender MCP, one
 in a background Blender. None of them changes a shell.
 
 | Step | Script | Makes |
 | --- | --- | --- |
-| 1 | `tools/shell_doors.py` | the opening, the door pair(s), the owner's concealed hinge placed twice per door, the door animation |
+| 1 | `tools/shell_doors.py` | the opening, the door pair(s), Rhen's concealed hinge placed twice per door, the door animation |
 | 2 | `tools/retime_gears.py` | one shared timeline for every gear and its doors (frames 1 to 510) |
 | 3 | `tools/shell_structure.py` | internal structure, hinge hardware, gap seals, bake detail |
 | 3b | `tools/hinge_covers.py` (where needed, then step 3 again) | slots in the fixed skin where a hinge strap passes through it, and the cover plates that ride on the doors |
 | 4 | `tools/shell_bake.py` (background) | bake targets, one atlas per gear, five maps |
 
-Review pictures: `tools/structure_view.py` (in the open Blender, a throwaway scene, never the owner's
+Review pictures: `tools/structure_view.py` (in the open Blender, a throwaway scene, never Rhen's
 view) and `tools/shell_bake_view.py` (background, the baked targets).
 
-## Structure (`tools/shell_structure.py`), owner 2026-11-21
+## Structure (`tools/shell_structure.py`), Rhen 2026-11-21
 
 "can you work on making the internal framing and structure? also work on improving the hinges so they
 physically work and attach to both the panel and the internal frame correctly."
@@ -43,7 +43,7 @@ gear piece, every 4th frame, thinned to a 12 mm grid) and of the hinge straps' s
 
 Load path: door skin, foot, strap, barrel, pin, lugs, hinge ribs, skin and rings.
 
-The owner's hinge model ("Concealed Sedan Rear Hatch Hinge"): barrel on its Z axis at the origin
+Rhen's hinge model ("Concealed Sedan Rear Hatch Hinge"): barrel on its Z axis at the origin
 (radius 0.1, model units), a spoke along -Y, a strap on an arc of radius about 0.95 round to +X, ending
 in a pad (x 0.674 to 0.954) whose door face is y = 0. The first foot was put at the spoke's end by
 mistake (the pad is the door end); a section view through the hinge (`structure_view.py ... ortho=
@@ -72,9 +72,9 @@ the face's own normal, else straight up, else the one clear way sideways. The be
 first of its four edges meets the skin; its foot plate is laid on the skin corner by corner, four flush
 fasteners through from outside. A face right under the skin bolts to the skin.
 
-A face at the skin (right under it, or where a fitting comes through the owner's shell by under 3 cm)
+A face at the skin (right under it, or where a fitting comes through Rhen's shell by under 3 cm)
 bolts to the skin through a doubler plate on the skin's inner face. 2026-11-22: all 32 faces carried
-(the twist knuckle's "Airframe" face, 2 mm outside its shell, on a doubler). Fittings that come through the owner's shells (the shell's shape, for the owner):
+(the twist knuckle's "Airframe" face, 2 mm outside its shell, on a doubler). Fittings that come through Rhen's shells (the shell's shape, for Rhen):
 nose "Airframe" 8 mm, twist knuckle 26 mm, C-5 main 24 mm, C-5 nose 29 mm
 (`fittings_through_shell_mm` in the script's report).
 
@@ -109,7 +109,7 @@ four-wheel bogie, 83% on the C-5 main (its hinge notches are wide).
 ### C-5 main: hinge straps through the fixed skin (`tools/hinge_covers.py`)
 
 'the hinges on the "asm_c5_main door: shell with opening" stick out a bit so they clip into the main
-fairing when opening'. The strap of the owner's hinge wraps round the lip of the fixed skin; on the
+fairing when opening'. The strap of Rhen's hinge wraps round the lip of the fixed skin; on the
 C-5 main the lip reaches 100 to 360 mm further than the strap's inside radius, so each strap went
 through it and stayed in it with the door open. `tools/shell_doors.py` scores this (`hinge_shell_hits`)
 but cannot always bring it to zero: the door edges are curved and the hinge line is straight.
@@ -138,14 +138,14 @@ whole width. C-5 main after: no contact between hinge, foot or cover and the fix
 at any frame from 1 to 43, other than two feet resting on the rubber seal with the doors shut.
 
 The other gears' straps or feet touch the fixed skin for one to three frames in passing (nose,
-twist, trailing link, both bogies); the C-5 nose and large nose not at all. Not treated: the owner
+twist, trailing link, both bogies); the C-5 nose and large nose not at all. Not treated: Rhen
 named only the C-5 main.
 
 ### Four-wheel bogie: the fairing was off centre
 
 "asm_bogie (animated) / Wheel1L.Tyre is sticking out ever so slightly, i think the fairing isn't
 centered though so a slight move might fix it". Right: the shell's middle was 22 mm to +Y of the
-gear's. The owner's shell "asm_nose (animated) NewFairing.003", the fixed skin, the doors' hinge lines
+gear's. Rhen's shell "asm_nose (animated) NewFairing.003", the fixed skin, the doors' hinge lines
 and everything built on them were moved 22 mm to -Y, and the structure rebuilt (the mounts must stay
 on the gear). The tyre went from 8.4 mm outside the surface to 5.4 mm inside it, the best a level move
 gives (tried 4 mm either way and up to 40 mm fore and aft). The shell is still about 20 mm too
@@ -164,13 +164,13 @@ or the actuator's anchor moved in the generator.
 ### Small nose: the airframe fitting through the aft underside
 
 "all the scrapes are fine. there is this piece sticking out a tiny bit though asm_nose (animated) /
-Airframe": 8.1 mm through the aft underside corner (with the actuator's barrel, 7.8). The owner's
+Airframe": 8.1 mm through the aft underside corner (with the actuator's barrel, 7.8). Rhen's
 shell "asm_nose (animated) NewFairing", the fixed skin, the doors and everything built on them were
 moved 30 mm to -X and 2 mm to +Y and the structure rebuilt: every gear point is now at least 4 mm
 inside the surface. The tyres stood in the fixed skin's 8 mm thickness from inside before and still
 do (not seen from outside).
 
-The hinge scrapes on the five other gears stay as they are (owner: "all the scrapes are fine").
+The hinge scrapes on the five other gears stay as they are (Rhen: "all the scrapes are fine").
 `tools/scrape_markers.py` marks them with see-through red spheres (collection "Scrape markers").
 
 ## Bake detail
@@ -192,12 +192,12 @@ the small fairings, so it survives the atlas's few pixels per centimetre.
 
     blender -b --factory-startup <copy of the file> --python tools/shell_bake.py -- --gear asm_nose [--res 2048] [--out blender/bake] [--cpu] [--split]
 
-Works on a saved copy, never the owner's window. Per gear, doors shut:
+Works on a saved copy, never Rhen's window. Per gear, doors shut:
 
 - groups: "fixed" (fixed skin, fixed structure) and one per door (panel, its structure, its hinges);
 - bake source per group: its objects joined, in procedural materials (`MATS`: paint outside, primer on
   the inner skin and frames, plated steel hinges and fasteners, rubber seals), plus its floaters. A skin
-  face is "outside" when it lies on the owner's shell surface;
+  face is "outside" when it lies on Rhen's shell surface;
 - target per group ("<gear> bake: fixed", "<gear> bake: door A"...): the same geometry without the
   floaters, smooth by angle (35 degrees). The swept members bring their own unwrap (UV map "Strip"
   from `sweep`: the section's outline unrolled across, the run along, in metres, cut into lanes 2.5 m
@@ -211,7 +211,7 @@ Works on a saved copy, never the owner's window. Per gear, doors shut:
 - output `blender/bake/shell_<gear>.blend` (targets only, a material showing the maps) and
   `shell_<gear>_{normal,ao,color,rough,metal}.png`.
 
-### Low-poly targets (`--low`), owner 2026-11-22
+### Low-poly targets (`--low`), Rhen 2026-11-22
 
 "i think we're good to bake the textures and work on the lowpoly". With `--low` each target is reduced
 before it is unwrapped (`lowpoly()` in `tools/shell_bake.py`), and the maps are baked onto the reduced
@@ -226,7 +226,7 @@ mesh:
   else left dense. The bake's rays reach 1.6 mm, so the reduced mesh must stay nearer than that.
   Merging by angle alone has no bound (it runs on round a curve): a door stiffener of the trailing
   link came out as a flat blade through the door's skin, black slivers by the seam;
-- the skin keeps the owner's own faces, cut into triangles the way Blender cuts them to draw the
+- the skin keeps Rhen's own faces, cut into triangles the way Blender cuts them to draw the
   dense skin (fixed diagonal, ear clipping), so both skins are one surface. Merged at the members'
   angle the skin's faces, 10 cm and more across, left the surface by more than the rays reach and
   the bake came out in black patches;
@@ -236,18 +236,18 @@ mesh:
 Triangles, dense and reduced, 2026-11-22: small nose 53 394 / 39 686, twist 39 884 / 28 403, trailing
 link 58 334 / 46 362, four-wheel bogie 75 388 / 51 429, six-wheel bogie 116 240 / 76 785, C-5 main
 209 866 / 141 558, C-5 nose 86 872 / 56 912, large nose 73 344 / 45 339. About a third off. Half of
-what is left is the skin (the owner's shell, outer and inner face). Open: a larger cut needs the
+what is left is the skin (Rhen's shell, outer and inner face). Open: a larger cut needs the
 members built with fewer stations in `tools/shell_structure.py` (STEP 25 mm) and a wider reach for
-the bake's rays, or a coarser shell from the owner.
+the bake's rays, or a coarser shell from Rhen.
 
-### Frames baked into the skin (`--frames`), owner 2026-11-22
+### Frames baked into the skin (`--frames`), Rhen 2026-11-22
 
 "most of our savings will come from baking our highpoly details into a lowpoly version", then "go ahead
 and work on the fairings". With `--frames` the game mesh is the skin and a little hardware; the frames
 exist only in the maps.
 
 - Stays geometry (`kept()`): the skin (fixed shell, doors, slot covers), the mounts (beams that cross
-  the bay), the owner's hinges with their lugs and pins. Baked: rings, stringers, surround, hinge
+  the bay), Rhen's hinges with their lugs and pins. Baked: rings, stringers, surround, hinge
   ribs, door stiffeners, hinge feet, seals, bolts, and the floaters as before.
 - Each group is three targets: the painted outside, the inside, and "<gear> bake: <group> hardware".
   Only the inside takes deep rays, a frame's depth plus 6 mm (31 to 96 mm). The outside and the
@@ -256,7 +256,7 @@ exist only in the maps.
   normal). Without one Blender starts a ray along the smoothed normal and sends it along the face's.
 - The frames' sections lean (`channel`, `angle` in `tools/shell_structure.py`): the web over its foot
   flange, the top flange half the foot's width. Upright, a channel bakes as one flat strip (the tyre
-  grooves' lesson: owner, "the highpoly will need some taper so the groove walls don't get hidden").
+  grooves' lesson: Rhen, "the highpoly will need some taper so the groove walls don't get hidden").
 
 Trap: a new UV map starts with every face laid over the whole square. A target with no "Strip" map
 (the skin alone) must be zeroed before "unwrap what is not unwrapped yet", or nothing is unwrapped
@@ -266,12 +266,12 @@ the deep rays.
 Triangles, dense and with the frames baked: small nose 53 394 / 27 006, twist 39 848 / 16 578,
 trailing link 58 318 / 30 966, four-wheel bogie 75 368 / 22 592, six-wheel bogie 116 124 / 28 416,
 C-5 main 209 866 / 39 688, C-5 nose 86 784 / 25 572, large nose 73 240 / 25 264. Nearly all of what
-is left is the skin: the owner's shell, its inner and outer face and the door cuts' edges. Texel
+is left is the skin: Rhen's shell, its inner and outer face and the door cuts' edges. Texel
 density rose with the frames' islands gone (small nose 461 px/m, C-5 main 196 outside and 172 inside).
 Open: the frames have no depth from the side (a normal map has no parallax); a lighter skin needs
 coarser shells or an inner face made from fewer faces than the outer.
 
-### Seams and texture space, owner 2026-11-22
+### Seams and texture space, Rhen 2026-11-22
 
 "i made a new camera, the seems don't look great. are you sure the texture space is used efficiently
 when the UVs are unwrapped?" Through the camera ("Camera.001", on the small nose fairing) the baked
@@ -291,12 +291,12 @@ panel seams were dashes. The sheet was 54% full, and the inside took as much of 
 Outside density after (px/m): twist 619, small nose 586, trailing link 534, large nose 349,
 six-wheel bogie 295, four-wheel bogie 294, C-5 nose 259, C-5 main 196.
 
-### UVPackmaster and straight strips, owner 2026-11-22
+### UVPackmaster and straight strips, Rhen 2026-11-22
 
 "work on improving the UVs, a lot of improvement can be made with UV packmaster as well as straightening
 curved UVs and cutting strips that are too long."
 
-- Packing is UVPackmaster 3 (3.4.2 PRO, the owner's; its engine is installed under Program Files):
+- Packing is UVPackmaster 3 (3.4.2 PRO, Rhen's; its engine is installed under Program Files):
   `bpy.ops.uvpackmaster3.pack(mode_id='pack.single_tile')`, settings on
   `scene.uvpm3_props.default_main_props` (8 px margin at 2048, rotation in 5 degree steps, heuristic
   search 30 s, advanced heuristic, scale not normalised so the inside keeps its lower density). In a
@@ -369,7 +369,7 @@ metal. go ahead and work on seeing if you can use the textures anywhere."
 - For scale: the stock leg is about 2 800 triangles in all; our gear and fairings are ten to fifty
   times that.
 
-Alpha cutouts (owner, 2026-11-22: "in KSA is there alpha cutouts setup so the gear can be hidden inside
+Alpha cutouts (Rhen, 2026-11-22: "in KSA is there alpha cutouts setup so the gear can be hidden inside
 a mesh and you can still see the inside of the gear bay?"). Read from the install's shaders
 (`Content/Core/Shaders/Mesh`, v2026.11), not tried in game:
 

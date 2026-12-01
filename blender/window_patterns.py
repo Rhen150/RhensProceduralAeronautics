@@ -3,7 +3,7 @@ Flat window patterns for the cockpits, each drawn after a real aircraft's flight
 
 A pattern is a drawing on a flat sheet, made to be wrapped round a nose later. It is NOT a row of
 equal panes fanned round the body, which is what the first windscreens were (build_cockpits.band) and
-what the owner turned down. What his own drawing ("ExampleWindow" in blender/Cockpits_review.blend)
+what Rhen turned down. What Rhen's own drawing ("ExampleWindow" in blender/Cockpits_review.blend)
 does differently, and what every pattern here keeps to:
 
   * the pattern has an outline of its own. One long edge is a line shared by every pane (the head, or
@@ -40,10 +40,10 @@ aircraft, not surveys of them.
 """
 import math
 
-GAP = 0.055          # post width between two panes, as in the owner's example
-RADIUS = 0.05        # corner radius, as in the owner's example
+GAP = 0.055          # post width between two panes, as in Rhen's example
+RADIUS = 0.05        # corner radius, as in Rhen's example
 
-# The owner's example, as its five visible panes' corners (u, w), read off his mesh. For the picture only.
+# Rhen's example, as its five visible panes' corners (u, w), read off Rhen's mesh. For the picture only.
 EXAMPLE = [
     [(-0.1447, 0.2156), (0.1447, 0.2156), (0.1447, -0.1054), (-0.1447, -0.1054)],
     [(0.1995, 0.2156), (0.4180, 0.2156), (0.4180, -0.3160), (0.1995, -0.1205)],
@@ -159,7 +159,7 @@ PATTERNS = [
 ]
 
 
-# Landing windows (2026-11-26). The owner: "the cockpits should have a ground view window for vtols", then for D
+# Landing windows (2026-11-26). Rhen: "the cockpits should have a ground view window for vtols", then for D
 # "jump window on D would be cool but nothing extreme". A landing window is glass the pilot can see the ground
 # through while coming straight down: below the windscreen, past the floor and the instrument panel. These are
 # the two picked patterns (12_Mi8 on D, 01_B737 on E) with such panes added. An added cell is marked "new": it
@@ -334,7 +334,7 @@ COLLECTION = "Window patterns (flat, after real aircraft)"
 
 def build_all(origin=(9.0, 21.5, 1.004), step=(1.9, 3.6), per_row=3, seg=6):
     """
-    Every pattern as a flat mesh in the open scene, laid out in a grid beside the owner's example, with
+    Every pattern as a flat mesh in the open scene, laid out in a grid beside Rhen's example, with
     a label by each. Replaces what this function made before; touches nothing else.
     """
     import bmesh

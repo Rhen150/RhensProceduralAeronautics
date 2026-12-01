@@ -4,7 +4,7 @@ using KSA;
 namespace ProcAeroParts.Ksa;
 
 /// <summary>
-/// The wings' section of the mod's window in flight (owner, 2026-11-25: "can you add a flight menu for
+/// The wings' section of the mod's window in flight (Rhen, 2026-11-25: "can you add a flight menu for
 /// proc aero? it should allow me to adjust things like max pitch/roll/yaw angles on specific wings ...
 /// lastly for the flight procaero menu an option that allows me to adjust max G load for wings").
 ///

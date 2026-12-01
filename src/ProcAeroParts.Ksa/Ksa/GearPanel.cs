@@ -5,7 +5,7 @@ namespace ProcAeroParts.Ksa;
 
 /// <summary>
 /// A small window for the controlled craft's gear: all gear up or down, the parking brake, and per
-/// gear what a KSP gear's right-click menu offers (owner, 2026-11-22: "the same functionality as
+/// gear what a KSP gear's right-click menu offers (Rhen, 2026-11-22: "the same functionality as
 /// landing gear in KSP", lights excepted): its own up or down, brakes on or off and their strength,
 /// steering on or off, reversed and limited, and the spring, damper and friction as percentages of
 /// the design values. Changes are kept across sessions (GearStore).

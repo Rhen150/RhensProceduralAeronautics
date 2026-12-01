@@ -5,7 +5,7 @@ namespace ProcAeroParts.Ksa;
 
 /// <summary>
 /// Each gear's state across sessions: up or down, and the player's settings (GearTuning). KSA's save
-/// format is a closed set of typed lists a mod cannot extend (the owner's Airships mod, PartStore), so
+/// format is a closed set of typed lists a mod cannot extend (Rhen's Airships mod, PartStore), so
 /// this keeps its own JSON beside the game's user data, keyed by the vehicle's Id and the gear's
 /// ordinal among the craft's gear parts. The key is not per save game: two saves flying a craft of the
 /// same name share the values.

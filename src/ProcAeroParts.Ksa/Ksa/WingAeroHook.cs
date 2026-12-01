@@ -12,7 +12,7 @@ namespace ProcAeroParts.Ksa;
 /// KSA builds its aero mesh from each part's colliders, taken from the part's template at a uniform
 /// scale (AeroMeshSource.Gather, AeroShapeSetBuilder.TryAdd). The wing's collider in the part file is
 /// a fixed stand-in box, so the aero overlay showed every wing as the same rectangle whatever its
-/// shape (owner, 2026-11-23).
+/// shape (Rhen, 2026-11-23).
 ///
 /// Here the stand-in is swapped, as the aero shapes are gathered, for a row of boxes along the span:
 /// each as long as the chord there, as thick as the section, and turned with the wing's sweep line,

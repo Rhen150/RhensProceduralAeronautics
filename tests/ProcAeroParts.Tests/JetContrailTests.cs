@@ -5,7 +5,7 @@ namespace ProcAeroParts.Tests;
 
 /// <summary>
 /// When a jet leaves a contrail (JetContrail in JetModel.cs): cold enough for what the engine burns,
-/// and damp enough. Every jet engine can trail (owner, 2026-11-25: "can you get conditional contrails
+/// and damp enough. Every jet engine can trail (Rhen, 2026-11-25: "can you get conditional contrails
 /// working?"; before, only the turbofans' plumes had a trail at all).
 /// </summary>
 public class JetContrailTests

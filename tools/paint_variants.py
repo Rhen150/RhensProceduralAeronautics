@@ -1,5 +1,5 @@
 """
-Paint schemes you can switch in the game's vehicle editor (owner, 2026-11-30: "can you fix the paint scheme
+Paint schemes you can switch in the game's vehicle editor (Rhen, 2026-11-30: "can you fix the paint scheme
 switching"). Run by tools/deploy_cockpits_ksa.sh on the INSTALLED cockpit mod, after the outside sheets have been
 put in the one installed scheme (COCKPIT_SCHEME, "heron").
 
@@ -119,7 +119,7 @@ def main():
 def stale_check(sheet, stem, baked_dirs):
     """
     Stops the deploy when a scheme's sheet is older than the part's bake. A rebake can lay the part's texture out
-    afresh, and a sheet painted from the bake before it then lands on the wrong places of the model (owner,
+    afresh, and a sheet painted from the bake before it then lands on the wrong places of the model (Rhen,
     2026-11-30: "the alternates aren't right, they look like the incorrect texture assignment": most cockpits and
     modules were rebaked on 2026-11-29, the sheets in blender/paint_schemes were from 2026-11-28). The cure is
     python tools/paint_cockpits.py after every bake (delete the old *_albedo.png in blender/paint_schemes first: a

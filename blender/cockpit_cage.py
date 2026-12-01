@@ -1,7 +1,7 @@
 """
-A low-poly, all-quad cage of a cockpit's outside shape that, subdivided, comes close to the real skin: for the owner to
+A low-poly, all-quad cage of a cockpit's outside shape that, subdivided, comes close to the real skin: for Rhen to
 reshape by hand (2026-11-28: "can you make lowpoly versions that get a close approximation when subdivided?", so that
-he can widen the canopies round the kittens' ears himself; "start with just 1 so we can see if that's practical"; then,
+Rhen can widen the canopies round the kittens' ears himself; "start with just 1 so we can see if that's practical"; then,
 having reshaped the Kestrel's: "set up the rest of the cockpits in this way for me to adjust").
 
     blender -b --factory-startup --python blender/cockpit_cage.py -- B C D E G F I J [--try] [--around 16] [--stations 12] [--force]
@@ -25,13 +25,13 @@ With it, for reference and not selectable: the part as built (its game pieces as
 kittens, seated as built (hidden, red) and lowered by the seat study's drop (shown, orange). The file holds the game's
 kitten mesh: it stays out of git (.gitignore has blender/*.blend).
 
-AN EXISTING FILE IS NEVER WRITTEN OVER (without --force): once the owner has opened one it holds his work.
-The Kestrel's (A) is his since 2026-11-28; it was made by this script's first form (`side=False` below keeps A as it was).
+AN EXISTING FILE IS NEVER WRITTEN OVER (without --force): once Rhen has opened one it holds Rhen's work.
+The Kestrel's (A) is Rhen's since 2026-11-28; it was made by this script's first form (`side=False` below keeps A as it was).
 
 --try: several densities, the figures only, nothing saved.
 
 NOT DONE: reading a reshaped cage back into the builder, which still takes its shape from the spec's formula; and the
-windows, which are cut where the spec says and will have to come down for a lowered kitten to see out (the owner,
+windows, which are cut where the spec says and will have to come down for a lowered kitten to see out (Rhen,
 2026-11-28: "the windows being lower probably goes for most of them, we'll need to check new patterns for that").
 """
 import json
@@ -153,7 +153,7 @@ def bump_ends(spec):
 
 def cage(spec, n, m, keep=(), side=True, pt=None, width=None):
     """-> (bmesh, [the skin point each cage point stands for])."""
-    # pt(x, angle) and width(x): a surface that is not the spec's formula (cockpit_cage_smooth.py: the owner's own
+    # pt(x, angle) and width(x): a surface that is not the spec's formula (cockpit_cage_smooth.py: Rhen's own
     # shape, smoothed). The angle is then the plain angle round from the top, about that surface's own centre line.
     shape, L = spec["shape"], spec["L"]
     P = pt if pt is not None else (lambda x, th: point(shape, x, th))
@@ -311,7 +311,7 @@ def measure(ob, tree, level=4):
             "mean mm": round(float(d.mean()), 2), "95 % under mm": round(float(np.percentile(d, 95)), 2), "worst mm": round(float(d.max()), 2), "worst at": worst[1]}
 
 
-# A's cage is as it was first made (and is the owner's now): its rings by hand, no point on the side.
+# A's cage is as it was first made (and is Rhen's now): its rings by hand, no point on the side.
 # The others: the lightest of --try's densities that stays within about 10 mm of the skin (2026-11-28). B's fairing
 # eases in over 0.75 to 1.08 and falls away over 3.885 to 4.05 (its spec's "stations"): rings on both, or the
 # surface stood 50 mm off ahead of the windscreen.
@@ -393,7 +393,7 @@ def scene_for(X, spec, ob, res, out):
             k = bpy.data.objects.new(label, me)
             cats.objects.link(k)
             k.matrix_world = Matrix.Translation(Vector(st["pos"]) - u * (K.SEAT_DROP + drop)) @ to_seat @ from_kitten
-            # selectable: the owner moves a kitten to try a seat height (2026-11-28: "can you make all of the kittens selectable?")
+            # selectable: Rhen moves a kitten to try a seat height (2026-11-28: "can you make all of the kittens selectable?")
             if hidden:
                 k.hide_set(True)
     for me in coats:
@@ -430,7 +430,7 @@ def main():
         name = spec.get("id", X)
         out = os.path.join(HERE, f"{name}_cage_v1.blend")
         if "--try" not in argv and os.path.exists(out) and "--force" not in argv:
-            print(f"[cage] {X}: {out} exists and is left alone (it may hold the owner's work). --force to write over it.", flush=True)
+            print(f"[cage] {X}: {out} exists and is left alone (it may hold Rhen's work). --force to write over it.", flush=True)
             continue
         bpy.ops.wm.read_factory_settings(use_empty=False)
         for o in list(bpy.data.objects):

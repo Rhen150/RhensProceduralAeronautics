@@ -4,7 +4,7 @@ The jet engine, its air intakes and the duct between them: the design pass after
 
 Owner, 2026-11-23: the engine is a fixed model, the intake is a fixed model, and the procedural part
 is the duct swept between them, one duct or a mirrored pair. This file is the seven design phases
-the owner set as the goal ("finish all 7 phases on the jet engine"); nothing here is UVs, baking or
+Rhen set as the goal ("finish all 7 phases on the jet engine"); nothing here is UVs, baking or
 game work.
 
 PHASE 1, reference and proportions (figures as published, then scaled to a 1 m casing):
@@ -547,7 +547,7 @@ def petal_point(opened, s, lift=0.0):
 
 def nozzle_petal(bm):
     """
-    One outer flap, the part the owner shapes by hand: "isolate the engine bell slats/leafs ... so i
+    One outer flap, the part Rhen shapes by hand: "isolate the engine bell slats/leafs ... so i
     can modify them" (2026-11-24). A flat plate with a hinge knuckle at its root, a flange down each
     edge, a spine, the clevis its link pulls on, and a heat-stained lip at the tip.
 
@@ -594,7 +594,7 @@ def own_frame(bm, hinge):
 
 def nozzle_throat_flap(bm):
     """
-    One convergent flap, hand-editable like the petal (owner, 2026-11-24: "can you make the pedals in
+    One convergent flap, hand-editable like the petal (Rhen, 2026-11-24: "can you make the pedals in
     the throat editable as well?"). It hinges at the afterburner liner's end and narrows the exhaust
     to the throat. Built closed, origin on its hinge pin. The face toward the axis is the hot one.
     """
@@ -1014,7 +1014,7 @@ CC_BELL_END = -3.58
 # at rest; they are given 3 degrees of swivel, not 5, and still swing 30 mm outside it at the stop.
 CC_LAYOUTS = {"combined": (CC_BELLS, 1.0, CC_BELL_AT, 5.0), "combined_small": (1, 2.326, 0.0, 6.0), "combined_large": (4, 1.163, 0.29, 3.0),
               "combined_huge": (7, 0.872, 0.325, 3.0)}
-# The 3 m engine (owner, 2026-11-25: "for the next size up of the dual mode version can you use as many
+# The 3 m engine (Rhen, 2026-11-25: "for the next size up of the dual mode version can you use as many
 # 0.9m nozzzles as will fit?"). Drawn at three times size, a bell 0.872 of the 1 m engine's is 0.90 m
 # across its mouth. Seven go in a 3 m circle: one in the middle and six round it, 0.975 m out. They
 # stand 75 mm apart and 75 mm inside the casing's circle at rest. An eighth would need a ring of seven
@@ -1227,7 +1227,7 @@ def hy_shorten(bm, n0):
             v.co.x = hy_x(v.co.x)
 
 
-# The nozzle, second time (owner, 2026-11-24, of the first: "the sawtooth looks very bad ... try using
+# The nozzle, second time (Rhen, 2026-11-24, of the first: "the sawtooth looks very bad ... try using
 # booleans to cut the wedges, also make the nozzle itself wider. the side panels should be more uniform
 # instead of greebling to add interest, try a single stealthy looking mesh with interesting facets from
 # booleans at different angles"). The first was put together from flat polygons, with ribs, hinge
@@ -1245,7 +1245,7 @@ def hy_shorten(bm, n0):
 #     and open sides with a slit into the gas path at each hinge corner whenever the engine ran.)
 #   - What there is to look at is where the cuts meet.
 #
-# Third time (owner, 2026-11-25, of the second: "facets don't look like facets just like tiny cuts on a
+# Third time (Rhen, 2026-11-25, of the second: "facets don't look like facets just like tiny cuts on a
 # circle"). The second was a round bar the casing's size with planes cut into it. A plane that has
 # to stay inside a round bar only shaves it: the side panels were 12 mm deep, the chines 9 mm, and
 # every facet ended on the bar's skin in a curve. Now the body is NOT cut from the bar. It is an
@@ -1381,7 +1381,7 @@ def carve(bm, cutters, operation="DIFFERENCE"):
         out.from_mesh(me)
         bpy.data.meshes.remove(me)
     finally:
-        for ob in made:                                  # never left in the owner's scene, whatever happened
+        for ob in made:                                  # never left in Rhen's scene, whatever happened
             data = ob.data
             bpy.data.objects.remove(ob, do_unlink=True)
             bpy.data.meshes.remove(data)
@@ -1480,20 +1480,20 @@ def hy_cuts():
     return cuts
 
 
-HY_CUTTER = "Hybrid cutter"                # the owner's own cutters start with this name, in the collection HAND_MADE
+HY_CUTTER = "Hybrid cutter"                # Rhen's own cutters start with this name, in the collection HAND_MADE
 HY_ROWS = ((0.0, -57.0, 0.0), (0.0, -59.2, 0.0), (0.0, -61.4, 0.0), (GAME_AHEAD, -57.0, 0.0))   # where build() stands the hybrid engines
 
 
 def hy_owner_cutters():
     """
-    The owner's cutters for the nozzle body (2026-11-25: "I will make some faces that you should use as
+    Rhen's cutters for the nozzle body (2026-11-25: "I will make some faces that you should use as
     boolean cuts, they will be large boxy shapes that look obviously wrong, those are the cutters").
     Every mesh in HAND_MADE whose name starts with HY_CUTTER, as closed solids in the engine's frame:
     each is taken to have been drawn on the hybrid engine it stands nearest. Used as drawn, not
     mirrored. A cutter that is not a closed solid is an error, said by name.
     """
     # A cutter that has gone from the scene but is still on disk (hand_masters/, master_to_disk) is put back,
-    # hidden. They went once already, between two builds, after the owner had approved the nozzle they cut
+    # hidden. They went once already, between two builds, after Rhen had approved the nozzle they cut
     # (2026-11-25: an undo, or cleared away as clutter): the next build made the nozzle without them and nothing
     # said so. To stop a cutter being used, rename it; deleting it does not.
     import os
@@ -1693,7 +1693,7 @@ def hy_casing(bm, cutaway=False):
     hy_shorten(bm, n0)
 
 
-HY_FLAP_MASTER = "Hybrid nozzle flap"     # the owner's hand-edited flap, in the collection HAND_MADE; hy_flap only makes it the first time
+HY_FLAP_MASTER = "Hybrid nozzle flap"     # Rhen's hand-edited flap, in the collection HAND_MADE; hy_flap only makes it the first time
 
 
 def rig_hybrid(coll, name, m):
@@ -1714,7 +1714,7 @@ def rig_hybrid(coll, name, m):
         coll.objects.link(pitch)
         pitch.matrix_world = m @ Matrix.Translation((HY_HINGE_X, 0.0, up * HY_TOP))
         keys(pitch, "rotation_euler", 1, [(1, 0.0), (48, 0.0), (72, HY_VECTOR), (120, -HY_VECTOR), (144, 0.0), (FRAMES, 0.0)])
-        # One mesh for both flaps, the owner's (2026-11-25: "I Fixed Hybrid engine cutaway: nozzle flap upper,
+        # One mesh for both flaps, Rhen's (2026-11-25: "I Fixed Hybrid engine cutaway: nozzle flap upper,
         # can you make that the standard mesh for the 2 pedals on each one?"). The lower flap is the same
         # mesh turned half round about the engine's axis, so its own Y is the upper one's backwards and
         # the same turn about it opens it downward. At both levels of detail: it is 94 triangles.
@@ -1858,10 +1858,10 @@ def masters_dir():
 def master_to_disk(ob):
     """
     A hand-made master's mesh written beside the .blend, hand_masters/<name>.json, on every build.
-    A master lives only in the owner's open Blender, and one Ctrl-Z there can take it out again: on
-    2026-11-25 the owner's hand-fixed flap had just been made the hybrid's master when an undo
+    A master lives only in Rhen's open Blender, and one Ctrl-Z there can take it out again: on
+    2026-11-25 Rhen's hand-fixed flap had just been made the hybrid's master when an undo
     removed the object, and the next build, finding no master, quietly made a generated one in its
-    place. With the copy on disk a missing master is put back as the owner left it.
+    place. With the copy on disk a missing master is put back as Rhen left it.
     """
     import os
     me = ob.data
@@ -1908,7 +1908,7 @@ def master_from_disk(name):
 def hand_master(name, build, at, note):
     """
     A hand-edited part: one object in the collection HAND_MADE, which build() never clears. Made from
-    `build` the first time only. After that it is the owner's, and every copy on the engines shares its mesh.
+    `build` the first time only. After that it is Rhen's, and every copy on the engines shares its mesh.
     """
     ob = bpy.data.objects.get(name) or master_from_disk(name)
     if ob is not None:
@@ -1929,7 +1929,7 @@ def hand_master(name, build, at, note):
 def flap_mesh(master):
     """
     The mesh a flap's copies use. At the bake level it is the hand-edited master's own. At the game
-    level it is a cut-down copy made from that master each build, so the owner's shape carries over:
+    level it is a cut-down copy made from that master each build, so Rhen's shape carries over:
     the master is a set of separate pieces (plate, knuckle, ribs, clevis, pin, lip), and the game
     flap keeps the plate and whatever else is nearly as wide as the plate and has some length to it.
     The master itself is never changed.
@@ -2262,7 +2262,7 @@ def rig_combined(coll, name, m):
 #     ejector outside air; at speed they shut and the free-floating flaps on the shroud's end open
 #     out straight. So the silhouette is a plain 2 m cylinder to the very end, with a ring of doors;
 #   - the compressor is short and fat (nine stages, not seventeen) and the afterburner long;
-#   - the whole nozzle swivels on a ball in the casing's end, 8 degrees either way (owner, 2026-11-24:
+#   - the whole nozzle swivels on a ball in the casing's end, 8 degrees either way (Rhen, 2026-11-24:
 #     "can you put more detail into the GE4 gimbal and nozzle pedals?"). The real GE4 did not vector.
 #     Straight, nothing leaves the 2 m stack; vectored, the shroud's end swings 0.3 m outside it.
 #
@@ -3028,7 +3028,7 @@ def chin_top(R):
 
 def intake_chin(bm, R):
     """
-    A chin intake, as under an F-16 (owner, 2026-11-24: "can you make a curved air intake? F16
+    A chin intake, as under an F-16 (Rhen, 2026-11-24: "can you make a curved air intake? F16
     style?"). Fixed, for speeds up to about Mach 2: a normal-shock intake with no moving ramp.
 
     - a wide curved mouth, flat on top and deep below, with a rounded lip all round;
@@ -3072,7 +3072,7 @@ def intake_chin(bm, R):
     return (R, R, 2.0)
 
 
-CHIN = "Chin intake"          # the owner's hand-edited chin intake, in the collection HAND_MADE
+CHIN = "Chin intake"          # Rhen's hand-edited chin intake, in the collection HAND_MADE
 CHIN_MASTER_R = 0.5           # it is the 1 m intake: outlet radius 0.5, outlet at its own x = 0
 
 
@@ -3086,7 +3086,7 @@ def chin_master():
     return bpy.data.objects.get(CHIN)
 
 
-# The owner's hand-edited intakes, in the collection HAND_MADE: kind: (master's name, the outlet radius it was made at).
+# Rhen's hand-edited intakes, in the collection HAND_MADE: kind: (master's name, the outlet radius it was made at).
 # Owner, 2026-11-24: "i also made 'Intake: ramp 2 m' improved a bit can we use that for all sizes?"
 HAND_INTAKES = {"chin": (CHIN, CHIN_MASTER_R), "ramp": ("Ramp intake", 1.0)}
 
@@ -3094,8 +3094,8 @@ HAND_INTAKES = {"chin": (CHIN, CHIN_MASTER_R), "ramp": ("Ramp intake", 1.0)}
 def ramp_reach(R):
     """
     How far a ramp intake's body side stands from its own axis: where the body's skin has to be.
-    Read from the owner's ramp where there is one. The ramp as first generated stood its splitter
-    plate 0.16 R off the body on a diverter wedge; the owner's has neither, so its own inboard wall
+    Read from Rhen's ramp where there is one. The ramp as first generated stood its splitter
+    plate 0.16 R off the body on a diverter wedge; Rhen's has neither, so its own inboard wall
     lies on the body.
     """
     master_name, master_r = HAND_INTAKES["ramp"]
@@ -3169,7 +3169,7 @@ def master_outline(master, k, n=None):
 def intake_outline(kind, R):
     """
     An intake's outlet outline for the duct: (half width, half height, power), or a list of points
-    where the owner's hand-edited intake has a back end no such curve fits (the chin intake's is a
+    where Rhen's hand-edited intake has a back end no such curve fits (the chin intake's is a
     circle flattened along the top).
     """
     master_name, master_r = HAND_INTAKES.get(kind, (None, 1.0))
@@ -3191,7 +3191,7 @@ def place_intake(coll, name, kind, R, matrix, mirror=False):
     """
     master_name, master_r = HAND_INTAKES.get(kind, (None, 1.0))
     master = bpy.data.objects.get(master_name) if master_name else None
-    if master is not None:                  # the owner's intakes are game-weight meshes already: they serve at both levels
+    if master is not None:                  # Rhen's intakes are game-weight meshes already: they serve at both levels
         ob = bpy.data.objects.new(name, master.data)
         k = R / master_r
         ob.matrix_world = matrix @ Matrix.Diagonal((k, -k if mirror else k, k, 1.0))
@@ -3319,7 +3319,7 @@ def duct(bm, start, start_pts, end, end_shape, roll, joined=0.0):
 
 
 # No fairing between two ducts. One was built (a strip top and bottom and a closing wall over the
-# notch where the ducts part) and the owner had it taken off every intake, 2026-11-24: "we can also
+# notch where the ducts part) and Rhen had it taken off every intake, 2026-11-24: "we can also
 # remove 'C twin cone: duct fairing' for all of the intakes". The ducts meet along the engine's
 # centre plane and part cleanly; the body they are built into covers the notch.
 
@@ -3396,9 +3396,9 @@ def tris(ob):
 
 def rescue(collections):
     """
-    Anything in the collections a build clears that the last build did not put there is the owner's: a
+    Anything in the collections a build clears that the last build did not put there is Rhen's: a
     copy pulled aside to look at, a cutter they have drawn. It is moved to HAND_MADE, where it stays,
-    before anything is cleared. (The owner works in these collections while builds go on: 2026-11-25
+    before anything is cleared. (Rhen works in these collections while builds go on: 2026-11-25
     they fixed a flap in place and said cutters would follow.) Returns the names moved.
     """
     scene = bpy.context.scene
@@ -3429,7 +3429,7 @@ def rescue(collections):
 
 def adopt_cutters():
     """
-    The owner's new cutters, found and named. Any mesh that is not one of the generator's (not in the
+    Rhen's new cutters, found and named. Any mesh that is not one of the generator's (not in the
     collections it builds or the baked copies, not a hand-made master, not a copy of a generated
     piece) and stands within 4 m of a hybrid engine is taken for a cutter for its nozzle: renamed
     HY_CUTTER + a number, moved to HAND_MADE, and shown as wire so it stops hiding the nozzle it cuts.
@@ -3567,7 +3567,7 @@ def build():
         label(coll, "intake " + kind, Vector((-0.6, y - 0.1, 0.0)), texts[kind] + "\noutlets 0.5 m, 1 m, 2 m", right=True)
 
     # The game intakes: one of each kind at the 1 m outlet, in the game collection, 26 m ahead of its
-    # bake source. The other sizes are this mesh scaled. The chin and the ramp are the owner's meshes.
+    # bake source. The other sizes are this mesh scaled. The chin and the ramp are Rhen's meshes.
     for row, kind in enumerate(("pitot", "cone", "ramp", "chin")):
         game_intake(game_coll, f"Game intake: {kind}", kind, CASING_R, Matrix.Translation(Vector((GAME_INTAKES_AHEAD + 13.0 * (row // 3) + 2.4, 3.5 + 3.4 * (row % 3), 0.0))))
 
@@ -3600,7 +3600,7 @@ def build():
             if ob.type == "MESH" and ": " not in ob.name:
                 master_to_disk(ob)
     bpy.context.scene["jet_built"] = json.dumps([ob.name for ob in list(coll.objects) + list(game_coll.objects)])
-    return {"owner's objects moved to the hand-made collection": rescued, "objects": len(coll.objects), "triangles": report, "game": game_report,
+    return {"Rhen's objects moved to the hand-made collection": rescued, "objects": len(coll.objects), "triangles": report, "game": game_report,
             "notes": [ob.data.body.split("\n")[-1] for ob in coll.objects if ob.type == "FONT" and ob.name[6:7] in "ABCDEFG" and ":" not in ob.name]}
 
 

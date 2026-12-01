@@ -7,7 +7,7 @@ using KSA.Rendering.Thumbnails;
 namespace ProcAeroParts.Ksa;
 
 /// <summary>
-/// The jet engines' pictures in the parts list (owner, 2026-11-25: "for the engines can you have it
+/// The jet engines' pictures in the parts list (Rhen, 2026-11-25: "for the engines can you have it
 /// focus on the nozzle from behind the engine? and make the smaller ones have slightly smaller looking
 /// icons so it's easy to tell the size difference").
 ///

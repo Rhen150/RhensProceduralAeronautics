@@ -23,11 +23,11 @@ namespace ProcAeroParts.Ksa;
 /// afterburner only) the afterburner comes in, up to WetThrust at full throttle, at its own much
 /// worse fuel rate.
 ///
-/// Every number in Specs is a balance number for the owner to tune (plan step 15). They start from
-/// real engines of the same size (owner, 2026-11-24: "make sure the engines have a realistic thrust
+/// Every number in Specs is a balance number for Rhen to tune (plan step 15). They start from
+/// real engines of the same size (Rhen, 2026-11-24: "make sure the engines have a realistic thrust
 /// for their size, right now the super small engines appear overpowered"):
 ///
-/// and then from MODERN engines of the same size (owner, 2026-11-25, of a 27 t craft that a 2 m engine of
+/// and then from MODERN engines of the same size (Rhen, 2026-11-25, of a 27 t craft that a 2 m engine of
 /// 260 kN took to 300 m/s: "am i mistaken that a 2m diameter engine should be able to produce enough thrust
 /// to go much faster and accelerate much quicker?", then "go ahead and adjust the engines to modern values
 /// for their size ... this goes for all engines, they should have comparable performance for their size,
@@ -72,7 +72,7 @@ internal static class JetModel
     public sealed record Spec(double DryThrust, double WetThrust, double DryAt, double Idle, double TsfcDry, double TsfcWet, double TsfcMach,
         double DensityPower, double Mach1, double Mach2, double MachLimit, double MachFade, double MinIntakePressure);
 
-    // One job each, and one plain weakness (agreed with the owner, 2026-11-25: "we have 4 or 5 different
+    // One job each, and one plain weakness (agreed with Rhen, 2026-11-25: "we have 4 or 5 different
     // types of engines. how should we make each of them unique? I'm thinking the levers to pull are mainly
     // efficiency, thrust curve falloff, TWR and fuel type", and of what follows, "i like your suggestions").
     // Height is a fifth lever (DensityPower).
@@ -92,7 +92,7 @@ internal static class JetModel
     // the hybrid ahead on thrust and on weight), and the large turbojet was the small one bigger, burning
     // more for its thrust at every speed.
     /// <summary>
-    /// An engine's name as the player knows it, from its kind: "TJM2-500 Leopard" (owner, 2026-11-25: "can you
+    /// An engine's name as the player knows it, from its kind: "TJM2-500 Leopard" (Rhen, 2026-11-25: "can you
     /// come up with names for all of the engines?", then "what about rodent names for the small ones, small cat
     /// names, medium cats and big cats for the big ones?", then "lets also use designations like TJA1-200 to
     /// indicate 1m at 200KN"). The family's letters, the width in metres, the greatest static thrust in
@@ -137,7 +137,7 @@ internal static class JetModel
         // The lifter: the most thrust standing still for its size and its weight, and the steepest fall with
         // speed (half gone by Mach 0.8) and with height (in step with the air's density, 1.0).
         ["hybrid"] = new Spec(80e3, 80e3, 1.0, 0.04, 19e-6, 19e-6, 0.50, 1.00, -0.70, 0.15, 0.85, 0.15, 11e3),
-        // The same engine at half and at twice the size (owner, 2026-11-25: "make sure to make different scale ones"): thrust by frontal area.
+        // The same engine at half and at twice the size (Rhen, 2026-11-25: "make sure to make different scale ones"): thrust by frontal area.
         ["hybrid_small"] = new Spec(20e3, 20e3, 1.0, 0.04, 19e-6, 19e-6, 0.50, 1.00, -0.70, 0.15, 0.85, 0.15, 11e3),
         ["hybrid_large"] = new Spec(320e3, 320e3, 1.0, 0.04, 19e-6, 19e-6, 0.50, 1.00, -0.70, 0.15, 0.85, 0.15, 11e3),
         // The supersonic cruiser, on methane, 2 m across. Less standing thrust for its size than the turbojet, and
@@ -149,7 +149,7 @@ internal static class JetModel
         ["bigjet_huge"] = new Spec(787.5e3, 1125e3, 0.8, 0.06, 34e-6, 50e-6, 0.0, 0.72, -0.15, 0.14, 2.9, 0.5, 9e3),
         ["combined_huge"] = new Spec(990e3, 990e3, 1.0, 0.08, 34e-6, 34e-6, 0.10, 0.70, -0.10, 0.12, 5.2, 0.5, 6e3),
         ["hybrid_huge"] = new Spec(720e3, 720e3, 1.0, 0.04, 19e-6, 19e-6, 0.50, 1.00, -0.70, 0.15, 0.85, 0.15, 11e3),
-        // Every family at every size (owner, 2026-11-25: "all engines and air intakes should be available at all
+        // Every family at every size (Rhen, 2026-11-25: "all engines and air intakes should be available at all
         // sizes"). The sizes the turbojet, the turbofan and the large turbojet did not have: thrust by frontal
         // area (a quarter at 0.5 m, four times at 2 m, nine times at 3 m), everything else its family's.
         ["turbojet_small"] = new Spec(25e3, 38.75e3, 0.8, 0.06, 24e-6, 56e-6, 0.40, 0.75, -0.25, 0.30, 2.2, 0.4, 9e3),
@@ -188,7 +188,7 @@ internal static class JetModel
     ///
     /// KSA's stock batteries hold 1 to 30 kJ, which is ten thousandths of a second of this, so the
     /// engine carries its own, on a circuit of its own (tools/gen_jet_xml.py). The pack is 100 kg of
-    /// the 1 m engine's 780 kg, and its cells are tomorrow's, not today's (owner, 2026-11-25: "for
+    /// the 1 m engine's 780 kg, and its cells are tomorrow's, not today's (Rhen, 2026-11-25: "for
     /// electricity just do what you think would be realistic in near or far future tech"): 1 kWh a
     /// kilogram, the figure lithium-air cells are worked toward, four times a good lithium-ion
     /// cell of the 2020s. So 100 kWh, 360 MJ: two minutes on electricity alone at full thrust, or
@@ -225,7 +225,7 @@ internal static class JetModel
     public static readonly Dictionary<string, Electric> Electrics = new()
     {
         // Boosting, the fade starts at Mach 1.1 and the thrust is gone by 1.25: about Mach 1.2 in level flight.
-        // 2026-11-25: thrust up from 50 to 80 kN at 1 m (the owner: "on the better near to far future specs"). A fan's
+        // 2026-11-25: thrust up from 50 to 80 kN at 1 m (Rhen: "on the better near to far future specs"). A fan's
         // power goes with its thrust to the 3/2, so every power here is 2.024 times what it was (7.0, 7.0, 2.9, 1.45
         // and 2.0 MW), and the batteries with them (tools/gen_jet_xml.py), so each still lasts as long as it did.
         ["hybrid"] = new Electric(14.17e6, 14.17e6, 5.87e6, 2.935e6, 4.05e6, 0.9, 1.10, 0.30, 0.05, 5.0, -1.96),
@@ -273,7 +273,7 @@ internal static class JetModel
         return t * t * (3.0 - 2.0 * t);
     }
 
-    // The air intakes (owner, 2026-11-25: "what if we just did the KSP rule of air intakes anywhere provide
+    // The air intakes (Rhen, 2026-11-25: "what if we just did the KSP rule of air intakes anywhere provide
     // oxygen as a continous resource so long as it's in the atmosphere"). Every intake on the craft, the
     // simple intake parts and the procedural ducts alike, adds its face area to one supply. Every jet
     // burning fuel in air wants its own face area, less at part throttle. Where the intakes cover what is
@@ -283,7 +283,7 @@ internal static class JetModel
     //
     // Two engines can do without. The dual mode goes over to its oxygen where it cannot breathe, as it
     // does in thin air. The hybrid's motor needs no air to burn (MotorAlone), so on its battery it runs
-    // with no intake (the owner again: "the hybrid shouldn't need air when on battery").
+    // with no intake (Rhen again: "the hybrid shouldn't need air when on battery").
     //
     // The count is kept here, in the mod's own engine model, and is not a resource of the game's: that
     // would want tanks, pipes and crossfeed rules to behave, for the same result on the screen.

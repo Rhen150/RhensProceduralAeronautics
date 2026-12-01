@@ -1,6 +1,6 @@
 """
 An inline cockpit: a body with a joining face at BOTH ends, so parts stack in front of it and behind
-it, and the canopy on top. The owner asked for it on 2026-11-26: "one with a front node and a back
+it, and the canopy on top. Rhen asked for it on 2026-11-26: "one with a front node and a back
 node so the canopy is on top", then "su-7, 2m, 3m". The Sukhoi Su-7 has its air intake in the nose,
 so its cockpit sits inline behind the nose with the canopy standing on top of a round fuselage.
 
@@ -15,7 +15,7 @@ Codes for talking about them: F1 is the 2 m body, F2 the 3 m body ("2m, 3m" was 
 diameters, which is how every cockpit here is sized: A and B are 1 m, C and D 2 m, E 3 m), F3 the
 1 m body.
 
-THREE CHANGES, 2026-11-27, relayed from the owner by another session: "can you make a 1m cockpit?
+THREE CHANGES, 2026-11-27, relayed from Rhen by another session: "can you make a 1m cockpit?
 also for the 2m and 3m cockpit can you make it only the top half of the cylidner to work with the
 other modular bays im working on (the one that can fit either a gear, fuel or crew into 2m and 3m
 sections)? also for this message i'm specifically only refering to the cylinder pieces not any of
@@ -50,7 +50,7 @@ goes over the top from sill to sill. Its back edge leans forward as it rises, th
 HOW THE PANES ARE LAID. Not with window_wrap's visor: that is for a windscreen on the front of a
 nose. A canopy on top is bounded by planes, so each pane's outline is made of three kinds of line:
 
-    sill    a level plane, z = constant                  (level with the ground: the owner's wrap rule)
+    sill    a level plane, z = constant                  (level with the ground: Rhen's wrap rule)
     frame   a plane seen edge-on from the side: a line in the side view (x, z), crossing over the top
     post    a plane seen edge-on from above: a line in the top view (x, y)
 

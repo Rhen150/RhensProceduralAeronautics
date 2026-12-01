@@ -12,11 +12,11 @@ Owner, 2026-11-24:
    shape (... circular with a flat bottom, or just another bean but if it were convex in profile)"
   "also try and keep the f16 air intake in quads instead of garbled tris"
 
-Run in the owner's Blender, in Object Mode, with JetEngine_design.blend open:
+Run in Rhen's Blender, in Object Mode, with JetEngine_design.blend open:
 
     exec(compile(open(path).read(), path, "exec"), {"__name__": "__main__"})
 
-The mesh as the owner left it is kept beside the intake, hidden and untouched, as "Chin intake
+The mesh as Rhen left it is kept beside the intake, hidden and untouched, as "Chin intake
 (flat top)". Every run starts again from that one, so running twice is the same as running once,
 and changing a number below and running again is safe. Hand edits made to "Chin intake" after a
 run are lost by the next run: make them to the kept mesh, or tell Claude first.
@@ -27,7 +27,7 @@ Three steps, none of which removes a point or leaves anything but four-sided fac
      necked in. The back end does not have to be round: the duct takes whatever outline the intake
      ends on (build_jet_engine.py's master_outline), so long as it bulges outward everywhere. Each
      station is stretched sideways to the width of the loft's front, which leaves the back end an
-     oval 1.23 m wide and 0.94 m tall with the owner's flat top: the "flat raindrop".
+     oval 1.23 m wide and 0.94 m tall with Rhen's flat top: the "flat raindrop".
   2. Loop cuts across the top of the mouth end. The splitter plate and the diverter had a point
      every 0.07 to 0.28 m across; bent like that the top was a V that cut 10 mm into the body.
      Each cut is a whole ring of edges (as Ctrl+R makes), so every face stays four-sided.
@@ -90,7 +90,7 @@ def bean():
         # The section's half width at x: where its edges cross the plane, the widest. Not the points
         # standing at x: at 0.40 and 0.88 only the duct's inside wall has points, and measured by them
         # the duct was stretched out to the outside skin, which left the wall between them 0 mm thick
-        # (the dark slivers in the intakes' bake, owner, 2026-11-29). The outside skin crosses every
+        # (the dark slivers in the intakes' bake, Rhen, 2026-11-29). The outside skin crosses every
         # station between its own rings, so it is what this finds.
         best = 0.0
         for e in bm.edges:

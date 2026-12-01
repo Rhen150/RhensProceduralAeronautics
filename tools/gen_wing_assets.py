@@ -54,7 +54,7 @@ def speck():
 
 def slab(span, root_chord, tip_chord, sweep_deg, thick, stub=0.0):
     """
-    A wing's outline as a plain solid, for the parts list's picture (owner, 2026-11-25: "can you add an icon for
+    A wing's outline as a plain solid, for the parts list's picture (Rhen, 2026-11-25: "can you add an icon for
     the wing? even if it's just a trapezoid that is sufficient"). The game draws a part's picture from the meshes
     its template names, and the wing's were a flat square seen exactly edge-on: nothing. The mod's own code never
     draws these: a wing on a craft shows a slot mesh built from its shape.
@@ -208,7 +208,7 @@ assets = HEAD + """  <MeshAtlas Id="ProcAeroParts_wing_Atlas" Path="Meshes/ProcA
        surface part with minus the connector's +X along the surface normal and the part's +X along the
        parent's +X (VehicleEditor.ComputeMountQuat, run on the game's own maths library 2026-11-23):
        span out along the normal, leading edge to the nose, right way up. +90 seats it into the craft.
-       The owner saw the wing inward with both signs before the mod's own outward check
+       Rhen saw the wing inward with both signs before the mod's own outward check
        (WingPanelUi.PointOutward) ran at all; that check stays as the backstop. -->
   <Part Id="ProcAeroParts_Wing" CrashTolerance="2.5e7">
     <SubParts>
@@ -221,7 +221,7 @@ assets = HEAD + """  <MeshAtlas Id="ProcAeroParts_wing_Atlas" Path="Meshes/ProcA
       </Connector>
     </Connectors>
   </Part>
-  <!-- The all-moving wing (owner, 2026-11-25: "can you make another wing type where it moves along the root? it
+  <!-- The all-moving wing (Rhen, 2026-11-25: "can you make another wing type where it moves along the root? it
        should have all the same parameters but it should have a larger range of motion and no control surface
        because it is one obviously"). The same part in every way but its name: the mod's code turns the whole
        panel about its root in flight (WingFlight), and gives it no surface of its own (WingParts.Read). -->

@@ -8,7 +8,7 @@ namespace ProcAeroParts.Ksa;
 
 /// <summary>
 /// Turns down how far the game's stabilisation swings a craft's engine gimbals, for the stability
-/// assist's wobble damping (WingFlight; owner, 2026-11-25: "for the stabilizer do you think it's
+/// assist's wobble damping (WingFlight; Rhen, 2026-11-25: "for the stabilizer do you think it's
 /// possible to adaptively reduce resonant issues from the slower reaction from the engine gimbal and
 /// control surfaces? basically reduce the wobble. don't fix it by making the control surfaces or gimbal
 /// instant though").

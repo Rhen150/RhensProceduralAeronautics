@@ -2,7 +2,7 @@
 skin as the door swings, that patch of the fixed skin is cut out and handed to the door.
 
 Owner, 2026-11-22: 'the hinges on the "asm_c5_main door: shell with opening" stick out a bit so they
-clip into the main fairing when opening'. The strap of the owner's concealed hinge wraps round the
+clip into the main fairing when opening'. The strap of Rhen's concealed hinge wraps round the
 lip of the fixed skin; where the lip reaches further than the strap's inside radius the strap went
 straight through it. An aircraft answers this with a slot in the skin and a cover plate that rides on
 the hinge arm, flush when the door is shut. So here: per hinge, the box round every point at which

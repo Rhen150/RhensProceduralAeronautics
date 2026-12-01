@@ -1,5 +1,5 @@
 """
-The gear halves' collision shapes cut back to the body (modules Q, 2 m, and R, 3 m; owner, 2026-12-01: "when folded
+The gear halves' collision shapes cut back to the body (modules Q, 2 m, and R, 3 m; Rhen, 2026-12-01: "when folded
 the plane doesn't fall down lower it behaves like the gear collision is the same").
 
 The cockpits' builder writes one convex hull per part round everything in it (blender/export_cockpits.py), and the

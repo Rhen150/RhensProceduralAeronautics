@@ -2,7 +2,7 @@
 
 Reads src/ProcAeroParts.Ksa/parts.json (tools/export_ksa.py), blender/out/catalog.json (pod bounds,
 tyre sizes) and blender/out/budget.txt (each gear's static load, from the physics rows), and writes
-src/ProcAeroParts.Ksa/ProcAeroPartsAssets.xml and ProcAeroPartsGameData.xml in the format the owner's
+src/ProcAeroParts.Ksa/ProcAeroPartsAssets.xml and ProcAeroPartsGameData.xml in the format Rhen's
 Airships mod uses (KSA 2026.11): one MeshAtlas per gear, one PbrMaterial per atlas (gear, pod), one
 SubPart per piece (its mesh, material and, for tyres, a cylinder collider a little smaller than the
 tyre so the springs carry the craft until a leg runs out of travel; for the pod shell, a box collider
@@ -70,7 +70,7 @@ for gear, entries in parts.items():
         # once, where its pieces stand with the strut fully out, and never moves them as the strut
         # strokes. Under a heavy craft the strut and tyre give 0.5 m and more, so that fixed cylinder
         # sat inside the runway and the craft was really dragging it along the deck, a block that does
-        # not turn, until a joint between two collision boxes threw it (owner, 2026-11-23: "the gear
+        # not turn, until a joint between two collision boxes threw it (Rhen, 2026-11-23: "the gear
         # snags and destroys the whole rocket"; the cars mod Fast and Purrious measured the same of a
         # hull sliding over a row of boxes). A gear that has collapsed lets the craft down onto its
         # pod's box and its own body.

@@ -17,7 +17,7 @@ Between them: all 14 modules, a cockpit of each diameter, procedural wings (main
 pod, three jet engines and the procedural intake. The cockpits B, C and G are noses of the same diameters and are not
 aboard: a craft has one nose.
 
-HOW THEY ARE LAID OUT. Each is the owner's own flyer (FlyerTest_001: a canard, main wing aft, a fin, three gear pods,
+HOW THEY ARE LAID OUT. Each is Rhen's own flyer (FlyerTest_001: a canard, main wing aft, a fin, three gear pods,
 standing about 5 degrees nose up on its gear) in the proportions that flyer flies with, worked out again for each
 craft's own weights:
 
@@ -36,7 +36,7 @@ half can reach an engine (the halves fly empty; a thing to put right in the part
 a model with no wheels in the physics: the craft stands on gear pods. Canopies and doors stay shut.
 
 Stock parts are copied from saved craft, as tools/make_spaceplane.py does it (and with its helpers): a saved part
-carries its pieces and what its tanks hold. The craft lies along Z, nose to +Z, top to +X, as the owner's planes do.
+carries its pieces and what its tanks hold. The craft lies along Z, nose to +Z, top to +X, as Rhen's planes do.
 """
 import copy
 import datetime

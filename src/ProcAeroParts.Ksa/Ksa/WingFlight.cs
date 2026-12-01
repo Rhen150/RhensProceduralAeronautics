@@ -122,16 +122,16 @@ internal static class WingFlight
     public static Flight? FlightOf(Vehicle v) => Flights.TryGetValue(v, out Flight? f) ? f : null;
 
     /// <summary>
-    /// The G limiter (owner, 2026-11-25: "an option that allows me to adjust max G load for wings, so it
+    /// The G limiter (Rhen, 2026-11-25: "an option that allows me to adjust max G load for wings, so it
     /// makes it harder to destroy my aircraft and limits pitch authority with the control surfaces when
     /// activated (it should have some context on air pressure and air speed i imagine)").
     ///
     /// The game breaks a craft whose acceleration passes its limit (VehicleStructuralLimits: 50 g for a
     /// craft inside a 5 m sphere, less in proportion for a wider one, never under 5), and wings at speed
-    /// can pull far more than that: the owner's 27 t craft with 130 m2 of wing could pull 30 g at 300 m/s.
+    /// can pull far more than that: Rhen's 27 t craft with 130 m2 of wing could pull 30 g at 300 m/s.
     ///
     /// This is the third. The first scaled the stick by a fixed rule and pushed back in proportion to the
-    /// load: it held, but sat at three quarters of the limit, and the owner asked for better ("i think it
+    /// load: it held, but sat at three quarters of the limit, and Rhen asked for better ("i think it
     /// needs to be smarter about potential max gs the craft can pull, and once it gets close to those gs
     /// it should start to smoothly prevent it from continuing"). The second learned the craft's answer
     /// from the load over the command and took the stick's travel back fast once the load was on its
@@ -171,7 +171,7 @@ internal static class WingFlight
 
     /// <summary>
     /// One direction of load for the limiter: up and down through the craft (the pitch stick's), or side to
-    /// side (the yaw stick's; owner, 2026-11-25: "can you have the max Gs apply to yaw as well?"). What
+    /// side (the yaw stick's; Rhen, 2026-11-25: "can you have the max Gs apply to yaw as well?"). What
     /// Prepare works out for it each step, what the limiter keeps between steps, and what it hands back.
     /// </summary>
     public sealed class Load
@@ -217,7 +217,7 @@ internal static class WingFlight
             double growing = Math.Max(coming * Math.Sign(a.Now), 0.0);
             // Twice the worked-out figure. That figure is the side load once the nose has settled at its new angle;
             // a nose kicked sideways swings well past that first, and a craft's swing in yaw is hardly damped (one
-            // that is not damped at all goes exactly twice as far). Measured on the owner's craft, 2026-11-25: a
+            // that is not damped at all goes exactly twice as far). Measured on Rhen's craft, 2026-11-25: a
             // full rudder worked out at 0.9 g gave 1.7 g at the top of the swing, and with the plain figure a
             // limit of 1 g let all of it through.
             up = Math.Clamp((max - Math.Abs(a.Base) - growing) / (2.0 * per), 0.0, 1.0);
@@ -236,7 +236,7 @@ internal static class WingFlight
     private sealed class State
     {
         public WingPanelShape? Shape;
-        /// <summary>What the owner lets this wing's surface answer (SurfaceRoles): 0 is the automatic rule for every axis.</summary>
+        /// <summary>What Rhen lets this wing's surface answer (SurfaceRoles): 0 is the automatic rule for every axis.</summary>
         public int Roles;
         public double3 Scale;
         public WingSection? Section;
@@ -369,7 +369,7 @@ internal static class WingFlight
     /// <summary>
     /// How fast each axis learns its trim: the share of the attitude term added to the trim each second. Without it
     /// the attitude was held by a push in proportion to the drift alone, eased by the square of the speed: a craft
-    /// that wants steady up-elevator as it gathers speed after take-off (the Concordia and the owner's
+    /// that wants steady up-elevator as it gathers speed after take-off (the Concordia and Rhen's
     /// SimplePassenger, 2026-12-01) sank its nose a degree a second under the assist, the push growing too slowly,
     /// and flew into the ground six seconds after the wheels left it. With the trim the drift's push is taken over by
     /// a steady stick in about 2.5 s, and the drift itself comes back to nothing. The trim is kept while the pilot
@@ -397,7 +397,7 @@ internal static class WingFlight
     private static double3 With(double3 v, int k, double x) => k == 0 ? new double3(x, v.Y, v.Z) : k == 1 ? new double3(v.X, x, v.Z) : new double3(v.X, v.Y, x);
 
     /// <summary>
-    /// The stability assist for the surfaces (owner, 2026-11-23: "there is no stability assist with the
+    /// The stability assist for the surfaces (Rhen, 2026-11-23: "there is no stability assist with the
     /// wings"). The game's own stabilisation (its key, the flight computer out of Manual) only works
     /// thrusters and engine gimbals, so while it is on the surfaces get their own, the way KSP's does:
     /// on every axis the pilot is not commanding, the surfaces oppose the craft's spin and hold its
@@ -406,13 +406,13 @@ internal static class WingFlight
     /// above 70 m/s, because the surfaces bite with the square of the speed.
     ///
     /// Two laws, the same in strength. The first (Plain) takes the attitude to hold at the instant the
-    /// stick is let go. The second (Smooth) is the owner's request of 2026-11-25: "for the stabilizer do
+    /// stick is let go. The second (Smooth) is Rhen's request of 2026-11-25: "for the stabilizer do
     /// you think it's possible to adaptively reduce resonant issues from the slower reaction from the
     /// engine gimbal and control surfaces? basically reduce the wobble. don't fix it by making the
     /// control surfaces or gimbal instant though", and "i dont want the fix to be specific to this
     /// aircraft, but something that can apply to all aircraft".
     ///
-    /// What the wobble was, measured on the owner's craft with the stick pushed for half a second on
+    /// What the wobble was, measured on Rhen's craft with the stick pushed for half a second on
     /// each axis and let go (the "pulse" test, 2026-11-25, at 250 to 280 m/s). Under the first law the
     /// craft turned on 17 to 20 degrees in roll and came back 14 to 17 of them; in yaw it turned on 20
     /// and came back 11, its spin changing sign four times. The first law had taken its attitude with
@@ -427,7 +427,7 @@ internal static class WingFlight
     ///     then the surfaces only stop the spin. The craft ends where it stops, which is where a pilot
     ///     who has let go expects it.
     ///   - How hard the spin is stopped. The plain rule gives the same share of surface for the same spin
-    ///     on every axis of every craft, and what that does depends on the craft: on the owner's it
+    ///     on every axis of every craft, and what that does depends on the craft: on Rhen's it
     ///     stopped a roll forty times as hard as a yaw, and after a kick of rudder the nose swung
     ///     side to side six times at up to 35 degrees a second. So each axis is given at least
     ///     LeastDamping of spin-stopping where the craft's own surfaces can give it, worked out each
@@ -489,7 +489,7 @@ internal static class WingFlight
         // Pitch is held at least as firmly as this craft's elevators can hold it here and now (Flight.Control: the
         // pitch the surfaces give at a full stick, rad/s2): a return to the held attitude at PitchHoldW rad/s, damped
         // to PitchHoldZeta, and never more than the plain rule gives at its slowest speed. The speed-squared easing
-        // alone left the Concordia's and the owner's SimplePassenger's elevators at 1 to 3 degrees just after take-off,
+        // alone left the Concordia's and Rhen's SimplePassenger's elevators at 1 to 3 degrees just after take-off,
         // with the nose sinking a degree a second (2026-12-01); a craft with strong elevators keeps the old gains.
         (double Kd, double Kp) PitchFloor(int k, double kd0, double kp0)
         {
@@ -611,7 +611,7 @@ internal static class WingFlight
     ///
     /// For the game these are fixed in the craft's own frame, a rocket's: its nose is +X, pitch up is a
     /// torque about +Y, roll right about +X, yaw right about +Z (ThrusterController). A plane built
-    /// lying down in the editor has its nose along some other axis (the owner's FlyerTest_001: nose
+    /// lying down in the editor has its nose along some other axis (Rhen's FlyerTest_001: nose
     /// +Z, top +X), and by the rocket's frame its roll key would work the rudder and its yaw key the
     /// ailerons. So where the craft has landing gear the plane's own frame is taken from it: the way
     /// the gear rolls is the nose and the way its legs point is up. Pitch up then turns the nose
@@ -682,7 +682,7 @@ internal static class WingFlight
         int ordinal = -1;
         // The craft's own mark for its flight settings (FlightStore): its wings, each by what part it is and by its shape.
         // The game's name for a craft in flight will not do. One launched from the editor is "NewRocket_1", then
-        // "NewRocket_2" at the next launch, so settings kept under that name were never found again (seen in the owner's
+        // "NewRocket_2" at the next launch, so settings kept under that name were never found again (seen in Rhen's
         // file, 2026-11-25). The same design has the same wings every time it flies.
         // (Summed by hand, FNV-1a: .NET's own HashCode is seeded afresh every time the game starts.)
         ulong mark = 14695981039346656037UL;
@@ -774,7 +774,7 @@ internal static class WingFlight
                 // N at full travel: a built-in surface changes the lift by its share and its effect; an all-moving wing is all of it
                 double perTravel = fl.Q * sec.Area * WingLift.Slope(sec, (float)fl.Mach) * (st.Moving ? 1.0 : sec.SurfaceEffect * sec.SurfaceShare) * travel;
                 double p = Math.Abs(double3.Dot(turn, pitchAxis)), r = Math.Abs(double3.Dot(turn, rollAxis)), y = Math.Abs(double3.Dot(turn, yawAxis));
-                // which axes it answers: the owner's choice for this surface, or the automatic rule (SurfaceRoles)
+                // which axes it answers: Rhen's choice for this surface, or the automatic rule (SurfaceRoles)
                 var mine = new double3(SurfaceRoles.Answers(st.Roles, SurfaceRoles.Pitch, p, size) * perTravel * p * FlightStore.Share(set, ord, 0, travelDeg),
                                        SurfaceRoles.Answers(st.Roles, SurfaceRoles.Roll, r, size) * perTravel * r * FlightStore.Share(set, ord, 1, travelDeg),
                                        SurfaceRoles.Answers(st.Roles, SurfaceRoles.Yaw, y, size) * perTravel * y * FlightStore.Share(set, ord, 2, travelDeg));
@@ -811,7 +811,7 @@ internal static class WingFlight
             fl.Control = new double3(torque.X / About(pitchAxis), torque.Y / About(rollAxis), torque.Z / About(yawAxis));
             // WarpEase: how fast the wings' damping alone would stop each axis's turning (per second), the fastest of the three,
             // against the length of this step. The game's integrator overshoots once that rate times the step passes about
-            // 2.8: at a 30x warp (steps of about a quarter of a second) the owner's SimplePassenger rocked, broke apart and
+            // 2.8: at a 30x warp (steps of about a quarter of a second) Rhen's SimplePassenger rocked, broke apart and
             // left the game with NaN for its orbit (2026-12-01). Then only as much of the damping is kept as the step can
             // follow (WarpDampStep). An ordinary step keeps all of it.
             double fastest = Math.Max(rollDamping / About(rollAxis), Math.Max(pitchDamping / About(pitchAxis), yawDamping / About(yawAxis)));
@@ -823,7 +823,7 @@ internal static class WingFlight
         bool smooth = ReferenceEquals(vehicle, Program.ControlledVehicle) && TestSmooth is { } told ? told : set.Smooth;
         double3 cmd = Assist(vehicle, fl, smooth, Command(vehicle), pitchAxis, rollAxis, yawAxis, dt);
         cmd.X = Limit(fl.Pitch, set.LimitG, set.MaxG, cmd.X, dt, upright: true);
-        // The same limit sideways (the owner, 2026-11-25: "can you have the max Gs apply to yaw as well?"): a kick of
+        // The same limit sideways (Rhen, 2026-11-25: "can you have the max Gs apply to yaw as well?"): a kick of
         // rudder at speed swings the nose out and the fin and body then carry the craft sideways, as hard as its wings
         // carry it upward in a pull. Worked out the same way, from the fin's lift for a swing of the nose and the
         // rudder's for its travel.
@@ -831,11 +831,11 @@ internal static class WingFlight
         fl.Yaw.Command = cmd.Z;
         // The roll limiter: a full stick asks for no more than the roll rate set. What a full stick WOULD give is
         // worked out above (Flight.RollFull): at speed, big ailerons on a light craft give far more than any craft
-        // can take (the owner's: 1145 degrees a second at 277 m/s in the test flight of 2026-11-25, and it broke up).
+        // can take (Rhen's: 1145 degrees a second at 277 m/s in the test flight of 2026-11-25, and it broke up).
         fl.RollAuthority = 1.0;
         if (set.LimitRoll && fl.RollFull > 1e-3)
         {
-            // The working-out is from the wings alone and came out a third slow on the owner's craft (290 degrees a
+            // The working-out is from the wings alone and came out a third slow on Rhen's craft (290 degrees a
             // second let through for a limit of 200). So it is corrected as it flies: rolling faster than the limit
             // with the limiter on means the craft rolls that much more readily than worked out, and that is kept.
             double most = Math.Max(10.0, set.MaxRoll) * Math.PI / 180.0, rolling = Math.Abs(fl.Rates.Y);

@@ -6,7 +6,7 @@ namespace ProcAeroParts.Ksa;
 
 /// <summary>
 /// Turns the helm frame of this mod's cockpits half a turn about the nose, so the game reads a plane flown
-/// from one the right way up (owner, 2026-11-30: the navball upside down off the craft, and the stock
+/// from one the right way up (Rhen, 2026-11-30: the navball upside down off the craft, and the stock
 /// navball "at some odd angle in surface mode"; then "can you do your own testing to see if you can fix the
 /// navball issue properly?").
 ///

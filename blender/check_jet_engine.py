@@ -212,7 +212,7 @@ for kind, master_name, uses in (("chin", "Chin intake", ("Intake: chin 0.5 m", "
                                 ("ramp", "Ramp intake", ("Intake: ramp 0.5 m", "Intake: ramp 1 m", "Intake: ramp 2 m", "A twin ramp on a 1W body: ramp intake left",
                                                          "A twin ramp on a 1W body: ramp intake right", "F large engine, twin ramps on a 2W body: ramp intake left"))):
     mo = bpy.data.objects.get(master_name)
-    put(f"H {kind} intake: every one in the scene is the owner's hand-edited mesh", mo is not None and all(bpy.data.objects[u].data is mo.data for u in uses)
+    put(f"H {kind} intake: every one in the scene is Rhen's hand-edited mesh", mo is not None and all(bpy.data.objects[u].data is mo.data for u in uses)
         and [c.name for c in mo.users_collection] == [J["HAND_MADE"]], f"{len(uses)} looked at, master '{master_name}' in '{J['HAND_MADE']}'")
 for name, kind in (("G chin under a 2W body", "chin intake"), ("A twin ramp on a 1W body", "ramp intake left"), ("F large engine, twin ramps on a 2W body", "ramp intake left")):
     it = bpy.data.objects[f"{name}: {kind}"]
@@ -719,7 +719,7 @@ for kind, tag, src in (("turbojet", "Game turbojet", "Engine"), ("turbofan", "Ga
         put(f"G {kind}: played through the timeline, the rigid game pieces stay on the bake source's moving surface", worst < 0.016 * k,
             f"farthest {1000 * worst:.1f} mm over 11 frames, on '{where}' at frame {at} (allowed {1000 * 0.016 * k:.0f} mm)")
 
-# the game intakes: one mesh per kind at the 1 m outlet; pitot and cone cut down from their bake sources, chin and ramp the owner's own
+# the game intakes: one mesh per kind at the 1 m outlet; pitot and cone cut down from their bake sources, chin and ramp Rhen's own
 GAME_INTAKE = {"pitot": 1200, "cone": 1500, "ramp": 600, "chin": 1800}
 for kind, budget in GAME_INTAKE.items():
     go = bpy.data.objects.get(f"Game intake: {kind}")
@@ -731,6 +731,6 @@ for kind, budget in GAME_INTAKE.items():
     n_src = sum(len(q.vertices) - 2 for q in so.data.polygons)
     dev = 0.0 if go.data is so.data else off_surface(go.data, so.data)
     put(f"G intake {kind}: game mesh inside its triangle budget ({budget}) and on its bake source's surface", n <= budget and dev < 0.012,
-        f"{n} triangles against {n_src}; farthest {1000 * dev:.1f} mm" + (" (the owner's mesh, used as it is)" if go.data is so.data else ""))
+        f"{n} triangles against {n_src}; farthest {1000 * dev:.1f} mm" + (" (Rhen's mesh, used as it is)" if go.data is so.data else ""))
 
 print("\n".join(f"{'PASS' if ok else 'FAIL'}  {k}: {what}" for k, (ok, what) in RESULT.items()))

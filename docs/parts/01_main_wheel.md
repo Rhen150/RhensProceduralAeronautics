@@ -76,7 +76,7 @@ not dimensions, so the caliper's size is inferred below.
 | 2 Primary form | done: tyre (Goodyear section), wheel halves (rim seat, flanges, web, hub), disc (cup per the APS table), caliper, torque plate, axle |
 | 3 Detail | done: 3 tread grooves, 3 tie bolts with nuts, 3 disc bolts, valve stem, hub cap, bleeder, inlet fitting and line, anchor bolts with nuts, linings |
 | 4 Function | done: tyre, wheel halves, disc and hardware spin; brake, torque plate and axle stay. Collision check clean at every frame after two fixes: the anchor bolts first ran through the disc's wear ring (moved past its outer edge), the back plate and outboard lining reached the disc's cup wall (raised onto the wear ring), then the bolts touched the tyre's inboard sidewall (shortened and lowered) |
-| owner review | waiting |
+| Rhen review | waiting |
 | 5 Game-ready | not started |
 
 ## Sources

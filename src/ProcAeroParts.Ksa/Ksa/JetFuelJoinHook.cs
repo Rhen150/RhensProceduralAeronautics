@@ -5,7 +5,7 @@ using KSA;
 namespace ProcAeroParts.Ksa;
 
 /// <summary>
-/// Fuel through a jet engine's surface mount, however the game made the joint (owner, 2026-12-01: "i'm using 2x lynx
+/// Fuel through a jet engine's surface mount, however the game made the joint (Rhen, 2026-12-01: "i'm using 2x lynx
 /// engines and it doesn't appear like im getting any thrust out of them").
 ///
 /// KSA 2026.11.16 (decompiled Part.cs): a joint carries fuel when the capabilities of its two ends, intersected,
@@ -14,7 +14,7 @@ namespace ProcAeroParts.Ksa;
 /// intersect to electricity and service fluid only: no fuel. A surface mount is made through the mounted part's
 /// one free ToSurface connector (Part.UnambiguousSurfaceMount), and when it has more than one free, the part itself
 /// is the end. The mod's jets have six mount points (top, left and right, front and back, gen_jet_xml.py), so a
-/// mirrored copy, which the game mounts that way, was joined by its body: the owner's SimplePassenger_001 had its
+/// mirrored copy, which the game mounts that way, was joined by its body: Rhen's SimplePassenger_001 had its
 /// right engine on a connector and its mirror image on nothing, with no fuel line, the save holding no connector
 /// for that joint.
 ///
@@ -45,7 +45,7 @@ internal static class JetFuelJoinHook
 /// ToSurface connector, and the part itself when there are several (Part.UnambiguousSurfaceMount returns null). The
 /// mod's jets have six, so a mirrored engine, and any engine joined again when a craft is loaded (Part.cs: a part with
 /// no joint to its tree parent is surface-mounted to it), was joined by its body: on no feed connector, it drew no
-/// fuel (the owner's SimplePassenger_001, 2026-12-01: its left Lynx reached no tank and gave no thrust).
+/// fuel (Rhen's SimplePassenger_001, 2026-12-01: its left Lynx reached no tank and gave no thrust).
 /// </summary>
 [HarmonyPatch(typeof(Part.Connection), nameof(Part.Connection.ConnectSurfaceMount))]
 internal static class JetSurfaceMountHook

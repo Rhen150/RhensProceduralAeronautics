@@ -9,7 +9,7 @@ public sealed record BraceChoice(double CollarAt, double Angle, double Sum, doub
 public sealed record ActChoice(Vector3 Lever, Vector2 Neck, Vector3 Anchor, float Short, float Long, bool ExtDown, bool AnchorUp, bool OnBrace = false);
 
 /// <summary>
-/// Compact mounting points (docs/parts/20_compact_mounts.md; owner, 2026-11-20: "some of the strut
+/// Compact mounting points (docs/parts/20_compact_mounts.md; Rhen, 2026-11-20: "some of the strut
 /// angles make the fairings for the landing gear much larger than they need to be. can you work on
 /// compacting the structural mounting points to make the overall folded size more compact?").
 ///
@@ -62,7 +62,7 @@ public static class GearMounts
     public static GearAssembly.Layout Search(GearAssemblySpec s)
     {
         // Twice: with the fittings on the mount plane where they can be (level with the trunnion blocks),
-        // and with them anywhere under the deck. The level layout stands (owner, 2026-11-20: "lets see what
+        // and with them anywhere under the deck. The level layout stands (Rhen, 2026-11-20: "lets see what
         // the level mounts look like") unless it found no actuator; the note gives both pods' sizes. On a
         // gear that folds forward, its strut lies along the plane stowed and the fittings stand out behind it.
         var g0 = GearAssembly.PlanCore(s);

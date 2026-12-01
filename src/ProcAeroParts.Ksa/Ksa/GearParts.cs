@@ -16,7 +16,7 @@ namespace ProcAeroParts.Ksa;
 /// pod's (parts.json, written by tools/export_ksa.py). Per part a GearRuntime (Physics/GearRuntime.cs)
 /// carries the strut, tyres, brakes, steering and the door/gear sequencing; every physics step this:
 ///
-/// - reads the ground under the gear's wheels from KSA's terrain height map (as the owner's Airships
+/// - reads the ground under the gear's wheels from KSA's terrain height map (as Rhen's Airships
 ///   gear does: launch pads and buildings are not seen by the springs; the tyre colliders, a little
 ///   smaller than the tyres, meet them rigidly), the contact's velocity and the craft's up;
 /// - steps the runtime and keeps the force for the forces hook (GearHooks);
@@ -33,9 +33,9 @@ internal static class GearParts
     public const string Prefix = "ProcAeroParts_Gear_";
 
     /// <summary>
-    /// Whether a gear can fail under a blow and then carry nothing. Off (owner, 2026-11-25: "lets not make
+    /// Whether a gear can fail under a blow and then carry nothing. Off (Rhen, 2026-11-25: "lets not make
     /// the gear breakable for now, we don't have a visual way to indicate that, they either get destroyed
-    /// like any other part or they work just fine"). His craft's three gear had all failed in the instant it
+    /// like any other part or they work just fine"). Rhen's craft's three gear had all failed in the instant it
     /// was launched at the Kilimanjaro runway, and with nothing to show it the wheels simply sank through
     /// the floor. The failure itself is still in the physics (GearRuntime, and its tests); this turns it
     /// off for every gear in the game, mends any that a stored state says was broken, and takes its
@@ -190,7 +190,7 @@ internal static class GearParts
     /// made unit: what WingFlight takes the plane's axes from and the steering its fore and aft from.
     ///
     /// A gear half (ModuleGear) is left out of the nose when the craft has any other gear. A half slots into its frame
-    /// either way round, and the owner's SimplePassenger_001 had its half facing aft: its two wheels outvoted the nose
+    /// either way round, and Rhen's SimplePassenger_001 had its half facing aft: its two wheels outvoted the nose
     /// gear, the mod took the tail for the nose, and pitch and roll worked backwards ("i think the controls are
     /// flipped", 2026-12-01). With only halves aboard, each counts the way that agrees with the craft's control part
     /// (whose +X is its nose, HelmHook), or with the first half when there is none.
@@ -219,7 +219,7 @@ internal static class GearParts
         // Each gear down carries an even share of the craft (for the runtime's per-step limit and damping).
         int down = Math.Max(1, gear.Count(g => g.Unit.Runtime.Sequencer.Gear <= 0f));
         float share = (float)(vehicle.TotalMass / down);
-        // Steering by where a gear sits (owner, 2026-11-23: "the back gear should have inverted
+        // Steering by where a gear sits (Rhen, 2026-11-23: "the back gear should have inverted
         // steering"): a gear ahead of the centre of mass turns with the command, one behind it turns
         // the other way by the same amount, so both swing the craft the same way; one level with it
         // (within 5 % of the gear's fore and aft spread) does not steer. The two gear of a mirrored
@@ -227,7 +227,7 @@ internal static class GearParts
         //
         // KSP's own rule was tried first (ModuleWheelSteering.findTurnCenter: every wheel's axle aimed
         // at one turn centre). It gives the inner wheel of a pair a larger angle than the outer, 44
-        // against 25 degrees on the owner's craft at a 30 degree command, and he rejected it the same
+        // against 25 degrees on Rhen's craft at a 30 degree command, and Rhen rejected it the same
         // day: "turning around the common center causes the wheels to splay apart where they can't
         // roll forward".
         double3 roll = NoseAndTop(vehicle).Nose;
@@ -245,7 +245,7 @@ internal static class GearParts
         // Gear behind the centre of mass that can steer turns the other way to the nose wheel, for a tight turn on the
         // apron. Only at a crawl: in full under 10 m/s, not at all over 25. The spaceplane's main gear is the steering
         // kind; at its first automatic landing (2026-11-26, 129 m/s) the main wheels steered against the nose wheel
-        // and the craft went round on the runway (owner: "something about the landing gear that caused it to veer").
+        // and the craft went round on the runway (Rhen: "something about the landing gear that caused it to veer").
         float rearSteer = (float)Math.Clamp((25.0 - vehicle.GetSurfaceSpeed()) / 15.0, 0.0, 1.0);
         foreach (var (part, type, unit) in gear)
         {
@@ -294,7 +294,7 @@ internal static class GearParts
     /// MaxSpringStepS (0.05 s) they used to be switched off. A time warp of 4x at 60 frames a second is a
     /// step of 0.067 s, and 10x one of 0.17 s: at those the gear carried nothing, the craft sank through
     /// the runway, and when the warp came back down the springs found their wheels deep in the ground
-    /// and hit back with everything they had. That broke all three gear of the owner's craft (2026-11-25:
+    /// and hit back with everything they had. That broke all three gear of Rhen's craft (2026-11-25:
     /// "they broke beause it was night time and i had to use time warp, once moving through the 10x ->
     /// 4x speeds etc. it broken").
     ///
@@ -358,13 +358,13 @@ internal static class GearParts
             double? onPad = PadSurface.Clearance(body, ccf, lift, insideIsGround: bottom);
             // Nothing found under the tyre's bottom, yet a pad's surface a little way above it: the wheel
             // is under the deck, deeper than its own travel and through the slab's thickness (a hard
-            // drop). It is fully pressed in, not standing on the ground 40 m below (owner, 2026-11-23:
+            // drop). It is fully pressed in, not standing on the ground 40 m below (Rhen, 2026-11-23:
             // "the wheels fell through the floor").
             if (bottom && onPad is null && PadSurface.Clearance(body, ccf, lift + 4.0, insideIsGround: true) is { } under && under < 0.0) onPad = -lift;
             return onPad is { } pad && pad < c ? pad : c;
         }
         // The tyre is round: a bump ahead of the axle touches the tyre's curve before the bottom
-        // reaches it, and lifts the wheel a little at a time (owner, 2026-11-23: wheels stopped and
+        // reaches it, and lifts the wheel a little at a time (Rhen, 2026-11-23: wheels stopped and
         // broken by tiny bumps on the launch pad). So the ground is read at five places along the
         // rolling direction, out to 0.8 of the radius either way, and each is compared with the
         // tyre's surface there, which is higher than the bottom by r - sqrt(r2 - x2). The closest
@@ -544,7 +544,7 @@ internal static class GearParts
     /// <summary>
     /// For other mods. Whether a craft has landing gear and every one is up and stowed. The LaunchCatapult mod
     /// reads this BY NAME (its Lie.cs) to seat a craft on its pods and body, not on wheels that are not down
-    /// (owner, 2026-11-25: "can you make sure the closed landing gear put the vehicle as close as possible to the
+    /// (Rhen, 2026-11-25: "can you make sure the closed landing gear put the vehicle as close as possible to the
     /// launch catapult"). Keep the name and the signature.
     /// </summary>
     public static bool AllStowed(Vehicle vehicle)

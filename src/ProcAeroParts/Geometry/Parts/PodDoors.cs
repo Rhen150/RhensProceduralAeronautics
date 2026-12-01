@@ -3,7 +3,7 @@ using System.Numerics;
 namespace ProcAeroParts.Geometry.Parts;
 
 /// <summary>
-/// The pod's doors (owner, 2026-11-19: "modular pods (like kerbal space program) with folding door
+/// The pod's doors (Rhen, 2026-11-19: "modular pods (like kerbal space program) with folding door
 /// hatches and hinges"; order: shell, then doors). docs/parts/16_pod_doors.md.
 ///
 /// Door phase 1, the opening: where on the curved skin the gear passes through over its motion. The
@@ -220,7 +220,7 @@ public static class PodDoors
 
     /// <summary>
     /// Door phase 2, the cut: a simple outline round the opening on the unrolled skin, from edges along
-    /// the pod, across it and at 45 degrees only (owner's door-cut rules, 2026-11-19: "mostly
+    /// the pod, across it and at 45 degrees only (Rhen's door-cut rules, 2026-11-19: "mostly
     /// perpendicular and 45 degree shapes ... simple but tight", "12 is a good target, 24 is max").
     ///
     /// The opening is resampled on square cells (about 1/60 of its length); per column along the pod

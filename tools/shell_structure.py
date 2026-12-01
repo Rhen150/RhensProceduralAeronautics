@@ -1,14 +1,14 @@
-"""Internal structure for the owner's hand-made gear fairings and their doors, and working hinge
-hardware (owner, 2026-11-21: "can you work on making the internal framing and structure? also work
+"""Internal structure for Rhen's hand-made gear fairings and their doors, and working hinge
+hardware (Rhen, 2026-11-21: "can you work on making the internal framing and structure? also work
 on improving the hinges so they physically work and attach to both the panel and the internal frame
 correctly.").
 
 Runs inside the open Blender over the Blender MCP, after tools/shell_doors.py has made the doors:
     exec(compile(open(p, encoding="utf-8").read(), p, "exec"), {"__name__": "__main__", "ARGS": ["asm_nose"]})
 Reads what shell_doors.py left in "Door experiment" (the shell with its opening, the door panels on
-their pivots, the hinge copies) and the owner's shell; makes everything in the collection "Shell
+their pivots, the hinge copies) and Rhen's shell; makes everything in the collection "Shell
 structure", rebuilt per gear on each run. Run it with the doors shut (frame 1 of the shared timeline,
-tools/retime_gears.py). The owner's shells are not changed.
+tools/retime_gears.py). Rhen's shells are not changed.
 
 Fixed structure (under the fixed skin, clear of everything the gear sweeps on the timeline and of the
 hinges' swing):
@@ -290,7 +290,7 @@ def runs(mask, closed, least):
 # ---- solids ------------------------------------------------------------------------------------
 def channel(h, wf, t, side=1.0):
     """A channel section standing on the skin: web h deep, flanges wf wide to one side. (b, n).
-    The web leans over its foot flange and the top flange is half the foot's width (owner,
+    The web leans over its foot flange and the top flange is half the foot's width (Rhen,
     2026-11-22: the frames are baked into the skin's normal map, and of the tyre grooves "the highpoly
     will need some taper so the groove walls don't get hidden"). A bake ray comes straight down on
     the skin: an upright web under a top flange as wide as the foot showed it one flat strip. Leaning,
@@ -418,7 +418,7 @@ def dome(bm, c, n, r, hgt):
 
 def flush(bm, c, n, r):
     """A flush fastener's head as a floater: a disc dished a fraction of a millimetre, so the maps
-    get a thin ring and no bump (owner, 2026-11-21: domed rivets outside "look too retro" for
+    get a thin ring and no bump (Rhen, 2026-11-21: domed rivets outside "look too retro" for
     something that may go to space; the outside is flush, raised heads only on the frames inside)."""
     e1 = n.orthogonal().normalized()
     e2 = n.cross(e1)
@@ -457,7 +457,7 @@ def groove(bm, P, No, B, w, closed):
 
 
 def shell_surface(shell, fbm):
-    """The owner's shell surface where the doors were cut (world): the owner may have moved the
+    """Rhen's shell surface where the doors were cut (world): Rhen may have moved the
     shell since, and the doors stay with the gear. The cut takes the underside off the fixed skin,
     so the two are lined up by their tops (a shell is moved straight up to work on it); by their
     middles if that does not put skin on surface. Returns the surface, its tree, how far it had been
@@ -507,7 +507,7 @@ def build(gid, clouds):
         return note
 
     # The shell's surface where the doors were cut: the fixed skin's own outer faces tell where it is
-    # (the owner may have moved the shell since: the doors stay with the gear).
+    # (Rhen may have moved the shell since: the doors stay with the gear).
     fbm = world_bm(fixed)
     ftree = BVHTree.FromBMesh(fbm)
     surf, stree, moved, how = shell_surface(shell, fbm)
@@ -677,7 +677,7 @@ def build(gid, clouds):
             sweep(member("surround"), Q[idx], N[idx], B[idx], angle(ws, 0.6 * h, t), cl)
             fasten("skin fasteners", "frame rivets", Q[idx], N[idx], B[idx], cl, 0.6 * ws, t)
             count += 1
-        # The seal under the gap between the doors and the fixed skin (owner, 2026-11-21: "there are
+        # The seal under the gap between the doors and the fixed skin (Rhen, 2026-11-21: "there are
         # some gaps between the doors ... we will need to fill the gap in somehow": the 4 mm panel gaps
         # showed daylight): a rubber land on the fixed skin's inner face, reaching 2 cm in under the
         # doors' edges; notched where a hinge strap swings through.
@@ -686,7 +686,7 @@ def build(gid, clouds):
             sweep(member("door seal"), Q[idx], N[idx], B[idx], [(-0.023, 0), (0.0, 0), (0.0, SEAL), (-0.023, SEAL)], cl)
     note["surround_pieces"] = count
 
-    # Gear mounts (owner, 2026-11-21: "dont forget there are attachment points for the hydraulics and
+    # Gear mounts (Rhen, 2026-11-21: "dont forget there are attachment points for the hydraulics and
     # hinges", then "asm_bogie (animated) / AirframeFitting and pieces like that are floating with no
     # structure": the first version looked for fitting faces looking straight up and missed the
     # tilted ones). The faces by which the gear bolts on are the generator's own list
@@ -736,7 +736,7 @@ def build(gid, clouds):
         loc, nrm, _, dist = stree.find_nearest(q)
         near = stree.ray_cast(q, n)
         if nrm.dot(q - loc) > 0 or dist < SKIN + 2 * t or (near[0] is not None and near[3] < hb + 2 * t + SKIN):
-            # The face is at the skin (right under it, or the fitting comes through the owner's
+            # The face is at the skin (right under it, or the fitting comes through Rhen's
             # shell there): it bolts to the skin through a doubler plate laid on the skin's inner
             # face, corner by corner, four flush fasteners through from outside.
             if nrm.dot(q - loc) > 0.03:
@@ -815,7 +815,7 @@ def build(gid, clouds):
                 flush(detail("skin fasteners"), loc, n2, rr)
     note["gear_mounts"] = len(faces)
     note["gear_mounts_unsupported"] = unsupported
-    # which of the gear's fittings come through the owner's shell (for the owner: the shell's shape)
+    # which of the gear's fittings come through Rhen's shell (for Rhen: the shell's shape)
     poking = {}
     for c in root.children_recursive:
         if c.type == 'MESH' and "Airframe" in c.name:
@@ -957,7 +957,7 @@ def build(gid, clouds):
                         Bd = np.tile(np.array(hg["u"]), (len(idx), 1))
                         sweep(bm_s, P[idx], N[idx], Bd, channel(hd, wd, t, side=sgn), cl)
                         fasten(f"door {k} skin fasteners", f"door {k} frame rivets", P[idx], N[idx], Bd, cl, sgn * 0.55 * wd, t, scale=0.8)
-        # The feet. The owner's hinge ends in a pad (model x 0.674 to 0.954, its door face y = 0, as
+        # The feet. Rhen's hinge ends in a pad (model x 0.674 to 0.954, its door face y = 0, as
         # wide as the strap): the foot is a plate on the door's inner face under the pad and on past
         # it into the door, two bolts through the pad and plate, four through the plate beyond it.
         bm_f = bmesh.new()

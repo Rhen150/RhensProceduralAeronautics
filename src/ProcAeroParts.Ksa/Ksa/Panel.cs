@@ -4,7 +4,7 @@ using Brutal.Numerics;
 namespace ProcAeroParts.Ksa;
 
 /// <summary>
-/// The mod's one window, "ProcAeroParts", with a section for each thing it has to show (owner,
+/// The mod's one window, "ProcAeroParts", with a section for each thing it has to show (Rhen,
 /// 2026-11-25: "make it so there is only one menu for proc-aero with multiple sub-menus"). Before
 /// this there were six windows: the parts outline, the wing, the duct, the gear, the jets and the
 /// plume preview, each opening on its own.
@@ -34,7 +34,7 @@ internal static class Panel
     {
         var main = ImGui.GetMainViewport();
         ImGui.SetNextWindowPos(new float2(main.Pos.X + main.Size.X - 460f, main.Pos.Y + 120f), ImGuiCond.FirstUseEver);
-        // The player's to size, both ways (owner, 2026-11-25: "can you make the outliner configurable in
+        // The player's to size, both ways (Rhen, 2026-11-25: "can you make the outliner configurable in
         // size?"): dragged by its edges like any window, and the game keeps the size between sessions. It
         // starts as tall as what is in it; what does not fit scrolls. (For a day it was refitted to its
         // contents every frame, which left the player no say in its height.) The list of parts has a

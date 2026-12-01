@@ -37,5 +37,5 @@ charts (DTIC AD0880289). No published drawing of a specific aircraft hinge fitti
 | 2 Primary form | done: ears, lug, bases, bushings |
 | 3 Detail | done: gussets, base bolts with washers, flanged bushings, grease fittings, pin hardware |
 | 4 Function | done: swings ±70 degrees; collision check clean after the lug's base was raised over the clevis grease fittings and the fittings were sized to the ear |
-| owner review | waiting |
+| Rhen review | waiting |
 | 5 Game-ready | not started |

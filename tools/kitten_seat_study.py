@@ -9,7 +9,7 @@ whose kitten does not fit, two cuts through the cabin at the seat: along the bod
     red shape     the kitten where the seat is now
     green shape   the kitten lowered, where that makes it FIT: nothing through, and 4 cm of air round the head
     amber shape   the kitten lowered as far as the cabin's floor lets it go and STILL NOT fitting
-                  (green was first used for both, and the owner read amber cases as passed: 2026-11-28)
+                  (green was first used for both, and Rhen read amber cases as passed: 2026-11-28)
 
 A drawing, not the measurement: the walls are cut on one plane and the kitten is shown whole, so an ear that clears
 the wall in the drawing can still touch a canopy that narrows ahead of or behind the cut. The numbers over each pair

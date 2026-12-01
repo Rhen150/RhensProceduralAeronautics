@@ -1,5 +1,5 @@
 """
-Candidate sounds for the jet engines, laid out for the owner's sound player to rate.
+Candidate sounds for the jet engines, laid out for Rhen's sound player to rate.
 
     "C:\\Program Files\\Python311\\python.exe" tools/make_jet_sounds.py [--no-fetch]
     sound\\SoundPlayer_jets.bat
@@ -407,7 +407,7 @@ def bat():
     path = os.path.join(ROOT, "SoundPlayer_jets.bat")
     with open(path, "w", encoding="ascii", newline="\r\n") as f:
         f.write("@echo off\n"
-                "rem The owner's sound player on this mod's own sounds (tools\\make_jet_sounds.py): the jet engine candidates.\n"
+                "rem Rhen's sound player on this mod's own sounds (tools\\make_jet_sounds.py): the jet engine candidates.\n"
                 "rem Ratings land in PHD\\Saved\\Ratings\\sound_player.jsonl beside this file.\n"
                 "set PHD_ROOT=%~dp0\n"
                 "if \"%PHD_ROOT:~-1%\"==\"\\\" set PHD_ROOT=%PHD_ROOT:~0,-1%\n"

@@ -1,4 +1,4 @@
-"""Review pictures of one gear's fairing, doors and structure, without touching the owner's 3D view:
+"""Review pictures of one gear's fairing, doors and structure, without touching Rhen's 3D view:
 a throwaway scene holding links to the gear's objects, drawn by Workbench from a camera of its own.
 
 Inside the open Blender, over the Blender MCP:

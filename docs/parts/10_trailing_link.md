@@ -38,5 +38,5 @@ regional turboprops). Shock lengths for the three sizes: 9.5-12.9, 17.9-24.5 and
 | 2 Primary form | done |
 | 3 Detail | done: A-frame with web and pedestal, axle with nuts and cotters, grease fittings, charging valve, pins |
 | 4 Function | done: full travel, shock follows; collision check clean first time |
-| owner review | waiting |
+| Rhen review | waiting |
 | 5 Game-ready | not started |

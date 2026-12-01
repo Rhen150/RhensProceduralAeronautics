@@ -126,7 +126,7 @@ public class WingAirfoilTests
     [Fact]
     public void AScaleRoundedToFourDecimalsReadsAsALostShapeNotAsNoise()
     {
-        // What KSA 5901's save writer did to a shaped wing in the owner's autosave of 2026-11-23.
+        // What KSA 5901's save writer did to a shaped wing in Rhen's autosave of 2026-11-23.
         var (shape, _, shaped) = WingCodec.Decode(1.0015, 1.0, 1.0008);
         Assert.False(shaped);
         Assert.Equal(new WingPanelShape(), shape);

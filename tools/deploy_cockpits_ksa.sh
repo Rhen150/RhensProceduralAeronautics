@@ -83,7 +83,7 @@ if (( MODULES )); then
     cp "$MSTAGE"/Textures/* "$DEST/Textures/"
 fi
 
-# ONE COLOUR FOR EVERY PART (owner, 2026-11-28, watching the first aircraft fly: "make sure to match the colors of all
+# ONE COLOUR FOR EVERY PART (Rhen, 2026-11-28, watching the first aircraft fly: "make sure to match the colors of all
 # the parts to one color"). As baked, each cockpit wears its own colours (dark grey, near black, blue-grey) while the
 # main mod's wings, gear pods, engine casings and intakes and the game's own tanks are white (sRGB 198 to 234). Until
 # schemes can be picked in the game, every outside sheet is installed in ONE scheme: COCKPIT_SCHEME, "heron" unless
@@ -116,7 +116,7 @@ for f in sorted(os.listdir(dest)):
         kept += 1
 print(f"paint: {done} outside sheets installed in '{scheme}', {kept} kept as baked (already that colour, or no sheet)")
 PYEOF
-    # The other five schemes as variants the editor can step through (tools/paint_variants.py has how; owner,
+    # The other five schemes as variants the editor can step through (tools/paint_variants.py has how; Rhen,
     # 2026-11-30: "can you fix the paint scheme switching"). The installed scheme stays the one a new part comes in.
     python "$REPO/tools/paint_variants.py" "$DEST" "$REPO/blender/paint_schemes" "$SCHEME" "$STAGE/Textures" "$MSTAGE/Textures"
 fi

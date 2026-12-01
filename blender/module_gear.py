@@ -3,7 +3,7 @@ The landing gear halves (modules Q, 2 m, and R, 3 m; docs/parts/23_modules.md), 
 builder: the lower half of a body with a bay in it, an opening each side cut to the track the gear
 makes through the skin, three leaves over each opening, and two of the mod's own twist gear.
 
-Everything about the gear's size, lean, leg and doors is the trial's, as the owner saw it
+Everything about the gear's size, lean, leg and doors is the trial's, as Rhen saw it
 (crew_cabins.py, trials H2 and H4; "looks good to me", 2026-11-27): this file only takes those
 answers (blender/out/crew_cabins_gear.json, kept by the headless run with its tests) and hands
 them to the builder in the builder's terms. It finds nothing new. If the kept answers are not

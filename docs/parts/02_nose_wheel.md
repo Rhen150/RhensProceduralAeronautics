@@ -48,5 +48,5 @@ Check: (13.25 - 5.0) / 2 = 4.125 section height; 4.125 / 4.75 (min width) = 0.87
 | 2 Primary form | done: tyre and wheel halves from the part 1 generator |
 | 3 Detail | done: tread, tie bolts and nuts, valve stem, hub caps, axle with spacers, bolt, nut and cotter |
 | 4 Function | done: wheel spins; collision check clean |
-| owner review | waiting |
+| Rhen review | waiting |
 | 5 Game-ready | not started |

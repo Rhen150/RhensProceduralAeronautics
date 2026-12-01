@@ -24,7 +24,7 @@ A fourth tank would be more than one engine can carry on air, and two engines wa
 How it is put together. Stock parts are copied out of the game's own example craft "Rocket" (their saved form
 carries a list of every piece and of what each tank holds, and the pod's cabin, which is not worth writing by
 hand). This mod's parts are written from its part files. The craft lies along Z, nose to +Z, top to +X, as the
-owner's planes do. Nothing here is flown: tools in the LaunchCatapult mod launch it (ksa_static_test.sh --sled).
+Rhen's planes do. Nothing here is flown: tools in the LaunchCatapult mod launch it (ksa_static_test.sh --sled).
 """
 import copy
 import datetime
@@ -183,7 +183,7 @@ def _wing(pos, rot, shape):
 FUSE = (0.0, -HALF, math.pi)           # a stock part's own +X to the nose (+Z), its +Z up (+X)
 R = 1.5                                # the fuselage's radius
 
-# The nose is the one the owner's planes have: the Mk1 lander pod, a probe core and the 2 m ballistic nose cone,
+# The nose is the one Rhen's planes have: the Mk1 lander pod, a probe core and the 2 m ballistic nose cone,
 # a slender point 4.7 m long. The first build had the Mk1 command pod as its nose, a blunt cone 2.5 m across; the
 # game charges a blunt nose dearly, and that craft could not hold its speed on air (its drag came to 11 m2 of flat
 # plate; a third of it was the nose).
@@ -226,7 +226,7 @@ nest(tanks[0], tanks[1])
 nest(tanks[1], tanks[2])
 nest(tanks[2], engine)
 
-# The air intakes (owner, 2026-11-25, of the first craft, which had none: "the air intakes are missing. can you add
+# The air intakes (Rhen, 2026-11-25, of the first craft, which had none: "the air intakes are missing. can you add
 # some? ... maybe just add a long shock cone on the top or 2 on the side blended into the fuselage with 1.5m
 # offset"). The mod's procedural intake and duct, on the engine's front: a pair of shock cones, one each side,
 # their middles 1.5 m out, which is the fuselage's own skin, so each is half sunk into it, and 0.6 m up,
@@ -248,7 +248,7 @@ intakes = written("ProcAeroParts_Duct", (0.0, 0.0, 0.0), FUSE, mod_assets,
                   scale=duct_scale(length=10.0, side=1.5, up=0.6, roll=0.0, size=3, intake=1, twin=True, joined=0.0))
 hang(intakes, engine)
 
-# The wing, the chine and the fin, as the owner asked for them after the first craft reached orbit (2026-11-25:
+# The wing, the chine and the fin, as Rhen asked for them after the first craft reached orbit (2026-11-25:
 # "would F22 wings but longer and a chine be practical for this vehicle?", then "can you adjust the wings first? and
 # make the tail a bit further back and smaller?"). The first craft had a narrow delta (10 m each side, a 9 m root,
 # swept 50 degrees) and a 36 m2 fin over the rear tank.
@@ -299,7 +299,7 @@ pair(CHINE, CHINE_AT, tanks[1])
 fin = _wing((R, 0.0, -4.5), (-HALF, -HALF, 0.0), dict(span=6.0, chord=6.5, tip=0.3, sweep=45.0, thickness=0.04, inner=0.1, outer=0.9, share=0.25, deflection=20.0))
 hang(fin, engine)
 
-# Landing gear, as the owner's 27 t jet has it (this craft lands at about that weight): the wide-body nose gear
+# Landing gear, as Rhen's 27 t jet has it (this craft lands at about that weight): the wide-body nose gear
 # under the front tank and two of the lighter gear under the wing roots, behind the empty craft's centre of mass.
 GEAR = (0.0, -HALF, math.pi)
 hang(written("ProcAeroParts_Gear_c5_nose", (-R - 0.58, 0.0, 15.0), GEAR, mod_assets), tanks[0])

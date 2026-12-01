@@ -35,14 +35,14 @@ internal static class WingPanelUi
 
     /// <summary>The wing the window is open for, if any (WingHandles draws on it).</summary>
     /// Only while the wing is on the craft now in the editor: after "new craft" or loading another one the old
-    /// craft's parts keep their tree, and the handles were drawn in mid-air where its wing had been (owner,
+    /// craft's parts keep their tree, and the handles were drawn in mid-air where its wing had been (Rhen,
     /// 2026-12-01: "i can see the spatial UI for wing editing when there is no wing").
     internal static Part? Wing => _current is not null && _current.TryGetTarget(out Part? w) && w.Tree is { } tree
         && ReferenceEquals(tree, Program.Editor?.EditingSpace?.Parts) ? w : null;
 
     /// <summary>
     /// The wing the window is for. KSA's editor only has a "selected" part while one of its move, turn
-    /// or scale tools is on (VehicleEditor.Selected is cleared in PLACE mode; owner, 2026-11-23: no
+    /// or scale tools is on (VehicleEditor.Selected is cleared in PLACE mode; Rhen, 2026-11-23: no
     /// window after placing a wing). So the window follows the last wing picked up or clicked, in any
     /// mode, and stays until it is closed or the wing is gone.
     /// </summary>
@@ -59,7 +59,7 @@ internal static class WingPanelUi
     public static void Draw()
     {
         if (Program.Editor is not { } editor) { _current = null; _hovered = false; return; }
-        // Landing gear placed in a two-fold pair is kept a mirror pair as well (owner, 2026-11-23:
+        // Landing gear placed in a two-fold pair is kept a mirror pair as well (Rhen, 2026-11-23:
         // "can you make the landing gear mirrorable?"): the last gear picked up or clicked leads, its
         // twin follows. A gear pod's mesh cannot be reflected, so the twin is the same pod at the
         // mirrored place, wheels down and facing the same way (MirrorOne turns it, side axis flipped).
@@ -71,7 +71,7 @@ internal static class WingPanelUi
             if (_gear is not null && _gear.TryGetTarget(out Part? gear) && gear.Tree is not null) MirrorPair(gear); else _gear = null;
         }
         catch (Exception e) { Log.Error($"gear mirror: {e.Message}"); }
-        // Jet engines and air intakes the same way (owner, 2026-11-29: "can you add symetry mode mirrored to jet
+        // Jet engines and air intakes the same way (Rhen, 2026-11-29: "can you add symetry mode mirrored to jet
         // engines that we have?"). KSA's copy of a two-fold pair is turned half a turn about the parent's long axis,
         // so the far engine of a pair hung upside down: a chin intake's mouth on top, an engine's accessory side
         // facing the other way. Its twin now stands at the mirrored place, turned (side axis flipped), right way up.
@@ -118,13 +118,13 @@ internal static class WingPanelUi
     }
 
     /// <summary>
-    /// The outline of this mod's parts on the craft in the editor (owner, 2026-11-23: "it should show
+    /// The outline of this mod's parts on the craft in the editor (Rhen, 2026-11-23: "it should show
     /// all parts from this mod, and allow the user to switch to them to modify them"). One row per
     /// wing and per gear pod; a click makes that part the one being worked on: a wing gets its
     /// window, a gear pod its settings below the list (start retracted, and the mirror plane of its
     /// pair, which only the wing window had).
     ///
-    /// The intake-and-duct parts and the jet engines are rows too (owner, 2026-11-25, of the duct: "make
+    /// The intake-and-duct parts and the jet engines are rows too (Rhen, 2026-11-25, of the duct: "make
     /// it part of the proc-aero parts outliner"). A duct's row opens its section; a jet engine has
     /// nothing to set in the editor, so its row only says it is there.
     /// </summary>
@@ -153,7 +153,7 @@ internal static class WingPanelUi
             int wingN = 0, gearN = 0, ductN = 0, jetN = 0, intakeN = 0, gearAt = -1;
             double intakes = 0.0, faces = 0.0;          // m2: the craft's air intakes, and what its jets want at full thrust
             // the list has its own height, for the player to drag (Panel.BeginList); the sums below are made whether it is shown or not
-            // A mirrored pair of wings is one row (owner, 2026-11-25: "there seems to be an issue where there are
+            // A mirrored pair of wings is one row (Rhen, 2026-11-25: "there seems to be an issue where there are
             // duplicate wings in the procaero menu in the editor": each twin had a row of its own, with the same
             // name). The wings keep their numbers, which are the flight menu's too: a pair is "Wings 1+2".
             var wingNumber = new Dictionary<Part, int>(ReferenceEqualityComparer.Instance);
@@ -362,7 +362,7 @@ internal static class WingPanelUi
     }
 
     /// <summary>
-    /// A jet engine's section in the editor (owner, 2026-11-25: "i dont seem to be able to access the
+    /// A jet engine's section in the editor (Rhen, 2026-11-25: "i dont seem to be able to access the
     /// engines procedural menu": an engine's row in the list did nothing). What the engine is, in
     /// numbers, and its air: the procedural intake and duct on it, whose own section opens with this
     /// one, or a button that puts a new one on the engine's front node, set to this engine's size
@@ -526,7 +526,7 @@ internal static class WingPanelUi
 
     /// <summary>
     /// A wing set on a surface must stand out from it. The editor seats a surface part by its
-    /// connector, and with either sign of the wing connector's turn the owner found the wing pointing
+    /// connector, and with either sign of the wing connector's turn Rhen found the wing pointing
     /// into the craft (2026-11-23, twice). So the mod checks the result: once a wing is attached and
     /// let go, if its span points back toward what it is mounted on, it is stood up the plain way:
     /// span straight out from the parent's long axis, leading edge toward the root part's +X (the
@@ -534,7 +534,7 @@ internal static class WingPanelUi
     /// </summary>
     private static void PointOutward(Part wing)
     {
-        // TreeParent: what a full part is attached to. (PartParent is a sub-part's owner, null here.)
+        // TreeParent: what a full part is attached to. (PartParent is a sub-part's Rhen, null here.)
         if (wing.TreeParent is not { } parent || wing.Grabbed || wing.Tree?.Root is not { } root) return;
         double3 nose = double3.UnitX.Transform(root.Asmb2ParentAsmb).NormalizeOrZero();
         double3 out3 = wing.PositionParentAsmb - parent.PositionParentAsmb;
@@ -551,7 +551,7 @@ internal static class WingPanelUi
     }
 
     /// <summary>
-    /// The same for a wing still in the hand, hovering over the part it would go on (owner,
+    /// The same for a wing still in the hand, hovering over the part it would go on (Rhen,
     /// 2026-11-23: "it places correctly on click now but the preview is incorrect when on mouse hover").
     /// Called right after the editor has written its seat onto the grabbed wing (WingPreviewHook).
     /// Only where the loose wing's frame is the craft's own, which is how the editor holds it.
@@ -580,8 +580,8 @@ internal static class WingPanelUi
 
     /// <summary>
     /// Keeps the other wing of a two-fold pair the mirror image of this one in place and attitude too
-    /// (owner, 2026-11-23), the way KSP's editor does it (EditorLogic.UpdateSymmetry, read in the
-    /// owner's decompile, KSA_Modding/work/mirroring-research):
+    /// (Rhen, 2026-11-23), the way KSP's editor does it (EditorLogic.UpdateSymmetry, read in the
+    /// Rhen's decompile, KSA_Modding/work/mirroring-research):
     ///
     ///   - one mirror plane for the craft, fixed to the ROOT part: it holds the root's long axis and
     ///     stands across one of its side axes (KSP: the root's own X is negated);
@@ -612,7 +612,7 @@ internal static class WingPanelUi
                 // A full part's place and rotation are kept in the craft's frame (Part.PositionVehicleAsmb
                 // returns PositionParentAsmb for anything that is not a sub-part), so no parent frame comes into it.
                 double3 anchor = anchorPart.PositionParentAsmb;
-                // The plane stands across one of the BUILDING's axes, not the root part's (owner,
+                // The plane stands across one of the BUILDING's axes, not the root part's (Rhen,
                 // 2026-11-23: turning the capsule turned the mirror with it). First seen, it is the
                 // building axis the wing is further out along, of the two that are not the long axis
                 // of the part the wings hang from; the window's button steps through all three.
@@ -628,8 +628,8 @@ internal static class WingPanelUi
                     // the plane they were built on: if the other part is where one of the three planes
                     // would put it, that is the plane. Without this the guess above was made afresh on
                     // every load, and where the player had picked another plane with the button the
-                    // copy was thrown across to the wrong side (owner, 2026-11-25: "symetry on the
-                    // wings don't tend to save"; his tail planes, mounted further up the engine than
+                    // copy was thrown across to the wrong side (Rhen, 2026-11-25: "symetry on the
+                    // wings don't tend to save"; Rhen's tail planes, mounted further up the engine than
                     // out from it, were mirrored top to bottom on loading).
                     int kept = -1;
                     double least = 0.05;

@@ -5,7 +5,7 @@ using KSA;
 namespace ProcAeroParts.Ksa;
 
 /// <summary>
-/// A heading and climb hold for winged craft (owner, 2026-11-29: "can you also add a 'heading' angle and pitch?
+/// A heading and climb hold for winged craft (Rhen, 2026-11-29: "can you also add a 'heading' angle and pitch?
 /// so i can set it and the aircraft will automatically point that way, it should also flatten out roll angle to
 /// the surface. it would also be useful if it could switch the T modes to use heading instead of just rate. in
 /// addition WASD would adjust the heading at an adjustable rate").
@@ -25,7 +25,7 @@ namespace ProcAeroParts.Ksa;
 ///
 /// When it has the craft. Two seconds after the wheels leave the ground, from MinOnM up, and 20 % over the stall: so
 /// it can be switched on before the take-off and fly the climb-out (2026-12-01; it used to wait for 150 m and 15 s,
-/// and the plain assist meanwhile let the owner's craft sink back onto the runway). Not while the autolander flies.
+/// and the plain assist meanwhile let Rhen's craft sink back onto the runway). Not while the autolander flies.
 ///
 /// How it flies (rewritten 2026-12-01 against the in-game "hdghold" test, GearScenario.HoldTest: the Concordia, the
 /// Viper, the Skylifter and a cabin flyer, each through a level hold, a 90 degree turn, a climb, a descent and a half
@@ -60,7 +60,7 @@ internal static class HeadingHold
     /// <summary>For the panel and the tests: the height over the ground or deck under the craft, m.</summary>
     public static double AglM;
     /// <summary>Set by the in-game flight tests (GearScenario): RATE whatever the panel says, so a test flies the same for
-    /// everyone. The owner's panel was on HEADING on 2026-11-30, and the hold took the test craft in its climb.</summary>
+    /// everyone. Rhen's panel was on HEADING on 2026-11-30, and the hold took the test craft in its climb.</summary>
     public static bool TestOff;
     /// <summary>For the in-game test: a roll held as if by the pilot's Q or E (-1 to 1), or null.</summary>
     public static double? TestRoll;
@@ -102,7 +102,7 @@ internal static class HeadingHold
     /// The hold's law, once a physics step (WingFlight.Assist asks, with the step's own length): the surfaces' command
     /// while it has the craft, or null. It used to run once a drawn frame, its step held to 0.25 s; in a time warp the
     /// game takes several physics steps a frame, and the surfaces were steered from a command up to half a simulated
-    /// second old (owner, 2026-12-01: "can you test oscillations at higher warp speeds? 10x is the goal and 30x is
+    /// second old (Rhen, 2026-12-01: "can you test oscillations at higher warp speeds? 10x is the goal and 30x is
     /// ideal"). Run here it sees every step, and its loops are made no quicker than the step can follow (StepFloor).
     /// </summary>
     public static double3? Fly(Vehicle v, WingFlight.Flight fl, double dt)
@@ -185,7 +185,7 @@ internal static class HeadingHold
         // The stick for it, from what this craft's elevators can do here and now (Flight.Control, pitch rad/s2 at a full
         // stick): a rate loop that settles at PitchW rad/s, damped to PitchZeta, whose integral is the trim. The first
         // law (until 2026-12-01) asked for a load from Flight.GPerStick and learned its trim only within 3 degrees of the
-        // climb wanted: switched on in the climb-out of the owner's craft it could not hold the climb, and the craft sank.
+        // climb wanted: switched on in the climb-out of Rhen's craft it could not hold the climb, and the craft sank.
         double c = Math.Max(fl.Control.X, 0.05);
         double w = Math.Min(PitchW, wMost);
         double kq = Math.Min(2.0 * PitchZeta * w / c, 3.0), ki = Math.Min(w * w / c, 6.0);
@@ -265,7 +265,7 @@ internal static class HeadingHold
             : touching ? "on the ground"
             : speed < 25.0 ? "too slow"
             // It comes on once the wheels have been off the ground AfterTouchS seconds and the craft is MinOnM up, so it can
-            // be switched on for the climb-out (owner, 2026-12-01: "it wasn't working well for me"; it used to wait for
+            // be switched on for the climb-out (Rhen, 2026-12-01: "it wasn't working well for me"; it used to wait for
             // 150 m and 15 s, and on the plain assist meanwhile the craft sank back onto the runway). It lets go under
             // a third of that, sinking: that is a landing, and the pilot's.
             : now - _lastTouch < AfterTouchS && !on ? "just off the ground"

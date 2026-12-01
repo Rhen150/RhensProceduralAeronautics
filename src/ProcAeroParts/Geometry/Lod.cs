@@ -15,7 +15,7 @@ public enum Detail
     /// The game mesh the bake lands on. The same generator with fewer segments on turned shapes, the
     /// bake-only detail left out, and small hardware simplified: bolt heads and nuts stay as plain
     /// hexes (they stand out of the silhouette), while washers, cotter pins, nut crowns, grease
-    /// nipples and thread ends are baked. Not a minimal mesh (owner, 2026-11-19: "modern games can
+    /// nipples and thread ends are baked. Not a minimal mesh (Rhen, 2026-11-19: "modern games can
     /// handle geometry so again don't make it too lowpoly").
     /// </summary>
     Game,

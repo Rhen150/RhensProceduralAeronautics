@@ -24,7 +24,7 @@ a lever on the strut.
 | Wheels | Built at their real size and the mesh scaled (the brake and disc are drawn with fixed offsets). Hub inner face clear of the axle boss, the torque links' pin and nut, the brake, and on the steered gear the steering horns and actuators |
 | Aft-folding styles | The whole gear turned half round about Z |
 
-The actuator is a generic telescope, not the part 3 actuator: the owner's edits to part 3 live in
+The actuator is a generic telescope, not the part 3 actuator: Rhen's edits to part 3 live in
 blender/Hydraulic_2H.blend, not in its generator.
 
 ## The gears

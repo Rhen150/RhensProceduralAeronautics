@@ -18,7 +18,7 @@ By default it holds only the landing gear: one animated copy of each catalogue g
 size, with its reference volumes (scrub the timeline: frames 1-41 fold up, 52-92 fold down, then a
 compression bounce). `--all` brings back everything below.
 
-**Over the Blender MCP** (the owner's open Blender): start Blender with
+**Over the Blender MCP** (Rhen's open Blender): start Blender with
 `blender --online-mode <file> --python-expr "import bpy; bpy.app.timers.register(lambda: (bpy.ops.blmcp.server_start(), None)[1], first_interval=2.0)"`,
 then run the build inside it with
 `exec(open(r"<repo>/blender/build_models.py").read(), {"__name__": "__main__", "ARGS": []})`.
@@ -64,7 +64,7 @@ hinge axis where there is one. Mesh data carries `pool` and `pool_capacity`.
 ## Folding gear (FoldingGear.cs)
 
 Four retraction layouts, every link pinned at both ends through the whole fold. Simplified on
-the owner's request (2026-11-19): no lock links and no airframe anchor brackets; the brace and
+Rhen's request (2026-11-19): no lock links and no airframe anchor brackets; the brace and
 actuator end in plain pins on the craft. All four fold along X (forward or aft), so each one's
 stowed volume is streamwise.
 
@@ -75,7 +75,7 @@ stowed volume is streamwise.
 | TwistAft | P-40, F4U, F6F main | swings aft 90 deg while a knuckle turns the strut 90 deg, so the wheel lies flat; the brace rides a non-turning collar; cantilever axle; strut fairing that ends up flush |
 | TrailingLink | ATR / Dash 8 main | rigid leg swings forward 95 deg; wheels on a trailing arm with its own shock absorber; drag brace |
 
-**Sizes and wheel counts** (owner, 2026-11-19: "focus on making different size and quantity
+**Sizes and wheel counts** (Rhen, 2026-11-19: "focus on making different size and quantity
 landing gear"). Every style takes any size from the sliders; the wheel layout is its own setting:
 Single (one wheel on a stub axle), Twin (two side by side), Bogie4 and Bogie6 (two or three axles,
 the big aft-folding gear only). The catalogue is a range from a small one-wheel nose gear to a
@@ -93,7 +93,7 @@ heavy six-wheel bogie:
 | Bogie, large, 4 wheels | 4 | 2.60 | 1.15 | 4.99 x 1.83 x 2.25 | 4.03 x 1.67 | 0.83 |
 | Bogie, heavy, 6 wheels | 6 | 3.10 | 1.25 | 6.48 x 2.06 x 2.67 | 5.35 x 1.88 | 0.94 |
 
-**Reference volumes, not pods.** The owner models the pods, so the mod ships no pod or door
+**Reference volumes, not pods.** Rhen models the pods, so the mod ships no pod or door
 geometry. `FoldingGear.Volumes()` gives three part-frame boxes to model round, and the Blender build
 draws them as coloured frames on every gear:
 

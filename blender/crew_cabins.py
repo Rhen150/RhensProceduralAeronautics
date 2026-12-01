@@ -1,5 +1,5 @@
 """
-Crew cabins: plain cylinders with a joining face at each end, 1 m, 2 m and 3 m across. The owner
+Crew cabins: plain cylinders with a joining face at each end, 1 m, 2 m and 3 m across. Rhen
 asked for them on 2026-11-27: "we will also need a 1m, 2m and 3m crew cabines which are cylindrical.
 i'm thinking for the 2m and 3m they can be split in half, so the halves can be crew, landing gear or
 fuel. the halves will be modules that get slotted into an empty cylinder frame", and then: "lastly
@@ -14,7 +14,7 @@ built for the game.
     blender -b --factory-startup --python blender/crew_cabins.py -- <out dir (absolute)>     # pictures and numbers, headless
     exec(compile(open(p).read(), p, "exec"), {"__name__": "crew_cabins_live"})               # into the open Blender
 
-Three trials. The owner on 2026-11-27, after the first sheet (which had five: H3 and H5 were the 2 m
+Three trials. Rhen on 2026-11-27, after the first sheet (which had five: H3 and H5 were the 2 m
 and 3 m frames split upright, into a left and a right half): "h2 h1 and h4 look good as concepts to
 me. the landing gear should be larger though taking as much space as possible while being
 physically realistic (no coliding or anything)."
@@ -90,9 +90,9 @@ TRIALS = [
     # 3.3 m long, not 3.0 as first drawn: the gear's leg folds along the bay, so the bay's length is what caps the
     # belly's height over the ground. At 3.0 m that was 0.94 m whatever the gear's size; 3.3 m gives the 0.4 of a diameter wished for.
     {"code": "H4", "D": 3.0, "L": 3.3, "split": "level", "pattern": "3 m frame, upper and lower half"},
-    # The owner, 2026-11-27, of H2 and H4 above: "are you not using the ASM_Twist landing gear that we already made?"
+    # Rhen, 2026-11-27, of H2 and H4 above: "are you not using the ASM_Twist landing gear that we already made?"
     # They carry its moving parts, but changed (leaning, a longer leg, a turned axle). Two trials with the gear in its
-    # pods as made (H2P, H4P: pod_half, kept below, not built) were his answer to turn down: "i think you misunderstood,
+    # pods as made (H2P, H4P: pod_half, kept below, not built) were Rhen's answer to turn down: "i think you misunderstood,
     # i just wanted the gear not the fairings too, they still need to fit inside the half cylinder completly like they
     # did before." So beside H2 and H4 stand the same two cabins with the gear itself exactly as made, inside the half:
     # only scaled, standing upright, its leg and axle as they are.
@@ -464,7 +464,7 @@ def stamp(t):
 def found(t):
     """
     The kept answer for a trial, or None. The search for the lean and the collision tests take
-    minutes; run inside the owner's open Blender they hold his window for as long (they did, once).
+    minutes; run inside Rhen's open Blender they hold Rhen's window for as long (they did, once).
     So the headless run (render_all) keeps what it found, and a build in the open scene only places it.
     """
     try:
@@ -506,7 +506,7 @@ def gear_fit(t, smaller=0.0):
 def gear_fit_at(t, splay, smaller=0.0, clear_wish=CLEAR_WISH):
     """
     Two of the twist gear in the lower half's bay, a left one and its mirror image, leaning out by
-    `splay` degrees: how big, where, and how long in the leg. The owner's goal, 2026-11-27: "keep working on the
+    `splay` degrees: how big, where, and how long in the leg. Rhen's goal, 2026-11-27: "keep working on the
     gear until it is optimized, it needs a wider footprint with the gear being as large as it can
     be within that space. it also needs a decent ground clearance."
 
@@ -742,7 +742,7 @@ _GEAR = {}                                                  # what the search fo
 
 # ---------------------------------------------------------------------------------------- the gear doors, made the way the pods' are
 #
-# The owner, 2026-11-27: "can you work on making the doors more interesting? reference how our original
+# Rhen, 2026-11-27: "can you work on making the doors more interesting? reference how our original
 # gear was made. also use the gear that i instructed you to use before for the crew modules." The
 # original is docs/parts/16_pod_doors.md (PodDoors.cs): the opening is where the gear crosses the skin,
 # found from its own movement; the cut round it has edges along the body, round it and at 45 degrees,

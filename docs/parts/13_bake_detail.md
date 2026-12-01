@@ -154,7 +154,7 @@ rack-and-pinion collar, a new piece "SteerCollar".
 
 Why 35 and not 60: the wheels must stand outside the ends of the rack's housing, and the housing
 grows with the travel. Up to 35 degrees the wheels stay where they stood (0.211 m out). At 60 each
-moved 23 mm further out and both tyres came 17 mm through the sides of the owner's fairing; no move
+moved 23 mm further out and both tyres came 17 mm through the sides of Rhen's fairing; no move
 of the fairing cured it (it would need about 6 cm more width).
 
 Changing a gear's spec needs `dotnet run --project tools/GearEnvelope -- --write` (the compact mounts

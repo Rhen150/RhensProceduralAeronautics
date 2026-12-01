@@ -3,7 +3,7 @@
 Status: **draft v3, 2026-11-19, not approved for building.** Target build: KSA 2026.11.16.5901
 (installed 2026-11-17). v1 and v2 are in git history.
 
-Changes from v1: the owner answered the open questions (name, basic re-entry, folding legs); KSA's
+Changes from v1: Rhen answered the open questions (name, basic re-entry, folding legs); KSA's
 new aerodynamics was read from the decompiled game and replaces most of v1's drag and supersonic
 plan; the save budget is counted field by field; mirroring, runway contact and collider sizing each
 have a concrete design.
@@ -18,18 +18,18 @@ A standalone StarMap mod that lets a player build aircraft, spaceplanes and land
 Space Agency from parts whose shape they set in the editor:
 
 - **Procedural wing panels**: span, root chord, tip chord, sweep, thickness, twist, dihedral.
-- **Procedural control surfaces**, both ways (owner, 2026-11-19):
+- **Procedural control surfaces**, both ways (Rhen, 2026-11-19):
   - a separate part that snaps to the trailing edge of any wing, or stands alone as a fin or an
     all-moving tail;
   - a surface built into a wing panel, set by where it runs along the span and how deep it is.
 - **Procedural wheeled landing gear**: retractable or fixed, nose-wheel steering, differential
   brakes, sprung legs.
-- **Procedural pogo legs** that fold for stowage (owner: "pogo legs need to fold yes").
+- **Procedural pogo legs** that fold for stowage (Rhen: "pogo legs need to fold yes").
 
-All geometry is generated from sliders. Art is plain and generated; the owner's art can replace a
+All geometry is generated from sliders. Art is plain and generated; Rhen's art can replace a
 piece later without changing the physics.
 
-**Speed range** (owner): subsonic flight done properly, supersonic flight and a basic re-entry
+**Speed range** (Rhen): subsonic flight done properly, supersonic flight and a basic re-entry
 handled. "Basic" means a spaceplane can glide back from orbit with sensible lift, drag and trim;
 heating, ablation and real-gas effects are out.
 
@@ -142,7 +142,7 @@ Every field below has a fixed range and step, so a saved craft reloads to the id
 
 ### 4.1 Wing panel (97 of 99 bits)
 
-Layout version 1 (2026-11-23), as `WingCodec` packs it. The owner asked for a choice of NACA
+Layout version 1 (2026-11-23), as `WingCodec` packs it. Rhen asked for a choice of NACA
 airfoil: the four-digit family, one section per wing part. Camber and its position took 7 bits,
 paid for with coarser steps elsewhere.
 
@@ -440,6 +440,6 @@ during building:
    textbook values and are not tuned against anything. P1 and P2 should compare one case against a
    published wing (a NACA report planform).
 4. **Differential brake and steering numbers** (50%, 5 to 40 m/s fade) are reasonable guesses, to be
-   tuned by the owner flying.
+   tuned by Rhen flying.
 5. **The 99-bit layouts leave only 1 to 6 spare bits.** A future field on the wing (for example
    camber) would need a version bump and a coarser step somewhere.

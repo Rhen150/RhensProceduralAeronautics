@@ -10,7 +10,7 @@ using System.Text.Json.Nodes;
 using ProcAeroParts.Geometry;
 
 string outDir = args.Length > 0 ? args[0] : "blender/out";
-// The owner's door cuts, in each gear's own frame (saved from the file; tools/door_shapes.py).
+// Rhen's door cuts, in each gear's own frame (saved from the file; tools/door_shapes.py).
 var podFits = new Dictionary<string, ProcAeroParts.Geometry.Parts.PodShell.Fit>();
 // Each pod's door leaves (hinge axis, opening angle, sense), for the game to pose them (pods.json).
 var podLeaves = new JsonObject();
@@ -393,7 +393,7 @@ foreach (var (id, label, shape) in folding)
     foreach (var (id, label, gs) in ProcAeroParts.Geometry.Parts.GearCatalog.Gears)
     {
         var pc = ProcAeroParts.Geometry.Parts.GearAssembly.Build(gs);
-        // The bay's aluminium structure (docs/parts/15_bay_frame.md), round the owner's door cut, fixed
+        // The bay's aluminium structure (docs/parts/15_bay_frame.md), round Rhen's door cut, fixed
         // in the gear's frame: one more piece that stays put in every pose.
         Func<double, Dictionary<string, PiecePose>> poseOf = x => ProcAeroParts.Geometry.Parts.GearAssembly.Pose(gs, x);
         var sweepPoseOf = poseOf;
@@ -507,7 +507,7 @@ foreach (var (id, label, shape) in folding)
         }
         Func<double, Dictionary<string, PiecePose>> withPod = x => PodPose(ProcAeroParts.Geometry.Parts.GearAssembly.Pose(gs, Math.Min(x, 1)), x <= 1 ? 1 : Math.Max(0, 2 - x));
         poseOf = withPod;
-        // Parked (owner, 2026-11-19: shell first, then doors, then the frame): BAY_FRAME=1 builds it.
+        // Parked (Rhen, 2026-11-19: shell first, then doors, then the frame): BAY_FRAME=1 builds it.
         if (Environment.GetEnvironmentVariable("BAY_FRAME") == "1" && ownerCuts?["gears"]?[id] is JsonObject oc)
         {
             var cut = oc["loops"]!.AsArray().Select(lp => lp!.AsArray().Select(q => new Vector2((float)q![0]!, (float)q[1]!)).ToArray()).ToList();

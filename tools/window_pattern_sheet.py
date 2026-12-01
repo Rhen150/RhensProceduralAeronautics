@@ -1,5 +1,5 @@
 """
-One labelled picture of the flat window patterns in blender/window_patterns.py, with the owner's
+One labelled picture of the flat window patterns in blender/window_patterns.py, with Rhen's
 example at the top for comparison:
 
     python tools/window_pattern_sheet.py [out.png]
@@ -74,7 +74,7 @@ def main():
            "All to one scale unless a pattern is too wide for its tile.", font=font(21 * SS), fill=TEXT)
     ex = [W.rounded(p, [False] * len(p), W.RADIUS, 6) for p in W.EXAMPLE]
     ex = ex[:1] + [s for p in ex[1:] for s in (p, [(-u, w) for u, w in reversed(p)])]
-    tile(d, TW * SS, 70 * SS, ex, "The owner's example", "five panes, 1.9 m across",
+    tile(d, TW * SS, 70 * SS, ex, "Rhen's example", "five panes, 1.9 m across",
          "What it does that the first windscreens did not: one shared straight edge and one shaped edge, panes of three different "
          "widths and kinds, a slant that carries on from pane to pane, posts of one width, one corner radius.")
     for i, pat in enumerate(W.PATTERNS):

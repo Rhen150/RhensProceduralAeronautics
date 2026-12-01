@@ -13,7 +13,7 @@ public static class GearCatalog
         // important for smaller aircraft to add". The same rack-and-pinion collar as the wide-body
         // nose gear, 35 degrees each way. Up to 35 the rack's housing fits between the wheels where
         // they stood (0.211 m out). At 60 it pushed each wheel 23 mm further out and both tyres came
-        // 17 mm through the sides of the owner's fairing, which no move of the fairing cured.
+        // 17 mm through the sides of Rhen's fairing, which no move of the fairing cured.
         ("asm_nose", "Nose gear, forward retracting: oleo, torque links, drag brace, actuator, rack-and-pinion steering +-35 deg, twin wheels", new(GearStyle.NoseForward, SteerDeg: 35)),
         ("asm_twist", "Fighter main gear (P-40), aft retracting: twist knuckle, drag brace on a collar, actuator", new(GearStyle.TwistAft)),
         ("asm_trail", "Turboprop main gear, forward retracting: trailing-link leg, drag brace, actuator, twin braked wheels", new(GearStyle.TrailingLink)),

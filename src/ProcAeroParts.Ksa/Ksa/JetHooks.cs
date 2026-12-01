@@ -61,7 +61,7 @@ internal static class JetNozzleHook
             // the mod's code has already turned by that same angle (JetParts.Pose: the game turns only meshes of
             // the PartModelDynamic kind), so the thrust and the plume swung twice as far as the nozzle they
             // came out of, and the plume left the bell's mouth: on the 2 m dual mode, 14 cm to the side at full
-            // gimbal (owner, 2026-11-25: "the nozzle effect isn't in the right spot for the dual mode engine").
+            // gimbal (Rhen, 2026-11-25: "the nozzle effect isn't in the right spot for the dual mode engine").
             // For such a nozzle the thrust and the plume are put back where the sub-part itself now points.
             // The hybrid's gimbal is on its fixed body, which nothing turns: left as the game has it.
             if (role.Posed)

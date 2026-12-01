@@ -1,17 +1,17 @@
 """
-New window patterns for the cockpits the owner reshaped by hand, laid on HIS surfaces as thin dark panes: the look
+New window patterns for the cockpits Rhen reshaped by hand, laid on HIS surfaces as thin dark panes: the look
 only, nothing cut (2026-11-28: with the seats down the kittens look at the sill; "it won't work without the windows
 being cut much lower to allow kittens a decent view"; "can you make a new window pattern for all of them?").
 
-    1. in his open Blender, over the MCP and read only: dump the cages and kittens to %TEMP%/cages_live.json
-       (the snippet is in docs/parts/22_cockpits.md, "The check of his reshaped cages")
+    1. in Rhen's open Blender, over the MCP and read only: dump the cages and kittens to %TEMP%/cages_live.json
+       (the snippet is in docs/parts/22_cockpits.md, "The check of Rhen's reshaped cages")
     2. blender -b --factory-startup --python blender/cockpit_windows.py -- [--facts] [letters]
        -> blender/Cockpits_windows_v1.blend (one object a cockpit, in the part's own coordinates),
           blender/renders/cockpits_kittens/windows_view.json (what each pilot sees)
-    3. bring the objects into his file beside their cages (the snippet at the foot of this file)
+    3. bring the objects into Rhen's file beside their cages (the snippet at the foot of this file)
 
 HOW A PANE IS DRAWN. As the inline canopies' panes were: a pane is bounded by planes, so its edges run straight and
-level seen from the side or from above (the owner's rule for windows, 2026-11-26: "mostly horizontal with the ground
+level seen from the side or from above (Rhen's rule for windows, 2026-11-26: "mostly horizontal with the ground
 plane"). A pane is a rounded polygon on a flat CHART of the body:
 
     "side"    (x, z): seen from the side; the cut goes through both sides of the body (or one, "left" / "right")
@@ -22,7 +22,7 @@ plane"). A pane is a rounded polygon on a flat CHART of the body:
 The subdivided cage (four levels) is cut along the polygon's outline (each triangle clipped where the polygon's
 distance function changes sign), and the piece is lifted 3 mm off the skin.
 
-HOW A PATTERN IS SIZED. From the kitten's eyes where the owner has the kitten: the sill is put where the pilot sees
+HOW A PATTERN IS SIZED. From the kitten's eyes where Rhen has the kitten: the sill is put where the pilot sees
 `down` degrees under level abeam, and the view is then measured by casting rays from the eyes: a direction sees out
 if the first skin it meets is under a pane. --facts prints each cockpit's eyes and profile and stops.
 """
@@ -45,10 +45,10 @@ LIFT = 0.003
 OUT = os.path.join(HERE, "Cockpits_windows_v1.blend")
 
 
-# ---------------------------------------------------------------------------------------- the owner's surfaces
+# ---------------------------------------------------------------------------------------- Rhen's surfaces
 
 class Body:
-    """One cockpit: the owner's cage subdivided, and where its kittens' eyes are, all in the part's own coordinates."""
+    """One cockpit: Rhen's cage subdivided, and where its kittens' eyes are, all in the part's own coordinates."""
 
     def __init__(self, stem, c, kittens):
         self.stem = stem
@@ -300,7 +300,7 @@ def albatross(b):
 
 PATTERNS = {"Kestrel": lambda b: canopy(b), "Harrier": lambda b: canopy(b), "Kite": lambda b: canopy(b), "Inline1": lambda b: canopy(b),
             "Inline2": lambda b: canopy(b, down=15.0), "Inline3": lambda b: canopy(b, down=15.0), "Albatross": albatross}
-# The Heron and the Pelican are as built: the owner did not reshape them, and the seat study measured their pilots
+# The Heron and the Pelican are as built: Rhen did not reshape them, and the seat study measured their pilots
 # seeing 28 to 30 and 20 to 22 degrees under level ahead through the windows they have.
 
 
@@ -363,7 +363,7 @@ def main():
 
 
 def pictures(bodies):
-    """A small picture a cockpit, for a first look: the processor only, four threads, below-normal priority (the owner may be in a game)."""
+    """A small picture a cockpit, for a first look: the processor only, four threads, below-normal priority (Rhen may be in a game)."""
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
     sc.cycles.device = "CPU"

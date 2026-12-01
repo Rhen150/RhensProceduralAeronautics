@@ -1,35 +1,35 @@
 """
-The owner's hand-made shapes, seats and the windows that go with them, laid over the cockpits' specs (2026-11-28).
+Rhen's hand-made shapes, seats and the windows that go with them, laid over the cockpits' specs (2026-11-28).
 
-What he did, in order: the game's seated kitten stood through most canopies (docs/parts/22_cockpits.md, "the kittens
-seated in the cockpits"); he asked for a low-poly cage of each fuselage that subdivides to it (blender/cockpit_cage.py),
-reshaped seven of them round the kittens' heads in blender/Cockpits_cages_v1.blend, placed every kitten where he
+What Rhen did, in order: the game's seated kitten stood through most canopies (docs/parts/22_cockpits.md, "the kittens
+seated in the cockpits"); Rhen asked for a low-poly cage of each fuselage that subdivides to it (blender/cockpit_cage.py),
+reshaped seven of them round the kittens' heads in blender/Cockpits_cages_v1.blend, placed every kitten where Rhen
 wanted it, asked for lower windows ("it won't work without the windows being cut much lower to allow kittens a decent
 view"), saw the window trials of blender/cockpit_windows.py, and set the goal: "set up the cockpits until they're baked
 and textured like the previous set, then set them up in KSA to replace the old ones."
 
-blender/cages/owner_cages_v1.json is his file as he left it (read from his open Blender, 2026-11-28 21:5x; a copy of
+blender/cages/owner_cages_v1.json is Rhen's file as Rhen left it (read from Rhen's open Blender, 2026-11-28 21:5x; a copy of
 the whole file is blender/cages/Cockpits_cages_owner_snapshot.blend). This module reads it and changes each spec:
 
-  * THE SHAPE. For a cockpit he reshaped (RESHAPED), `shape` becomes a CageShape: his cage subdivided three levels,
+  * THE SHAPE. For a cockpit Rhen reshaped (RESHAPED), `shape` becomes a CageShape: Rhen's cage subdivided three levels,
     and a section at station x is where rays from the body's centre line, at the angles the builder asks for, leave
     that surface. cockpit_geo.section() hands a CageShape the job. Where a ray finds no cage (under a top half's strip)
     and at a joining face (x = 0, and x = L on a part with two) the spec's own formula is used, so a joint stays the
     exact circle the modules are made to.
-  * THE SEATS. Every seat point is where his kitten for it stands: its model origin plus 0.63 m along its up (the
+  * THE SEATS. Every seat point is where Rhen's kitten for it stands: its model origin plus 0.63 m along its up (the
     game's rule, cockpit_kittens.py). A seat and its mirror twin take the lower of the two, so a cockpit stays
     symmetrical. The floor comes down to 0.71 m under the lowest upright seat point (the cushion's underside is 0.705
     under it), and cockpit_kit lets a seat's frame stop on a floor that is higher than its usual 0.75.
   * THE WINDOWS, second set (v2, 2026-11-29). The first set (v1: cockpit_windows.py's trial, baked and installed the
-    night before) he turned down from the game: "some of them look bad (panels not aligning, some windows too high
+    night before) Rhen turned down from the game: "some of them look bad (panels not aligning, some windows too high
     etc.)". Looked at on the built and baked parts (cockpit_window_review.py) it had these faults, and v2 mends them:
 
       - the Heron's windscreen stood where it was drawn for eyes 26 cm higher: its pilots looked at the post under
-        it. It wears the Mi-8 pattern he PICKED on 2026-11-26 again, laid lower by as much as the eyes came down
+        it. It wears the Mi-8 pattern Rhen PICKED on 2026-11-26 again, laid lower by as much as the eyes came down
         (`lower_pattern`): its pilots see from 30 under level to 66 over ahead, and 23 under at 45 degrees. The
         Pelican's eyes moved 4 cm: left alone.
       - the Albatross had three panes of mine a side, each with a sill and a head of its own, the side pane ending
-        at the pilot's ear, and the black anti-glare paint's lower edge running through the glass. His pick for it,
+        at the pilot's ear, and the black anti-glare paint's lower edge running through the glass. Rhen's pick for it,
         the B-1B pattern, was tried 35 cm lower first and does not work there (trial a: the panes land a metre
         ahead of pilots who sit 0.66 m under the roof, and they see nothing abeam). So `albatross_band`: one band of
         three panes a side between ONE sill line and ONE head line, the posts all raked alike, the side pane beside
@@ -46,8 +46,8 @@ the whole file is blender/cages/Cockpits_cages_owner_snapshot.blend). This modul
         one height, now.
       - an inline cockpit's windscreen ran to within 6 cm of the front joining face: it stops 0.30 m short, and has
         an anti-glare panel ahead of it as before.
-      - ears stood in the glass: he fitted the kittens inside the OUTER skin, and the glass lies 8 to 24 mm under it.
-        A seat goes down, by no more than 6 cm, until the head is 34 mm inside the skin (`head_room`). His own
+      - ears stood in the glass: Rhen fitted the kittens inside the OUTER skin, and the glass lies 8 to 24 mm under it.
+        A seat goes down, by no more than 6 cm, until the head is 34 mm inside the skin (`head_room`). Rhen's own
         placing is kept wherever it clears.
 """
 import json
@@ -57,8 +57,8 @@ import os
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-# The newest of his cage files. v1 is his own hand work. v2 is v1 with the Kite's and the 2 m inline cockpit's cages made
-# again by cockpit_cage_smooth.py, on his word that those two meshes wanted work (2026-11-29).
+# The newest of Rhen's cage files. v1 is Rhen's own hand work. v2 is v1 with the Kite's and the 2 m inline cockpit's cages made
+# again by cockpit_cage_smooth.py, on Rhen's word that those two meshes wanted work (2026-11-29).
 SOURCE = next(p_ for p_ in (os.path.join(HERE, "cages", f"owner_cages_v{n_}.json") for n_ in (2, 1)) if os.path.exists(p_) or p_.endswith("v1.json"))
 STEM = {"A": "Kestrel", "B": "Harrier", "C": "Albatross", "D": "Heron", "E": "Pelican", "G": "Kite", "F": "Inline1", "I": "Inline2", "J": "Inline3"}
 RESHAPED = set("ABCGFIJ")
@@ -87,7 +87,7 @@ def data():
 # ---------------------------------------------------------------------------------------- the shape
 
 class CageShape:
-    """A spec's `shape`, taken from the owner's cage. Called with x it gives the dict the builder reads; section() gives the outline."""
+    """A spec's `shape`, taken from Rhen's cage. Called with x it gives the dict the builder reads; section() gives the outline."""
 
     def __init__(self, stem, spec, boost=True, _shared=None):
         self.stem, self.orig, self.boost = stem, spec["shape"], boost
@@ -106,7 +106,7 @@ class CageShape:
             return
         import bpy
         c = data()["cages"][f"{self.stem} cage"]
-        me = bpy.data.meshes.new(f"{self.stem} owner cage")
+        me = bpy.data.meshes.new(f"{self.stem} Rhen cage")
         me.from_pydata([tuple(p) for p in c["co"]], [], [tuple(f) for f in c["faces"]])
         ob = bpy.data.objects.new(me.name, me)
         bpy.context.scene.collection.objects.link(ob)
@@ -240,7 +240,7 @@ class CageShape:
 # ---------------------------------------------------------------------------------------- the seats
 
 def kitten_seats(stem):
-    """{seat key: (x, y, z) of its seat point, in the part's own coordinates} for the kittens shown in his file."""
+    """{seat key: (x, y, z) of its seat point, in the part's own coordinates} for the kittens shown in Rhen's file."""
     d = data()
     off = np.array(d["cages"][f"{stem} cage"]["world"])[:3, 3]
     out = {}
@@ -524,7 +524,7 @@ def clear_panels(spec, X):
 
 def lower_pattern(spec, X, eye_was):
     """
-    The windscreen pattern the owner picked, laid lower by as much as the pilots' eyes came down: the visor's centre
+    The windscreen pattern Rhen picked, laid lower by as much as the pilots' eyes came down: the visor's centre
     comes down by that much, and the anchor on the top centre line stands that much higher on the sheet (the sheet's
     metres are the body's divided by "scale").
     """
@@ -551,7 +551,7 @@ def albatross_band(spec, cs, X):
 
     The sill is 0.20 m under the front pilots' eyes (they sit 0.45 m from the wall: 24 degrees under level abeam), the
     head 0.30 over them. The band begins 0.50 m behind the eyes, beside the head, and ends where a pilot sees level
-    ahead over the nose, which stands higher than his eyes for more than a metre.
+    ahead over the nose, which stands higher than Rhen's eyes for more than a metre.
     """
     eyes = eyes_of(spec)
     front = max(eyes, key=lambda e: e[0])

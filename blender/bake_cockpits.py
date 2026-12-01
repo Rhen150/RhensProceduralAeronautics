@@ -298,7 +298,7 @@ FILL = {"normal": (0.5, 0.5, 1.0, 1.0), "ao": (1.0, 1.0, 1.0, 1.0), "colour": (0
 PASSES = (("normal", "NORMAL", 8), ("ao", "AO", 16), ("colour", "EMIT", 4), ("rough", "EMIT", 4), ("metal", "EMIT", 4), ("glow", "EMIT", 4),
           ("paint", "EMIT", 1), ("shade", "EMIT", 4))
 
-# PAINT AS A LAYER OF ITS OWN (asked for on the owner's behalf, 2026-11-27: every part is to get paint
+# PAINT AS A LAYER OF ITS OWN (asked for on Rhen's behalf, 2026-11-27: every part is to get paint
 # schemes, picked later). Two more maps a sheet, kept in the bake folder beside the others and not sent
 # to the game:
 #

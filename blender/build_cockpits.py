@@ -83,7 +83,7 @@ GLASS_IN = 0.008                 # the outer pane sits this far under the skin
 PANE_GAP = 0.016                 # and the inner pane this far under the outer one
 MOVER_CLEAR = 0.0                # how far short of a canopy's, hatch's or panel's edge a laid seam stops: not at all. It ran 30 mm
 #                                  short, and its end was wherever the last 2 cm sample fell, so a seam stopped up to 5 cm from the
-#                                  panel it was making way for. The owner, 2026-11-27: "some of the seems appear to end abruptly
+#                                  panel it was making way for. Rhen, 2026-11-27: "some of the seems appear to end abruptly
 #                                  instead of cleanly meeting the panels that they're not suppsoed to cross over." A seam now ends
 #                                  ON the outline it stops at (lay_outside.lay finds the exact place), in that outline's own seam.
 WINDOW_GAP = 0.03                # the least skin left between two windows, each side of the line between them
@@ -539,7 +539,7 @@ def pattern(w, seg=8):
     """
     A windscreen drawn as a flat pattern (window_patterns.py: panes of different shapes that share
     their edges, after a real aircraft) and wrapped onto the nose like a visor (window_wrap.Wrap:
-    level rows, upright posts, lengths true along one row and one column). The owner turned the
+    level rows, upright posts, lengths true along one row and one column). Rhen turned the
     band() windscreens down as "a series of rectangles extended radially" and picked these from
     trials on the plain body (docs/parts/22_cockpits.md).
 
@@ -560,7 +560,7 @@ def pattern(w, seg=8):
     points kept. (It used to be drawn again with a point every 22 cm and three steps a corner, on a
     board fitted to those few points. On a nose that curves, a 22 cm chord stands 7 to 15 mm off the
     edge it replaces, and the posts are 40 mm: the game mesh's posts were not where the frames had been
-    modelled, so the bake put glass on the posts and frame on the glass. The owner, 2026-11-27, of the
+    modelled, so the bake put glass on the posts and frame on the glass. Rhen, 2026-11-27, of the
     Heron: "2 pairs of windows merging in spots into one window".)
     """
     cache = w.setdefault("_panes", {})
@@ -765,7 +765,7 @@ def lay_outside(spec, parts, mats_bm):
         The unbroken stretches of a line of hits, each resampled and marked shut or open. A line that
         comes back to its own start (a hatch's outline, a panel's, a window's frame, a ring) is one
         shut loop. Laid as an open strip its two ends met at the start, each squared off its own
-        way, and crossed: a tick on every hatch and window (the owner, 2026-11-26). If a loop has
+        way, and crossed: a tick on every hatch and window (Rhen, 2026-11-26). If a loop has
         gaps, the stretch that runs through the start is one run, not two.
         """
         def whole(r):
@@ -881,7 +881,7 @@ def lay_outside(spec, parts, mats_bm):
         pattern, a row of posts, or two windows drawn close together, as the jump jet's canopy and
         the ground window under its rail) cannot: two full strips need 86 mm and a post is 50 to 90,
         so the strips ran into each other and their fastener rows sat on top of one another. The
-        owner, 2026-11-27, on the Heron: "the framing around the windows is too thin and there's
+        Rhen, 2026-11-27, on the Heron: "the framing around the windows is too thin and there's
         not enough space for the framing details, i think the framing details could be a bit
         thinner to fix that." So the posts of the set are measured on the skin (from each point of
         a pane's edge to the nearest other pane), and each strip ends 4 mm short of the middle of
@@ -964,7 +964,7 @@ def lay_outside(spec, parts, mats_bm):
         centre line (an inline cockpit's quarter panel: a side view that starts outside the centre panel's post)
         cuts the skin along its near end as well, and that cut is the pane's edge along the post. The frame strip
         followed the drawn outline only, so the post had a frame on the centre panel's side and bare paint on the
-        quarter panel's (the owner, 2026-11-27: "the window frame on J Shell and I Shell look very strange").
+        quarter panel's (Rhen, 2026-11-27: "the window frame on J Shell and I Shell look very strange").
         -> the line on the skin `mid` outside that edge, as outline_hits gives its lines; nothing for any other prism.
         """
         if d0 <= 0.1:

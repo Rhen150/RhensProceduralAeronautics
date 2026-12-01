@@ -1,4 +1,4 @@
-"""Puts every gear in the open Blender file on one shared timeline (owner, 2026-11-21: "can you time
+"""Puts every gear in the open Blender file on one shared timeline (Rhen, 2026-11-21: "can you time
 it so the all the actions on the gear are in sync with eachother? door deploy, gear deploy, rotation
 (if applicable), suspension travel, retract.").
 

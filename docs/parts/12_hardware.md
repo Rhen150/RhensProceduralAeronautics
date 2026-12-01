@@ -44,7 +44,7 @@ The arrangement is the usual one; the proportions are inferred, no drawing was f
 | 2 Primary form | done: bolt, nut, washer, cotter, fitting, bushing, gear pin, all from the size |
 | 3 Detail | done: washer faces, thread chamfers, castellations, cotter eye and bent legs, keeper |
 | 4 Function | done: joints assemble and come apart along the axis, rod ends swing and tilt on their balls; collision check clean |
-| owner review | waiting |
+| Rhen review | waiting |
 | 5 Game-ready | not started |
 
 ## Rod ends (RodEnd.cs)

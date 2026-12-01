@@ -8,6 +8,9 @@ Inside the game and in saved craft the mod is called **ProcAeroParts**: its fold
 (`ProcAeroParts_Wing`, `ProcAeroParts_Gear_nose`, ...) keep that name, so craft built with earlier versions still
 load.
 
+**Rhen** (GitHub: Rhen150) is the author. The design notes in `docs\` and the comments in the code were written
+while building it with Rhen, so "Rhen" there is the author and his requests, quoted with dates.
+
 Built for **KSA v2026.11.16.5901** with **StarMap 0.5.4**. KSA changes quickly; a newer build may need an update.
 
 ## What is in it

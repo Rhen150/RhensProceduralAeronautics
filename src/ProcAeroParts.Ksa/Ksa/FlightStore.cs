@@ -3,7 +3,7 @@ using System.Text.Json;
 namespace ProcAeroParts.Ksa;
 
 /// <summary>
-/// A craft's flight settings across sessions (owner, 2026-11-25: "can you add a flight menu for proc
+/// A craft's flight settings across sessions (Rhen, 2026-11-25: "can you add a flight menu for proc
 /// aero? it should allow me to adjust things like max pitch/roll/yaw angles on specific wings ... an
 /// option that allows me to adjust max G load for wings"): the G limiter and its limit, and how far
 /// each wing's control surface may turn for pitch, for roll and for yaw.
@@ -22,7 +22,7 @@ internal static class FlightStore
         /// <summary>The G limiter (WingFlight.Limit) is on for pitch: the load up and down through the craft.</summary>
         public bool LimitG { get; set; }
         /// <summary>
-        /// And for yaw: the load sideways. A switch of its own (owner, 2026-11-25: "make the checkmarks for limit
+        /// And for yaw: the load sideways. A switch of its own (Rhen, 2026-11-25: "make the checkmarks for limit
         /// pitch and limit yaw different, and name them as such as well"). Both hold to MaxG.
         /// </summary>
         public bool LimitYaw { get; set; }

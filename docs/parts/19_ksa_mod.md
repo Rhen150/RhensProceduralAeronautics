@@ -2,7 +2,7 @@
 
 Owner, 2026-11-19: "usable and polished landing gear with proper physics"; KSA only once the Houdini
 render has freed the GPU (it had by 2026-11-20). Project `src/ProcAeroParts.Ksa` (StarMap code mod
-plus KSA content, the owner's Airships mod as the template; KSA 2026.11.16.5901).
+plus KSA content, Rhen's Airships mod as the template; KSA 2026.11.16.5901).
 
 ## Pipeline
 
@@ -23,7 +23,7 @@ Meshes and textures are generated (`src/ProcAeroParts.Ksa/Meshes`, `Textures`; n
 
 ## Hand-made fairings in the mod (2026-11-22)
 
-Owner: "see if you can get them into the game once you're done." The owner's hand-made fairings
+Owner: "see if you can get them into the game once you're done." Rhen's hand-made fairings
 (docs/parts/21_shell_structure.md) take the generated pods' place in the mod, gear by gear, with no
 change to how the mod poses things:
 
@@ -64,9 +64,9 @@ in `tools/export_ksa.py` with `export_yup=False` (vertices written as they stand
 Z up). No visual check had ever been made before this date, so the old generated pods had the same
 fault.
 
-`tools/scenario_ksa.sh --keep` leaves KSA running after the test, for the owner to look.
+`tools/scenario_ksa.sh --keep` leaves KSA running after the test, for Rhen to look.
 
-## KSP gear parity (owner's goal, 2026-11-22)
+## KSP gear parity (Rhen's goal, 2026-11-22)
 
 Owner: "keep working until the gear have the same functionality as landing gear in KSP", and "for the
 goal they don't need lights". Against a stock KSP gear's right-click menu:
@@ -84,7 +84,7 @@ goal they don't need lights". Against a stock KSP gear's right-click menu:
 | Lands on pads and buildings | over a launch pad the springs take its deck (`GearParts.PadDeck`); KSA 2026.11 gives collision to nothing else on the ground but clutter (rocks, trees), which the tyre colliders meet rigidly | built, not yet run |
 | Start retracted from the editor | a window in the editor (`GearPanel.DrawEditor`, shown while `Program.Editor` is set) with one box per gear; the first craft whose gear is first seen afterwards takes it (`GearParts.EditorStartUp`), over the store | built, not yet run |
 | Wheel stress and breaking | `GearRuntime.Broken`, `PeakStress`: over 1.5 times the design drop's peak load for 0.05 s the gear fails and carries nothing; "Can break" and "Repair" in the panel; kept in the store | built, offline tests |
-| Lights | excluded by the owner | |
+| Lights | excluded by Rhen | |
 
 `GearTuning` lives on `GearRuntime` (`src/ProcAeroParts/Physics/GearRuntime.cs`); all at 1 the gear
 behaves exactly as before (the strut's force is only split into rest and speed parts when a multiple
@@ -118,8 +118,8 @@ vehicles under a wheel; not done, the pad deck covers the case that matters.
 
 ## The in-game test (physics phase 5)
 
-`tools/scenario_ksa.sh` (the owner's Airships scenario.sh, for this mod; KSA takes over the screen, so
-ask the owner first) deploys, writes `logs/procaeroparts_scenario.txt`, launches StarMap, waits for
+`tools/scenario_ksa.sh` (Rhen's Airships scenario.sh, for this mod; KSA takes over the screen, so
+ask Rhen first) deploys, writes `logs/procaeroparts_scenario.txt`, launches StarMap, waits for
 `SCENARIO END` in the log and prints the verdict; it refuses to run while KSA is open and restores
 `settings.toml`. `GearScenario.cs` spawns `GearPodTest1` (`tools/make_testcraft.py`: a stock large probe
 core with the nose gear pod ahead and two trailing-link pods behind) 2 m above the ground by LC-39A and
@@ -209,9 +209,9 @@ The test logs both as `SCENARIO RIDE` lines.
 
 `GEAR_LOCATION=pad1 bash tools/scenario_ksa.sh GearPodTest1` spawns the test craft on launch pad 1
 (`pad` or `padN` picks from the list the test logs as `SCENARIO PAD`). Earth has 83 landmarks flagged
-as launch pads on the owner's install: 1 to 5 are the stock sites (the Cape at 28.6083, -80.6041,
+as launch pads on Rhen's install: 1 to 5 are the stock sites (the Cape at 28.6083, -80.6041,
 Vandenberg, Boca Chica, Kourou, Mahia), each with a 108 m footprint and a deck 1.75 m over the
-terrain; the other 78 are at -3.08, 37.28, the owner's catapult airfield.
+terrain; the other 78 are at -3.08, 37.28, Rhen's catapult airfield.
 
 On pad 1 the whole routine PASSES on the deck: the craft drops onto it and every gear carries
 (centre of mass 1.45 m over the deck, the same as on open ground), retract, extend, taxi, 0.29 g of
@@ -221,12 +221,12 @@ game's own spawn code does. Not tested: the edge of a deck, or a pad whose real 
 
 On pad 0 (the catapult site, deck 95.83 m over its terrain) the craft is on rails from the first frame
 and is turned onto its tail within a quarter of a second; no gear carries. Something at that site
-takes hold of a craft spawned there (the owner's LaunchCatapult mod is the likely one); not looked
+takes hold of a craft spawned there (Rhen's LaunchCatapult mod is the likely one); not looked
 into.
 
 ### The pad's real surface (later on 2026-11-23)
 
-The owner was right that the gear floated beside a pad: `PadDeck` took the pad as one flat deck across
+Rhen was right that the gear floated beside a pad: `PadDeck` took the pad as one flat deck across
 its whole footprint circle (108 m on the stock pad). `PadSurface.cs` replaces it in
 `GearParts.ContactOf`: a ray is dropped from 1.5 m above each tyre's bottom onto the pad's own
 collision shape (`StaticObject.CollisionShape`, a Bepu `BigCompound`, through
@@ -289,14 +289,14 @@ gear pod aboard, stress peaking at 33% of breaking.
 
 ## The flight assist and the heading hold (2026-12-01)
 
-The owner: "can you do some work refining the hold flight assist feature? it wasn't working well for me. keep
+Rhen: "can you do some work refining the hold flight assist feature? it wasn't working well for me. keep
 working until it is robust and easy to use."
 
 ### What was wrong
 
 - **The plain assist (RATE) could not hold a craft after take-off.** It held attitude with a push in proportion to
   the drift, eased by the square of the speed, and had no trim. Just after lift-off, gathering speed, the Concordia
-  and the owner's SimplePassenger sank their noses a degree a second and flew into the ground six seconds later.
+  and Rhen's SimplePassenger sank their noses a degree a second and flew into the ground six seconds later.
   `WingFlight.Assist` now learns a trim per axis (`TrimRate`, `TrimMost`; only in the air), and the pitch gains
   have a floor set from what the craft's elevators can do here and now (`PitchFloor`, `Flight.Control`).
 - **The heading hold's pitch law was brittle.** It asked for a load from `Flight.GPerStick` and learned its trim
@@ -326,9 +326,9 @@ and 1 of climb, the climb's spread under 0.7 degree, overshoot under 10). On 202
 six stages: heading within 0.1 to 0.6 degree, climb within 0.1 to 0.4, spread 0.00 to 0.20 after the first stage.
 A picture of the panel is taken as the last stage starts.
 
-### The owner's own craft, and the automatic lander
+### Rhen's own craft, and the automatic lander
 
-- **Air start ("airhold").** The test pilot's take-off is too hard for the owner's SimplePassenger (its pitch surfaces
+- **Air start ("airhold").** The test pilot's take-off is too hard for Rhen's SimplePassenger (its pitch surfaces
   sit near its balance point: a pull lifts like a flap and drops the nose). `GearScenario` mode `airhold` puts the craft
   `AirStartM` over the ground at `AirStartSpeed` along the root part's nose, gear up, engines lit, and runs the same
   stages (`SpawnCraft`'s `speedAlongNose`). On 2026-12-01 SimplePassenger_fuelled and SimplePassenger_002 passed all six:

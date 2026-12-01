@@ -15,7 +15,7 @@ pad on the lower arm's neck, so a load along the brace only drives it harder int
 Retracting, the knee is broken back through straight and folds the other way while the strut swings
 about its trunnion. The strut is a stand-in.
 
-There are no separate lock links: the owner had them removed from the folding gear on 2026-11-19,
+There are no separate lock links: Rhen had them removed from the folding gear on 2026-11-19,
 and this brace locks on its own stops.
 
 ## Sizing (inches)
@@ -40,5 +40,5 @@ All inferred. Currey ch. 8 covers over-centre braces; no drawing of a specific b
 | 2 Primary form | done |
 | 3 Detail | done: I-section or tube arms, A-frame webs, stop tongue and pad, grease fittings, trunnion fitting with gussets and base bolts, pin hardware |
 | 4 Function | done: lock, unlock, fold, return; collision check clean after the tube ends were swaged to fit their clevises, the knee web left the slot, the collar was spaced from the lug and the knee fittings were sized to the ears |
-| owner review | waiting |
+| Rhen review | waiting |
 | 5 Game-ready | not started |

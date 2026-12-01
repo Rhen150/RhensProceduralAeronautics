@@ -1,5 +1,5 @@
 """Red see-through spheres where a door's hinge strap or foot is in the fixed skin during the swing
-(owner, 2026-11-22: "can you place red spheres on the places where they scrape? make the sphers
+(Rhen, 2026-11-22: "can you place red spheres on the places where they scrape? make the sphers
 mostly transparent though"). One sphere per hinge that touches, round all its points of contact, in
 the collection "Scrape markers" (rebuilt on each run; nothing else is changed).
 
@@ -109,7 +109,7 @@ def mark(gids):
                 continue
             H = np.array(H)
             c = H.mean(axis=0)
-            r = max(0.10, float(np.linalg.norm(H - c, axis=1).max()) * 2.0)      # big enough to find: at 3 cm the owner did not see them
+            r = max(0.10, float(np.linalg.norm(H - c, axis=1).max()) * 2.0)      # big enough to find: at 3 cm Rhen did not see them
             bm = bmesh.new()
             bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=12, radius=r)
             for f in bm.faces:

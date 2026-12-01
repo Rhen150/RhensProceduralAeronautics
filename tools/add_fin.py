@@ -1,7 +1,7 @@
 """
 Adds a vertical stabiliser (a procedural wing stood on end, with a rudder) to a saved craft.
 
-Written for the owner's FlyerTest_001 (2026-11-23: "can you add a vertical stabilizer?"): the craft
+Written for Rhen's FlyerTest_001 (2026-11-23: "can you add a vertical stabilizer?"): the craft
 lies along vehicle Z with its nose toward +Z and its top toward +X, so the fin's span goes up +X and
 its leading edge points at +Z. The fin is hung on the part given by --on (its LocalInstanceId), at the
 position given, and its shape is packed into its Scale exactly as the game mod's WingCodec does.

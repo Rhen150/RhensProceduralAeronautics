@@ -24,7 +24,7 @@ body's axis as their x axis, so a half placed in a frame is moved along x by HAL
 
 PAINT. A module continues the lines of the cockpit of its diameter: the belly tone begins the same
 angle round the body (BELLY), in that cockpit's own colours (PALETTES), which are the defaults until
-the owner picks a scheme set. Unreviewed.
+Rhen picks a scheme set. Unreviewed.
 """
 import math
 
@@ -51,7 +51,7 @@ def band_of(D, Lh):
     halves did not, which left half a ring under a plain top). It lies on the halves only, clear
     of the frame's rings by the 0.10 m it starts in from each end.
 
-    Width: a third of what it first was (0.05 D: 0.10 m at 2 m, 0.15 m at 3 m). The owner, looking at
+    Width: a third of what it first was (0.05 D: 0.10 m at 2 m, 0.15 m at 3 m). Rhen, looking at
     the six schemes on the modules, 2026-11-27: "the orange and yellow stripes for most of them other
     than cockpits are too thick, lets make them about 1/3". So 33 mm at 2 m, 50 mm at 3 m. The
     cockpits' own bands are not touched.
@@ -157,7 +157,7 @@ def frame(letter, D):
         "rings": [0.5 * RING, L - 0.5 * RING], "strakes": [(90, 0.0, L)],
         "skin_breaks": [RING, L - RING],
         # Every joint carries fuel ("fluid"): a fuel half slots into the frame, and KSA fills a tank, and feeds an
-        # engine from it, only along joints that pass fuel. Without it the fuel halves launched empty (owner,
+        # engine from it, only along joints that pass fuel. Without it the fuel halves launched empty (Rhen,
         # 2026-12-01: "the tanks didn't fill on launch", an MB-2 Fuel Half (lower)).
         "connectors": [{"key": "_stack_back", "pos": (0.0, 0.0, 0.0), "rot": (0.0, 0.0, math.pi), "fluid": True},
                        {"key": "_stack_front", "pos": (L, 0.0, 0.0), "rot": (0.0, 0.0, 0.0), "fluid": True},
@@ -174,7 +174,7 @@ DECK = 0.03                                                # the floor's thickne
 
 # THE KITTEN, for doors. Read from the game's own files (Content/Core/Characters/Kitten/KSA_Cat.gltf and
 # KittenHelmet/KSA_Cat_Helmet.gltf, 2026.11): the body is 0.70 m across, 0.57 deep and 1.06 tall; the helmet it
-# wears outside is 0.81 across, 0.76 deep and 0.72 tall, so the helmet is what a door has to pass. The owner,
+# wears outside is 0.81 across, 0.76 deep and 0.72 tall, so the helmet is what a door has to pass. Rhen,
 # 2026-11-27: "also make sure the doors are big enough for the kittens to get out". A door here is DOOR_CLEAR
 # wide and at least as much from sill to head, measured straight across the opening (blender/egress_test.py
 # moves the kitten through it and is the test; these numbers are only where the doors start from).
@@ -349,7 +349,7 @@ def crew_cabin():
 
 # ---------------------------------------------------------------------------------------- F, I, J: the inline cockpits
 
-# The Su-7 kind of canopy, in canopy units (inline_cockpit.py's numbers, the trials the owner was shown as F1 to F3):
+# The Su-7 kind of canopy, in canopy units (inline_cockpit.py's numbers, the trials Rhen was shown as F1 to F3):
 # x from the canopy's own origin, heights above the body's top line. k scales its heights and widths, kx its lengths.
 CANOPY_SCALE = {1.0: 0.9, 2.0: 1.0, 3.0: 1.3}
 CAN = {"length": 3.40, "fairing": (0.10, 1.45), "bow_x": 2.20, "base_x": 3.05, "hump_h": 0.42, "hump_w": (0.16, 0.36), "sill": 0.01, "gap": 0.075,
@@ -361,7 +361,7 @@ def inline_cockpit(letter, D):
     A pilot's place in the run of the body, the canopy standing on top: for an aircraft whose nose is
     something else (a radome, an intake, a gun). At 1 m it is a whole body (F, trial F3); at 2 m and
     3 m it is a top half for a frame's upper bay (I and J, trials F1 and F2), so the lower bay stays
-    free for gear or fuel. The owner asked for these on 2026-11-27 ("can you make a 1m cockpit? also
+    free for gear or fuel. Rhen asked for these on 2026-11-27 ("can you make a 1m cockpit? also
     for the 2m and 3m cockpit can you make it only the top half of the cylidner to work with the other
     modular bays").
 
@@ -389,7 +389,7 @@ def inline_cockpit(letter, D):
 
     # More of the mesh over the top, where the canopy stands (cockpit_geo.theta_at). On a 2 m body the hump is 35
     # degrees to a side and on a 3 m one 28: spaced evenly, the game mesh had 8 and 7 points across it, 13 and 17 cm
-    # apart, and stood centimetres off the bake source, so the frames baked onto the wrong places (the owner,
+    # apart, and stood centimetres off the bake source, so the frames baked onto the wrong places (Rhen,
     # 2026-11-27: "the window frame on J Shell and I Shell look very strange"). Now 5 and 6 cm. At 1 m the even
     # spacing is 8 cm on a hump as wide, and F is left as it was.
     TOP = {2.0: {"top_boost": (2.5, 35.0, 55.0)}, 3.0: {"top_boost": (3.0, 28.0, 45.0)}}.get(D, {})

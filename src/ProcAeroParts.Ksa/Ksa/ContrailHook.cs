@@ -7,7 +7,7 @@ namespace ProcAeroParts.Ksa;
 
 /// <summary>
 /// Starts a jet's contrail a little way behind the nozzle, and narrower, so the engine's own plume shows at
-/// the nozzle and the white trail forms behind it (owner, 2026-11-30: the contrail "instead of using an
+/// the nozzle and the white trail forms behind it (Rhen, 2026-11-30: the contrail "instead of using an
 /// engines respective nozzle exhaust effect it switches to an SRB's effect ... are we able to just keep the
 /// contrails and add them to our effects that already exist on their respective engines?").
 ///

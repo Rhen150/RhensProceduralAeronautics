@@ -24,7 +24,7 @@ public sealed record WingPanelShape(
     double Camber = 0.0,
     double CamberPos = 0.4)
 {
-    /// <summary>NACA four-digit camber: the first digit over 100, and the second over 10 (owner, 2026-11-23: a choice of NACA airfoil, one per wing part).</summary>
+    /// <summary>NACA four-digit camber: the first digit over 100, and the second over 10 (Rhen, 2026-11-23: a choice of NACA airfoil, one per wing part).</summary>
     public const double MaxCamber = 0.09, MinCamberPos = 0.1, MaxCamberPos = 0.8;
 
     public Airfoil.Camber MeanLine => new(Camber, CamberPos);

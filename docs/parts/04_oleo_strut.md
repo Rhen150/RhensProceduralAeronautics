@@ -41,5 +41,5 @@ side braces (part 6) attach with their own collars when the gear is assembled.
 | 2 Primary form | done |
 | 3 Detail | done: trunnion and pin stubs, charging valve, gland nut with slots, scraper, top bearing, axle fitting, axle nuts and cotters, torque links |
 | 4 Function | done: full stroke with the links following; collision check clean first time |
-| owner review | waiting |
+| Rhen review | waiting |
 | 5 Game-ready | not started |

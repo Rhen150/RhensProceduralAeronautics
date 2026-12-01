@@ -6,8 +6,8 @@ namespace ProcAeroParts.Geometry;
 /// whether it also works as a flap and as an airbrake (below).
 ///
 /// Automatic is the rule the mod flew by before there was a choice: a surface answers an axis when at
-/// least a third of its turning effect is about that axis. It leaves out a surface the owner means for
-/// one axis and that sits better for another (owner, 2026-11-25, of small flaps on a spaceplane's
+/// least a third of its turning effect is about that axis. It leaves out a surface Rhen means for
+/// one axis and that sits better for another (Rhen, 2026-11-25, of small flaps on a spaceplane's
 /// chines, far ahead of the centre of mass and close in to the fuselage: "they're too focussed on pitch
 /// (doing almost nothing but being aerobrakes) to do anything for the roll"; "there needs to be the
 /// ability to mark what control surfaces are allowed to do in terms of pitch/yaw/roll control").
@@ -35,8 +35,8 @@ public static class SurfaceRoles
     public static int With(int roles, int axis, int choice) => ((roles & ~(3 << (2 * axis))) | ((choice & 3) << (2 * axis))) & Mask;
 
     /// <summary>
-    /// Flap and airbrake (owner, 2026-11-25, asking for an automatic landing: "we may also need some
-    /// aerobrake (using a flat plane that lifts for a placeholder is fine)", and of his spaceplane, "will
+    /// Flap and airbrake (Rhen, 2026-11-25, asking for an automatic landing: "we may also need some
+    /// aerobrake (using a flat plane that lifts for a placeholder is fine)", and of Rhen's spaceplane, "will
     /// need some work for low speed manueverabiltiy"). Nothing is guessed for these two: a surface is a
     /// flap or an airbrake only where it is told to be. +1 it goes out with the flaps or the airbrake,
     /// -1 it goes the other way (the lower half of a split brake, or one of a pair set against each

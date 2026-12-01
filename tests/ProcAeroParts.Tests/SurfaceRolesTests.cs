@@ -17,7 +17,7 @@ public class SurfaceRolesTests
     [Fact]
     public void A_flap_close_to_the_fuselage_can_be_given_roll_and_kept_out_of_pitch()
     {
-        // the owner's chine flaps: 0.95 of their effect is pitch, 0.2 roll
+        // Rhen's chine flaps: 0.95 of their effect is pitch, 0.2 roll
         int roles = SurfaceRoles.With(SurfaceRoles.With(0, SurfaceRoles.Pitch, SurfaceRoles.No), SurfaceRoles.Roll, SurfaceRoles.Yes);
         Assert.Equal(0.0, SurfaceRoles.Answers(roles, SurfaceRoles.Pitch, 0.95, 1.0));
         Assert.Equal(1.0, SurfaceRoles.Answers(roles, SurfaceRoles.Roll, 0.2, 1.0));

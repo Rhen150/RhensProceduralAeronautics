@@ -234,7 +234,7 @@ internal static class JetParts
                 // The casing's skin stands 5 % proud of the size the engine is sold as (2.104 m across on the
                 // "2 m" engine), and the intakes go by that size (a 2 m duct is 3.14 m2). Taken as measured, every
                 // engine wanted 3.48 m2 for a matching intake's 3.14 and ran at 90 % of its thrust for ever
-                // (found 2026-11-25, when the owner's 2 m turbojet "seemed to be a bit underpowered"). So the face
+                // (found 2026-11-25, when Rhen's 2 m turbojet "seemed to be a bit underpowered"). So the face
                 // is the nearest size engines and intakes are made in.
                 double nominal = DuctShape.EngineDiameters.MinBy(d => Math.Abs(d - width));
                 if (Math.Abs(nominal - width) <= 0.1 * nominal) width = nominal;
@@ -408,7 +408,7 @@ internal static class JetParts
         bool burning = unit.Throttle > 1e-3f;            // the chamber has pressure: fuel is reaching the burner
         unit.Now = burning ? JetModel.Compute(spec, unit.Spool, air) : default;
         // What the motor gives by itself, in whatever gas this is. The fan needs no oxygen and has no
-        // fire to lose (JetModel.MotorAlone; owner, 2026-11-25: "the hybrid shouldn't need air when on
+        // fire to lose (JetModel.MotorAlone; Rhen, 2026-11-25: "the hybrid shouldn't need air when on
         // battery. if it's on mars it should still work as if it was in a higher earth atmosphere").
         // Where that is more than the core can give, the core is shut and the motor has the fan: with
         // no fuel, as before, and now also where the core cannot burn, which is thin air high on Earth
@@ -708,7 +708,7 @@ internal static class JetParts
     /// <summary>
     /// For the test log: each jet's fuel lines as the game has them. Its feed connectors and what each is joined to,
     /// and how many tanks its propellant manager reaches (PlumbedCore.ResourceManager.Entries). An engine that
-    /// reaches no tank burns nothing, whatever its throttle (2026-12-01, the owner's SimplePassenger_001).
+    /// reaches no tank burns nothing, whatever its throttle (2026-12-01, Rhen's SimplePassenger_001).
     /// </summary>
     public static string Feeds(Vehicle vehicle)
     {

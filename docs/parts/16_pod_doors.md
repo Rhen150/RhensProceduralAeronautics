@@ -11,7 +11,7 @@ animated.
 Everything is drawn in the skin's own unrolled coordinates (`PodDoors.Unroll`): x along the pod and s,
 the arc length round the section from the bottom line, scaled to the station (the same coordinates as
 the shell's unwrap). A shape drawn there is the shape on the skin, so "90 and 45 degree edges" means
-along the pod, round it, and halfway between, as the owner's door-cut rules ask.
+along the pod, round it, and halfway between, as Rhen's door-cut rules ask.
 
 ## Phase 1: the opening
 
@@ -28,7 +28,7 @@ by a two-cell neck). The cut's lower and upper sides are each a chain of segment
 plus/minus 1 (45 degrees), never inside the opening, with vertical steps allowed; its ends are
 vertical. A dynamic programme over square cells (about 1/60 of the opening's length) gives each side's
 least area for every edge count; the sides are combined, and the cut is the one with the edge count
-nearest 12 among those within 1.2 x the area of the tightest cut at 24 edges (the owner's rule:
+nearest 12 among those within 1.2 x the area of the tightest cut at 24 edges (Rhen's rule:
 "12 is a good target, 24 is max").
 
 Results (2026-11-19): every gear's cut has 12 edges, 1.15 to 1.30 x the opening's area.

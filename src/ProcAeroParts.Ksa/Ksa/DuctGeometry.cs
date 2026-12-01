@@ -18,7 +18,7 @@ namespace ProcAeroParts.Ksa;
 /// <param name="Twin">Two intakes, one each side (mirrored left and right), each carrying half the air.</param>
 /// <param name="Joined">For more than one: how much of the length they run as one pipe before they part, 0 to 1.</param>
 /// <param name="Symmetry">
-/// The other ways of having more than one intake (owner, 2026-11-25: "it should also allow for mirror on
+/// The other ways of having more than one intake (Rhen, 2026-11-25: "it should also allow for mirror on
 /// the XY plane or radial symetry optionally"). 0: as Twin says, one intake or a left and right pair.
 /// 1: a pair mirrored top and bottom. 2, 3, 4: that many, turned evenly round the engine's axis. Side and
 /// Up place the first; the others follow from it. Five or more would not fit a duct's vertex slot
@@ -126,7 +126,7 @@ public sealed record IntakeMesh(Vector3[] Positions, Vector3[] Normals, Vector2[
 
 /// <summary>
 /// Builds a duct and its intake, or a pair of them. The loft is blender/build_jet_engine.py's duct(),
-/// line for line, so the part in the game is the shape the owner approved in Blender:
+/// line for line, so the part in the game is the shape Rhen approved in Blender:
 ///
 ///   - the path is a cubic from the engine's face to the intake's back end, both ends square to X;
 ///   - the section blends, point by point, from the engine's circle to the intake's own back-end

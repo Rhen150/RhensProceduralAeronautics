@@ -58,7 +58,7 @@ SHEETS = {"turbojet": ("turbojet",), "turbofan": ("turbofan",), "combined": ("co
           "combined_small": ("combined_small",), "combined_large": ("combined_large_outside", "combined_large_inside"), "hybrid": ("hybrid",),
           "hybrid_small": ("hybrid",), "hybrid_large": ("hybrid",), "hybrid_huge": ("hybrid",),
           "combined_huge": ("combined_huge_outside", "combined_huge_inside"), "bigjet_huge": ("bigjet_outside", "bigjet_inside")}      # the scaled hybrids wear the 1 m one's sheet (uv_jet_engine.SHARE)
-# Every engine at every size (owner, 2026-11-25: "all engines and air intakes should be available at all
+# Every engine at every size (Rhen, 2026-11-25: "all engines and air intakes should be available at all
 # sizes"): 0.5, 1, 2 and 3 m. The sizes a family did not have are made here, from the game meshes of the
 # size it did: the same pieces, joints and connectors, every length times the factor. Nothing is built
 # for them in Blender, nothing unwrapped and nothing baked: they wear their family's sheets. (The

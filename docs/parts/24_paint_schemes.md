@@ -10,7 +10,7 @@ look: six cockpits in six palettes, white fairings, cream engines with a red or 
 wings.
 
 State, 2026-11-27: the scheme set is drawn and repaints exist for the wing, every gear fairing
-and every engine sheet. **No scheme is wired into the game, and the owner has not picked which
+and every engine sheet. **No scheme is wired into the game, and Rhen has not picked which
 schemes ship.** The cockpits and cabin modules bake a paint id map and a shading map beside their
 albedo (`blender/bake_cockpits.py`, `blender/bake_modules/`), which is what their repaint will use.
 
@@ -36,7 +36,7 @@ in the specs.
 The same table is in `tools/wing_skin.py` and `tools/paint_schemes.py`; a change goes into both and
 into the specs.
 
-S1 and S6 are close to one scheme (two greys). The recommendation put to the owner is to keep four:
+S1 and S6 are close to one scheme (two greys). The recommendation put to Rhen is to keep four:
 S1, S3, S4, S5.
 
 What each family does with a scheme:
@@ -117,7 +117,7 @@ Not done, and why it waits:
 
 - **Which schemes.** Every scheme kept is one more 2048 albedo for each outside sheet (about 40
   sheets across the mod). The mod ships PNGs; stock ships compressed KTX2. Four schemes on every
-  part is about 160 more albedo maps. The owner picks from the trial sheets.
+  part is about 160 more albedo maps. Rhen picks from the trial sheets.
 - **How variants behave in the editor** (whether a variant keeps a procedural part's shape, how
   the list is shown) has not been tried in the game.
 - **The ducts and intakes are the plainest outside surfaces in the mod.** A duct is spread over a
@@ -131,18 +131,18 @@ Not done, and why it waits:
   with four pale squares; 2.6 % of the sheet carries relief, against 4 to 10 % on the casings), so
   the two match. Bringing both up means laying the intakes' sheet out again with a strip reserved,
   adding skin lines to the bake sources and re-baking that sheet in `blender/bake_jet_engine.py`'s
-  pipeline, in a scene that holds the owner's hand edits. Not started; put to the owner.
+  pipeline, in a scene that holds Rhen's hand edits. Not started; put to Rhen.
 - **The gear itself** (struts, wheels, hardware: the `asm_*` sheets) is not painted in a scheme. It
   is bare and anodised metal, primer and rubber on every aircraft, and was left as baked.
 
-## The owner's own list (added 2026-11-27 by the cockpits' session; the session that wrote this file could not be reached)
+## Rhen's own list (added 2026-11-27 by the cockpits' session; the session that wrote this file could not be reached)
 
-Typed by the owner to the cockpits' session: "don't forget stealth grey for all of the parts", then:
+Typed by Rhen to the cockpits' session: "don't forget stealth grey for all of the parts", then:
 "for some of them the colors might be very close, don't worry about making extra materials for
 those. if i recall right they should all be compatible with the C130 scheme, the white, the stealth
 grey and another im not remembering (if not 2)".
 
-No list with those names was on disk, so the six schemes above are not the set he has in mind.
+No list with those names was on disk, so the six schemes above are not the set Rhen has in mind.
 Added to `SCHEMES` here and in `tools/wing_skin.py`, colours the cockpits' session's and
 **unreviewed**: `stealth` (0.098, 0.105, 0.112; under 0.150, 0.158, 0.165; FS 36170), `c130` (0.178,
 0.191, 0.208 all over; FS 36173), `white` (0.80, 0.80, 0.78; under 0.62, 0.63, 0.63). None has a
@@ -150,15 +150,15 @@ stripe. On the wing their leading edges are painted (stealth: a lighter grey; C-
 
 Trial repaints of every family in the three are in `blender/paint_schemes/` (the wing's in
 `blender/paint_schemes/wing/`); the cockpits and modules come from their id maps
-(`tools/paint_cockpits.py`), which also does his "very close, no extra material": a scheme's sheet
+(`tools/paint_cockpits.py`), which also does Rhen's "very close, no extra material": a scheme's sheet
 is written only if it differs from the sheets already kept for that part by 6 of 255 or more.
 Picture: `blender/Modules_overview_stealth_v1.png`.
 
-### His ruling, later the same day: the set is the six cockpit palettes
+### Rhen's ruling, later the same day: the set is the six cockpit palettes
 
-He asked whether the schemes were "white, slightly darker/blue white, sky blue top with grey-blue
+Rhen asked whether the schemes were "white, slightly darker/blue white, sky blue top with grey-blue
 belly and grey". That was a question about what already existed. The cockpits' session misread it
-as a request, added an `offwhite` and a `sky`, and he answered: "i wasn't suggesting you make new
+as a request, added an `offwhite` and a `sky`, and Rhen answered: "i wasn't suggesting you make new
 ones, i was just asking if those were the ones we already had, the colors look off now. the source
 color should be the original cockpit color variations you made."
 
@@ -166,11 +166,11 @@ So:
 
 - **The scheme set is the six cockpit palettes at the top of this file** (kestrel, harrier,
   albatross, heron, pelican, kite), with their colours as they are. No scheme's colour is to be
-  invented; a new scheme comes from him.
+  invented; a new scheme comes from Rhen.
 - `offwhite` and `sky` are gone from both tables and their sheets are deleted.
 - `stealth`, `c130` and `white` are **removed** (2026-11-28) from both tables, with the 115 sheets and
   pictures painted in them. They were that session's inventions; their colours are kept in a comment in
-  `tools/paint_schemes.py` should he ever want them. His "stealth grey" is `harrier`, near black.
+  `tools/paint_schemes.py` should Rhen ever want them. Rhen's "stealth grey" is `harrier`, near black.
 - The cockpits and the modules, which had only been repainted in the three inventions, are now
   repainted in the six (`python tools/paint_cockpits.py --scheme kestrel,harrier,albatross,heron,pelican,kite`).
   Every part in the scheme it was baked in comes back within 1 of 255 of its bake and gets no
@@ -178,6 +178,6 @@ So:
   bake. With the engines, fairings and wing done earlier by this file's own session, every painted
   family now has all six.
 - Picture: `blender/Paint_schemes_compare_v3.png`, the cockpits and modules in the six (v3: the modules' stripes at a
-  third of their first width, his word the same day; see `23_modules.md` "State").
+  third of their first width, Rhen's word the same day; see `23_modules.md` "State").
 - "Very close" is now judged region by region (paint, belly, stripe), not over the whole sheet: over the whole
   sheet a thin stripe was averaged away and Heron on a 3 m half was served by Albatross, which has no stripe.

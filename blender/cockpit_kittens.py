@@ -10,17 +10,17 @@ Owner, 2026-11-28: "can you render all of the cockpits with the cats inside of t
 
 Letters: A B C D E G (the noses) and F I J (the inline cockpits) by default; H M N (the crew cabin and halves) if named.
 --open: canopies, hatches and doors at their own angles. --only-kitten: the kitten alone, front and side (a check).
---blend <file>: NO PICTURES. A scene for the owner to look round in Blender: the staged parts (the baked, textured
+--blend <file>: NO PICTURES. A scene for Rhen to look round in Blender: the staged parts (the baked, textured
 game meshes, as the game gets them) side by side along Y, each in a collection of its own, a kitten on every seat. Opens
 in solid view showing the textures. (2026-11-29: "show me how they look on the 3d models in blender when you're done".)
 --study: NO PICTURES. Every seat is moved down its own up axis in 2 cm steps and the fit measured at each; written to
 <out>/seat_study.json, with <out>/seat_study.npz (the walls' sections and the kitten's mesh) for tools/kitten_seat_study.py
 to draw. One processor core, about a minute for all of them. Default letters then: every crewed part, ABCDEGFIJHMN.
 A seat "fits" only with MARGIN (4 cm) of air between the kitten's head and the nearest wall or glass: a head that only
-just does not pass through reads as touching, and the owner called exactly those "sticking out" (2026-11-28).
+just does not pass through reads as touching, and Rhen called exactly those "sticking out" (2026-11-28).
 --lowered <seat_study.json>: the pictures with every kitten moved down by that study's "best" drop for its seat. The kit
 is not moved, so a lowered kitten sits INTO its seat cushion; the pictures are for the head against the canopy.
---gentle: half the processor's threads and a below-normal priority, for rendering while the owner is in a game.
+--gentle: half the processor's threads and a below-normal priority, for rendering while Rhen is in a game.
 
 THE KITTEN is read from the game's install and never copied into this repository:
   model    Content/Core/Characters/Kitten/KSA_Cat.gltf                (a rig of 242 bones, in centimetres)

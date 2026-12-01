@@ -1,5 +1,5 @@
 """
-Can a kitten get out? The owner, 2026-11-27: "also make sure the doors are big enough for the kittens
+Can a kitten get out? Rhen, 2026-11-27: "also make sure the doors are big enough for the kittens
 to get out". For every crewed part, from the EXPORTED files (the meshes the game is given):
 
     blender -b --factory-startup --python blender/egress_test.py                          the cockpits

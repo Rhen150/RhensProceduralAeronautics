@@ -3,7 +3,7 @@ using System.Numerics;
 namespace ProcAeroParts.Geometry.Parts;
 
 /// <summary>
-/// The aluminium structure of a gear bay (owner, 2026-11-19: "make the structure a proper aluminium
+/// The aluminium structure of a gear bay (Rhen, 2026-11-19: "make the structure a proper aluminium
 /// framed structure with joins and everything with a lowpoly bake in mind ... a lot of the frame is
 /// going in at weird angles that would be difficult to fabricate"). docs/parts/15_bay_frame.md.
 ///

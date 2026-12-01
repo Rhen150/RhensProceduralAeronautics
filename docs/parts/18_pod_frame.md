@@ -33,7 +33,7 @@ Fitting supports (2026-11-20): swept space behind a fitting's face (its own arm 
 swinging in its clevis) does not block a member leaving the face (`Cells.HitAhead`, cells counted only
 when clearly in front, by 0.9 of a cell); the brace's base pin counts as fixed. Every fitting on seven
 of the eight pods is carried. Open: the twist knuckle's drag-brace fitting, whose face the stowed
-wheel covers 4.3 cm out: no member fits between them (a packaging limit of that gear, for the owner).
+wheel covers 4.3 cm out: no member fits between them (a packaging limit of that gear, for Rhen).
 Tried 2026-11-20: taking the brace candidates in turn (longer arms, flatter angles) moves the fitting,
 but the brace's own upper arm folding over the face and the stowed wheel leave at most 4.8 cm along any
 of the bay's axes (the original has 4.3 cm), short of a member with clearance. Changing the brace for

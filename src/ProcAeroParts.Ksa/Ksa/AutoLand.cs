@@ -5,7 +5,7 @@ using KSA;
 namespace ProcAeroParts.Ksa;
 
 /// <summary>
-/// An automatic landing (owner, 2026-11-25: "can you try and make an autolander?", and then "keep running
+/// An automatic landing (Rhen, 2026-11-25: "can you try and make an autolander?", and then "keep running
 /// until you're able to land an aircraft after takeoff, ideally on the runway").
 ///
 /// What it flies. A craft with the mod's wings and landing gear, from wherever it is in the air to a stop on
@@ -113,7 +113,7 @@ namespace ProcAeroParts.Ksa;
 /// A steady few metres to one side of the line (7 m all the way down, that landing) is taken out slowly by
 /// turning the track wanted a little (the line trim).
 ///
-/// The rudder, and going round again. The spaceplane's fourth landing ended in the ground (owner: "the
+/// The rudder, and going round again. The spaceplane's fourth landing ended in the ground (Rhen: "the
 /// autopilot took the craft into a nose dive when it didnt see a landing solution. the 'no landing solution'
 /// alternative route needs more work too so it doesnt crash the vehicle"). What the flight's record showed: on
 /// its run-in at 95 m/s, gear down, the craft began to slide sideways; the steering asked for bank to the
@@ -140,7 +140,7 @@ namespace ProcAeroParts.Ksa;
 /// twentieth of the distance to go), and a craft that is not lined up holds its height or goes on down to
 /// the run-in's height: it does not climb back up to it.
 ///
-/// Game time. Everything here is counted in the game's seconds, not the clock's: with time sped up (owner,
+/// Game time. Everything here is counted in the game's seconds, not the clock's: with time sped up (Rhen,
 /// 2026-11-26, during the spaceplane's third landing: "it may have something to do with my time warp") the
 /// steering counted a fifth of the time the craft flew, turned in late and came to the threshold 60 m to one
 /// side, where it flared beside the runway and sank past it. And so, whatever the cause: a craft that is not
@@ -175,7 +175,7 @@ internal static class AutoLand
     public static double Over { get; private set; } = double.NaN;
 
     /// <summary>
-    /// For the tests: a file the flying is written to, a line each frame (owner, 2026-11-26, watching the spaceplane
+    /// For the tests: a file the flying is written to, a line each frame (Rhen, 2026-11-26, watching the spaceplane
     /// porpoise round its circuit: "are you taking flight data to give you ideas of what's happening in data?").
     /// Null, as it is for the pilot, writes nothing.
     /// </summary>
@@ -373,7 +373,7 @@ internal static class AutoLand
     private static bool Established(double x, double y, double chi) => Math.Abs(y) < Math.Max(100.0, 0.05 * -x) && Math.Abs(chi) < 0.35;
 
     /// <summary>
-    /// The path drawn on the screen (owner, 2026-11-25, while the first landings were being flown: "it would be
+    /// The path drawn on the screen (Rhen, 2026-11-25, while the first landings were being flown: "it would be
     /// ideal to have a rendered 'on glass' preview of where the vehicle is headed, like a traced path of intent").
     /// Where the steering above will take the craft from where it is, worked out a second at a time for up to five
     /// minutes with the craft taken to turn and to climb or sink as asked, at the speed it has now easing to its

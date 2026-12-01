@@ -14,7 +14,7 @@ namespace ProcAeroParts.Ksa;
 /// square to the flow is charged a pressure coefficient of 1.45 and the face behind it -0.59. So each
 /// pod, stowed or not, was a flat wall with a drag coefficient of about 2 on its whole front.
 ///
-/// The owner's craft that showed it (2026-11-25: "the engine i tested (2m turbojet, the long one)
+/// Rhen's craft that showed it (2026-11-25: "the engine i tested (2m turbojet, the long one)
 /// seemed to be a bit underpowered, it couldn't get past about 160m/s", with full throttle, the gear
 /// stowed and a nosecone): one c5 nose gear (pod front 2.21 x 1.25 m) and two nose gear (1.23 x 0.93 m
 /// each), 5.1 m2 of front between them. At 160 m/s by the sea that is 160 kN, of the 226 kN the engine

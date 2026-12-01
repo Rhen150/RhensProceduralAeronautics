@@ -1,10 +1,10 @@
 # Modules: frames, half modules, the 1 m cabin and the inline cockpits, as finished parts
 
-Work order of 2026-11-27, sent by another session (session b9) under the owner's goal there. The
-owner's words: "can you finish all modelling/texturing related tasks? make sure everything including
+Work order of 2026-11-27, sent by another session (session b9) under Rhen's goal there. The
+Rhen's words: "can you finish all modelling/texturing related tasks? make sure everything including
 the passenger cabin parts and landing gear are all on par in quality with our previous assets. before
 you begin list everything you'll work on as numbered task items." The numbered list was shown to
-him. What these parts are and how they came about as trials is in `22_cockpits.md` (sections of
+Rhen. What these parts are and how they came about as trials is in `22_cockpits.md` (sections of
 2026-11-27); this file is their build as real parts. **Read "State" first.**
 
 ## State (keep this current)
@@ -24,27 +24,27 @@ in `blender/out/modules/` (16 parts). Nothing is installed in the game and nothi
 | 8 | Overview from the exported files | `blender/Modules_overview_v1.png`; in stealth grey `blender/Modules_overview_stealth_v1.png`; both on one sheet `blender/Modules_overview_both_v1.png` |
 | + | Way-out test, every crewed part old and new (`blender/egress_test.py`) | done; **every part passes** since 2026-11-28, when the doors of cockpits A, C, D and E were made bigger (`cockpit_specs.py`, "THE DOORS") |
 | + | Paint id and shading maps on every sheet; repaint tool (`tools/paint_cockpits.py`) | done for the modules and the cockpits |
-| + | The owner's schemes: stealth grey, C-130 grey, white | **superseded: the scheme set is the six cockpit palettes** (see "Paint"); the three inventions were removed 2026-11-28, tables and sheets. Cockpits and modules repainted in the six, `blender/paint_schemes/`; not wired into the game |
-| + | Stripes on the modules a third as wide (owner, 2026-11-27) | done: `band_of` in `blender/module_specs.py` (33 mm at 2 m, 50 mm at 3 m; the cockpits' own bands untouched). M N O P S T Q R I J rebuilt, baked and staged; checks, way-out test and fit test pass. **Two faults found on the way, both fixed:** the first rebake put NO stripe on eight parts and every check passed (`build_cockpits.stations` let a stripe's second edge replace its first as "the nearest section"; it now never replaces a paint line and raises if one is missing; measure the id map's stripe share, about 2 % of a half's sheet), and `tools/paint_cockpits.py` called a scheme with a thin stripe the same as one with none (it now compares region by region). `blender/module_overview.py` now shows the sheet the report says serves a scheme that has none of its own. Pictures: `blender/Paint_schemes_compare_v3.png`, `blender/Modules_overview_v2.png` |
-| + | The owner's review of the overview scene (2026-11-27, late) and his "keep working until the bakes are clean" | **done, 2026-11-28.** All 22 parts (six cockpits, sixteen modules) rebuilt and rebaked by the corrected pipeline and looked at close up, six views a part plus crops of the textures. Every check passes, with three new ones (joining face on its circle, no stretched texture map, no vertex with a wild normal); the way-out and fit tests pass as before. Read "The review of 2026-11-27" below: ten faults, each with its cause, the fix and what now catches it. Scene: `blender/Modules_overview_v4.blend`; pictures `blender/Modules_overview_v4.png`, `blender/Paint_schemes_compare_v5.png`, and the cockpits with their doors open in `blender/renders/cockpits/<X>_open.png`. Then, the same night, the two things still owed: **the four cockpits' doors now pass the kitten test** (`cockpit_specs.py`, "THE DOORS"; exported parts: A 0.84, B 0.81, C 0.80, D 0.83, E 0.84, G 1.07 m against the 0.76 needed, no open door cutting its own part; `blender/out/cockpits/egress.json`) and the three invented schemes are gone. Still open with him: nothing of this is in the game |
-| + | The owner's "show high contrast on areas that aren't included in the cage ... confirm there are no areas that are getting missed" (2026-11-28) | **tool built, four faults found and fixed, all 20 parts rebaked** (the cockpits also rebuilt, for the Harrier's fairing). Read "Bake coverage" below. Checks, way-out test, fit test pass; the six schemes repainted. Scenes for him to judge: `blender/Bake_coverage_v1.blend` (what each ray met) and `blender/Modules_overview_v5.blend` (the parts as textured). **The verdict on the bake is his, in Blender** (his words, same day) |
-| + | The owner's "go ahead and start working on integrating the parts into KSA" (2026-11-28) | **started; content installed, not yet seen in the game.** `tools/deploy_cockpits_ksa.sh` now installs the modules beside the cockpits, in the content mod `ProcAeroPartsCockpits` in the game's user mods folder (no code, the main mod's source untouched: another session was building and testing it the same hour). Installed 2026-11-28: 20 parts, 40 mesh files, 119 textures, 163 MB. Test craft: `tools/make_cockpit_testcraft.py` (CockpitTest_A to G) and the new `tools/make_module_testcraft.py` (ModuleTest_1, _2crew, _2fuel, _2inline, _3crew, _3fuel, _3inline: a cockpit, one frame and its two halves, each half placed by its exported connectors). Checked offline: no id declared twice across the two mods, every file a part names is there, every piece a test craft names exists. **Next: one batched launch for pictures** (`bash tools/scenario_ksa.sh batch CockpitTest_A:look ... --no-deploy`; `--no-deploy` so the main mod is not rebuilt from another session's work), which needs the owner's word because it takes the screen. After that, code of its own for what moves (canopies, hatches, doors, the gear halves' gear) and for paint schemes |
+| + | Rhen's schemes: stealth grey, C-130 grey, white | **superseded: the scheme set is the six cockpit palettes** (see "Paint"); the three inventions were removed 2026-11-28, tables and sheets. Cockpits and modules repainted in the six, `blender/paint_schemes/`; not wired into the game |
+| + | Stripes on the modules a third as wide (Rhen, 2026-11-27) | done: `band_of` in `blender/module_specs.py` (33 mm at 2 m, 50 mm at 3 m; the cockpits' own bands untouched). M N O P S T Q R I J rebuilt, baked and staged; checks, way-out test and fit test pass. **Two faults found on the way, both fixed:** the first rebake put NO stripe on eight parts and every check passed (`build_cockpits.stations` let a stripe's second edge replace its first as "the nearest section"; it now never replaces a paint line and raises if one is missing; measure the id map's stripe share, about 2 % of a half's sheet), and `tools/paint_cockpits.py` called a scheme with a thin stripe the same as one with none (it now compares region by region). `blender/module_overview.py` now shows the sheet the report says serves a scheme that has none of its own. Pictures: `blender/Paint_schemes_compare_v3.png`, `blender/Modules_overview_v2.png` |
+| + | Rhen's review of the overview scene (2026-11-27, late) and Rhen's "keep working until the bakes are clean" | **done, 2026-11-28.** All 22 parts (six cockpits, sixteen modules) rebuilt and rebaked by the corrected pipeline and looked at close up, six views a part plus crops of the textures. Every check passes, with three new ones (joining face on its circle, no stretched texture map, no vertex with a wild normal); the way-out and fit tests pass as before. Read "The review of 2026-11-27" below: ten faults, each with its cause, the fix and what now catches it. Scene: `blender/Modules_overview_v4.blend`; pictures `blender/Modules_overview_v4.png`, `blender/Paint_schemes_compare_v5.png`, and the cockpits with their doors open in `blender/renders/cockpits/<X>_open.png`. Then, the same night, the two things still owed: **the four cockpits' doors now pass the kitten test** (`cockpit_specs.py`, "THE DOORS"; exported parts: A 0.84, B 0.81, C 0.80, D 0.83, E 0.84, G 1.07 m against the 0.76 needed, no open door cutting its own part; `blender/out/cockpits/egress.json`) and the three invented schemes are gone. Still open with Rhen: nothing of this is in the game |
+| + | Rhen's "show high contrast on areas that aren't included in the cage ... confirm there are no areas that are getting missed" (2026-11-28) | **tool built, four faults found and fixed, all 20 parts rebaked** (the cockpits also rebuilt, for the Harrier's fairing). Read "Bake coverage" below. Checks, way-out test, fit test pass; the six schemes repainted. Scenes for Rhen to judge: `blender/Bake_coverage_v1.blend` (what each ray met) and `blender/Modules_overview_v5.blend` (the parts as textured). **The verdict on the bake is Rhen's, in Blender** (Rhen's words, same day) |
+| + | Rhen's "go ahead and start working on integrating the parts into KSA" (2026-11-28) | **started; content installed, not yet seen in the game.** `tools/deploy_cockpits_ksa.sh` now installs the modules beside the cockpits, in the content mod `ProcAeroPartsCockpits` in the game's user mods folder (no code, the main mod's source untouched: another session was building and testing it the same hour). Installed 2026-11-28: 20 parts, 40 mesh files, 119 textures, 163 MB. Test craft: `tools/make_cockpit_testcraft.py` (CockpitTest_A to G) and the new `tools/make_module_testcraft.py` (ModuleTest_1, _2crew, _2fuel, _2inline, _3crew, _3fuel, _3inline: a cockpit, one frame and its two halves, each half placed by its exported connectors). Checked offline: no id declared twice across the two mods, every file a part names is there, every piece a test craft names exists. **Next: one batched launch for pictures** (`bash tools/scenario_ksa.sh batch CockpitTest_A:look ... --no-deploy`; `--no-deploy` so the main mod is not rebuilt from another session's work), which needs Rhen's word because it takes the screen. After that, code of its own for what moves (canopies, hatches, doors, the gear halves' gear) and for paint schemes |
 
 
 A count put right, 2026-11-28: there are **14 modules and 20 parts**, not 16 and 22 as written above and said to
-the owner more than once (`cockpit_set.MODULES` has 14 letters).
+Rhen more than once (`cockpit_set.MODULES` has 14 letters).
 
 The session that sent the work order (session b9) could not be reached when the reports were due (it
 was no longer listed, 2026-11-27 afternoon). This file is the report in its place.
 
-### What is open, for the owner
+### What is open, for Rhen
 
 1. **Finished cockpits a kitten cannot leave** (table under "The way out"): A Kestrel, C Albatross,
    E Pelican fail, D Heron is 2 cm tight. Not changed: the rule set for this work was to report a finished
    cockpit with the size it needs first.
-2. **Which paint schemes ship**, and their colours. His list is in "Paint" below.
+2. **Which paint schemes ship**, and their colours. Rhen's list is in "Paint" below.
 3. **Gear: which pair.** The gear halves are the changed wide-stance gear (trials H2, H4), session b9's
-   choice on his "looks good to me". The unchanged-gear trials H2A, H4A still stand in the scene.
+   choice on Rhen's "looks good to me". The unchanged-gear trials H2A, H4A still stand in the scene.
 4. **Nothing has been seen in the game.** The modules' part files are untested there, so they are
    staged only. A gear half's doors and gear do not move in the game: that needs code in `src/`,
    which is another session's.
@@ -124,7 +124,7 @@ through the 51 steps of its own movement. Each test has a control that must fail
 
 ## The way out (`blender/egress_test.py`; `out/modules/egress.json`, `out/cockpits/egress.json`)
 
-The owner: "also make sure the doors are big enough for the kittens to get out". The kitten is read
+Rhen: "also make sure the doors are big enough for the kittens to get out". The kitten is read
 from the game's own files (KSA 2026.11, `Content/Core/Characters`): body 0.70 m across, 0.57 deep,
 1.06 tall; helmet 0.81 across, 0.76 deep, 0.72 tall. A kitten can turn, so an opening has to pass
 the helmet's two smaller measures: **0.76 m**. The test finds the widest ball that can be taken
@@ -161,9 +161,9 @@ The finished cockpits, **reported, not changed**:
 - D Heron: its side door is 0.80 m wide; about 0.05 m more.
 - E Pelican: its only mover is the roof hatch, 0.60 by 0.68 m; it needs 0.88 across, or a side door.
 
-## The review of 2026-11-27 (the owner, looking at the overview scene in Blender)
+## The review of 2026-11-27 (Rhen, looking at the overview scene in Blender)
 
-His words, then what each turned out to be. Every cause is in the shared builder, so the six
+Rhen's words, then what each turned out to be. Every cause is in the shared builder, so the six
 finished cockpits are rebuilt with the modules.
 
 1. **"H Shell has some bad bakes on the starboard side with the seems."** Two causes.
@@ -214,7 +214,7 @@ finished cockpits are rebuilt with the modules.
    have 5 steps, not 3 (3.4 mm at a 0.10 m corner, now 1.2). D's shell went from about 4,300 to
    5,045 triangles.
 
-7. **Found while checking the first rebake, close up** (the owner then: "keep working until the bakes
+7. **Found while checking the first rebake, close up** (Rhen then: "keep working until the bakes
    are clean, look closer than you have been"). Heron's frames were continuous but still ragged at
    a few corners. The game mesh had needle triangles there (a vertex lying on another triangle's
    edge), and a vertex normal is weighted by corner angle: a needle with a corner of nearly 180
@@ -253,11 +253,11 @@ is measured against its circle.
 
 ## Bake coverage (2026-11-28): what no ray reached, shown in red
 
-The owner, after the review above: "there's still some missing baked pieces it seems, can you make something
+Rhen, after the review above: "there's still some missing baked pieces it seems, can you make something
 to show high contrast on areas that aren't included in the cage? kind of like how substance painter does it,
 then use that to confirm there are no areas that are getting missed". Later the same day: "when you're
 finished let me make the judgement call for the bake in blender don't assume something is wrong". So the
-tool marks and counts; **whether a bake is good enough is his call, made in the scene**.
+tool marks and counts; **whether a bake is good enough is Rhen's call, made in the scene**.
 
     bash tools/bake_coverage.sh              all 20 parts (6 cockpits, 14 modules), about 15 minutes, then the scene
     bash tools/bake_coverage.sh A H          these parts only
@@ -320,23 +320,23 @@ A new part family gets this run before its bake is called done (`Done means`, be
 
 ## Paint
 
-**The owner's words, typed to this session, 2026-11-27:** "don't forget stealth grey for all of
+**Rhen's words, typed to this session, 2026-11-27:** "don't forget stealth grey for all of
 the parts", then: "for some of them the colors might be very close, don't worry about making extra
 materials for those. if i recall right they should all be compatible with the C130 scheme, the
 white, the stealth grey and another im not remembering (if not 2)".
 
 No list with those names was on disk (searched: this mod, the other KSA mods, saved notes). So the
-set he remembers is his intent, and it is not the six cockpit palettes of `24_paint_schemes.md`.
+set Rhen remembers is Rhen's intent, and it is not the six cockpit palettes of `24_paint_schemes.md`.
 What was done, this session's choices, **unreviewed**:
 
 - `stealth`, `c130` and `white` added to `tools/paint_schemes.py` and `tools/wing_skin.py` (linear):
   stealth grey 0.098, 0.105, 0.112 (FS 36170) with 0.150, 0.158, 0.165 under; C-130 grey 0.178,
   0.191, 0.208 all over (FS 36173); white 0.80, 0.80, 0.78 with 0.62, 0.63, 0.63 under. No stripe
   in any of the three.
-- **Superseded by his ruling later that day** ("the source color should be the original cockpit
+- **Superseded by Rhen's ruling later that day** ("the source color should be the original cockpit
   color variations you made"): the scheme set IS the six cockpit palettes, and the paragraph above
   that says otherwise was this session's misreading. The three schemes here were inventions and were
-  removed 2026-11-28 (tables, sheets, pictures). Cockpits and modules are repainted in the six; see "His ruling" in
+  removed 2026-11-28 (tables, sheets, pictures). Cockpits and modules are repainted in the six; see "Rhen's ruling" in
   `24_paint_schemes.md`. Picture: `blender/Paint_schemes_compare_v3.png`.
 - Every family repainted in the three, into `blender/paint_schemes/` only: gear fairings and engines
   by `tools/paint_schemes.py` (read back from the sheet), the wing by `tools/wing_skin.py --all --out
@@ -360,17 +360,17 @@ colour: albedo = entry colour x 2 x shade.
 and a 3 m one E's, the belly tone below the same angle round the section as that cockpit (123.75 and
 101.25 degrees from the top; 112.5 at 1 m, A's). Every half of a diameter carries the same stripe
 0.10 m in from each end, a sixtieth of the diameter wide (33 mm at 2 m, 50 mm at 3 m; it was three
-times that until the owner, 2026-11-27: "the orange and yellow stripes for most of them other than
+times that until Rhen, 2026-11-27: "the orange and yellow stripes for most of them other than
 cockpits are too thick, lets make them about 1/3"), so an upper half over a lower one closes a ring
 (asked for in session b9's review of K to P; the inline halves carry it on their sides only, the
 canopy being over the top).
 
-## Choices that were NOT the owner's
+## Choices that were NOT Rhen's
 
-Made by session b9 where this session would otherwise have waited for the owner, each shown to the
+Made by session b9 where this session would otherwise have waited for Rhen, each shown to the
 owner in the numbered list as that session's choice:
 
-- **Gear:** the changed, wide-stance twist gear (trials H2, H4), since he said "looks good to me" to
+- **Gear:** the changed, wide-stance twist gear (trials H2, H4), since Rhen said "looks good to me" to
   it. H2A and H4A (the gear unchanged) stay in the scene as trials.
 - **`src/` is not touched.** The gear for the gear halves is a static mesh: the twist gear from the
   generator's game-level dump as it stands, with the lean, the longer lower leg and the turned axle
@@ -378,17 +378,17 @@ owner in the numbered list as that session's choice:
 - **Lengths:** 2.5 m (2 m body) and 3.3 m (3 m body), this session's.
 - **Crew counts** as on the trial sheet: a 2 m crew half holds one kitten lying down.
 - **F1, F2, F3:** go, as drawn.
-- **Paint:** this session's, in the cockpits' family. **Unreviewed by the owner.**
+- **Paint:** this session's, in the cockpits' family. **Unreviewed by Rhen.**
 - **No commits.**
 
-Conditions that stand: anything long runs in a background Blender, not the owner's window; no
+Conditions that stand: anything long runs in a background Blender, not Rhen's window; no
 picture is opened while a game runs; no KSA launch for this work; the gear review file
-(`parts/asm2_recovered_2026-11-21.blend`) and the owner's four objects in `Cockpits_review.blend`
+(`parts/asm2_recovered_2026-11-21.blend`) and Rhen's four objects in `Cockpits_review.blend`
 are not touched.
 
-## Two additions from the owner (2026-11-27, relayed after he read the list)
+## Two additions from Rhen (2026-11-27, relayed after Rhen read the list)
 
-His words: (a) "also make sure the doors are big enough for the kittens to get out", (b) "for the
+Rhen's words: (a) "also make sure the doors are big enough for the kittens to get out", (b) "for the
 paint schemes, all parts will need paint schemes including gear fairings, wings and engines."
 
 **(a) Doors.** A requirement on every crewed part, old and new. session b9's reading: on the ground
@@ -405,7 +405,7 @@ What is to be done:
   changed.** The new parts' doors are simply sized to pass.
 
 **(b) Paint.** session b9's reading, and its job: one scheme set across every part family, drawn as
-trial sheets for the owner. What this build owes it:
+trial sheets for Rhen. What this build owes it:
 
 - **Paint as a separable layer.** Beside albedo, normal and ORM, one more map a sheet that says
   which palette entry each texel wears (paint, paint2, stripe, dark, radome, frame, bare ...) as
@@ -429,7 +429,7 @@ trial sheets for the owner. What this build owes it:
 - **For a module: a fit test of every half in its frame** (0 touches, the gap measured).
 - **The egress test** for every seat of a crewed part, and **the paint id and shading maps** on every sheet (the two additions above).
 - **The coverage run** (`tools/bake_coverage.sh`, "Bake coverage" above): every bright red, orange and yellow mark on an outside
-  sheet looked at and either fixed or named. The owner then judges the bake in the scene it writes.
+  sheet looked at and either fixed or named. Rhen then judges the bake in the scene it writes.
 - **The cockpits' detail language on the outside** (panel seams, fastener rows, paint lines, frames
   round windows and doors), so a module is not plainer than the nose it sits behind.
 

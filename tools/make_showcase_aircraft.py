@@ -40,7 +40,7 @@ WHAT THE FIRST FLIGHTS TAUGHT (2026-11-28, the mod's log, read line by line).
     Blackbird came up so hard that it broke its tail on the runway; with them further back the Viper's tailplanes
     (10 degrees is all 0.4 of the stick gives) did not lift its nose at all, and it ran the whole runway level. And a
     tail strong enough to lift it made the stability assist swing the craft harder and harder once it was fast. So,
-    as the owner's own flyer does it, a craft leaves the ground by itself: the wing is set `incidence` degrees nose up
+    as Rhen's own flyer does it, a craft leaves the ground by itself: the wing is set `incidence` degrees nose up
     on the body and the body stands `ground` degrees nose up on its gear, enough between them to carry the craft at
     about 80 m/s; the main wheels stand well behind the centre of mass, and the pitch surfaces are kept small.
 
@@ -94,7 +94,7 @@ RADIUS = {"ProcAeroParts_Jet_Turbojet": 0.5, "ProcAeroParts_Jet_Turbofan": 0.5, 
 
 def under_wing(wshape, wing_x, R, y, radius):
     """Where an engine's middle line hangs so that its top lies in the wing's under side at y out from the middle (no gap: the
-    owner, 2026-11-28, of four small fans set ahead of the leading edge: "the engines ... are floating")."""
+    Rhen, 2026-11-28, of four small fans set ahead of the leading edge: "the engines ... are floating")."""
     out = abs(y) - R
     chord = wshape["chord"] * (1.0 - (1.0 - wshape["tip"]) * out / wshape["span"])
     return wing_x + out * math.tan(math.radians(wshape.get("dihedral", 0.0))) - radius - 0.30 * wshape["thickness"] * chord
@@ -180,9 +180,9 @@ CRAFT = {
         fins=[dict(shape=dict(span=2.0, chord=2.8, tip=0.4, sweep=40.0, thickness=0.05, inner=0.1, outer=0.9, share=0.3, deflection=25.0), on_wing=-3.0, y=3.2, x=0.5, cant=-15.0),
               dict(shape=dict(span=2.0, chord=2.8, tip=0.4, sweep=40.0, thickness=0.05, inner=0.1, outer=0.9, share=0.3, deflection=25.0), on_wing=-3.0, y=-3.2, x=0.5, cant=15.0)],
         gear=("nose", "nose", 1.3)),
-    # (The owner's own Showcase_Concordia_005, edited in the game from this one, is the Concordia now, 2026-12-01:
+    # (Rhen's own Showcase_Concordia_005, edited in the game from this one, is the Concordia now, 2026-12-01:
     # "make that one the default ... remove all of the older ones". It lives in tools/testcraft/Showcase_Concordia_005;
-    # running this writes the older design back as Showcase_Concordia, which the owner had removed.)
+    # running this writes the older design back as Showcase_Concordia, which Rhen had removed.)
     "Showcase_Concordia": dict(
         R=1.0, nose="C",
         body=[("tank", "CoreFuelTankA_Prefab_LF2W4HA", f) for f in (2000.0, 500.0, 0.0, 0.0)],
@@ -200,7 +200,7 @@ CRAFT = {
         tail=("cone", "CoreFairingA_Prefab_Nosecone2WCantedA", 1.6521, 250.0),
         wing=dict(span=13.0, chord=7.0, tip=0.4, sweep=25.0, thickness=0.10, dihedral=-3.0, inner=0.2, outer=0.95, share=0.25, deflection=25.0, roles=PITCH_NO), wing_x=1.28, margin=0.05,
         incidence=5.0, ground=3.0, back=(1.9, 0.09),
-        # four of the 2 m fans (the owner: "need to be the bigger size"), each with its back half under the wing and its top in the wing's under side
+        # four of the 2 m fans (Rhen: "need to be the bigger size"), each with its back half under the wing and its top in the wing's under side
         # Two, not four: with four the game charged the body 200 kN of drag at 122 m/s (four blunt 2 m faces), the throttle was
         # held at half because their thrust was 2.3 times the weight, and the craft climbed 9 m/s into the mountain ahead.
         engines=[dict(id="ProcAeroParts_Jet_TurbofanLarge", y=5.4, under=True, ahead=0.8, own_tank=700.0)],

@@ -9,9 +9,9 @@ sections; the panes are thin dark patches lying 3 mm off it.
 
 Each trial has a short code for talking about it: the cockpit's letter and its number in TRIALS
 (C1, C2, C3, D1 ...). The codes follow the order of that list, so add new trials at the end of a
-cockpit's run or the codes the owner has been using move.
+cockpit's run or the codes Rhen has been using move.
 
-THE WRAP. The owner's rule (2026-11-26): the pattern wraps "mostly horizontal with the ground plane
+THE WRAP. Rhen's rule (2026-11-26): the pattern wraps "mostly horizontal with the ground plane
 rather than wrapped around the bridge of the nose's normal", without too much distortion.
 
 The first windscreens were wrapped the wrong way: their rows ran round the body like hoops (lines of
@@ -77,7 +77,7 @@ TRIALS = [
     {"cockpit": "C", "pattern": "07_B1B",      "scale": 1.10, "centre": (3.60, 0.30), "tilt": 0.0, "anchor": (4.74, 0.00), "phi_ref": 35.0, "w_ref": 0.10},
     {"cockpit": "C", "pattern": "04_CRJ",      "scale": 1.00, "centre": (3.60, 0.30), "tilt": 0.0, "anchor": (4.74, 0.00), "phi_ref": 35.0, "w_ref": 0.15},
     {"cockpit": "D", "pattern": "11_UH60",     "scale": 1.45, "centre": (1.90, 0.40), "tilt": 0.0, "anchor": (2.96, 0.02), "phi_ref": 35.0, "w_ref": 0.25},
-    # D2 as the owner picked it was centre (1.90, 0.30), anchor (2.80, 0.06), phi_ref 25, w_ref 0.30: its lower
+    # D2 as Rhen picked it was centre (1.90, 0.30), anchor (2.80, 0.06), phi_ref 25, w_ref 0.30: its lower
     # panes sat on the nose front, up to 1.85 times their drawn width. These settings (found by a scan, same
     # scale) keep every pane within 0.81 to 1.19 and the rows within 3.3 degrees of level; cockpit_specs uses them.
     {"cockpit": "D", "pattern": "12_Mi8",      "scale": 1.15, "centre": (1.60, 0.40), "tilt": 0.0, "anchor": (2.65, 0.06), "phi_ref": 30.0, "w_ref": 0.0},
@@ -256,10 +256,10 @@ def game_trees(X):
 
 def sight(trial, spec, new):
     """
-    What the first pilot sees through the new panes on his own side: from the kitten's eyes (0.125 above
+    What the first pilot sees through the new panes on their own side: from the kitten's eyes (0.125 above
     the seat point), a line to each of a spread of points on each pane, stopped by anything of the built
     cabin that stands in it (the wall within 0.3 m of the pane does not count: that is where the hole
-    goes). Angles in degrees: down from level, and round from straight ahead toward his side.
+    goes). Angles in degrees: down from level, and round from straight ahead toward their side.
     """
     seat = spec["seats"][0]["eye"]
     eye = Vector(seat) + Vector((0.0, 0.0, 0.125))

@@ -1,6 +1,6 @@
 # Showcase aircraft: the mod's parts flown in the game (2026-11-28)
 
-The owner, 2026-11-28, once the cockpits and modules were installed: "can you make 3 different vehicles and fly
+Rhen, 2026-11-28, once the cockpits and modules were installed: "can you make 3 different vehicles and fly
 them using all of our proc-aero parts?" Then, watching the first three fly: "the current test aircraft you have
 looks pretty lame, can you try making some aircraft loosely based off of real aircraft with what you can? mainly
 we're showcasing the engines, intakes, wings and cockpits here." And as they flew:
@@ -9,7 +9,7 @@ we're showcasing the engines, intakes, wings and cockpits here." And as they fle
 - "for future tests use the runway for aircraft" (`GEAR_LOCATION="site:Kilimanjaro_Runway"`);
 - "make sure to match the colors of all the parts to one color";
 - "the engines on the osprey are floating and need to be the bigger size" (taken to mean the high-wing
-  transport; he did not say otherwise).
+  transport; Rhen did not say otherwise).
 
 ## State
 
@@ -20,8 +20,8 @@ we're showcasing the engines, intakes, wings and cockpits here." And as they fle
 | `Showcase_Concordia` | Concorde | Albatross nose; slender low delta; four PAJ-10 turbojets under it behind ramp intakes; one fin; pointed tail | **flies a circuit and lands itself** (touched down 2 345 m along, 0.8 m off the line, 21 of 21 parts); the 150 s straight climb passes too (3 905 m to 7 629 m) |
 | `Showcase_Blackbird` | SR-71 | chined Harrier nose; long slim body; delta wing; two PAJ-10 turbojets in the wing behind shock-cone intakes; a fin on each nacelle leaning inward | **not yet**: see "The Blackbird" |
 
-The first three (`CabinFlyer_1m_Kestrel`, `_2m_Heron`, `_3m_Pelican`, `tools/make_cabin_aircraft.py`: the owner's
-canard flyer's proportions on a row of modules) all passed the 150 s flight at Kennedy and are what he called lame.
+The first three (`CabinFlyer_1m_Kestrel`, `_2m_Heron`, `_3m_Pelican`, `tools/make_cabin_aircraft.py`: Rhen's
+canard flyer's proportions on a row of modules) all passed the 150 s flight at Kennedy and are what Rhen called lame.
 They are kept because they carry every module and prove a frame with its halves flies; they break the one-cockpit
 rule (each has an inline cockpit behind its nose) and are not to be shown.
 
@@ -59,7 +59,7 @@ alone is followed by the model.
 1. **Nobody lifts the nose: the wing is set at an angle.** With the main wheels close behind the centre of mass
    the Blackbird came up so hard it broke its tail on the runway; with them further back the Viper's tailplanes
    (10 degrees is all the test's 0.4 of the stick gives) did not lift its nose at all; and a tail strong enough
-   to lift it made the stability assist swing the craft harder and harder once it was fast. As the owner's own
+   to lift it made the stability assist swing the craft harder and harder once it was fast. As Rhen's own
    flyer does, a craft leaves the ground by itself: the wing is set `incidence` degrees nose up on the body, the
    body stands `ground` degrees nose up on its gear, and the main wheels stand well behind the centre of mass.
 2. **The main wing of a craft with a tailplane must not answer pitch** (`roles=PITCH_NO`). Left automatic it
@@ -110,4 +110,4 @@ shape should give: worth a question to whoever owns the wing code.
 - A frame's stack connectors carry no fluid, so a fuel half cannot feed an engine. A fix for the part files.
 - The stock 1 m tanks in the fighters' bodies have dark bands. A plain 1 m body part of the mod's own would
   look better; none exists.
-- The engines' and intakes' fit against the bodies has been judged from the game's window by the owner only.
+- The engines' and intakes' fit against the bodies has been judged from the game's window by Rhen only.

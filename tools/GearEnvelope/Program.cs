@@ -1,6 +1,6 @@
 // Measures each catalogue gear's folded size (docs/parts/20_compact_mounts.md): the box round the
 // stowed gear, which piece sets each of its six sides, and the pod the shell solver would fit round
-// it, with and without the linkage (drag brace, actuator, airframe fittings) that the owner asked to
+// it, with and without the linkage (drag brace, actuator, airframe fittings) that Rhen asked to
 // compact. Metres, in the gear's frame (X forward, Y left, Z up; the mounting face is the top).
 //     dotnet run --project tools/GearEnvelope [gear id]
 using System.Numerics;

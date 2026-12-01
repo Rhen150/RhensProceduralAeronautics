@@ -5,7 +5,7 @@ namespace ProcAeroParts.Geometry;
 /// <summary>
 /// The four folding gear styles. Each is a real retraction layout with every link pinned at both
 /// ends through the whole fold (a test checks the lengths stay fixed), each with its own size class
-/// and wheel count, and each housed in its own pod (owner, 2026-11-19).
+/// and wheel count, and each housed in its own pod (Rhen, 2026-11-19).
 /// </summary>
 public enum GearStyle
 {
@@ -680,7 +680,7 @@ public sealed class FoldingGear
     // ---- Space the gear needs -----------------------------------------------------------------------
 
     /// <summary>
-    /// The room the gear needs, for whoever models its pod (the owner does, 2026-11-19): u along
+    /// The room the gear needs, for whoever models its pod (Rhen does, 2026-11-19): u along
     /// <see cref="Toward"/>, w along <see cref="HingeAxis"/>, z up, part frame. The stowed volume
     /// holds everything the gear sweeps above the stowed gear's underside (mechanism included); the
     /// floor opening is where the gear passes through that floor; the doors, hinged along the

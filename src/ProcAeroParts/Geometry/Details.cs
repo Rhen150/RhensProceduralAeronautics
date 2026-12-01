@@ -3,7 +3,7 @@ using System.Numerics;
 namespace ProcAeroParts.Geometry;
 
 /// <summary>
-/// Detailed meshes for the landing gear (owner, 2026-11-19: "more detail ... wheel patterns,
+/// Detailed meshes for the landing gear (Rhen, 2026-11-19: "more detail ... wheel patterns,
 /// hydraulic parts"): treaded tyres on dished rims with lug nuts, brake packs, gland rings, hose
 /// ports and clevises on the hydraulic cylinders, I-section braces, and line and valve detail on the
 /// shock struts. Every builder stays inside its piece's pool; the tests build every gear at its

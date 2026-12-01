@@ -1,5 +1,5 @@
 """
-Does every kitten fit inside the owner's reshaped cages? A check of the combined cage file as it stands in his window.
+Does every kitten fit inside Rhen's reshaped cages? A check of the combined cage file as it stands in Rhen's window.
 
     1. in the open Blender (over the MCP, read only): dump every cage (its points, and its SUBDIVIDED surface) and
        every kitten's placement to %TEMP%/cages_live.json   (the snippet is in docs/parts/22_cockpits.md)

@@ -18,7 +18,7 @@ stripe paints the band in its paint). Every other texel (glass frames, bare meta
 black, the radome, seams, fasteners, a tank's straps and cap) is the baked albedo, untouched.
 Inside sheets carry no outside paint and are not repainted.
 
-ONE MATERIAL FOR TWO SCHEMES THAT COME OUT ALIKE. The owner, 2026-11-27: "for some of them the
+ONE MATERIAL FOR TWO SCHEMES THAT COME OUT ALIKE. Rhen, 2026-11-27: "for some of them the
 colors might be very close, don't worry about making extra materials for those." A scheme's sheet
 is written only if it differs from every sheet already kept for that part (the baked default
 first, then the schemes in the order asked for): if each of its painted regions (paint, belly,

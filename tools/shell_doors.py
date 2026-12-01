@@ -1,13 +1,13 @@
-"""Doors for the owner's hand-made gear fairings (owner, 2026-11-20: "can you experiment with making
+"""Doors for Rhen's hand-made gear fairings (Rhen, 2026-11-20: "can you experiment with making
 doors for the new shells i made? try using as few doors as possible and use concealed curve hinges
 like sedan rear hatch doors. try to reduce internal collisions though if you can."; then "a minimum of
 2x doors per gear"; then the goal "get the concealed hinge looking right on bifold symmetrical doors").
 
 Runs inside the open Blender (blender/parts/asm.blend) over the Blender MCP:
     exec(compile(open(p).read(), p, "exec"), {"__name__": "__main__", "ARGS": ["asm_nose", "asm_twist", "asm_bogie"]})
-The owner's shells are left as they are (hidden); everything made here goes in the collection
+Rhen's shells are left as they are (hidden); everything made here goes in the collection
 "Door experiment", rebuilt from scratch per gear on each run. The hinges are linked copies of the
-owner's "Concealed Sedan Rear Hatch Hinge" (editing it edits them all).
+Rhen's "Concealed Sedan Rear Hatch Hinge" (editing it edits them all).
 
 Per shell:
  1. Opening: the gear, sampled over the whole fold on the timeline, against the shell; where it
@@ -19,7 +19,7 @@ Per shell:
  3. Hinge line: both doors on pivots the same depth inside their edges, opening the same angle (a
     mirror pair): the depth and angle whose two doors (swinging while the gear is stowed, open while
     it moves and stands) clear the gear and the shell best, then the smallest angle.
- 4. Hinges: the owner's hinge (a pivot barrel, a spoke out to a strap on an arc round the pivot, its
+ 4. Hinges: Rhen's hinge (a pivot barrel, a spoke out to a strap on an arc round the pivot, its
     end on the door): scaled so the arc reaches from the pivot to the door's inner face about a
     quarter of the door's width in from the edge, turned so the strap's end meets the door, mirrored
     so the spoke stays clear of the shell's edge as the door swings (the strap, on its circle round
@@ -58,7 +58,7 @@ WRAP = {a.split(":")[0] for a in ARGS if ":" in a and "w" in a.split(":")[1]}
 KEEP_X = {a.split(":")[0] for a in ARGS if ":" in a and "x" in a.split(":")[1]}
 WANT = [a.split(":")[0] for a in ARGS if a.split(":")[0] in SHELLS] or ["asm_nose", "asm_twist", "asm_bogie"]
 COL = "Door experiment"
-HINGE = "Concealed Sedan Rear Hatch Hinge"     # the owner's hinge model (2026-11-20)
+HINGE = "Concealed Sedan Rear Hatch Hinge"     # Rhen's hinge model (2026-11-20)
 R0, A_END = 0.9735, math.atan2(0.046, 0.9735)   # its strap's arc radius and door-end angle (model units)
 # Timeline of the built gear (blender/build_models.py): down to 48, retracting to ~100, stowed to
 # ~165, extending to ~222, then down (compressed, steered).

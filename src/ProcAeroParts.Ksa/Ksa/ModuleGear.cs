@@ -10,7 +10,7 @@ namespace ProcAeroParts.Ksa;
 
 /// <summary>
 /// The landing gear in the gear halves (modules Q, 2 m, and R, 3 m: "MB-2 Gear Half", "MB-3 Gear Half"), made to
-/// work (owner, 2026-12-01, of SimplePassenger_001: "i suspect the issue is the gear, i'm using the 2m half bottom
+/// work (Rhen, 2026-12-01, of SimplePassenger_001: "i suspect the issue is the gear, i'm using the 2m half bottom
 /// gear that i think is non functional ... fix the other issues you saw like the gear"). Until then the half was
 /// only a model: GearParts drove only parts named ProcAeroParts_Gear_*, so the half's two wheels had no spring,
 /// did not roll and had no brake, and the craft sat on them as on two skids.
@@ -43,7 +43,7 @@ internal static class ModuleGear
         /// <summary>
         /// A door piece opened by <paramref name="frac"/> (0 shut, 1 open): turned about its hinge line, from where it
         /// stands shut. The first version took the pieces as drawn about the part's origin, as a pod's are, and threw
-        /// every leaf a metre and a half out under the craft (owner, 2026-12-01: "the landing gear doors look borked").
+        /// every leaf a metre and a half out under the craft (Rhen, 2026-12-01: "the landing gear doors look borked").
         /// </summary>
         public PiecePose DoorPose((PodDoors.Leaf Leaf, NVec Shut) d, float frac)
         {

@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 #
 # Runs the in-game gear test unattended (GearScenario.cs) and exits 0 on PASS, 1 on FAIL or TIMEOUT.
-# The owner's Airships scenario.sh, for this mod. KSA takes over the screen: ask the owner first.
+# Rhen's Airships scenario.sh, for this mod. KSA takes over the screen: ask Rhen first.
 #
 #   ./tools/scenario_ksa.sh                 # GearPodTest1 by LC-39A: drop, retract, extend
 #   ./tools/scenario_ksa.sh GearPodTest1 --no-deploy
 #   ./tools/scenario_ksa.sh GearPodTest2 roll      # steerable nose: drop, tow, coast, brake, steer
-#   ./tools/scenario_ksa.sh GearPodTest1 --keep    # leave KSA running afterwards, for the owner to look
+#   ./tools/scenario_ksa.sh GearPodTest1 --keep    # leave KSA running afterwards, for Rhen to look
 #
-# Several tests in one launch (each launch takes the owner's screen and slows the PC: batch them):
+# Several tests in one launch (each launch takes Rhen's screen and slows the PC: batch them):
 #   ./tools/scenario_ksa.sh batch JetFlyerTest_turbojet:jets JetFlyerTest_bigjet:jets JetFlyerTest_turbofan:fly
 # Each is Craft:mode, run one after another at GEAR_LOCATION; the verdict is PASS only if every one passed.
 #
@@ -28,7 +28,7 @@ MODE="full"
 [[ "${2:-}" == "ducts" ]] && MODE="ducts"    # a procedural duct reshaped in place through eight shapes, each checked and photographed
 [[ "${2:-}" == "jets" ]] && MODE="jets"      # jet engines held on the runway and taken through thin air, Mach 1.6 and the edge of space
 [[ "${2:-}" == "look" ]] && MODE="look"      # pictures of the first jet engine aboard from four sides, closed and opened (exports/screenshots)
-[[ "${2:-}" == "spawn" ]] && MODE="spawn"    # only put the craft there, for the owner to fly
+[[ "${2:-}" == "spawn" ]] && MODE="spawn"    # only put the craft there, for Rhen to fly
 [[ "${2:-}" == "glimit" ]] && MODE="glimit"  # the flight, and twenty seconds in the stick held all the way back with the G limiter at 3 g: the wings must stay under it
 [[ "${2:-}" == "wobble" ]] && MODE="wobble"  # the flight, then the stability assist's two loops turned down and up in turn and the craft's swinging measured in each
 [[ "${2:-}" == "pulse" ]] && MODE="pulse"    # the flight, then the stick pushed for half a second on each axis and let go, under the first stability assist and the smooth one: the bounce and the swinging after
@@ -74,7 +74,7 @@ restore_settings() {
 }
 cleanup() {
     # --keep: the game stays up. It has read its settings already, so they can go back now.
-    # Only the game this script started is closed, by its process id, never every KSA there is: the owner
+    # Only the game this script started is closed, by its process id, never every KSA there is: Rhen
     # may have started a session of their own while a test ran (2026-11-25: asked for discretion between
     # "a user session and an automated session" after losing a build). No id, nothing is closed.
     if (( ! KEEP )) && [[ -n "$MYPID" ]]; then
@@ -86,14 +86,14 @@ cleanup() {
 trap cleanup EXIT
 
 sed -i -e 's/^vsync = true/vsync = false/' -e 's/^welcomePopup = true/welcomePopup = false/' -e 's/^checkForUpdates = true/checkForUpdates = false/' "$SETTINGS"
-# A test run is silent (owner, 2026-11-24: "can you mute KSA for now?"): the game's own master volume, for this
-# launch only. The settings file goes back as it was afterwards. With --keep the owner is about to fly it: sound stays.
+# A test run is silent (Rhen, 2026-11-24: "can you mute KSA for now?"): the game's own master volume, for this
+# launch only. The settings file goes back as it was afterwards. With --keep Rhen is about to fly it: sound stays.
 (( KEEP )) || sed -i -e 's/^masterVolume = .*/masterVolume = 0/' "$SETTINGS"
-# A test launch is small and light (owner, 2026-11-25: "when you launch KSA it's super slow"). The game takes
-# 12 GB of the graphics card at the owner's full-screen settings, and with Unreal, SketchUp, Blender and
+# A test launch is small and light (Rhen, 2026-11-25: "when you launch KSA it's super slow"). The game takes
+# 12 GB of the graphics card at Rhen's full-screen settings, and with Unreal, SketchUp, Blender and
 # Discord open the card's 24 GB was full: the game ran at a quarter speed. For this launch only: a
 # 1920 x 1080 window in the screen's corner and the three big shadow maps at a quarter of their size.
-# GEAR_FULL=1 keeps the owner's own display settings (for pictures at full size). --keep keeps them too.
+# GEAR_FULL=1 keeps Rhen's own display settings (for pictures at full size). --keep keeps them too.
 if (( ! KEEP )) && [[ "${GEAR_FULL:-0}" != "1" ]]; then
     sed -i -e 's/^width = .*/width = 1920/' -e 's/^height = .*/height = 1080/' -e 's/^mode = "Borderless"/mode = "Windowed"/' \
            -e 's/^terrainShadowMapSize = .*/terrainShadowMapSize = 2048/' -e 's/^cascadedShadowMapSize = .*/cascadedShadowMapSize = 2048/' \
@@ -122,7 +122,7 @@ verdict=TIMEOUT
 while (( $(date +%s) - start < TIMEOUT )); do
     sleep 3
     [[ -f "$LOG" ]] || continue
-    # The mod's log is there, so the game has read its settings: the owner's own go back at once, not at
+    # The mod's log is there, so the game has read its settings: Rhen's own go back at once, not at
     # the end, so that a game they start meanwhile is not small and silent.
     restore_settings
     if grep -q "SCENARIO END" "$LOG"; then

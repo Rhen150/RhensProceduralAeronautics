@@ -47,7 +47,7 @@ def spow(v, e):
 
 
 def section(shape, x, n, inset=0.0):
-    """The outline of the body at station x (see _formula_section). A shape that brings its own sections (owner_reshape.CageShape: the owner's hand-made surface) gives them."""
+    """The outline of the body at station x (see _formula_section). A shape that brings its own sections (owner_reshape.CageShape: Rhen's hand-made surface) gives them."""
     if hasattr(shape, "section"):
         return shape.section(x, n, inset)
     return _formula_section(shape, x, n, inset)

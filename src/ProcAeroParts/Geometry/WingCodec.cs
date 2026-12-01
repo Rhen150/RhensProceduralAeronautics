@@ -2,7 +2,7 @@ namespace ProcAeroParts.Geometry;
 
 /// <summary>
 /// Packs a <see cref="WingPanelShape"/> into a part's Scale, the only per-part numbers a KSA craft
-/// file keeps (SPEC 4, 4.1). As in the owner's Airships mod (WingShapeCodec): each axis stays within
+/// file keeps (SPEC 4, 4.1). As in Rhen's Airships mod (WingShapeCodec): each axis stays within
 /// 1% of 1, so the part renders at its true size, and an integer rides in the fraction in units of
 /// 1e-12. The craft file writes doubles round-trip, so nothing is lost. 33 bits per axis, 99 in all.
 ///

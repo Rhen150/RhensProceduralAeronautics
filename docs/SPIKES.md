@@ -1,7 +1,7 @@
 # Spikes for the procedural wing (SPEC 9), read in KSA 2026.11.16.5901
 
 Read on 2026-11-23 in the decompiled source (`KSA_Modding/reference/ksa-game-assemblies/current/src`)
-and in the owner's Airships mod (`KSA_Modding/Airships/src/Airships/Ksa/ProcWing.cs`), which already
+and in Rhen's Airships mod (`KSA_Modding/Airships/src/Airships/Ksa/ProcWing.cs`), which already
 builds a wing's mesh while the game runs. 2026.11.16.5901 is the newest build (KSA wiki version
 history, checked the same day), and it is the one with the panel aerodynamics SPEC 2.1 describes.
 Nothing here has run in the game yet for ProcAeroParts.
@@ -88,7 +88,7 @@ lift and drag, moving the surface, mass from the shape, a guard against KSA's sc
 
 ## How KSP mirrors, and what the wing copies from it (2026-11-23)
 
-Read in the owner's decompile of KSP 1 (`KSA_Modding/work/mirroring-research`: `KSP.EditorLogic.cs`
+Read in Rhen's decompile of KSP 1 (`KSA_Modding/work/mirroring-research`: `KSP.EditorLogic.cs`
 `UpdateSymmetry` and `UpdateChildMirrorSymmetry`, `KSP.Part.cs` `updateMirroring` and `SetMirror`;
 the files are UTF-16).
 
@@ -121,7 +121,7 @@ root part's Y or Z. Parts attached to a mirrored wing now follow (`MirrorOne` re
 `TreeChildren`, matched in order): a wing child has its Z flipped and its Mirrored bit toggled, any
 other part has its Y flipped (turned, since its mesh cannot be reflected). Unverified by eye.
 
-## Found while the owner tried the wing (2026-11-23)
+## Found while Rhen tried the wing (2026-11-23)
 
 - **Saves round to four decimals.** `NaNFilteringXmlWriter` (every craft and game save) rounds each
   number, so a shape packed into Scale in steps of 1e-12 was lost on any save. `WingSaveHook.cs` lets

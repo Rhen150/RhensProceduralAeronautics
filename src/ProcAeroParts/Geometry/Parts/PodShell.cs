@@ -3,7 +3,7 @@ using System.Numerics;
 namespace ProcAeroParts.Geometry.Parts;
 
 /// <summary>
-/// The streamlined pod a gear stows into (owner, 2026-11-19: "making the pods much more conformal? they
+/// The streamlined pod a gear stows into (Rhen, 2026-11-19: "making the pods much more conformal? they
 /// will need to be aerodynamic ... the shell first and then the doors then finally add a frame after
 /// that, then details"). docs/parts/15_gear_pod.md.
 ///

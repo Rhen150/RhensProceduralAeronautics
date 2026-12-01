@@ -3,7 +3,7 @@ Writes the jet engines' in-game test craft for tools/scenario_ksa.sh:
 
     python tools/make_jet_testcraft.py   ->  tools/testcraft/JetFlyerTest_<kind>/{meta.toml, vehicle.xml}
 
-Each is the owner's own flyer, FlyerTest_001 (three 2 m tanks, five procedural wings, three gear
+Each is Rhen's own flyer, FlyerTest_001 (three 2 m tanks, five procedural wings, three gear
 pods, read from the game's Vehicles folder and not changed), with two things swapped:
   - its stock rocket engine for one of this mod's jet engines, front stack connector on the same
     tank face, pointing the same way;

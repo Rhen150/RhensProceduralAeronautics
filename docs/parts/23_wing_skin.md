@@ -114,7 +114,7 @@ belly, stripe, surface, surface belly, edge) and how it is shaded. A scheme is a
 The shipped albedo is "plain": the white of the jets' casings above, grey underneath, no stripe.
 `--all` writes the other six, named after the cockpits whose colours they are
 (`blender/PaintSchemes_v1.png`): kestrel, harrier, albatross, heron, pelican, kite. Which of them
-ship, and as what (KSA has `<Variants>` on a part), waits for the owner's pick.
+ship, and as what (KSA has `<Variants>` on a part), waits for Rhen's pick.
 
 ## Tests (`tests/ProcAeroParts.Tests/WingSkinTests.cs`)
 

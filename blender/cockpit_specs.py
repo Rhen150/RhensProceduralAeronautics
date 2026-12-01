@@ -116,7 +116,7 @@ def paint(spec, t, c, normal):
     return "paint"
 
 
-# THE DOORS. Every crewed part's way out takes a ball of 0.76 m, the kitten's helmet (blender/egress_test.py; the owner,
+# THE DOORS. Every crewed part's way out takes a ball of 0.76 m, the kitten's helmet (blender/egress_test.py; Rhen,
 # 2026-11-27: "also make sure the doors are big enough for the kittens to get out"). Four of the six cockpits did not
 # and were changed on 2026-11-28, each by the least that passes with some margin:
 #   A  0.59 -> 0.84  the canopy's cut line is 14 cm lower on the side (the opening was 0.69 m wide at the old sill) and it opens 85 degrees (was 50):
@@ -131,7 +131,7 @@ def paint(spec, t, c, normal):
 
 # SIDE SEAMS. Every cockpit's side seam leaves its joining face at 90 degrees from the top: half way up, where a module
 # frame behind it has its beam and the split between its two halves. They were at 104 (D), 100 (E) and 75 (C) degrees
-# and B had none, so the line of the modules' split ran into the back of the cockpit and stopped. The owner,
+# and B had none, so the line of the modules' split ran into the back of the cockpit and stopped. Rhen,
 # 2026-11-27: "for all cockpits they have seems that don't meet at the half way point so they don't merge seemlessly
 # with cylinder modules behind them". A new cockpit keeps this.
 
@@ -148,7 +148,7 @@ def spec_a():
         f = math.sin(math.pi * xi ** 1.45) ** 1.1 if 0.0 < xi < 1.0 else 0.0
         # nb: the belly a little squarer than a circle, but NOT at the joining face. It was 2.25 all the way aft, and
         # the back end stood 19.6 mm outside the 1 m circle at 135 degrees: a step against whatever was joined behind
-        # (the owner, 2026-11-27: "A Shell doesn't have a proper circular connection so there is a seem there").
+        # (Rhen, 2026-11-27: "A Shell doesn't have a proper circular connection so there is a seem there").
         return {"w": R * s, "zt": droop + R * s, "zb": droop - R * s, "zc": droop, "nt": 2.0, "nb": mix(2.0, 2.25, ramp(x, 0.02, 0.40)),
                 "bh": 0.37 * f, "bw": 0.19 + 0.20 * math.sqrt(f)}
 
@@ -279,7 +279,7 @@ def spec_c():
         "n_game": 48, "n_bake": 160, "m_game": 40, "m_bake": 140, "shape": shape, "scheme": scheme, "nose_cluster": 1.9,
         "cabin": (0.90, 4.80), "floor": -0.50, "skin_breaks": [1.7, 3.4, 4.8], "bands": [5.55, 5.15, 3.42],
         "windows": [
-            # the windscreen: the B-1B pattern wrapped like a visor (build_cockpits.pattern), the owner's pick C2 of
+            # the windscreen: the B-1B pattern wrapped like a visor (build_cockpits.pattern), Rhen's pick C2 of
             # 2026-11-26: steep-headed windscreens, a low side pane, a roof pane lying on the windscreen's head
             {"name": "ws", "pattern": "07_B1B", "r": 0.0, "scale": 1.10, "centre": (3.60, 0.30), "tilt": 0.0,
              "anchor": (4.74, 0.00), "phi_ref": 35.0, "w_ref": 0.10},
@@ -327,7 +327,7 @@ def spec_d():
         # The cabin runs forward to 3.28 (it was 3.12) so that the lower tier of the glazed nose has cabin behind it.
         "cabin": (0.50, 3.28), "floor": -0.55, "skin_breaks": [1.3, 2.4], "bands": [0.30, 0.62],
         "windows": [
-            # the glazed nose: the Mi-8 pattern wrapped like a visor (build_cockpits.pattern), the owner's pick D2
+            # the glazed nose: the Mi-8 pattern wrapped like a visor (build_cockpits.pattern), Rhen's pick D2
             # of 2026-11-26: two tiers of panes across the whole front, the lower drawing in toward the chin.
             # The wrap's settings are not the trial's as picked: that one stretched its lower panes to 1.85
             # times their drawn width. These keep every pane within 0.81 to 1.19 (window_wrap.TRIALS).
@@ -382,7 +382,7 @@ def spec_e():
         "axis_z": lambda x: -0.45 * max((x - x0) / (L - x0), 0.0) ** 2,
         "cabin": (0.55, 4.38), "floor": -0.35, "skin_breaks": [1.3, 2.6, 3.9], "dado": 0.55, "bands": [4.62, 0.36, 0.52],
         "windows": [
-            # the windscreen: the 737 pattern wrapped like a visor (build_cockpits.pattern), the owner's pick E3 of
+            # the windscreen: the 737 pattern wrapped like a visor (build_cockpits.pattern), Rhen's pick E3 of
             # 2026-11-26: sills stepping down from windscreen to side window, a third pane running out to a point,
             # two eyebrow slits on the side panes' heads. The eyebrows take the place of the brow windows; the
             # chin windows are gone, as the picked pattern has none.
@@ -414,7 +414,7 @@ def spec_e():
 def spec_g():
     """
     The jump jet nose: one pilot, 1 m, short and drooped, with a low canopy rail and a low pane on
-    each side under it for the view of the ground beside the aircraft. The owner asked for it on
+    each side under it for the view of the ground beside the aircraft. Rhen asked for it on
     2026-11-26 ("we will need a jump jet cockpit with a window like you described") and picked trial
     G1 of blender/jumpjet_cockpit.py on 2026-11-27 ("for the jump jet g1 works best"). Its letter is
     the trial's. Size and crew were never confirmed in words: 1 m, 3.6 m long, one pilot, as shown.
@@ -503,7 +503,7 @@ import module_specs as _modules                             # noqa: E402  (the m
 
 SPECS.update(_modules.SPECS)
 
-# The owner's hand-made shapes, seat heights and the windows that go with them (2026-11-28; owner_reshape.py says what
+# Rhen's hand-made shapes, seat heights and the windows that go with them (2026-11-28; owner_reshape.py says what
 # and why). Every reader of SPECS gets them: the build, unwrap, bake, export, checks and the kitten pictures alike.
 import owner_reshape as _owner                              # noqa: E402
 

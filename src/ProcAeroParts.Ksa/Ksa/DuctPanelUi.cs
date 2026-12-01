@@ -96,7 +96,7 @@ internal static class DuctPanelUi
         changed |= ImGui.SliderFloat("To the side m", ref side, -4f, 4f, "%.2f");
         changed |= ImGui.SliderFloat("Up m (down if negative)", ref up, -4f, 4f, "%.2f");
         changed |= ImGui.SliderFloat("Intake roll deg", ref roll, -180f, 180f, "%.0f");
-        // One intake, a mirrored pair either way, or a ring of them (owner, 2026-11-25: "it should also allow for
+        // One intake, a mirrored pair either way, or a ring of them (Rhen, 2026-11-25: "it should also allow for
         // mirror on the XY plane or radial symetry optionally"). Side and Up above place the first one.
         bool twin = s.Twin;
         int symmetry = s.Symmetry;

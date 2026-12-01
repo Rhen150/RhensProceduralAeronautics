@@ -1,10 +1,10 @@
-"""Bake targets and baked maps for the owner's hand-made gear fairings (owner, 2026-11-21: "next work
+"""Bake targets and baked maps for Rhen's hand-made gear fairings (Rhen, 2026-11-21: "next work
 on the textures, in particular the details like bolts and seems that will get baked in the eventual
 lowpoly. we will also need a lowpoly to bake on to (again doesn't need to actually be lowpoly just the
 thing that receives the baked textures)").
 
 Runs in a Blender of its own, in the background, on a saved file that tools/shell_doors.py and
-tools/shell_structure.py have been run in (never in the owner's open window: unwrapping switches
+tools/shell_structure.py have been run in (never in Rhen's open window: unwrapping switches
 modes and a bake holds the window for minutes):
     blender -b --factory-startup <file.blend> --python tools/shell_bake.py -- --gear asm_nose [--res 2048] [--out blender/bake] [--cpu] [--split] [--low] [--inside metal] [--frames]
 --frames: the frames are baked into the skin's maps and left out of the game mesh (see kept()).
@@ -44,11 +44,11 @@ def arg(name, default=None):
 GEAR = arg("--gear")
 FRAMES = "--frames" in argv
 RES = int(arg("--res", "2048"))
-# Baked at SS times the size and scaled down (owner, 2026-11-22: "the seems don't look great"): a
+# Baked at SS times the size and scaled down (Rhen, 2026-11-22: "the seems don't look great"): a
 # seam is one to two pixels wide, and baked straight at that size a line crossing the pixel grid on
 # a slant came out as dashes. Averaged down from four samples a pixel it is an even grey line.
 SS = int(arg("--ss", "2"))
-# The inside and the hardware get this share of the outside's pixels per metre (owner, same message:
+# The inside and the hardware get this share of the outside's pixels per metre (Rhen, same message:
 # "are you sure the texture space is used efficiently"): the bay is seen through the doors, mostly
 # in shadow, and at full density it took as much of the sheet as the painted outside.
 INSIDE_DENSITY = float(arg("--inside-density", "0.6"))
@@ -143,7 +143,7 @@ def groups(gid):
         if o.type != 'MESH' or not o.name.startswith(gid + " "):
             continue
         rest = o.name[len(gid) + 1:]
-        if not rest.startswith(("door", "structure", "detail")):     # not the gear, the owner's shells, old targets
+        if not rest.startswith(("door", "structure", "detail")):     # not the gear, Rhen's shells, old targets
             continue
         if rest.startswith("door ") and not rest.startswith("door:"):
             g = "door " + rest.split(" ")[1]
@@ -212,7 +212,7 @@ def joined(name, objs, slots, mats, stree, col):
 def wall_strips(bm, stree, longest=0.5):
     """The skin's edge walls (the 8 mm faces round every panel and opening) unwrapped as straight
     strips into the "Strip" UV map: length along the rim across, thickness up, cut every `longest`
-    metres (owner, 2026-11-22: "a lot of improvement can be made with UV packmaster as well as
+    metres (Rhen, 2026-11-22: "a lot of improvement can be made with UV packmaster as well as
     straightening curved UVs and cutting strips that are too long"). Unwrapped by angle they were
     thin curved bands as long as a door's whole outline, each one claiming the box round its curve."""
     is_skin = bm.faces.layers.int["skin"]
@@ -298,7 +298,7 @@ def wall_strips(bm, stree, longest=0.5):
 
 
 def lowpoly(o, stree, half):
-    """The target reduced to a game mesh (owner, 2026-11-22: "i think we're good to bake the textures
+    """The target reduced to a game mesh (Rhen, 2026-11-22: "i think we're good to bake the textures
     and work on the lowpoly"), in place, before it is unwrapped. Three things, none of which moves the
     surface by more than the bake's rays reach (1.6 mm):
       - the faces no one can see go: a member's face lying on the skin's inner face (a flange's
@@ -323,7 +323,7 @@ def lowpoly(o, stree, half):
             hidden.append(f)
     bmesh.ops.delete(bm, geom=hidden, context='FACES')
     ang = min(math.radians(4.0), math.sqrt(2 * 0.0008 / max(half, 0.1)))
-    # The skin keeps the owner's own faces, cut into triangles the way Blender itself cuts them to
+    # The skin keeps Rhen's own faces, cut into triangles the way Blender itself cuts them to
     # draw the dense skin (the fixed diagonal, ear clipping), so the two skins are the same surface.
     # Merged at the members' angle its faces, 10 cm and more across, left the surface by over the
     # rays' reach and the bake came out in black patches.
@@ -470,7 +470,7 @@ def main():
         targets[g], highs[g] = tgt, high
 
     # ---- one atlas, or two ("--split": the outside skin in one, everything inside in the other, for the
-    # fairings too large for one 2048 atlas; owner, 2026-11-19: 2048 at most a texture). A split target
+    # fairings too large for one 2048 atlas; Rhen, 2026-11-19: 2048 at most a texture). A split target
     # is two objects, "<gear> bake: <group> (outside)" and "(inside)", baked from the same source.
     sets = {"": list(targets.items()) + hardware}
     two = "--split" in argv
@@ -592,7 +592,7 @@ def atlas(tag, pairs, highs, shown, sc, bk):
         bpy.ops.uv.select_all(action='SELECT')
     packed = False
     if "--no-uvpm" not in argv:
-        # UVPackmaster 3 (owner's licence, the engine is on this machine): it fits the pieces by
+        # UVPackmaster 3 (Rhen's licence, the engine is on this machine): it fits the pieces by
         # their true outlines, turns them in 5 degree steps and searches for 30 s. Blender's own
         # packer left the sheets 50 to 65% full. Needs Blender started without --factory-startup.
         try:

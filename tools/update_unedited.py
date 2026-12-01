@@ -1,5 +1,5 @@
 """Refreshes the meshes of an open review file from blender/out/catalog.json, but only the ones the
-owner has not edited, so hand edits survive a generator change.
+Rhen has not edited, so hand edits survive a generator change.
 
 A mesh counts as edited when its vertex count differs from what it was built with (recorded on the
 mesh as "built_vertices"; older files fall back to: any modifier, or a vertex count no catalogue
@@ -47,7 +47,7 @@ def update(clear_custom_normals_on_edited=False):
         if edited:
             kept.append(name)
             if clear_custom_normals_on_edited and me.has_custom_normals:
-                # Leftover custom normals override the owner's smoothing (Smooth by Angle); the
+                # Leftover custom normals override Rhen's smoothing (Smooth by Angle); the
                 # geometry is untouched.
                 with bpy.context.temp_override(object=o, active_object=o, selected_objects=[o], selected_editable_objects=[o]):
                     bpy.ops.mesh.customdata_custom_splitnormals_clear()

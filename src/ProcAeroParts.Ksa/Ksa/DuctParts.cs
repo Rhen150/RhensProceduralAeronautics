@@ -64,7 +64,7 @@ internal static class DuctParts
 
     /// <summary>
     /// The jet engine a duct feeds: the one whose front node its engine end is joined to, or null. A
-    /// duct is an engine's own (owner, 2026-11-25: "what i would like is for the loft to extend from the
+    /// duct is an engine's own (Rhen, 2026-11-25: "what i would like is for the loft to extend from the
     /// engine attach node forwards and the air intake follows. right now the air intakes can go anywhere
     /// and the ducting doesn't have to go to the engine"). It is put there from the engine's section of
     /// the mod's window (WingPanelUi.EngineSection) and is not in the parts list. One taken off its
@@ -74,7 +74,7 @@ internal static class DuctParts
     {
         // Two ways of being an engine's. Node to node, where the engine's front was free. Or hung on the
         // engine as its child in the craft's tree, standing at its front node, where that node was taken:
-        // an engine in a stack has a tank on its front, and its duct still starts at that node (the owner,
+        // an engine in a stack has a tank on its front, and its duct still starts at that node (Rhen,
         // 2026-11-25, of such an engine: "i dont see the air intake generated").
         if (ConnectorOf(duct, OutletKey)?.Connection is { } joint)
         {

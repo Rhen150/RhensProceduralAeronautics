@@ -1,9 +1,9 @@
 """Builds blender/ProcAeroParts_models.blend from the mesh catalogue tools/MeshDump writes.
 
-By default only the landing gear goes in (owner, 2026-11-19: "just the landing gear"); --all adds
+By default only the landing gear goes in (Rhen, 2026-11-19: "just the landing gear"); --all adds
 the wings, control surfaces, pogo legs and the demo assemblies back.
 
-It runs either headless or inside the owner's open Blender over the Blender MCP:
+It runs either headless or inside Rhen's open Blender over the Blender MCP:
 
     exec(open(r"<repo>/blender/build_models.py").read(), {"__name__": "__main__", "ARGS": ["--check"]})
 
@@ -149,7 +149,7 @@ def piece_mesh(part_id, piece, material):
     # The slot budget, for whoever looks at the mesh later.
     me["pool"] = piece["pool"]
     me["pool_capacity"] = piece["capacity"]
-    # What the generator built: tools/update_unedited.py treats a different count as an owner edit.
+    # What the generator built: tools/update_unedited.py treats a different count as an edit by Rhen.
     me["built_vertices"] = len(verts)
     return me
 
@@ -333,7 +333,7 @@ def build():
         for inst in asm["instances"]:
             demo_ids.add(inst["part"])
 
-    # Gear only: no static pose copies, one animated copy per gear (owner, 2026-11-19: "remove the
+    # Gear only: no static pose copies, one animated copy per gear (Rhen, 2026-11-19: "remove the
     # large quantity and just use animations to show them").
     origin_y = 0.0
     cat_col = collection("Catalogue") if not GEAR_ONLY else None

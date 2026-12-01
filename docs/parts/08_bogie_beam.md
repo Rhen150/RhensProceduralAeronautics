@@ -38,7 +38,7 @@ used. Trimmer pin-to-pin lengths: 8.1-10.4, 16.7-21.3 and 36.9-46.8 in.
 | 2 Primary form | done |
 | 3 Detail | done: sleeves, axles, castle nuts and cotters, grease fittings, jacking cones, towing lug, pedestal clevis, trimmer |
 | 4 Function | done: pitch ±12 degrees with the trimmer following; collision check clean first time |
-| owner review | waiting |
+| Rhen review | waiting |
 | 5 Game-ready | not started |
 
 Not modelled yet: brake torque rods (one per brake, from the brake housing to the strut). They come

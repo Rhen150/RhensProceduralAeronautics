@@ -7,7 +7,7 @@ namespace ProcAeroParts.Ksa;
 /// <summary>
 /// For the in-game test only (GearScenario's "icons" mode, run as `scenario_ksa.sh batch &lt;Craft&gt;:icons`): a
 /// window over the vehicle editor showing the parts-list picture of every part of this mod and of the cockpit
-/// mod, each with its id under it, so one screenshot shows which pictures are missing or empty (owner,
+/// mod, each with its id under it, so one screenshot shows which pictures are missing or empty (Rhen,
 /// 2026-11-30: "making sure there are icons for all models in the editor").
 ///
 /// The game takes every part's picture once while it loads (ThumbnailCreator.PreparePartThumbnails, every

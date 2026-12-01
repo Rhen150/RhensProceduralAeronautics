@@ -7,7 +7,7 @@ using KSA;
 namespace ProcAeroParts.Ksa;
 
 /// <summary>
-/// The mod's flight menu, drawn in the look of the SpatialHud mod (the owner, 2026-11-28: "can you make
+/// The mod's flight menu, drawn in the look of the SpatialHud mod (Rhen, 2026-11-28: "can you make
 /// proc-aero parts have a similar style of UI for the in flight menu? it should still be part of our mod so
 /// when someone doesn't have spatial UI they can still use that menu though"). It needs nothing from
 /// SpatialHud: the drawing (HudPen) is copied, not shared.
@@ -16,11 +16,11 @@ namespace ProcAeroParts.Ksa;
 /// flight half of "Landing gear" (GearPanel). The editor keeps the old window. The two test sections, "Jet
 /// engines" and "Plume preview", stay in the old window, which opens from the panel's JETS AND PLUME chip.</para>
 ///
-/// <para>Closed (the mockup the owner passed, https://claude.ai/artifact/3WWXRxK4FKuXtsiT8Ti16N): one line
+/// <para>Closed (the mockup Rhen passed, https://claude.ai/artifact/3WWXRxK4FKuXtsiT8Ti16N): one line
 /// of switches (gear, parking brake, flaps, airbrake), the three limiter bars with one number each, the
 /// assist and autoland switches, and one number per wheel. OPEN adds every figure, the autoland's strips,
 /// the control surfaces' travel and each wheel's tuning, in a second column to the left. It opens and
-/// closes only by its button (the owner: "lets have a button that expands it and closes it instead of
+/// closes only by its button (Rhen: "lets have a button that expands it and closes it instead of
 /// expanding on mouse over").</para>
 ///
 /// <para>Each limiter bar shows the load now (the white fill), the limit (the amber mark: drag the bar to
@@ -44,7 +44,7 @@ internal static class FlightHud
     private static float _scale = 1f;
     /// <summary>
     /// How dark the black behind the panel is, 0 (clear) to 1 (solid), set by the fade grip left of the move
-    /// button (the owner, 2026-11-30: "give the proc-aero spatial UI a subtle black background ... a transparency
+    /// button (Rhen, 2026-11-30: "give the proc-aero spatial UI a subtle black background ... a transparency
     /// slider like the navball UI"). The panel's size is only known once it is drawn, so the black is laid
     /// under it from the size it had the frame before.
     /// </summary>
@@ -210,7 +210,7 @@ internal static class FlightHud
             y += 18f * s;
 
             // What the assist (T) holds: RATE, as it always did, or HEADING (HeadingHold): a compass heading and a climb,
-            // wings level, turned by the pilot's keys at KEYS degrees a second. Made easier on 2026-12-01 (owner: "it wasn't
+            // wings level, turned by the pilot's keys at KEYS degrees a second. Made easier on 2026-12-01 (Rhen: "it wasn't
             // working well for me ... robust and easy to use"): switching to HEADING also switches the assist on, each
             // number has arrows either side that step it (5 degrees of heading, 1 of climb) besides dragging it, LEVEL
             // holds the heading flown now and level flight, and the line under says what it is flying and, when that is
@@ -254,10 +254,10 @@ internal static class FlightHud
             }
         }
 
-        // The jets in one line (owner, 2026-12-01: "a readout in the flight menu what the jet thrust currently is as well
+        // The jets in one line (Rhen, 2026-12-01: "a readout in the flight menu what the jet thrust currently is as well
         // as air supply ... as minimal as possible"): the thrust all of them give now, kN, and the share of the air they
         // want that the intakes give. NO FUEL in red when an engine is throttled up and would push, but the game gives
-        // its nozzle nothing: no fuel reaches it (the owner's SimplePassenger_001, whose engines stood on the frame's
+        // its nozzle nothing: no fuel reaches it (Rhen's SimplePassenger_001, whose engines stood on the frame's
         // side with no fuel joint).
         var jets = JetParts.Jets(v);
         if (jets.Count > 0)

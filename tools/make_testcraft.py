@@ -3,7 +3,7 @@
 GearPodTest1: a stock large probe core (control) with three gear pods hung under it: the nose gear
 ahead and two trailing-link mains behind, either side. GearPodTest2: the same with the wide-body nose
 gear (rack-and-pinion steering, +-70 deg) ahead, for the steering check; each pod set so all the tyres
-stand at the same height (the gears differ in height), the tallest pod's face level with the core. Vehicle axes as the owner's Airships craft:
+stand at the same height (the gears differ in height), the tallest pod's face level with the core. Vehicle axes as Rhen's Airships craft:
 +X up, forward -Z; each pod turned 90 degrees about Y (part +Z up onto vehicle +X, part +X forward onto
 vehicle -Z) and set so its mounting face (its connector) is level with the core's middle.
 

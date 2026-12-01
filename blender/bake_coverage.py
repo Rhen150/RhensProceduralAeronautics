@@ -1,6 +1,6 @@
 """
 Shows what a bake did NOT reach, in loud colours, the way a texturing program marks unmatched areas. Asked for by the
-owner, 2026-11-28: "can you make something to show high contrast on areas that aren't included in the cage? ... then
+Rhen, 2026-11-28: "can you make something to show high contrast on areas that aren't included in the cage? ... then
 use that to confirm there are no areas that are getting missed".
 
     blender -b --factory-startup Cockpits_game_uv.blend --python bake_coverage.py -- A [--threads 6]      one part's maps and numbers

@@ -7,7 +7,7 @@ using ProcAeroParts.Physics;
 namespace ProcAeroParts.Ksa;
 
 /// <summary>
-/// The unattended in-game test (physics phase 5; tools/scenario_ksa.sh, after the owner's Airships
+/// The unattended in-game test (physics phase 5; tools/scenario_ksa.sh, after Rhen's Airships
 /// scenario). The script writes logs/procaeroparts_scenario.txt ("craft lat,lon"), launches KSA and
 /// reads SCENARIO lines from logs/ProcAeroParts.log. The run:
 ///
@@ -69,7 +69,7 @@ internal static class GearScenario
     private static readonly (double Azimuth, double Elevation, double Distance, double Open, double SwivelDeg)[] Looks =
     {
         // Distance is in craft radii (OrbitController: the view's DistancePower times the followed thing's mean radius).
-        // Elevation: positive looks up from below. On the owner's flyer the engine at the tail shows from azimuth 0.8
+        // Elevation: positive looks up from below. On Rhen's flyer the engine at the tail shows from azimuth 0.8
         // (its left side) and 5.5 (behind); a gear pod hides it from the right.
         (0.5, 0.1, 0.5, 0, 0), (0.8, 0.1, 0.5, 0, 0), (1.1, 0.1, 0.5, 0, 0), (0.8, -0.4, 0.5, 0, 0), (0.8, 0.45, 0.5, 0, 0), (5.5, 0.0, 0.5, 0, 0),
         (0.8, 0.1, 0.5, 1, 0), (5.5, 0.0, 0.5, 1, 0), (0.8, 0.1, 0.5, 1, 8), (5.5, 0.0, 0.5, 1, 8), (0.8, -0.4, 0.5, 1, 8), (0.8, 0.1, 0.5, 0, -8),
@@ -117,14 +117,14 @@ internal static class GearScenario
     private static readonly List<string> _pulLines = new();
 
     /// <summary>
-    /// Height for the flying tests (owner, 2026-11-25, watching a test craft fly its stick pulses 200 m up and into
+    /// Height for the flying tests (Rhen, 2026-11-25, watching a test craft fly its stick pulses 200 m up and into
     /// the ground: "you should gain some altitude before doing the tests (or have something that detects a collision
     /// course and correct it)"). Holds the stick for a climb of 50 m/s until the craft is `floor` metres up, then
     /// for level flight until it climbs or sinks under 12 m/s. True once it is both: the stick is then the test's.
     /// </summary>
 
     // ---------- "hdghold": the heading hold (HeadingHold) flown through a set of headings and climbs ----------
-    // The owner, 2026-12-01: "can you do some work refining the hold flight assist feature? it wasn't working well for
+    // Rhen, 2026-12-01: "can you do some work refining the hold flight assist feature? it wasn't working well for
     // me. keep working until it is robust and easy to use." Level 1500 m up, the hold is switched on (HEADING, the
     // assist on) and given each stage's heading (from the one it came on with) and climb in turn, as the panel's
     // numbers would be. Every second is logged; at each stage's end: how long the heading and climb took to come
@@ -135,7 +135,7 @@ internal static class GearScenario
     // bank's under 1 degree, and the stick moving less than half its travel a second, pitch and roll together.
     private static readonly (string Name, double Seconds, double Heading, double Climb, double Warp)[] HoldStages =
     {
-        // At 30x from the start (owner, 2026-12-01: "can we just start with 30x and skip the 1x?"; the 1x set took five
+        // At 30x from the start (Rhen, 2026-12-01: "can we just start with 30x and skip the 1x?"; the 1x set took five
         // minutes a craft and passed on every craft tried). The seconds are the test's own (real) ones: at 30x a 90 degree
         // turn at 3 degrees a second is a real second, and the last ten seconds scored are five simulated minutes.
         ("30x level", 15, 0, 0, 30), ("30x turn right 90", 15, 90, 0, 30), ("30x climb 5", 15, 90, 5, 30),
@@ -210,7 +210,7 @@ internal static class GearScenario
         double meanErr = _hhTail.Count > 0 ? _hhTail.Average(x => x.HdgErr) : double.NaN;
         double meanClimb = _hhTail.Count > 0 ? _hhTail.Average(x => x.Climb) : double.NaN;
         double spread = _hhTail.Count > 1 ? Math.Sqrt(_hhTail.Average(x => (x.Climb - meanClimb) * (x.Climb - meanClimb))) : double.NaN;
-        // The wobble (owner, 2026-12-01: "can you also test for oscillations? ... it is not pleasant to watch and makes the
+        // The wobble (Rhen, 2026-12-01: "can you also test for oscillations? ... it is not pleasant to watch and makes the
         // craft less efficient"), over the same last ten seconds, when the craft should be steady: how much the nose bobs
         // (the pitch rate's spread, deg/s), how much the wings rock (the bank's spread, deg), and how busy the stick is
         // (its movement each second, pitch and roll, in shares of full travel).
@@ -289,7 +289,7 @@ internal static class GearScenario
     private static float _catThrottle = 1f;
     private static double _catFull;                    // the engines' thrust at full throttle, N, as measured
     /// <summary>
-    /// The timelapse (owner, 2026-11-25: "can you record a timelapse of the spaceplane reaching orbit once it's
+    /// The timelapse (Rhen, 2026-11-25: "can you record a timelapse of the spaceplane reaching orbit once it's
     /// ready?"): with GEAR_FILM=1 the catapult test takes a picture a second from the sled to the orbit, the camera
     /// swinging slowly round the craft, for tools/scenario_ksa.sh to join into a film afterwards.
     /// </summary>
@@ -302,7 +302,7 @@ internal static class GearScenario
     /// How often the film takes a picture, s, and where they go. The game names a picture by the second it was saved
     /// in, so two in one second would be one file; each is moved, once it is written, into a folder of the film's own
     /// under a running number, which frees the name. That is what lets the film have more than a picture a second
-    /// (owner, 2026-11-25: "make it ~15% longer with more frames").
+    /// (Rhen, 2026-11-25: "make it ~15% longer with more frames").
     /// </summary>
     private const double FilmEvery = 1.0 / 1.15;
     private static readonly string _filmFrom = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "My Games", "Kitten Space Agency", "exports", "screenshots");
@@ -331,7 +331,7 @@ internal static class GearScenario
     private static void CatapultFilm(double since, bool onSled)
     {
         if (!_catFilm) return;
-        // Nothing of the interface in the film (owner, 2026-11-25: "have the UI completly removed"). The game's own
+        // Nothing of the interface in the film (Rhen, 2026-11-25: "have the UI completly removed"). The game's own
         // switch, off for the whole flight and not only for the frame a picture is taken in: taken off for one frame,
         // the places where windows had been came out as smeared patches (the clouds there are built up over many
         // frames, and had been hidden). CatapultOver puts it back.
@@ -352,7 +352,7 @@ internal static class GearScenario
         HarmonyLib.AccessTools.Method(typeof(Program), "Screenshot")?.Invoke(null, new object[] { 1, "" });
     }
     /// <summary>
-    /// The film of an automatic landing (owner, 2026-11-27: "can you record a timelapse video of an autopilot landing
+    /// The film of an automatic landing (Rhen, 2026-11-27: "can you record a timelapse video of an autopilot landing
     /// for both aircraft?"). With GEAR_FILM=1 the "autoland" and "catland" modes take pictures as the catapult film
     /// does, with nothing of the interface in them:
     ///   - the camera follows from behind and a little to one side, looking the way the craft flies (the game's own
@@ -614,7 +614,7 @@ internal static class GearScenario
         {
             if (!File.Exists(RequestPath)) return;
             // One test a line: craft, location, mode. More than one line is a batch, run one after another in
-            // this one launch (owner, 2026-11-24: "try and do multiple tests in one game launch it's
+            // this one launch (Rhen, 2026-11-24: "try and do multiple tests in one game launch it's
             // interupting me a lot"; each launch takes the screen and slows the PC).
             Queue.Clear();
             foreach (string line in File.ReadAllLines(RequestPath))
@@ -629,10 +629,10 @@ internal static class GearScenario
             // the tow (a craft whose pods hang at different heights must not retract on the ground).
             _mode = f.Length > 2 ? f[2] : "full";
             // The tests' craft carry no air intakes and are about the engines: the jets are given all the air
-            // they want (JetParts.TestSupply). Not where the craft is handed to the owner, in the editor or on
+            // they want (JetParts.TestSupply). Not where the craft is handed to Rhen, in the editor or on
             // the runway: there the intakes rule as they do in play.
             JetParts.TestSupply = _mode == "edit" || _mode == "spawn" ? null : 1f;
-            // The flight tests fly on the plain stability assist whatever the owner's panel says (HeadingHold.TestOff).
+            // The flight tests fly on the plain stability assist whatever Rhen's panel says (HeadingHold.TestOff).
             HeadingHold.TestOff = !(_mode == "edit" || _mode == "spawn");
             // a heading-hold test cut short (a craft lost) gives the panel's HOLD back here, before the next test flies
             if (_hhStage >= 0) { HeadingHold.Heading = _hhWasHeading; _hhStage = -1; }
@@ -710,7 +710,7 @@ internal static class GearScenario
                     }
                     if (_mode == "edit" || _mode == "attach")
                     {
-                        // Only open the vehicle editor with the craft loaded, for the owner to work on it.
+                        // Only open the vehicle editor with the craft loaded, for Rhen to work on it.
                         Program.EditorFlag = true;
                         if (Program.Editor is not { } ed) { if (t > 60.0) Finish(false, "the vehicle editor never opened"); return; }
                         VehicleSaves.Refresh();
@@ -749,7 +749,7 @@ internal static class GearScenario
                         Finish(true, $"editor open with {_craft}, {loaded.Parts.Length} parts");
                         return;
                     }
-                    // Daylight for the test (owner, 2026-11-23: "so when you run your automated tests
+                    // Daylight for the test (Rhen, 2026-11-23: "so when you run your automated tests
                     // there is light"; a new game starts with Kilimanjaro in the dark). If the Sun is
                     // down where the craft will stand, the game's own warp runs the clock on 12 hours
                     // first. Only here, in the test: the mods themselves never touch the clock.
@@ -791,7 +791,7 @@ internal static class GearScenario
                         spawnUp = top.Value + 0.5;
                     }
                     // "airhold": the craft put down AirStartM over the ground at AirStartSpeed, flying level, gear up: for a
-                    // craft whose take-off the test pilot cannot fly (the owner's SimplePassenger, 2026-12-01), so the heading
+                    // craft whose take-off the test pilot cannot fly (Rhen's SimplePassenger, 2026-12-01), so the heading
                     // hold can still be flown on it.
                     double startSpeed = 0.0;
                     if (_mode == "airhold") { spawnUp = AirStartM; startSpeed = AirStartSpeed; }
@@ -901,7 +901,7 @@ internal static class GearScenario
                     }
                     if (_mode == "spawn")
                     {
-                        // Only put the craft there and let it settle: the owner flies it (2026-11-23).
+                        // Only put the craft there and let it settle: Rhen flies it (2026-11-23).
                         SeatPilot(v);
                         State(v, "settled, handed to the pilot");
                         HelmCheck(v);
@@ -918,7 +918,7 @@ internal static class GearScenario
                         _pulStart = double.NaN; _pulCase = -1; _pulLines.Clear();
                         _aloft = false; _pulReady = double.NaN; _pulT0 = double.NaN;
                         _trailStart = double.NaN; _trailShot = false;
-                        // A take-off (owner, 2026-11-23: "ignite the engine and hold S to pull up after some
+                        // A take-off (Rhen, 2026-11-23: "ignite the engine and hold S to pull up after some
                         // speed"): engines lit at full throttle, then the pitch-up command once it is fast
                         // enough, watched until every wheel is well clear of the ground or the runway is gone.
                         _seamStart = v.Orbit.StateVectors.PositionCci.Transform(((Celestial)v.Orbit.Parent).GetCci2Ccf());
@@ -961,7 +961,7 @@ internal static class GearScenario
                     if (_mode == "seam")
                     {
                         // A long straight run along the way the gear rolls, as an engine would push it
-                        // (owner, 2026-11-23: the gear snags crossing a seam between runway pieces and
+                        // (Rhen, 2026-11-23: the gear snags crossing a seam between runway pieces and
                         // the craft is destroyed). Watched four times a second for anything coming off.
                         double3 ahead = double3.Zero;
                         ahead += GearParts.NoseAndTop(v).Nose;
@@ -1057,7 +1057,7 @@ internal static class GearScenario
                     return;
                 case Phase.Warp:
                 {
-                    // Standing on its gear through a time warp, as a player waiting for daylight has it (owner,
+                    // Standing on its gear through a time warp, as a player waiting for daylight has it (Rhen,
                     // 2026-11-25: the gear "broke beause it was night time and i had to use time warp, once moving
                     // through the 10x -> 4x speeds"): 4x, 10x, back to 4x, then normal speed. At 4x and up a physics
                     // step is too long for the gear's spring, and the gear is held (GearParts.Hold). Passed if the
@@ -1114,7 +1114,7 @@ internal static class GearScenario
                     var wanted = ids.Concat(from k in new[] { "Pitot", "Cone", "Ramp", "Chin" } from z in new[] { "0p5m", "1p0m", "2p0m", "3p0m" } select $"ProcAeroParts_Intake_{k}_{z}").ToList();
                     var absent = wanted.Where(id => { try { return ModLibrary.Get<PartTemplate>(id) is null; } catch { return true; } }).ToList();
                     // The editor is left only for a test that follows in the same launch. Alone, this is also how the
-                    // editor is opened for the owner (--keep), and closing it under them is not wanted.
+                    // editor is opened for Rhen (--keep), and closing it under them is not wanted.
                     // the ducts the attach check put on: each has its mesh by now, in the shape it was given (a duct is drawn a frame or two after it is shaped)
                     if (_editMade.Count > 0)
                     {
@@ -1228,7 +1228,7 @@ internal static class GearScenario
                     }
                     // Pictures of the engine running, two on air at full thrust and two at the edge of space (a dual-mode
                     // engine is on its oxygen there): where the plume stands against the nozzle is something only a
-                    // picture shows (owner, 2026-11-25: "the nozzle effect isn't in the right spot for the dual mode engine").
+                    // picture shows (Rhen, 2026-11-25: "the nozzle effect isn't in the right spot for the dual mode engine").
                     if (into < 1.0) _jetShot = 0;
                     for (int i = 0; i < JetShots.Length; i++)
                     {
@@ -1379,7 +1379,7 @@ internal static class GearScenario
                 }
                 case Phase.Catapult:
                 {
-                    // A ride off the launch catapult and a climb under power (owner, 2026-11-25: "can you design a
+                    // A ride off the launch catapult and a climb under power (Rhen, 2026-11-25: "can you design a
                     // spaceplane that launches from the catapult?"). The craft is put down at the catapult's own launch
                     // site (GEAR_LOCATION="site:Kilimanjaro_Catapult"), where the LaunchCatapult mod's sled picks it
                     // up; that mod is spoken to by name (CatapultSled), so this one does not need it to build.
@@ -1412,7 +1412,7 @@ internal static class GearScenario
                         CatapultFilm(t - _catMark - 17.0, onSled: true);
                         if (CatapultSled("Held") is null && _mode == "catland")
                         {
-                            // "catland": the spaceplane brought back (owner, 2026-11-26: "keep working until you're able to get
+                            // "catland": the spaceplane brought back (Rhen, 2026-11-26: "keep working until you're able to get
                             // the spaceplane to land"). Let go by the catapult at the weight it lands at (GEAR_FUEL,
                             // GEAR_OXYGEN), its engine lit and left idling on air, it is handed to the autolander at once:
                             // twice the speed of sound, 5 km up, climbing at 30 degrees and flying away from the runway.
@@ -1574,7 +1574,7 @@ internal static class GearScenario
                     }
                     // The engine switch alone lights nothing: the engine's stage has to be fired first, as the pilot does.
                     // The game fires the first stage that has parts in it (SequenceList.ActivateNextSequence), and on a
-                    // craft built in the editor that need not be the engines' (the owner's SimplePassenger_001: one
+                    // craft built in the editor that need not be the engines' (Rhen's SimplePassenger_001: one
                     // press, engines still dark): pressed again each second, up to five times, until one is lit.
                     if (t - _phaseStart > 0.5 + _flyPresses && _flyPresses < 5 && !v.IsAnyEngineActive())
                     {
@@ -1598,7 +1598,7 @@ internal static class GearScenario
                         if (v.Parts.Parts.Length < _seamParts) { _towed = null; Finish(false, $"something came off under the stability assist: {v.Parts.Parts.Length} of {_seamParts} parts"); return; }
                         if (_mode is "flight" or "glimit" or "wobble" or "pulse" or "trail" or "autoland" or "hdghold")
                         {
-                            // The automated test flight (owner, 2026-11-24: "do your own automated test flights"): after
+                            // The automated test flight (Rhen, 2026-11-24: "do your own automated test flights"): after
                             // the take-off the craft is left climbing at the attitude it left the ground with, held by
                             // the stability assist, for FlightSeconds. All the flying it is given is the nose let down
                             // when the speed falls toward the stall, and given back above it. Logged every five seconds:
@@ -1609,14 +1609,14 @@ internal static class GearScenario
                             double mach = js.Count > 0 && js[0].Unit.SpeedOfSound > 1f ? js[0].Unit.Speed / js[0].Unit.SpeedOfSound : 0.0;
                             double up = double3.Dot(v.GetSurfaceVelocityCci(), v.Orbit.StateVectors.PositionCci.Normalized());
                             // The gear goes up once the craft is away, as a pilot would have it: left down, the three pods of the
-                            // owner's craft took 100 kN of its 260 kN at 218 m/s (GearDrag, test flight of 2026-11-25).
+                            // Rhen's craft took 100 kN of its 260 kN at 218 m/s (GearDrag, test flight of 2026-11-25).
                             if (double.IsNaN(_flightFuel0)) GearParts.Set(v, true);
                             if (double.IsNaN(_flightFuel0)) { _flightFuel0 = v.PropellantMass; _flightAlt0 = alt; _flightMaxAlt = alt; _flightMaxSpeed = sp; _flightMaxMach = mach; _flightNext = t; _flightThrust = 0.0; _flightLift = sp; _flightStick = 0; }
                             _flightMaxAlt = Math.Max(_flightMaxAlt, alt);
                             _flightMaxSpeed = Math.Max(_flightMaxSpeed, sp);
                             _flightMaxMach = Math.Max(_flightMaxMach, mach);
                             _flightThrust = Math.Max(_flightThrust, js.Sum(j => j.Unit.Applied));
-                            // "hdghold": flown as the owner flies, hands off from the take-off on: the assist (T) holds the climb-out
+                            // "hdghold": flown as Rhen flies, hands off from the take-off on: the assist (T) holds the climb-out
                             // and the heading hold takes the craft when it may (HoldTest).
                             if (_mode == "hdghold") { WingFlight.TestCommand = null; HoldTest(v, t); return; }
                             // The tests that fly the craft about first take it up to 1500 m, on the first stability assist and
@@ -1625,7 +1625,7 @@ internal static class GearScenario
                             // real rule wants air about 8.5 km up), and after fifteen seconds of it a picture is taken from behind
                             // and to one side, far enough back to show the trail's length. Whether a trail is there is for whoever
                             // reads the picture; what is checked here is that every jet says it is trailing and none is lost.
-                            // "autoland": the automatic landing (AutoLand; owner, 2026-11-25: "keep running until you're able to
+                            // "autoland": the automatic landing (AutoLand; Rhen, 2026-11-25: "keep running until you're able to
                             // land an aircraft after takeoff, ideally on the runway"). Level at 1500 m the craft is handed to
                             // the autolander for the nearest strip it knows, which is the runway it took off from when the
                             // LaunchCatapult mod's airfield is there, and otherwise the place it last stood. From then on the
@@ -1697,7 +1697,7 @@ internal static class GearScenario
                                     _pulT0 = t; _pulReady = double.NaN;
                                     _pulPeak = _pulAngle = _pulAngleMax = _pulSettle = _pulG = _pulSide = 0.0; _pulLet = 1.0; _pulSign = 0; _pulTurns = 0; _pulPrev = t;
                                     WingFlight.TestSmooth = Pulses[_pulCase].Smooth;
-                                    // 4 g, and 1 g for the yaw cases: a full rudder on the owner's craft pulls under 2 g sideways at
+                                    // 4 g, and 1 g for the yaw cases: a full rudder on Rhen's craft pulls under 2 g sideways at
                                     // these speeds, so only a limit under that shows the sideways limit at work
                                     WingFlight.TestLimit = Pulses[_pulCase].Axis == 2 ? 1f : 4f;
                                 }
@@ -1897,7 +1897,7 @@ internal static class GearScenario
                         Report("FLY: the engines gave no thrust; pushing at 6 m/s/s in their place");
                     }
                     // A craft whose only engines are jets with a fixed nozzle has nothing but its surfaces to hold its
-                    // nose on the run. The owner's flyer, built round a swivelling rocket, runs straight to 50 m/s on
+                    // nose on the run. Rhen's flyer, built round a swivelling rocket, runs straight to 50 m/s on
                     // a turbofan and then drops its nose and spins out (in-game test, 2026-11-24, at 7.6 and 14.6
                     // tonnes alike); with a swivelling engine the game's own thrust steering holds it. So such a
                     // craft gets what a pilot would give it: a third of the stick back from 30 m/s, and the pull
@@ -2417,7 +2417,7 @@ internal static class GearScenario
             _location = f[1];
             _mode = f.Length > 2 ? f[2] : "full";
             JetParts.TestSupply = _mode == "edit" || _mode == "spawn" ? null : 1f;
-            // The flight tests fly on the plain stability assist whatever the owner's panel says (HeadingHold.TestOff).
+            // The flight tests fly on the plain stability assist whatever Rhen's panel says (HeadingHold.TestOff).
             HeadingHold.TestOff = !(_mode == "edit" || _mode == "spawn");
             // a heading-hold test cut short (a craft lost) gives the panel's HOLD back here, before the next test flies
             if (_hhStage >= 0) { HeadingHold.Heading = _hhWasHeading; _hhStage = -1; }
@@ -2438,10 +2438,10 @@ internal static class GearScenario
         Universe.CurrentSystem?.All.TryGet(_craft, out Astronomical? a) == true ? a as Vehicle : null;
 
     /// <summary>
-    /// Seats one free kitten in a craft put down for the owner to fly, the way the game seats its starting
+    /// Seats one free kitten in a craft put down for Rhen to fly, the way the game seats its starting
     /// crews (Universe.SeatCrew). A craft made by SpawnCraft comes with every seat empty, and the game lets
     /// nobody fly a craft with no crew: the first craft handed over on the launch pad could not be flown
-    /// (owner, 2026-11-25: "there is no pilot so i can't fly").
+    /// (Rhen, 2026-11-25: "there is no pilot so i can't fly").
     /// </summary>
     private static void SeatPilot(Vehicle v)
     {

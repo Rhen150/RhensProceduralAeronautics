@@ -9,7 +9,7 @@ namespace ProcAeroParts.Ksa;
 /// Keeps a wing's shape through a save.
 ///
 /// KSA 2026.11.16.5901 writes every craft and game save through NaNFilteringXmlWriter, which rounds
-/// every number to four decimal places (found 2026-11-23 in the owner's autosaved craft: a wing's
+/// every number to four decimal places (found 2026-11-23 in Rhen's autosaved craft: a wing's
 /// Scale came back as "1.0015", "1", "1.0008"). A wing's shape rides in its Scale in steps of 1e-12
 /// (WingCodec), so a save threw the shape away. The Airships mod's note that craft files keep doubles
 /// in full was true of an earlier build.

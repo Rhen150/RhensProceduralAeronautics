@@ -7,7 +7,7 @@ using ProcAeroParts.Geometry;
 namespace ProcAeroParts.Ksa;
 
 /// <summary>
-/// Handles on the wing itself in the editor (owner, 2026-11-29, after the browser mockup "Wing handles in 3D":
+/// Handles on the wing itself in the editor (Rhen, 2026-11-29, after the browser mockup "Wing handles in 3D":
 /// "can you try making this in KSA?"). Each handle is a dot on the wing the window is open for, with arrows
 /// that show the way it moves; dragging it changes the same shape the window's sliders change, through the
 /// same Apply, so the window, the symmetry copies and the saved craft all follow.

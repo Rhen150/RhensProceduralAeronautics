@@ -1,7 +1,7 @@
 """
 A jump jet cockpit: a single-seat nose for a jet that lands straight down, so the pilot has to see
-the ground beside and below him. The owner asked for it on 2026-11-26: "i think we will need a jump
-jet cockpit with a window like you described". What had been described to him was a sightline: from
+the ground beside and below them. Rhen asked for it on 2026-11-26: "i think we will need a jump
+jet cockpit with a window like you described". What had been described to Rhen was a sightline: from
 the pilot's eye the ground ahead and below must be in sight past the floor and the instrument panel;
 and that real jump jets do it with a narrow body and low canopy sills, not with a floor window.
 
@@ -14,7 +14,7 @@ the consoles and the floor, and that is a requirement on the cabin, not somethin
     blender -b --factory-startup --python blender/jumpjet_cockpit.py -- <out dir (absolute)>     # pictures and numbers, headless
     exec(compile(open(p).read(), p, "exec"), {"__name__": "jumpjet_cockpit_live"})               # into the open Blender
 
-Not given by the owner and chosen here: 1 m across at the joining face (the fighters A and B are),
+Not given by Rhen and chosen here: 1 m across at the joining face (the fighters A and B are),
 3.6 m long, one pilot.
 
 Three trials, the same body and canopy, differing in the ground windows (drawn in amber):
@@ -25,7 +25,7 @@ Three trials, the same body and canopy, differing in the ground windows (drawn i
 
 THE BODY. Cockpit A's kind of nose (a tapering round loft with cockpit_geo's bump for the canopy),
 shorter, with more droop so the pilot looks over it. THE CANOPY's rail is low and slopes down toward
-the nose with the droop: a narrow body and a low rail are what give a jump jet pilot his view over
+the nose with the droop: a narrow body and a low rail are what give a jump jet pilot their view over
 the side. The panes are loops of lines on the skin's chart (inline_cockpit.Top): the rail and the
 edges of the low panes are planes seen edge-on from the side, the frames cross over the top, and
 the underside panes are drawn in the view from below.

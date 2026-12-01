@@ -8,7 +8,7 @@ using Xunit.Abstractions;
 namespace ProcAeroParts.Tests;
 
 /// <summary>
-/// A wheel rolling over a bump (owner, 2026-11-23: "are the wheels able to go over small bumps?").
+/// A wheel rolling over a bump (Rhen, 2026-11-23: "are the wheels able to go over small bumps?").
 /// The gear meets the ground at one point under each tyre, so a bump is a step in the height under
 /// that point: up by the bump's height for as long as the wheel is on it, then back down. One gear
 /// with the mass it carries, stepped at the game's 1/60 s, vertical motion only.
