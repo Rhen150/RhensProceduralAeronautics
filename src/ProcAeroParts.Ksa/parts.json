@@ -1,0 +1,7098 @@
+{
+ "nose": [
+  {
+   "id": "ProcAeroParts_nose_Pod_PodDoor0",
+   "piece": "PodDoor0",
+   "pod": true,
+   "atlas": "shell_asm_nose",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 2561,
+   "bounds": [
+    [
+     -0.4683015048503876,
+     0.0016229748725891113,
+     -0.17744660377502441
+    ],
+    [
+     1.2282428741455078,
+     0.33893561363220215,
+     0.11876225471496582
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_nose_Pod_PodDoor1",
+   "piece": "PodDoor1",
+   "pod": true,
+   "atlas": "shell_asm_nose",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 2555,
+   "bounds": [
+    [
+     -0.46830153465270996,
+     -0.3396894931793213,
+     -0.17744660377502441
+    ],
+    [
+     1.2282428741455078,
+     -0.002376854419708252,
+     0.11868131160736084
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_nose_Pod_PodShell",
+   "piece": "PodShell",
+   "pod": true,
+   "atlas": "shell_asm_nose",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 8965,
+   "bounds": [
+    [
+     -1.1944218873977661,
+     -0.3396894633769989,
+     -0.11083531379699707
+    ],
+    [
+     1.6379921436309814,
+     0.33893561363220215,
+     0.48513364791870117
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_nose_WheelR.WheelOutboard",
+   "piece": "WheelR.WheelOutboard",
+   "pod": false,
+   "atlas": "asm_nose",
+   "rest_p": [
+    -9.537816936244781e-08,
+    -0.21119408309459686,
+    -0.9549704194068909
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    5.960464477539063e-08,
+    -2.605401771470185e-15,
+    1.0
+   ],
+   "verts": 792
+  },
+  {
+   "id": "ProcAeroParts_nose_WheelR.WheelInboard",
+   "piece": "WheelR.WheelInboard",
+   "pod": false,
+   "atlas": "asm_nose",
+   "rest_p": [
+    -9.537816936244781e-08,
+    -0.21119408309459686,
+    -0.9549704194068909
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    5.960464477539063e-08,
+    -2.605401771470185e-15,
+    1.0
+   ],
+   "verts": 792
+  },
+  {
+   "id": "ProcAeroParts_nose_WheelR.WheelHardware",
+   "piece": "WheelR.WheelHardware",
+   "pod": false,
+   "atlas": "asm_nose",
+   "rest_p": [
+    -9.537816936244781e-08,
+    -0.21119408309459686,
+    -0.9549704194068909
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    5.960464477539063e-08,
+    -2.605401771470185e-15,
+    1.0
+   ],
+   "verts": 498
+  },
+  {
+   "id": "ProcAeroParts_nose_WheelR.Tyre",
+   "piece": "WheelR.Tyre",
+   "pod": false,
+   "atlas": "asm_nose",
+   "rest_p": [
+    -9.537816936244781e-08,
+    -0.21119408309459686,
+    -0.9549704194068909
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    5.960464477539063e-08,
+    -2.605401771470185e-15,
+    1.0
+   ],
+   "verts": 1008
+  },
+  {
+   "id": "ProcAeroParts_nose_WheelL.WheelOutboard",
+   "piece": "WheelL.WheelOutboard",
+   "pod": false,
+   "atlas": "asm_nose",
+   "rest_p": [
+    -1.3230452111656632e-07,
+    0.21119408309459686,
+    -0.9549704194068909
+   ],
+   "rest_q": [
+    -1.0,
+    -5.21080354294037e-15,
+    -5.960464477539063e-08,
+    -8.742277657347586e-08
+   ],
+   "verts": 792
+  },
+  {
+   "id": "ProcAeroParts_nose_WheelL.WheelInboard",
+   "piece": "WheelL.WheelInboard",
+   "pod": false,
+   "atlas": "asm_nose",
+   "rest_p": [
+    -1.3230452111656632e-07,
+    0.21119408309459686,
+    -0.9549704194068909
+   ],
+   "rest_q": [
+    -1.0,
+    -5.21080354294037e-15,
+    -5.960464477539063e-08,
+    -8.742277657347586e-08
+   ],
+   "verts": 792
+  },
+  {
+   "id": "ProcAeroParts_nose_WheelL.WheelHardware",
+   "piece": "WheelL.WheelHardware",
+   "pod": false,
+   "atlas": "asm_nose",
+   "rest_p": [
+    -1.3230452111656632e-07,
+    0.21119408309459686,
+    -0.9549704194068909
+   ],
+   "rest_q": [
+    -1.0,
+    -5.21080354294037e-15,
+    -5.960464477539063e-08,
+    -8.742277657347586e-08
+   ],
+   "verts": 498
+  },
+  {
+   "id": "ProcAeroParts_nose_WheelL.Tyre",
+   "piece": "WheelL.Tyre",
+   "pod": false,
+   "atlas": "asm_nose",
+   "rest_p": [
+    -1.3230452111656632e-07,
+    0.21119408309459686,
+    -0.9549704194068909
+   ],
+   "rest_q": [
+    -1.0,
+    -5.21080354294037e-15,
+    -5.960464477539063e-08,
+    -8.742277657347586e-08
+   ],
+   "verts": 1008
+  },
+  {
+   "id": "ProcAeroParts_nose_UpperPin",
+   "piece": "UpperPin",
+   "pod": false,
+   "atlas": "asm_nose",
+   "rest_p": [
+    -0.07858927547931671,
+    -6.870486402021925e-09,
+    -0.4433220624923706
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    5.960464477539063e-08,
+    -2.605401771470185e-15,
+    1.0
+   ],
+   "verts": 166
+  },
+  {
+   "id": "ProcAeroParts_nose_UpperLink",
+   "piece": "UpperLink",
+   "pod": false,
+   "atlas": "asm_nose",
+   "rest_p": [
+    -0.07858927547931671,
+    -6.870486402021925e-09,
+    -0.4433220624923706
+   ],
+   "rest_q": [
+    -3.703737405658103e-08,
+    -0.5310885310173035,
+    -2.321462133636487e-08,
+    0.8473163843154907
+   ],
+   "verts": 1524
+  },
+  {
+   "id": "ProcAeroParts_nose_UpperArm",
+   "piece": "UpperArm",
+   "pod": false,
+   "atlas": "asm_nose",
+   "rest_p": [
+    0.45115435123443604,
+    0.0,
+    0.4022340476512909
+   ],
+   "rest_q": [
+    0.5108435750007629,
+    0.0,
+    0.8596736788749695,
+    0.0
+   ],
+   "verts": 2340
+  },
+  {
+   "id": "ProcAeroParts_nose_StrutPin",
+   "piece": "StrutPin",
+   "pod": false,
+   "atlas": "asm_nose",
+   "rest_p": [
+    0.07352502644062042,
+    0.0,
+    -0.2518390119075775
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    5.960464477539063e-08,
+    0.0
+   ],
+   "verts": 166
+  },
+  {
+   "id": "ProcAeroParts_nose_SteerCollar",
+   "piece": "SteerCollar",
+   "pod": false,
+   "atlas": "asm_nose",
+   "rest_p": [
+    -5.284810811190255e-08,
+    0.0,
+    -0.4433220624923706
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    5.960464477539063e-08,
+    -2.605401771470185e-15,
+    1.0
+   ],
+   "verts": 1308
+  },
+  {
+   "id": "ProcAeroParts_nose_OleoPiston",
+   "piece": "OleoPiston",
+   "pod": false,
+   "atlas": "asm_nose",
+   "rest_p": [
+    -1.0239582337590036e-07,
+    0.0,
+    -0.8589584231376648
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    5.960464477539063e-08,
+    -2.605401771470185e-15,
+    1.0
+   ],
+   "verts": 1708
+  },
+  {
+   "id": "ProcAeroParts_nose_OleoCylinder",
+   "piece": "OleoCylinder",
+   "pod": false,
+   "atlas": "asm_nose",
+   "rest_p": [
+    -5.284810811190255e-08,
+    0.0,
+    -0.4433220624923706
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    5.960464477539063e-08,
+    -2.605401771470185e-15,
+    1.0
+   ],
+   "verts": 3277
+  },
+  {
+   "id": "ProcAeroParts_nose_LowerPin",
+   "piece": "LowerPin",
+   "pod": false,
+   "atlas": "asm_nose",
+   "rest_p": [
+    -0.07858932018280029,
+    -6.870486402021925e-09,
+    -0.8589584231376648
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    5.960464477539063e-08,
+    -2.605401771470185e-15,
+    1.0
+   ],
+   "verts": 166
+  },
+  {
+   "id": "ProcAeroParts_nose_LowerLink",
+   "piece": "LowerLink",
+   "pod": false,
+   "atlas": "asm_nose",
+   "rest_p": [
+    -0.07858932018280029,
+    -6.870486402021925e-09,
+    -0.8589584231376648
+   ],
+   "rest_q": [
+    -3.703737405658103e-08,
+    0.531088650226593,
+    2.3214617783651192e-08,
+    0.8473162651062012
+   ],
+   "verts": 928
+  },
+  {
+   "id": "ProcAeroParts_nose_LowerArm",
+   "piece": "LowerArm",
+   "pod": false,
+   "atlas": "asm_nose",
+   "rest_p": [
+    0.07352502644062042,
+    0.0,
+    -0.2518390119075775
+   ],
+   "rest_q": [
+    0.8727522492408752,
+    0.0,
+    -0.48816344141960144,
+    0.0
+   ],
+   "verts": 742
+  },
+  {
+   "id": "ProcAeroParts_nose_KneePin",
+   "piece": "KneePin",
+   "pod": false,
+   "atlas": "asm_nose",
+   "rest_p": [
+    0.2633325159549713,
+    0.0,
+    0.05717042088508606
+   ],
+   "rest_q": [
+    0.5108435750007629,
+    0.0,
+    0.8596736788749695,
+    0.0
+   ],
+   "verts": 166
+  },
+  {
+   "id": "ProcAeroParts_nose_BasePin",
+   "piece": "BasePin",
+   "pod": false,
+   "atlas": "asm_nose",
+   "rest_p": [
+    0.45115435123443604,
+    0.0,
+    0.4022340476512909
+   ],
+   "rest_q": [
+    0.2588190734386444,
+    0.0,
+    -0.9659258127212524,
+    0.0
+   ],
+   "verts": 166
+  },
+  {
+   "id": "ProcAeroParts_nose_ApexPin",
+   "piece": "ApexPin",
+   "pod": false,
+   "atlas": "asm_nose",
+   "rest_p": [
+    -0.17924024164676666,
+    -1.5669670005991065e-08,
+    -0.6511402130126953
+   ],
+   "rest_q": [
+    -3.703737405658103e-08,
+    -0.5310885310173035,
+    -2.321462133636487e-08,
+    0.8473163843154907
+   ],
+   "verts": 166
+  },
+  {
+   "id": "ProcAeroParts_nose_AirframeFitting",
+   "piece": "AirframeFitting",
+   "pod": false,
+   "atlas": "asm_nose",
+   "rest_p": [
+    0.45115435123443604,
+    0.0,
+    0.4022340476512909
+   ],
+   "rest_q": [
+    0.2588190734386444,
+    0.0,
+    -0.9659258127212524,
+    0.0
+   ],
+   "verts": 1374
+  },
+  {
+   "id": "ProcAeroParts_nose_Airframe",
+   "piece": "Airframe",
+   "pod": false,
+   "atlas": "asm_nose",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 1248
+  },
+  {
+   "id": "ProcAeroParts_nose_ActuatorStrutPin",
+   "piece": "ActuatorStrutPin",
+   "pod": false,
+   "atlas": "asm_nose",
+   "rest_p": [
+    0.33946430683135986,
+    0.0,
+    0.12755534052848816
+   ],
+   "rest_q": [
+    0.5108435750007629,
+    0.0,
+    0.8596736788749695,
+    0.0
+   ],
+   "verts": 166
+  },
+  {
+   "id": "ProcAeroParts_nose_ActuatorRod",
+   "piece": "ActuatorRod",
+   "pod": false,
+   "atlas": "asm_nose",
+   "rest_p": [
+    0.33946430683135986,
+    0.0,
+    0.12755534052848816
+   ],
+   "rest_q": [
+    0.9795929789543152,
+    0.0,
+    -0.2009916454553604,
+    0.0
+   ],
+   "verts": 398
+  },
+  {
+   "id": "ProcAeroParts_nose_ActuatorFramePin",
+   "piece": "ActuatorFramePin",
+   "pod": false,
+   "atlas": "asm_nose",
+   "rest_p": [
+    0.6195266842842102,
+    0.0,
+    0.24753186106681824
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 166
+  },
+  {
+   "id": "ProcAeroParts_nose_ActuatorBarrel",
+   "piece": "ActuatorBarrel",
+   "pod": false,
+   "atlas": "asm_nose",
+   "rest_p": [
+    0.6195266842842102,
+    0.0,
+    0.24753186106681824
+   ],
+   "rest_q": [
+    0.2009916454553604,
+    0.0,
+    0.9795929789543152,
+    0.0
+   ],
+   "verts": 682
+  }
+ ],
+ "nose_l": [
+  {
+   "id": "ProcAeroParts_nose_l_Pod_PodDoor0",
+   "piece": "PodDoor0",
+   "pod": true,
+   "atlas": "shell_asm_nose_l",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 908,
+   "bounds": [
+    [
+     -0.1483604460954666,
+     0.0019989013671875,
+     -0.16827845573425293
+    ],
+    [
+     2.4342384338378906,
+     0.5866737365722656,
+     0.23414874076843262
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_nose_l_Pod_PodDoor1",
+   "piece": "PodDoor1",
+   "pod": true,
+   "atlas": "shell_asm_nose_l",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 908,
+   "bounds": [
+    [
+     -0.148360475897789,
+     -0.5866775512695312,
+     -0.16827964782714844
+    ],
+    [
+     2.4342381954193115,
+     -0.002002716064453125,
+     0.23414921760559082
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_nose_l_Pod_PodShell",
+   "piece": "PodShell",
+   "pod": true,
+   "atlas": "shell_asm_nose_l",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 11164,
+   "bounds": [
+    [
+     -0.9164557456970215,
+     -0.6170921325683594,
+     -0.1487581729888916
+    ],
+    [
+     2.9053826332092285,
+     0.6170921325683594,
+     0.7775387763977051
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_nose_l_WheelR.WheelOutboard",
+   "piece": "WheelR.WheelOutboard",
+   "pod": false,
+   "atlas": "asm_nose_l",
+   "rest_p": [
+    -8.630122749764269e-08,
+    -0.3821318745613098,
+    -2.008371353149414
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    2.9802322387695312e-08,
+    -1.3027008857350924e-15,
+    1.0
+   ],
+   "verts": 792
+  },
+  {
+   "id": "ProcAeroParts_nose_l_WheelR.WheelInboard",
+   "piece": "WheelR.WheelInboard",
+   "pod": false,
+   "atlas": "asm_nose_l",
+   "rest_p": [
+    -8.630122749764269e-08,
+    -0.3821318745613098,
+    -2.008371353149414
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    2.9802322387695312e-08,
+    -1.3027008857350924e-15,
+    1.0
+   ],
+   "verts": 792
+  },
+  {
+   "id": "ProcAeroParts_nose_l_WheelR.WheelHardware",
+   "piece": "WheelR.WheelHardware",
+   "pod": false,
+   "atlas": "asm_nose_l",
+   "rest_p": [
+    -8.630122749764269e-08,
+    -0.3821318745613098,
+    -2.008371353149414
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    2.9802322387695312e-08,
+    -1.3027008857350924e-15,
+    1.0
+   ],
+   "verts": 498
+  },
+  {
+   "id": "ProcAeroParts_nose_l_WheelR.Tyre",
+   "piece": "WheelR.Tyre",
+   "pod": false,
+   "atlas": "asm_nose_l",
+   "rest_p": [
+    -8.630122749764269e-08,
+    -0.3821318745613098,
+    -2.008371353149414
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    2.9802322387695312e-08,
+    -1.3027008857350924e-15,
+    1.0
+   ],
+   "verts": 1008
+  },
+  {
+   "id": "ProcAeroParts_nose_l_WheelL.WheelOutboard",
+   "piece": "WheelL.WheelOutboard",
+   "pod": false,
+   "atlas": "asm_nose_l",
+   "rest_p": [
+    -1.5311529466544016e-07,
+    0.3821318745613098,
+    -2.008371353149414
+   ],
+   "rest_q": [
+    -1.0,
+    -2.605401771470185e-15,
+    -2.9802322387695312e-08,
+    -8.742277657347586e-08
+   ],
+   "verts": 792
+  },
+  {
+   "id": "ProcAeroParts_nose_l_WheelL.WheelInboard",
+   "piece": "WheelL.WheelInboard",
+   "pod": false,
+   "atlas": "asm_nose_l",
+   "rest_p": [
+    -1.5311529466544016e-07,
+    0.3821318745613098,
+    -2.008371353149414
+   ],
+   "rest_q": [
+    -1.0,
+    -2.605401771470185e-15,
+    -2.9802322387695312e-08,
+    -8.742277657347586e-08
+   ],
+   "verts": 792
+  },
+  {
+   "id": "ProcAeroParts_nose_l_WheelL.WheelHardware",
+   "piece": "WheelL.WheelHardware",
+   "pod": false,
+   "atlas": "asm_nose_l",
+   "rest_p": [
+    -1.5311529466544016e-07,
+    0.3821318745613098,
+    -2.008371353149414
+   ],
+   "rest_q": [
+    -1.0,
+    -2.605401771470185e-15,
+    -2.9802322387695312e-08,
+    -8.742277657347586e-08
+   ],
+   "verts": 498
+  },
+  {
+   "id": "ProcAeroParts_nose_l_WheelL.Tyre",
+   "piece": "WheelL.Tyre",
+   "pod": false,
+   "atlas": "asm_nose_l",
+   "rest_p": [
+    -1.5311529466544016e-07,
+    0.3821318745613098,
+    -2.008371353149414
+   ],
+   "rest_q": [
+    -1.0,
+    -2.605401771470185e-15,
+    -2.9802322387695312e-08,
+    -8.742277657347586e-08
+   ],
+   "verts": 1008
+  },
+  {
+   "id": "ProcAeroParts_nose_l_UpperPin",
+   "piece": "UpperPin",
+   "pod": false,
+   "atlas": "asm_nose_l",
+   "rest_p": [
+    -0.15342645347118378,
+    -1.3412961408221236e-08,
+    -0.9389392137527466
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    2.9802322387695312e-08,
+    -1.3027008857350924e-15,
+    1.0
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_nose_l_UpperLink",
+   "piece": "UpperLink",
+   "pod": false,
+   "atlas": "asm_nose_l",
+   "rest_p": [
+    -0.15342645347118378,
+    -1.3412961408221236e-08,
+    -0.9389392137527466
+   ],
+   "rest_q": [
+    -3.703737405658103e-08,
+    -0.5310884714126587,
+    -2.3214616007294353e-08,
+    0.8473163843154907
+   ],
+   "verts": 1524
+  },
+  {
+   "id": "ProcAeroParts_nose_l_UpperArm",
+   "piece": "UpperArm",
+   "pod": false,
+   "atlas": "asm_nose_l",
+   "rest_p": [
+    0.3753887712955475,
+    0.0,
+    0.443872332572937
+   ],
+   "rest_q": [
+    0.5838252305984497,
+    0.0,
+    0.8118793964385986,
+    0.0
+   ],
+   "verts": 1596
+  },
+  {
+   "id": "ProcAeroParts_nose_l_StrutPin",
+   "piece": "StrutPin",
+   "pod": false,
+   "atlas": "asm_nose_l",
+   "rest_p": [
+    0.1384086161851883,
+    0.0,
+    -0.20722533762454987
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    2.9802322387695312e-08,
+    0.0
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_nose_l_SteerCollar",
+   "piece": "SteerCollar",
+   "pod": false,
+   "atlas": "asm_nose_l",
+   "rest_p": [
+    -5.596513830141703e-08,
+    0.0,
+    -0.9389392137527466
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    2.9802322387695312e-08,
+    -1.3027008857350924e-15,
+    1.0
+   ],
+   "verts": 1308
+  },
+  {
+   "id": "ProcAeroParts_nose_l_OleoPiston",
+   "piece": "OleoPiston",
+   "pod": false,
+   "atlas": "asm_nose_l",
+   "rest_p": [
+    -1.0799023186791601e-07,
+    0.0,
+    -1.8117754459381104
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    2.9802322387695312e-08,
+    -1.3027008857350924e-15,
+    1.0
+   ],
+   "verts": 1708
+  },
+  {
+   "id": "ProcAeroParts_nose_l_OleoCylinder",
+   "piece": "OleoCylinder",
+   "pod": false,
+   "atlas": "asm_nose_l",
+   "rest_p": [
+    -5.596513830141703e-08,
+    0.0,
+    -0.9389392137527466
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    2.9802322387695312e-08,
+    -1.3027008857350924e-15,
+    1.0
+   ],
+   "verts": 4021
+  },
+  {
+   "id": "ProcAeroParts_nose_l_LowerPin",
+   "piece": "LowerPin",
+   "pod": false,
+   "atlas": "asm_nose_l",
+   "rest_p": [
+    -0.15342651307582855,
+    -1.3412961408221236e-08,
+    -1.8117754459381104
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    2.9802322387695312e-08,
+    -1.3027008857350924e-15,
+    1.0
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_nose_l_LowerLink",
+   "piece": "LowerLink",
+   "pod": false,
+   "atlas": "asm_nose_l",
+   "rest_p": [
+    -0.15342651307582855,
+    -1.3412961408221236e-08,
+    -1.8117754459381104
+   ],
+   "rest_q": [
+    -3.703737405658103e-08,
+    0.5310884714126587,
+    2.3214612454580674e-08,
+    0.8473163843154907
+   ],
+   "verts": 928
+  },
+  {
+   "id": "ProcAeroParts_nose_l_LowerArm",
+   "piece": "LowerArm",
+   "pod": false,
+   "atlas": "asm_nose_l",
+   "rest_p": [
+    0.1384086161851883,
+    0.0,
+    -0.20722533762454987
+   ],
+   "rest_q": [
+    0.8268848657608032,
+    0.0,
+    -0.5623712539672852,
+    0.0
+   ],
+   "verts": 742
+  },
+  {
+   "id": "ProcAeroParts_nose_l_KneePin",
+   "piece": "KneePin",
+   "pod": false,
+   "atlas": "asm_nose_l",
+   "rest_p": [
+    0.2606675326824188,
+    0.0,
+    0.10219460725784302
+   ],
+   "rest_q": [
+    0.5838252305984497,
+    0.0,
+    0.8118793964385986,
+    0.0
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_nose_l_BasePin",
+   "piece": "BasePin",
+   "pod": false,
+   "atlas": "asm_nose_l",
+   "rest_p": [
+    0.3753887712955475,
+    0.0,
+    0.443872332572937
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_nose_l_ApexPin",
+   "piece": "ApexPin",
+   "pod": false,
+   "atlas": "asm_nose_l",
+   "rest_p": [
+    -0.36479344964027405,
+    -3.189124697655643e-08,
+    -1.3753573894500732
+   ],
+   "rest_q": [
+    -3.703737405658103e-08,
+    -0.5310884714126587,
+    -2.3214616007294353e-08,
+    0.8473163843154907
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_nose_l_AirframeFitting",
+   "piece": "AirframeFitting",
+   "pod": false,
+   "atlas": "asm_nose_l",
+   "rest_p": [
+    0.3753887712955475,
+    0.0,
+    0.443872332572937
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "verts": 1374
+  },
+  {
+   "id": "ProcAeroParts_nose_l_Airframe",
+   "piece": "Airframe",
+   "pod": false,
+   "atlas": "asm_nose_l",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 1248
+  },
+  {
+   "id": "ProcAeroParts_nose_l_ActuatorStrutPin",
+   "piece": "ActuatorStrutPin",
+   "pod": false,
+   "atlas": "asm_nose_l",
+   "rest_p": [
+    -0.09510713815689087,
+    0.0,
+    0.16473042964935303
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    2.9802322387695312e-08,
+    0.0
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_nose_l_ActuatorRod",
+   "piece": "ActuatorRod",
+   "pod": false,
+   "atlas": "asm_nose_l",
+   "rest_p": [
+    -0.09510713815689087,
+    0.0,
+    0.16473042964935303
+   ],
+   "rest_q": [
+    0.6379014253616333,
+    0.0,
+    -0.7701180577278137,
+    0.0
+   ],
+   "verts": 398
+  },
+  {
+   "id": "ProcAeroParts_nose_l_ActuatorFramePin",
+   "piece": "ActuatorFramePin",
+   "pod": false,
+   "atlas": "asm_nose_l",
+   "rest_p": [
+    -0.17922359704971313,
+    0.0,
+    0.6086733341217041
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_nose_l_ActuatorBarrel",
+   "piece": "ActuatorBarrel",
+   "pod": false,
+   "atlas": "asm_nose_l",
+   "rest_p": [
+    -0.17922359704971313,
+    0.0,
+    0.6086733341217041
+   ],
+   "rest_q": [
+    0.7701180577278137,
+    0.0,
+    0.6379013657569885,
+    0.0
+   ],
+   "verts": 682
+  }
+ ],
+ "twist": [
+  {
+   "id": "ProcAeroParts_twist_Pod_PodDoor0",
+   "piece": "PodDoor0",
+   "pod": true,
+   "atlas": "shell_asm_twist",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 1515,
+   "bounds": [
+    [
+     -1.1869583129882812,
+     -0.002315044403076172,
+     -0.31572461128234863
+    ],
+    [
+     0.4797097444534302,
+     0.42685842514038086,
+     0.37788307666778564
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_twist_Pod_PodDoor1",
+   "piece": "PodDoor1",
+   "pod": true,
+   "atlas": "shell_asm_twist",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 1537,
+   "bounds": [
+    [
+     -1.1869583129882812,
+     -0.4354887008666992,
+     -0.31572461128234863
+    ],
+    [
+     0.4797097146511078,
+     -0.0063152313232421875,
+     0.37787771224975586
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_twist_Pod_PodShell",
+   "piece": "PodShell",
+   "pod": true,
+   "atlas": "shell_asm_twist",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 5732,
+   "bounds": [
+    [
+     -1.3094691038131714,
+     -0.410053014755249,
+     -0.29378265142440796
+    ],
+    [
+     0.6638679504394531,
+     0.40142250061035156,
+     0.4951862096786499
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_twist_WheelOutboard",
+   "piece": "WheelOutboard",
+   "pod": false,
+   "atlas": "asm_twist",
+   "rest_p": [
+    -4.1777212800298e-08,
+    0.23893781006336212,
+    -0.7111999988555908
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 792
+  },
+  {
+   "id": "ProcAeroParts_twist_WheelInboard",
+   "piece": "WheelInboard",
+   "pod": false,
+   "atlas": "asm_twist",
+   "rest_p": [
+    -4.1777212800298e-08,
+    0.23893781006336212,
+    -0.7111999988555908
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 792
+  },
+  {
+   "id": "ProcAeroParts_twist_WheelHardware",
+   "piece": "WheelHardware",
+   "pod": false,
+   "atlas": "asm_twist",
+   "rest_p": [
+    -4.1777212800298e-08,
+    0.23893781006336212,
+    -0.7111999988555908
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 498
+  },
+  {
+   "id": "ProcAeroParts_twist_UpperArm",
+   "piece": "UpperArm",
+   "pod": false,
+   "atlas": "asm_twist",
+   "rest_p": [
+    -0.2665443420410156,
+    -2.3302046514572794e-08,
+    0.12429618835449219
+   ],
+   "rest_q": [
+    -2.2329725624103958e-08,
+    -0.8596730828285217,
+    -3.7577503775310106e-08,
+    0.5108445882797241
+   ],
+   "verts": 1596
+  },
+  {
+   "id": "ProcAeroParts_twist_Tyre",
+   "piece": "Tyre",
+   "pod": false,
+   "atlas": "asm_twist",
+   "rest_p": [
+    -4.1777212800298e-08,
+    0.23893781006336212,
+    -0.7111999988555908
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 1080
+  },
+  {
+   "id": "ProcAeroParts_twist_StrutPin",
+   "piece": "StrutPin",
+   "pod": false,
+   "atlas": "asm_twist",
+   "rest_p": [
+    -0.08350249379873276,
+    -7.300019699840732e-09,
+    -0.1927415132522583
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    5.960464477539063e-08,
+    2.605401771470185e-15,
+    1.0
+   ],
+   "verts": 166
+  },
+  {
+   "id": "ProcAeroParts_twist_LowerArm",
+   "piece": "LowerArm",
+   "pod": false,
+   "atlas": "asm_twist",
+   "rest_p": [
+    -0.08350249379873276,
+    -7.300019699840732e-09,
+    -0.1927415132522583
+   ],
+   "rest_q": [
+    -3.814923843492579e-08,
+    0.4881623089313507,
+    2.1338252054192708e-08,
+    0.872752845287323
+   ],
+   "verts": 742
+  },
+  {
+   "id": "ProcAeroParts_twist_LegGear",
+   "piece": "LegGear",
+   "pod": false,
+   "atlas": "asm_twist",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 936
+  },
+  {
+   "id": "ProcAeroParts_twist_KnuckleLeg",
+   "piece": "KnuckleLeg",
+   "pod": false,
+   "atlas": "asm_twist",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 186
+  },
+  {
+   "id": "ProcAeroParts_twist_KnuckleHousing",
+   "piece": "KnuckleHousing",
+   "pod": false,
+   "atlas": "asm_twist",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 954
+  },
+  {
+   "id": "ProcAeroParts_twist_KnuckleAirframe",
+   "piece": "KnuckleAirframe",
+   "pod": false,
+   "atlas": "asm_twist",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 1140
+  },
+  {
+   "id": "ProcAeroParts_twist_KneePin",
+   "piece": "KneePin",
+   "pod": false,
+   "atlas": "asm_twist",
+   "rest_p": [
+    -0.17550505697727203,
+    -1.534314009177251e-08,
+    -0.042960844933986664
+   ],
+   "rest_q": [
+    -2.2329725624103958e-08,
+    -0.8596730828285217,
+    -3.7577503775310106e-08,
+    0.5108445882797241
+   ],
+   "verts": 166
+  },
+  {
+   "id": "ProcAeroParts_twist_FixedGear",
+   "piece": "FixedGear",
+   "pod": false,
+   "atlas": "asm_twist",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 936
+  },
+  {
+   "id": "ProcAeroParts_twist_BraceCollar",
+   "piece": "BraceCollar",
+   "pod": false,
+   "atlas": "asm_twist",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    5.960464477539063e-08,
+    2.605401771470185e-15,
+    1.0
+   ],
+   "verts": 996
+  },
+  {
+   "id": "ProcAeroParts_twist_BasePin",
+   "piece": "BasePin",
+   "pod": false,
+   "atlas": "asm_twist",
+   "rest_p": [
+    -0.2665443420410156,
+    -2.3302046514572794e-08,
+    0.12429618835449219
+   ],
+   "rest_q": [
+    -1.1313341374830088e-08,
+    0.9659258127212524,
+    4.222195926217864e-08,
+    0.2588190734386444
+   ],
+   "verts": 166
+  },
+  {
+   "id": "ProcAeroParts_twist_Axle",
+   "piece": "Axle",
+   "pod": false,
+   "atlas": "asm_twist",
+   "rest_p": [
+    -4.1777212800298e-08,
+    0.23893781006336212,
+    -0.7111999988555908
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 328
+  },
+  {
+   "id": "ProcAeroParts_twist_AirframeFitting",
+   "piece": "AirframeFitting",
+   "pod": false,
+   "atlas": "asm_twist",
+   "rest_p": [
+    -0.2665443420410156,
+    -2.3302046514572794e-08,
+    0.12429618835449219
+   ],
+   "rest_q": [
+    -1.1313341374830088e-08,
+    0.9659258127212524,
+    4.222195926217864e-08,
+    0.2588190734386444
+   ],
+   "verts": 1374
+  },
+  {
+   "id": "ProcAeroParts_twist_Airframe",
+   "piece": "Airframe",
+   "pod": false,
+   "atlas": "asm_twist",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "verts": 768
+  },
+  {
+   "id": "ProcAeroParts_twist_ActuatorStrutPin",
+   "piece": "ActuatorStrutPin",
+   "pod": false,
+   "atlas": "asm_twist",
+   "rest_p": [
+    0.08972548693418503,
+    7.844051630456761e-09,
+    -0.060960013419389725
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    5.960464477539063e-08,
+    2.605401771470185e-15,
+    1.0
+   ],
+   "verts": 166
+  },
+  {
+   "id": "ProcAeroParts_twist_ActuatorRod",
+   "piece": "ActuatorRod",
+   "pod": false,
+   "atlas": "asm_twist",
+   "rest_p": [
+    0.08972548693418503,
+    7.844051630456761e-09,
+    -0.060960013419389725
+   ],
+   "rest_q": [
+    -1.2440382946010686e-08,
+    -0.9586455225944519,
+    -4.190372493440009e-08,
+    0.2846027910709381
+   ],
+   "verts": 398
+  },
+  {
+   "id": "ProcAeroParts_twist_ActuatorFramePin",
+   "piece": "ActuatorFramePin",
+   "pod": false,
+   "atlas": "asm_twist",
+   "rest_p": [
+    0.38196662068367004,
+    3.339258114465338e-08,
+    -0.251253217458725
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "verts": 166
+  },
+  {
+   "id": "ProcAeroParts_twist_ActuatorBarrel",
+   "piece": "ActuatorBarrel",
+   "pod": false,
+   "atlas": "asm_twist",
+   "rest_p": [
+    0.38196662068367004,
+    3.339258114465338e-08,
+    -0.251253217458725
+   ],
+   "rest_q": [
+    -4.190372493440009e-08,
+    0.2846027910709381,
+    1.2440382946010686e-08,
+    0.9586455225944519
+   ],
+   "verts": 682
+  }
+ ],
+ "trail": [
+  {
+   "id": "ProcAeroParts_trail_Pod_PodDoor0",
+   "piece": "PodDoor0",
+   "pod": true,
+   "atlas": "shell_asm_trail",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 1499,
+   "bounds": [
+    [
+     -0.17339511215686798,
+     -0.0034322738647460938,
+     -0.5849635004997253
+    ],
+    [
+     1.5267491340637207,
+     0.34325122833251953,
+     -0.3469066619873047
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_trail_Pod_PodDoor1",
+   "piece": "PodDoor1",
+   "pod": true,
+   "atlas": "shell_asm_trail",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 1535,
+   "bounds": [
+    [
+     -0.1733950972557068,
+     -0.3547511100769043,
+     -0.5849510431289673
+    ],
+    [
+     1.5267490148544312,
+     -0.007431983947753906,
+     -0.3464008569717407
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_trail_Pod_PodShell",
+   "piece": "PodShell",
+   "pod": true,
+   "atlas": "shell_asm_trail",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 12979,
+   "bounds": [
+    [
+     -0.676751971244812,
+     -0.35854578018188477,
+     -0.5445764064788818
+    ],
+    [
+     1.8424136638641357,
+     0.34768199920654297,
+     0.25531888008117676
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_trail_WheelR.WheelOutboard",
+   "piece": "WheelR.WheelOutboard",
+   "pod": false,
+   "atlas": "asm_trail",
+   "rest_p": [
+    -0.39594680070877075,
+    -0.23831550776958466,
+    -1.280159831047058
+   ],
+   "rest_q": [
+    -4.222195926217864e-08,
+    -0.258819043636322,
+    -1.1313339598473249e-08,
+    0.9659258127212524
+   ],
+   "verts": 792
+  },
+  {
+   "id": "ProcAeroParts_trail_WheelR.WheelInboard",
+   "piece": "WheelR.WheelInboard",
+   "pod": false,
+   "atlas": "asm_trail",
+   "rest_p": [
+    -0.39594680070877075,
+    -0.23831550776958466,
+    -1.280159831047058
+   ],
+   "rest_q": [
+    -4.222195926217864e-08,
+    -0.258819043636322,
+    -1.1313339598473249e-08,
+    0.9659258127212524
+   ],
+   "verts": 648
+  },
+  {
+   "id": "ProcAeroParts_trail_WheelR.WheelHardware",
+   "piece": "WheelR.WheelHardware",
+   "pod": false,
+   "atlas": "asm_trail",
+   "rest_p": [
+    -0.39594680070877075,
+    -0.23831550776958466,
+    -1.280159831047058
+   ],
+   "rest_q": [
+    -4.222195926217864e-08,
+    -0.258819043636322,
+    -1.1313339598473249e-08,
+    0.9659258127212524
+   ],
+   "verts": 612
+  },
+  {
+   "id": "ProcAeroParts_trail_WheelR.Tyre",
+   "piece": "WheelR.Tyre",
+   "pod": false,
+   "atlas": "asm_trail",
+   "rest_p": [
+    -0.39594680070877075,
+    -0.23831550776958466,
+    -1.280159831047058
+   ],
+   "rest_q": [
+    -4.222195926217864e-08,
+    -0.258819043636322,
+    -1.1313339598473249e-08,
+    0.9659258127212524
+   ],
+   "verts": 1080
+  },
+  {
+   "id": "ProcAeroParts_trail_WheelR.TorquePlate",
+   "piece": "WheelR.TorquePlate",
+   "pod": false,
+   "atlas": "asm_trail",
+   "rest_p": [
+    -0.39594680070877075,
+    -0.23831550776958466,
+    -1.280159831047058
+   ],
+   "rest_q": [
+    -4.222195926217864e-08,
+    -0.258819043636322,
+    -1.1313339598473249e-08,
+    0.9659258127212524
+   ],
+   "verts": 92
+  },
+  {
+   "id": "ProcAeroParts_trail_WheelR.Disc",
+   "piece": "WheelR.Disc",
+   "pod": false,
+   "atlas": "asm_trail",
+   "rest_p": [
+    -0.39594680070877075,
+    -0.23831550776958466,
+    -1.280159831047058
+   ],
+   "rest_q": [
+    -4.222195926217864e-08,
+    -0.258819043636322,
+    -1.1313339598473249e-08,
+    0.9659258127212524
+   ],
+   "verts": 648
+  },
+  {
+   "id": "ProcAeroParts_trail_WheelR.Brake",
+   "piece": "WheelR.Brake",
+   "pod": false,
+   "atlas": "asm_trail",
+   "rest_p": [
+    -0.39594680070877075,
+    -0.23831550776958466,
+    -1.280159831047058
+   ],
+   "rest_q": [
+    -4.222195926217864e-08,
+    -0.258819043636322,
+    -1.1313339598473249e-08,
+    0.9659258127212524
+   ],
+   "verts": 622
+  },
+  {
+   "id": "ProcAeroParts_trail_WheelL.WheelOutboard",
+   "piece": "WheelL.WheelOutboard",
+   "pod": false,
+   "atlas": "asm_trail",
+   "rest_p": [
+    -0.39594680070877075,
+    0.23831549286842346,
+    -1.280159831047058
+   ],
+   "rest_q": [
+    -0.9659258127212524,
+    0.0,
+    0.258819043636322,
+    -8.444391852435729e-08
+   ],
+   "verts": 792
+  },
+  {
+   "id": "ProcAeroParts_trail_WheelL.WheelInboard",
+   "piece": "WheelL.WheelInboard",
+   "pod": false,
+   "atlas": "asm_trail",
+   "rest_p": [
+    -0.39594680070877075,
+    0.23831549286842346,
+    -1.280159831047058
+   ],
+   "rest_q": [
+    -0.9659258127212524,
+    0.0,
+    0.258819043636322,
+    -8.444391852435729e-08
+   ],
+   "verts": 648
+  },
+  {
+   "id": "ProcAeroParts_trail_WheelL.WheelHardware",
+   "piece": "WheelL.WheelHardware",
+   "pod": false,
+   "atlas": "asm_trail",
+   "rest_p": [
+    -0.39594680070877075,
+    0.23831549286842346,
+    -1.280159831047058
+   ],
+   "rest_q": [
+    -0.9659258127212524,
+    0.0,
+    0.258819043636322,
+    -8.444391852435729e-08
+   ],
+   "verts": 612
+  },
+  {
+   "id": "ProcAeroParts_trail_WheelL.Tyre",
+   "piece": "WheelL.Tyre",
+   "pod": false,
+   "atlas": "asm_trail",
+   "rest_p": [
+    -0.39594680070877075,
+    0.23831549286842346,
+    -1.280159831047058
+   ],
+   "rest_q": [
+    -0.9659258127212524,
+    0.0,
+    0.258819043636322,
+    -8.444391852435729e-08
+   ],
+   "verts": 1080
+  },
+  {
+   "id": "ProcAeroParts_trail_WheelL.TorquePlate",
+   "piece": "WheelL.TorquePlate",
+   "pod": false,
+   "atlas": "asm_trail",
+   "rest_p": [
+    -0.39594680070877075,
+    0.23831549286842346,
+    -1.280159831047058
+   ],
+   "rest_q": [
+    -0.9659258127212524,
+    0.0,
+    0.258819043636322,
+    -8.444391852435729e-08
+   ],
+   "verts": 92
+  },
+  {
+   "id": "ProcAeroParts_trail_WheelL.Disc",
+   "piece": "WheelL.Disc",
+   "pod": false,
+   "atlas": "asm_trail",
+   "rest_p": [
+    -0.39594680070877075,
+    0.23831549286842346,
+    -1.280159831047058
+   ],
+   "rest_q": [
+    -0.9659258127212524,
+    0.0,
+    0.258819043636322,
+    -8.444391852435729e-08
+   ],
+   "verts": 648
+  },
+  {
+   "id": "ProcAeroParts_trail_WheelL.Brake",
+   "piece": "WheelL.Brake",
+   "pod": false,
+   "atlas": "asm_trail",
+   "rest_p": [
+    -0.39594680070877075,
+    0.23831549286842346,
+    -1.280159831047058
+   ],
+   "rest_q": [
+    -0.9659258127212524,
+    0.0,
+    0.258819043636322,
+    -8.444391852435729e-08
+   ],
+   "verts": 622
+  },
+  {
+   "id": "ProcAeroParts_trail_UpperArm",
+   "piece": "UpperArm",
+   "pod": false,
+   "atlas": "asm_trail",
+   "rest_p": [
+    0.20628568530082703,
+    0.0,
+    0.21591779589653015
+   ],
+   "rest_q": [
+    0.5606393814086914,
+    0.0,
+    0.8280600905418396,
+    0.0
+   ],
+   "verts": 1596
+  },
+  {
+   "id": "ProcAeroParts_trail_TrailLeg",
+   "piece": "TrailLeg",
+   "pod": false,
+   "atlas": "asm_trail",
+   "rest_p": [
+    0.0,
+    0.0,
+    -1.0515598058700562
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "verts": 3882
+  },
+  {
+   "id": "ProcAeroParts_trail_TrailArm",
+   "piece": "TrailArm",
+   "pod": false,
+   "atlas": "asm_trail",
+   "rest_p": [
+    0.0,
+    0.0,
+    -1.0515598058700562
+   ],
+   "rest_q": [
+    -4.222195926217864e-08,
+    -0.258819043636322,
+    -1.1313339598473249e-08,
+    0.9659258127212524
+   ],
+   "verts": 2262
+  },
+  {
+   "id": "ProcAeroParts_trail_StrutPin",
+   "piece": "StrutPin",
+   "pod": false,
+   "atlas": "asm_trail",
+   "rest_p": [
+    0.0829944983124733,
+    0.0,
+    -0.12282197177410126
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 166
+  },
+  {
+   "id": "ProcAeroParts_trail_ShockTopPin",
+   "piece": "ShockTopPin",
+   "pod": false,
+   "atlas": "asm_trail",
+   "rest_p": [
+    -0.09109075367450714,
+    -7.963406822852903e-09,
+    -0.45719993114471436
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_trail_ShockPiston",
+   "piece": "ShockPiston",
+   "pod": false,
+   "atlas": "asm_trail",
+   "rest_p": [
+    -0.31665709614753723,
+    -2.7683043413162522e-08,
+    -1.1614617109298706
+   ],
+   "rest_q": [
+    -2.5767034728119143e-08,
+    0.8077822327613831,
+    3.530928438522096e-08,
+    0.5894810557365417
+   ],
+   "verts": 398
+  },
+  {
+   "id": "ProcAeroParts_trail_ShockBody",
+   "piece": "ShockBody",
+   "pod": false,
+   "atlas": "asm_trail",
+   "rest_p": [
+    -0.09109075367450714,
+    -7.963406822852903e-09,
+    -0.45719993114471436
+   ],
+   "rest_q": [
+    -3.530928438522096e-08,
+    -0.589480996131897,
+    -2.5767032951762303e-08,
+    0.8077822327613831
+   ],
+   "verts": 682
+  },
+  {
+   "id": "ProcAeroParts_trail_ShockArmPin",
+   "piece": "ShockArmPin",
+   "pod": false,
+   "atlas": "asm_trail",
+   "rest_p": [
+    -0.31665709614753723,
+    -2.7683043413162522e-08,
+    -1.1614617109298706
+   ],
+   "rest_q": [
+    -4.222195926217864e-08,
+    -0.258819043636322,
+    -1.1313339598473249e-08,
+    0.9659258127212524
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_trail_PivotPin",
+   "piece": "PivotPin",
+   "pod": false,
+   "atlas": "asm_trail",
+   "rest_p": [
+    0.0,
+    0.0,
+    -1.0515598058700562
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_trail_LowerArm",
+   "piece": "LowerArm",
+   "pod": false,
+   "atlas": "asm_trail",
+   "rest_p": [
+    0.0829944983124733,
+    0.0,
+    -0.12282197177410126
+   ],
+   "rest_q": [
+    0.8131015300750732,
+    0.0,
+    -0.5821219086647034,
+    0.0
+   ],
+   "verts": 742
+  },
+  {
+   "id": "ProcAeroParts_trail_KneePin",
+   "piece": "KneePin",
+   "pod": false,
+   "atlas": "asm_trail",
+   "rest_p": [
+    0.15272001922130585,
+    0.0,
+    0.0819937139749527
+   ],
+   "rest_q": [
+    0.5606393814086914,
+    0.0,
+    0.8280600905418396,
+    0.0
+   ],
+   "verts": 166
+  },
+  {
+   "id": "ProcAeroParts_trail_BasePin",
+   "piece": "BasePin",
+   "pod": false,
+   "atlas": "asm_trail",
+   "rest_p": [
+    0.20628568530082703,
+    0.0,
+    0.21591779589653015
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "verts": 166
+  },
+  {
+   "id": "ProcAeroParts_trail_AirframeFitting",
+   "piece": "AirframeFitting",
+   "pod": false,
+   "atlas": "asm_trail",
+   "rest_p": [
+    0.20628568530082703,
+    0.0,
+    0.21591779589653015
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "verts": 1374
+  },
+  {
+   "id": "ProcAeroParts_trail_Airframe",
+   "piece": "Airframe",
+   "pod": false,
+   "atlas": "asm_trail",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 1248
+  },
+  {
+   "id": "ProcAeroParts_trail_ActuatorStrutPin",
+   "piece": "ActuatorStrutPin",
+   "pod": false,
+   "atlas": "asm_trail",
+   "rest_p": [
+    0.06090248376131058,
+    0.0,
+    0.105486199259758
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 166
+  },
+  {
+   "id": "ProcAeroParts_trail_ActuatorRod",
+   "piece": "ActuatorRod",
+   "pod": false,
+   "atlas": "asm_trail",
+   "rest_p": [
+    0.06090248376131058,
+    0.0,
+    0.105486199259758
+   ],
+   "rest_q": [
+    0.10154294967651367,
+    0.0,
+    0.9948311448097229,
+    0.0
+   ],
+   "verts": 398
+  },
+  {
+   "id": "ProcAeroParts_trail_ActuatorFramePin",
+   "piece": "ActuatorFramePin",
+   "pod": false,
+   "atlas": "asm_trail",
+   "rest_p": [
+    -0.3981878459453583,
+    0.0,
+    0.010780293494462967
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 166
+  },
+  {
+   "id": "ProcAeroParts_trail_ActuatorBarrel",
+   "piece": "ActuatorBarrel",
+   "pod": false,
+   "atlas": "asm_trail",
+   "rest_p": [
+    -0.3981878459453583,
+    0.0,
+    0.010780293494462967
+   ],
+   "rest_q": [
+    0.9948311448097229,
+    0.0,
+    -0.10154297947883606,
+    0.0
+   ],
+   "verts": 682
+  }
+ ],
+ "bogie": [
+  {
+   "id": "ProcAeroParts_bogie_Pod_PodDoor0",
+   "piece": "PodDoor0",
+   "pod": true,
+   "atlas": "shell_asm_bogie",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 999,
+   "bounds": [
+    [
+     -2.522120475769043,
+     0.0017557144165039062,
+     -0.6899716854095459
+    ],
+    [
+     0.08721322566270828,
+     0.9410858154296875,
+     -0.014558792114257812
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_bogie_Pod_PodDoor1",
+   "piece": "PodDoor1",
+   "pod": true,
+   "atlas": "shell_asm_bogie",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 963,
+   "bounds": [
+    [
+     -2.5221199989318848,
+     -0.9409008026123047,
+     -0.6899725198745728
+    ],
+    [
+     0.08721376210451126,
+     -0.0022439956665039062,
+     -0.014915704727172852
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_bogie_Pod_PodShell",
+   "piece": "PodShell",
+   "pod": true,
+   "atlas": "shell_asm_bogie",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 9801,
+   "bounds": [
+    [
+     -3.315474271774292,
+     -1.092024803161621,
+     -0.6169614791870117
+    ],
+    [
+     0.6408288478851318,
+     1.091536521911621,
+     0.5947132110595703
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_bogie_Wheel2R.WheelOutboard",
+   "piece": "Wheel2R.WheelOutboard",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    0.4600573480129242,
+    0.38004443049430847,
+    -2.11055850982666
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 792
+  },
+  {
+   "id": "ProcAeroParts_bogie_Wheel2R.WheelInboard",
+   "piece": "Wheel2R.WheelInboard",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    0.4600573480129242,
+    0.38004443049430847,
+    -2.11055850982666
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 648
+  },
+  {
+   "id": "ProcAeroParts_bogie_Wheel2R.WheelHardware",
+   "piece": "Wheel2R.WheelHardware",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    0.4600573480129242,
+    0.38004443049430847,
+    -2.11055850982666
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 612
+  },
+  {
+   "id": "ProcAeroParts_bogie_Wheel2R.Tyre",
+   "piece": "Wheel2R.Tyre",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    0.4600573480129242,
+    0.38004443049430847,
+    -2.11055850982666
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 1080
+  },
+  {
+   "id": "ProcAeroParts_bogie_Wheel2R.TorquePlate",
+   "piece": "Wheel2R.TorquePlate",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    0.4600573480129242,
+    0.38004443049430847,
+    -2.11055850982666
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 92
+  },
+  {
+   "id": "ProcAeroParts_bogie_Wheel2R.Disc",
+   "piece": "Wheel2R.Disc",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    0.4600573480129242,
+    0.38004443049430847,
+    -2.11055850982666
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 648
+  },
+  {
+   "id": "ProcAeroParts_bogie_Wheel2R.Brake",
+   "piece": "Wheel2R.Brake",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    0.4600573480129242,
+    0.38004443049430847,
+    -2.11055850982666
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 622
+  },
+  {
+   "id": "ProcAeroParts_bogie_Wheel2L.WheelOutboard",
+   "piece": "Wheel2L.WheelOutboard",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    0.4600575864315033,
+    -0.38004419207572937,
+    -2.11055850982666
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "verts": 792
+  },
+  {
+   "id": "ProcAeroParts_bogie_Wheel2L.WheelInboard",
+   "piece": "Wheel2L.WheelInboard",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    0.4600575864315033,
+    -0.38004419207572937,
+    -2.11055850982666
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "verts": 648
+  },
+  {
+   "id": "ProcAeroParts_bogie_Wheel2L.WheelHardware",
+   "piece": "Wheel2L.WheelHardware",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    0.4600575864315033,
+    -0.38004419207572937,
+    -2.11055850982666
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "verts": 612
+  },
+  {
+   "id": "ProcAeroParts_bogie_Wheel2L.Tyre",
+   "piece": "Wheel2L.Tyre",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    0.4600575864315033,
+    -0.38004419207572937,
+    -2.11055850982666
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "verts": 1080
+  },
+  {
+   "id": "ProcAeroParts_bogie_Wheel2L.TorquePlate",
+   "piece": "Wheel2L.TorquePlate",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    0.4600575864315033,
+    -0.38004419207572937,
+    -2.11055850982666
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "verts": 92
+  },
+  {
+   "id": "ProcAeroParts_bogie_Wheel2L.Disc",
+   "piece": "Wheel2L.Disc",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    0.4600575864315033,
+    -0.38004419207572937,
+    -2.11055850982666
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "verts": 648
+  },
+  {
+   "id": "ProcAeroParts_bogie_Wheel2L.Brake",
+   "piece": "Wheel2L.Brake",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    0.4600575864315033,
+    -0.38004419207572937,
+    -2.11055850982666
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "verts": 622
+  },
+  {
+   "id": "ProcAeroParts_bogie_Wheel1R.WheelOutboard",
+   "piece": "Wheel1R.WheelOutboard",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    -0.4600575864315033,
+    0.38004419207572937,
+    -2.11055850982666
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 792
+  },
+  {
+   "id": "ProcAeroParts_bogie_Wheel1R.WheelInboard",
+   "piece": "Wheel1R.WheelInboard",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    -0.4600575864315033,
+    0.38004419207572937,
+    -2.11055850982666
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 648
+  },
+  {
+   "id": "ProcAeroParts_bogie_Wheel1R.WheelHardware",
+   "piece": "Wheel1R.WheelHardware",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    -0.4600575864315033,
+    0.38004419207572937,
+    -2.11055850982666
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 612
+  },
+  {
+   "id": "ProcAeroParts_bogie_Wheel1R.Tyre",
+   "piece": "Wheel1R.Tyre",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    -0.4600575864315033,
+    0.38004419207572937,
+    -2.11055850982666
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 1080
+  },
+  {
+   "id": "ProcAeroParts_bogie_Wheel1R.TorquePlate",
+   "piece": "Wheel1R.TorquePlate",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    -0.4600575864315033,
+    0.38004419207572937,
+    -2.11055850982666
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 92
+  },
+  {
+   "id": "ProcAeroParts_bogie_Wheel1R.Disc",
+   "piece": "Wheel1R.Disc",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    -0.4600575864315033,
+    0.38004419207572937,
+    -2.11055850982666
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 648
+  },
+  {
+   "id": "ProcAeroParts_bogie_Wheel1R.Brake",
+   "piece": "Wheel1R.Brake",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    -0.4600575864315033,
+    0.38004419207572937,
+    -2.11055850982666
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 622
+  },
+  {
+   "id": "ProcAeroParts_bogie_Wheel1L.WheelOutboard",
+   "piece": "Wheel1L.WheelOutboard",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    -0.4600573480129242,
+    -0.38004443049430847,
+    -2.11055850982666
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "verts": 792
+  },
+  {
+   "id": "ProcAeroParts_bogie_Wheel1L.WheelInboard",
+   "piece": "Wheel1L.WheelInboard",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    -0.4600573480129242,
+    -0.38004443049430847,
+    -2.11055850982666
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "verts": 648
+  },
+  {
+   "id": "ProcAeroParts_bogie_Wheel1L.WheelHardware",
+   "piece": "Wheel1L.WheelHardware",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    -0.4600573480129242,
+    -0.38004443049430847,
+    -2.11055850982666
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "verts": 612
+  },
+  {
+   "id": "ProcAeroParts_bogie_Wheel1L.Tyre",
+   "piece": "Wheel1L.Tyre",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    -0.4600573480129242,
+    -0.38004443049430847,
+    -2.11055850982666
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "verts": 1080
+  },
+  {
+   "id": "ProcAeroParts_bogie_Wheel1L.TorquePlate",
+   "piece": "Wheel1L.TorquePlate",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    -0.4600573480129242,
+    -0.38004443049430847,
+    -2.11055850982666
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "verts": 92
+  },
+  {
+   "id": "ProcAeroParts_bogie_Wheel1L.Disc",
+   "piece": "Wheel1L.Disc",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    -0.4600573480129242,
+    -0.38004443049430847,
+    -2.11055850982666
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "verts": 648
+  },
+  {
+   "id": "ProcAeroParts_bogie_Wheel1L.Brake",
+   "piece": "Wheel1L.Brake",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    -0.4600573480129242,
+    -0.38004443049430847,
+    -2.11055850982666
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "verts": 622
+  },
+  {
+   "id": "ProcAeroParts_bogie_UpperPin",
+   "piece": "UpperPin",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    0.140430748462677,
+    2.4553692412609962e-08,
+    -0.7781897187232971
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_bogie_UpperLink",
+   "piece": "UpperLink",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    0.140430748462677,
+    2.4553692412609962e-08,
+    -0.7781897187232971
+   ],
+   "rest_q": [
+    -0.8473163843154907,
+    4.642922846187503e-08,
+    -0.5310884714126587,
+    -7.407474811316206e-08
+   ],
+   "verts": 1524
+  },
+  {
+   "id": "ProcAeroParts_bogie_UpperArm",
+   "piece": "UpperArm",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    -0.7030689716339111,
+    -6.146424169628517e-08,
+    0.21403343975543976
+   ],
+   "rest_q": [
+    -1.896961343561543e-08,
+    -0.9009252786636353,
+    -3.9380694261126337e-08,
+    0.43397417664527893
+   ],
+   "verts": 1596
+  },
+  {
+   "id": "ProcAeroParts_bogie_TrimTopPin",
+   "piece": "TrimTopPin",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    0.12149747461080551,
+    2.124329334662889e-08,
+    -1.5832545757293701
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_bogie_TrimRod",
+   "piece": "TrimRod",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    0.20702585577964783,
+    3.619755162276306e-08,
+    -2.014737129211426
+   ],
+   "rest_q": [
+    -0.6346507668495178,
+    -6.756024362175594e-08,
+    0.7727990746498108,
+    -5.5482932026507115e-08
+   ],
+   "verts": 398
+  },
+  {
+   "id": "ProcAeroParts_bogie_TrimBody",
+   "piece": "TrimBody",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    0.12149747461080551,
+    2.124329334662889e-08,
+    -1.5832545757293701
+   ],
+   "rest_q": [
+    -0.7727990746498108,
+    5.5482932026507115e-08,
+    -0.6346507668495178,
+    -6.756024362175594e-08
+   ],
+   "verts": 608
+  },
+  {
+   "id": "ProcAeroParts_bogie_TrimBeamPin",
+   "piece": "TrimBeamPin",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    0.20702585577964783,
+    3.619755162276306e-08,
+    -2.014737129211426
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_bogie_StrutPin",
+   "piece": "StrutPin",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    -0.12874673306941986,
+    -1.1255396614728852e-08,
+    -0.47041717171669006
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_bogie_SteerCollar",
+   "piece": "SteerCollar",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    0.0,
+    0.0,
+    -0.7781897187232971
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 1308
+  },
+  {
+   "id": "ProcAeroParts_bogie_OleoPiston",
+   "piece": "OleoPiston",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    0.0,
+    0.0,
+    -1.443207859992981
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 3108
+  },
+  {
+   "id": "ProcAeroParts_bogie_OleoCylinder",
+   "piece": "OleoCylinder",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    0.0,
+    0.0,
+    -0.7781897187232971
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 4021
+  },
+  {
+   "id": "ProcAeroParts_bogie_LowerPin",
+   "piece": "LowerPin",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    0.140430748462677,
+    2.4553692412609962e-08,
+    -1.443207859992981
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_bogie_LowerLink",
+   "piece": "LowerLink",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    0.140430748462677,
+    2.4553692412609962e-08,
+    -1.443207859992981
+   ],
+   "rest_q": [
+    -0.8473163843154907,
+    -4.642922846187503e-08,
+    0.5310884714126587,
+    -7.407474811316206e-08
+   ],
+   "verts": 928
+  },
+  {
+   "id": "ProcAeroParts_bogie_LowerArm",
+   "piece": "LowerArm",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    -0.12874673306941986,
+    -1.1255396614728852e-08,
+    -0.47041717171669006
+   ],
+   "rest_q": [
+    -3.986379581988331e-08,
+    0.41024050116539,
+    1.7932181961555216e-08,
+    0.9119773507118225
+   ],
+   "verts": 742
+  },
+  {
+   "id": "ProcAeroParts_bogie_KneePin",
+   "piece": "KneePin",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    -0.4133612811565399,
+    -3.613719101736024e-08,
+    -0.14939823746681213
+   ],
+   "rest_q": [
+    -1.896961343561543e-08,
+    -0.9009252786636353,
+    -3.9380694261126337e-08,
+    0.43397417664527893
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_bogie_BogiePin",
+   "piece": "BogiePin",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    0.0,
+    0.0,
+    -2.11055850982666
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_bogie_BogieBeam",
+   "piece": "BogieBeam",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    0.0,
+    0.0,
+    -2.11055850982666
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 3004
+  },
+  {
+   "id": "ProcAeroParts_bogie_BasePin",
+   "piece": "BasePin",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    -0.7030689716339111,
+    -6.146424169628517e-08,
+    0.21403343975543976
+   ],
+   "rest_q": [
+    -1.4950176208117227e-08,
+    0.9396926164627075,
+    4.10752676316406e-08,
+    0.3420201539993286
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_bogie_ApexPin",
+   "piece": "ApexPin",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    0.3014723062515259,
+    5.271109060345225e-08,
+    -1.1106988191604614
+   ],
+   "rest_q": [
+    -0.8473163843154907,
+    4.642922846187503e-08,
+    -0.5310884714126587,
+    -7.407474811316206e-08
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_bogie_AirframeFitting",
+   "piece": "AirframeFitting",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    -0.7030689716339111,
+    -6.146424169628517e-08,
+    0.21403343975543976
+   ],
+   "rest_q": [
+    -1.4950176208117227e-08,
+    0.9396926164627075,
+    4.10752676316406e-08,
+    0.3420201539993286
+   ],
+   "verts": 1374
+  },
+  {
+   "id": "ProcAeroParts_bogie_Airframe",
+   "piece": "Airframe",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "verts": 1248
+  },
+  {
+   "id": "ProcAeroParts_bogie_ActuatorStrutPin",
+   "piece": "ActuatorStrutPin",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    -0.04098277911543846,
+    -3.5828282562988534e-09,
+    0.15294981002807617
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "verts": 166
+  },
+  {
+   "id": "ProcAeroParts_bogie_ActuatorRod",
+   "piece": "ActuatorRod",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    -0.04098277911543846,
+    -3.5828282562988534e-09,
+    0.15294981002807617
+   ],
+   "rest_q": [
+    -4.827957145181472e-09,
+    -0.9938815832138062,
+    -4.3443943553711506e-08,
+    0.11045078933238983
+   ],
+   "verts": 398
+  },
+  {
+   "id": "ProcAeroParts_bogie_ActuatorFramePin",
+   "piece": "ActuatorFramePin",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    0.5264796614646912,
+    4.602631520356226e-08,
+    0.025247609242796898
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "verts": 166
+  },
+  {
+   "id": "ProcAeroParts_bogie_ActuatorBarrel",
+   "piece": "ActuatorBarrel",
+   "pod": false,
+   "atlas": "asm_bogie",
+   "rest_p": [
+    0.5264796614646912,
+    4.602631520356226e-08,
+    0.025247609242796898
+   ],
+   "rest_q": [
+    -4.3443943553711506e-08,
+    0.11045081913471222,
+    4.827958477449101e-09,
+    0.9938815832138062
+   ],
+   "verts": 682
+  }
+ ],
+ "bogie6": [
+  {
+   "id": "ProcAeroParts_bogie6_Pod_PodDoor0",
+   "piece": "PodDoor0",
+   "pod": true,
+   "atlas": "shell_asm_bogie6_outside",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 409,
+   "bounds": [
+    [
+     -3.0070137977600098,
+     0.0020008087158203125,
+     -0.9935433864593506
+    ],
+    [
+     -1.4565138816833496,
+     1.5044288635253906,
+     -0.2921791076660156
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Pod_PodDoor0_in",
+   "piece": "PodDoor0_in",
+   "pod": true,
+   "atlas": "shell_asm_bogie6_inside",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 667,
+   "bounds": [
+    [
+     -3.0070137977600098,
+     0.0020008087158203125,
+     -0.9935433864593506
+    ],
+    [
+     -1.4565138816833496,
+     1.5044288635253906,
+     -0.05189180374145508
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Pod_PodDoor1",
+   "piece": "PodDoor1",
+   "pod": true,
+   "atlas": "shell_asm_bogie6_outside",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 411,
+   "bounds": [
+    [
+     -3.0070135593414307,
+     -1.5044288635253906,
+     -0.9935429096221924
+    ],
+    [
+     -1.45651376247406,
+     -0.0020008087158203125,
+     -0.2921786308288574
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Pod_PodDoor1_in",
+   "piece": "PodDoor1_in",
+   "pod": true,
+   "atlas": "shell_asm_bogie6_inside",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 670,
+   "bounds": [
+    [
+     -3.0070135593414307,
+     -1.5044288635253906,
+     -0.9935429096221924
+    ],
+    [
+     -1.45651376247406,
+     -0.0020008087158203125,
+     -0.0518803596496582
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Pod_PodDoor2",
+   "piece": "PodDoor2",
+   "pod": true,
+   "atlas": "shell_asm_bogie6_outside",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 164,
+   "bounds": [
+    [
+     -1.4525138139724731,
+     0.0020008087158203125,
+     -0.7568767070770264
+    ],
+    [
+     0.09798621386289597,
+     1.2366218566894531,
+     -0.2921788692474365
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Pod_PodDoor2_in",
+   "piece": "PodDoor2_in",
+   "pod": true,
+   "atlas": "shell_asm_bogie6_inside",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 376,
+   "bounds": [
+    [
+     -1.4525138139724731,
+     0.0020008087158203125,
+     -0.7568767070770264
+    ],
+    [
+     0.09798621386289597,
+     1.2366218566894531,
+     0.024039268493652344
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Pod_PodDoor3",
+   "piece": "PodDoor3",
+   "pod": true,
+   "atlas": "shell_asm_bogie6_outside",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 158,
+   "bounds": [
+    [
+     -1.4525140523910522,
+     -1.2368831634521484,
+     -0.7568783760070801
+    ],
+    [
+     0.09798595309257507,
+     -0.0020008087158203125,
+     -0.2921793460845947
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Pod_PodDoor3_in",
+   "piece": "PodDoor3_in",
+   "pod": true,
+   "atlas": "shell_asm_bogie6_inside",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 363,
+   "bounds": [
+    [
+     -1.4525140523910522,
+     -1.2368831634521484,
+     -0.7568783760070801
+    ],
+    [
+     0.09798595309257507,
+     -0.0020008087158203125,
+     0.029749155044555664
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Pod_PodShell",
+   "piece": "PodShell",
+   "pod": true,
+   "atlas": "shell_asm_bogie6_outside",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 5359,
+   "bounds": [
+    [
+     -3.9174938201904297,
+     -1.5591239929199219,
+     -0.9377505779266357
+    ],
+    [
+     1.0389899015426636,
+     1.5591239929199219,
+     0.7475845813751221
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Pod_PodShell_in",
+   "piece": "PodShell_in",
+   "pod": true,
+   "atlas": "shell_asm_bogie6_inside",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 6316,
+   "bounds": [
+    [
+     -3.909475326538086,
+     -1.5511245727539062,
+     -0.9377505779266357
+    ],
+    [
+     1.0309350490570068,
+     1.5511245727539062,
+     0.7406187057495117
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel3R.WheelOutboard",
+   "piece": "Wheel3R.WheelOutboard",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    1.0121264457702637,
+    0.5154259204864502,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 792
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel3R.WheelInboard",
+   "piece": "Wheel3R.WheelInboard",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    1.0121264457702637,
+    0.5154259204864502,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 648
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel3R.WheelHardware",
+   "piece": "Wheel3R.WheelHardware",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    1.0121264457702637,
+    0.5154259204864502,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 612
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel3R.Tyre",
+   "piece": "Wheel3R.Tyre",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    1.0121264457702637,
+    0.5154259204864502,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 1080
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel3R.TorquePlate",
+   "piece": "Wheel3R.TorquePlate",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    1.0121264457702637,
+    0.5154259204864502,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 92
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel3R.Disc",
+   "piece": "Wheel3R.Disc",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    1.0121264457702637,
+    0.5154259204864502,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 648
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel3R.Brake",
+   "piece": "Wheel3R.Brake",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    1.0121264457702637,
+    0.5154259204864502,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 622
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel3L.WheelOutboard",
+   "piece": "Wheel3L.WheelOutboard",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    1.0121264457702637,
+    -0.515425443649292,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "verts": 792
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel3L.WheelInboard",
+   "piece": "Wheel3L.WheelInboard",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    1.0121264457702637,
+    -0.515425443649292,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "verts": 648
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel3L.WheelHardware",
+   "piece": "Wheel3L.WheelHardware",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    1.0121264457702637,
+    -0.515425443649292,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "verts": 612
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel3L.Tyre",
+   "piece": "Wheel3L.Tyre",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    1.0121264457702637,
+    -0.515425443649292,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "verts": 1080
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel3L.TorquePlate",
+   "piece": "Wheel3L.TorquePlate",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    1.0121264457702637,
+    -0.515425443649292,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "verts": 92
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel3L.Disc",
+   "piece": "Wheel3L.Disc",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    1.0121264457702637,
+    -0.515425443649292,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "verts": 648
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel3L.Brake",
+   "piece": "Wheel3L.Brake",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    1.0121264457702637,
+    -0.515425443649292,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "verts": 622
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel2R.WheelOutboard",
+   "piece": "Wheel2R.WheelOutboard",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    -9.011989021701083e-08,
+    0.5154256820678711,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 792
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel2R.WheelInboard",
+   "piece": "Wheel2R.WheelInboard",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    -9.011989021701083e-08,
+    0.5154256820678711,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 648
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel2R.WheelHardware",
+   "piece": "Wheel2R.WheelHardware",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    -9.011989021701083e-08,
+    0.5154256820678711,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 612
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel2R.Tyre",
+   "piece": "Wheel2R.Tyre",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    -9.011989021701083e-08,
+    0.5154256820678711,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 1080
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel2R.TorquePlate",
+   "piece": "Wheel2R.TorquePlate",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    -9.011989021701083e-08,
+    0.5154256820678711,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 92
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel2R.Disc",
+   "piece": "Wheel2R.Disc",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    -9.011989021701083e-08,
+    0.5154256820678711,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 648
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel2R.Brake",
+   "piece": "Wheel2R.Brake",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    -9.011989021701083e-08,
+    0.5154256820678711,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 622
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel2L.WheelOutboard",
+   "piece": "Wheel2L.WheelOutboard",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    9.011989021701083e-08,
+    -0.5154256820678711,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "verts": 792
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel2L.WheelInboard",
+   "piece": "Wheel2L.WheelInboard",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    9.011989021701083e-08,
+    -0.5154256820678711,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "verts": 648
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel2L.WheelHardware",
+   "piece": "Wheel2L.WheelHardware",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    9.011989021701083e-08,
+    -0.5154256820678711,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "verts": 612
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel2L.Tyre",
+   "piece": "Wheel2L.Tyre",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    9.011989021701083e-08,
+    -0.5154256820678711,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "verts": 1080
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel2L.TorquePlate",
+   "piece": "Wheel2L.TorquePlate",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    9.011989021701083e-08,
+    -0.5154256820678711,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "verts": 92
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel2L.Disc",
+   "piece": "Wheel2L.Disc",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    9.011989021701083e-08,
+    -0.5154256820678711,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "verts": 648
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel2L.Brake",
+   "piece": "Wheel2L.Brake",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    9.011989021701083e-08,
+    -0.5154256820678711,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "verts": 622
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel1R.WheelOutboard",
+   "piece": "Wheel1R.WheelOutboard",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    -1.0121264457702637,
+    0.515425443649292,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 792
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel1R.WheelInboard",
+   "piece": "Wheel1R.WheelInboard",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    -1.0121264457702637,
+    0.515425443649292,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 648
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel1R.WheelHardware",
+   "piece": "Wheel1R.WheelHardware",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    -1.0121264457702637,
+    0.515425443649292,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 612
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel1R.Tyre",
+   "piece": "Wheel1R.Tyre",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    -1.0121264457702637,
+    0.515425443649292,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 1080
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel1R.TorquePlate",
+   "piece": "Wheel1R.TorquePlate",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    -1.0121264457702637,
+    0.515425443649292,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 92
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel1R.Disc",
+   "piece": "Wheel1R.Disc",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    -1.0121264457702637,
+    0.515425443649292,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 648
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel1R.Brake",
+   "piece": "Wheel1R.Brake",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    -1.0121264457702637,
+    0.515425443649292,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 622
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel1L.WheelOutboard",
+   "piece": "Wheel1L.WheelOutboard",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    -1.0121264457702637,
+    -0.5154259204864502,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "verts": 792
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel1L.WheelInboard",
+   "piece": "Wheel1L.WheelInboard",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    -1.0121264457702637,
+    -0.5154259204864502,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "verts": 648
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel1L.WheelHardware",
+   "piece": "Wheel1L.WheelHardware",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    -1.0121264457702637,
+    -0.5154259204864502,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "verts": 612
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel1L.Tyre",
+   "piece": "Wheel1L.Tyre",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    -1.0121264457702637,
+    -0.5154259204864502,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "verts": 1080
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel1L.TorquePlate",
+   "piece": "Wheel1L.TorquePlate",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    -1.0121264457702637,
+    -0.5154259204864502,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "verts": 92
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel1L.Disc",
+   "piece": "Wheel1L.Disc",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    -1.0121264457702637,
+    -0.5154259204864502,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "verts": 648
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Wheel1L.Brake",
+   "piece": "Wheel1L.Brake",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    -1.0121264457702637,
+    -0.5154259204864502,
+    -2.566413402557373
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "verts": 622
+  },
+  {
+   "id": "ProcAeroParts_bogie6_UpperPin",
+   "piece": "UpperPin",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    0.16092385351657867,
+    2.8136820873214674e-08,
+    -0.8955467939376831
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_bogie6_UpperLink",
+   "piece": "UpperLink",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    0.16092385351657867,
+    2.8136820873214674e-08,
+    -0.8955467939376831
+   ],
+   "rest_q": [
+    -0.847316324710846,
+    4.6429235567302385e-08,
+    -0.5310885310173035,
+    -7.407474811316206e-08
+   ],
+   "verts": 1524
+  },
+  {
+   "id": "ProcAeroParts_bogie6_UpperArm",
+   "piece": "UpperArm",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    -0.812567949295044,
+    -7.103694343868483e-08,
+    0.2485286295413971
+   ],
+   "rest_q": [
+    -1.896961343561543e-08,
+    -0.9009252786636353,
+    -3.9380694261126337e-08,
+    0.43397417664527893
+   ],
+   "verts": 1596
+  },
+  {
+   "id": "ProcAeroParts_bogie6_TrimTopPin",
+   "piece": "TrimTopPin",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    0.13934585452079773,
+    2.4364002371157767e-08,
+    -1.8179007768630981
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_bogie6_TrimRod",
+   "piece": "TrimRod",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    0.5060632228851318,
+    8.848290633522993e-08,
+    -2.45639967918396
+   ],
+   "rest_q": [
+    -0.500977635383606,
+    -7.566093529476348e-08,
+    0.865460216999054,
+    -4.379685591970883e-08
+   ],
+   "verts": 398
+  },
+  {
+   "id": "ProcAeroParts_bogie6_TrimBody",
+   "piece": "TrimBody",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    0.13934585452079773,
+    2.4364002371157767e-08,
+    -1.8179007768630981
+   ],
+   "rest_q": [
+    -0.8654602766036987,
+    4.3796852366995154e-08,
+    -0.5009775757789612,
+    -7.566094240019083e-08
+   ],
+   "verts": 608
+  },
+  {
+   "id": "ProcAeroParts_bogie6_TrimBeamPin",
+   "piece": "TrimBeamPin",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    0.5060632228851318,
+    8.848290633522993e-08,
+    -2.45639967918396
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_bogie6_StrutPin",
+   "piece": "StrutPin",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    -0.14568381011486053,
+    -1.273608329910303e-08,
+    -0.5462329387664795
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_bogie6_SteerCollar",
+   "piece": "SteerCollar",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    0.0,
+    0.0,
+    -0.8955467939376831
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 1308
+  },
+  {
+   "id": "ProcAeroParts_bogie6_OleoPiston",
+   "piece": "OleoPiston",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    0.0,
+    0.0,
+    -1.6603176593780518
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 3108
+  },
+  {
+   "id": "ProcAeroParts_bogie6_OleoCylinder",
+   "piece": "OleoCylinder",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    0.0,
+    0.0,
+    -0.8955467939376831
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 4021
+  },
+  {
+   "id": "ProcAeroParts_bogie6_LowerPin",
+   "piece": "LowerPin",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    0.16092385351657867,
+    2.8136820873214674e-08,
+    -1.6603176593780518
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_bogie6_LowerLink",
+   "piece": "LowerLink",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    0.16092385351657867,
+    2.8136820873214674e-08,
+    -1.6603176593780518
+   ],
+   "rest_q": [
+    -0.847316324710846,
+    -4.6429235567302385e-08,
+    0.5310885310173035,
+    -7.407474811316206e-08
+   ],
+   "verts": 928
+  },
+  {
+   "id": "ProcAeroParts_bogie6_LowerArm",
+   "piece": "LowerArm",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    -0.14568381011486053,
+    -1.273608329910303e-08,
+    -0.5462329387664795
+   ],
+   "rest_q": [
+    -3.986379581988331e-08,
+    0.41024050116539,
+    1.7932181961555216e-08,
+    0.9119773507118225
+   ],
+   "verts": 742
+  },
+  {
+   "id": "ProcAeroParts_bogie6_KneePin",
+   "piece": "KneePin",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    -0.4761689007282257,
+    -4.162800593121574e-08,
+    -0.17347627878189087
+   ],
+   "rest_q": [
+    -1.896961343561543e-08,
+    -0.9009252786636353,
+    -3.9380694261126337e-08,
+    0.43397417664527893
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_bogie6_BogiePin",
+   "piece": "BogiePin",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    0.0,
+    0.0,
+    -2.4071555137634277
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_bogie6_BogieBeam",
+   "piece": "BogieBeam",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    0.0,
+    0.0,
+    -2.4071555137634277
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    0.0,
+    -8.742277657347586e-08
+   ],
+   "verts": 3696
+  },
+  {
+   "id": "ProcAeroParts_bogie6_BasePin",
+   "piece": "BasePin",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    -0.812567949295044,
+    -7.103694343868483e-08,
+    0.2485286295413971
+   ],
+   "rest_q": [
+    -1.4950176208117227e-08,
+    0.9396926164627075,
+    4.10752676316406e-08,
+    0.3420201539993286
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_bogie6_ApexPin",
+   "piece": "ApexPin",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    0.346121609210968,
+    6.051782719396215e-08,
+    -1.2779321670532227
+   ],
+   "rest_q": [
+    -0.847316324710846,
+    4.6429235567302385e-08,
+    -0.5310885310173035,
+    -7.407474811316206e-08
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_bogie6_AirframeFitting",
+   "piece": "AirframeFitting",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    -0.812567949295044,
+    -7.103694343868483e-08,
+    0.2485286295413971
+   ],
+   "rest_q": [
+    -1.4950176208117227e-08,
+    0.9396926164627075,
+    4.10752676316406e-08,
+    0.3420201539993286
+   ],
+   "verts": 1374
+  },
+  {
+   "id": "ProcAeroParts_bogie6_Airframe",
+   "piece": "Airframe",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "verts": 1248
+  },
+  {
+   "id": "ProcAeroParts_bogie6_ActuatorStrutPin",
+   "piece": "ActuatorStrutPin",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    -0.04657381400465965,
+    -4.071611936495856e-09,
+    0.17381583154201508
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_bogie6_ActuatorRod",
+   "piece": "ActuatorRod",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    -0.04657381400465965,
+    -4.071611936495856e-09,
+    0.17381583154201508
+   ],
+   "rest_q": [
+    -4.751358861909694e-09,
+    -0.9940747618675232,
+    -4.3452388354126015e-08,
+    0.10869842022657394
+   ],
+   "verts": 398
+  },
+  {
+   "id": "ProcAeroParts_bogie6_ActuatorFramePin",
+   "piece": "ActuatorFramePin",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    0.6238768100738525,
+    5.4541043681410883e-08,
+    0.025418851524591446
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_bogie6_ActuatorBarrel",
+   "piece": "ActuatorBarrel",
+   "pod": false,
+   "atlas": "asm_bogie6",
+   "rest_p": [
+    0.6238768100738525,
+    5.4541043681410883e-08,
+    0.025418851524591446
+   ],
+   "rest_q": [
+    -4.3452388354126015e-08,
+    0.10869844257831573,
+    4.751359750088113e-09,
+    0.9940747618675232
+   ],
+   "verts": 682
+  }
+ ],
+ "c5_main": [
+  {
+   "id": "ProcAeroParts_c5_main_Pod_PodDoor0",
+   "piece": "PodDoor0",
+   "pod": true,
+   "atlas": "shell_asm_c5_main_outside",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 704,
+   "bounds": [
+    [
+     -2.0568270683288574,
+     2.0770912170410156,
+     -0.9858624935150146
+    ],
+    [
+     -0.004632711410522461,
+     5.174949645996094,
+     0.2684645652770996
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_c5_main_Pod_PodDoor0_in",
+   "piece": "PodDoor0_in",
+   "pod": true,
+   "atlas": "shell_asm_c5_main_inside",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 1022,
+   "bounds": [
+    [
+     -2.0568270683288574,
+     2.0770912170410156,
+     -0.9858481884002686
+    ],
+    [
+     -0.004632711410522461,
+     5.174949645996094,
+     0.548405647277832
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_c5_main_Pod_PodDoor1",
+   "piece": "PodDoor1",
+   "pod": true,
+   "atlas": "shell_asm_c5_main_outside",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 574,
+   "bounds": [
+    [
+     -2.0568275451660156,
+     -0.9883327484130859,
+     -0.8465635776519775
+    ],
+    [
+     -0.0046331859193742275,
+     2.0730934143066406,
+     0.2314929962158203
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_c5_main_Pod_PodDoor1_in",
+   "piece": "PodDoor1_in",
+   "pod": true,
+   "atlas": "shell_asm_c5_main_inside",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 855,
+   "bounds": [
+    [
+     -2.0568275451660156,
+     -0.9883327484130859,
+     -0.8465635776519775
+    ],
+    [
+     -0.0046331859193742275,
+     2.0730934143066406,
+     0.45729541778564453
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_c5_main_Pod_PodDoor2",
+   "piece": "PodDoor2",
+   "pod": true,
+   "atlas": "shell_asm_c5_main_outside",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 678,
+   "bounds": [
+    [
+     -0.0006325832800939679,
+     2.0770912170410156,
+     -0.9858441352844238
+    ],
+    [
+     2.0515618324279785,
+     5.211891174316406,
+     0.2402195930480957
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_c5_main_Pod_PodDoor2_in",
+   "piece": "PodDoor2_in",
+   "pod": true,
+   "atlas": "shell_asm_c5_main_inside",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 995,
+   "bounds": [
+    [
+     -0.0006325832800939679,
+     2.0770912170410156,
+     -0.9858441352844238
+    ],
+    [
+     2.0515618324279785,
+     5.211891174316406,
+     0.5011816024780273
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_c5_main_Pod_PodDoor3",
+   "piece": "PodDoor3",
+   "pod": true,
+   "atlas": "shell_asm_c5_main_outside",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 554,
+   "bounds": [
+    [
+     -0.0006327660521492362,
+     -0.9882736206054688,
+     -0.8465478420257568
+    ],
+    [
+     2.0515615940093994,
+     2.0730934143066406,
+     0.24344825744628906
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_c5_main_Pod_PodDoor3_in",
+   "piece": "PodDoor3_in",
+   "pod": true,
+   "atlas": "shell_asm_c5_main_inside",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 829,
+   "bounds": [
+    [
+     -0.0006327660521492362,
+     -0.9882736206054688,
+     -0.8465478420257568
+    ],
+    [
+     2.0515615940093994,
+     2.0730934143066406,
+     0.45742082595825195
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_c5_main_Pod_PodShell",
+   "piece": "PodShell",
+   "pod": true,
+   "atlas": "shell_asm_c5_main_outside",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 6827,
+   "bounds": [
+    [
+     -3.2785263061523438,
+     -1.1045265197753906,
+     -0.7420146465301514
+    ],
+    [
+     3.240622043609619,
+     5.2547149658203125,
+     0.7261538505554199
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_c5_main_Pod_PodShell_in",
+   "piece": "PodShell_in",
+   "pod": true,
+   "atlas": "shell_asm_c5_main_inside",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 8000,
+   "bounds": [
+    [
+     -3.270524263381958,
+     -1.0965194702148438,
+     -0.7420146465301514
+    ],
+    [
+     3.2326200008392334,
+     5.246715545654297,
+     0.7181539535522461
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelFR.WheelOutboard",
+   "piece": "WheelFR.WheelOutboard",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    0.7753667235374451,
+    0.571474015712738,
+    -3.7540555000305176
+   ],
+   "rest_q": [
+    -0.9999999403953552,
+    8.940696005765858e-08,
+    0.0,
+    -5.960464477539063e-08
+   ],
+   "verts": 792
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelFR.WheelInboard",
+   "piece": "WheelFR.WheelInboard",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    0.7753667235374451,
+    0.571474015712738,
+    -3.7540555000305176
+   ],
+   "rest_q": [
+    -0.9999999403953552,
+    8.940696005765858e-08,
+    0.0,
+    -5.960464477539063e-08
+   ],
+   "verts": 648
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelFR.WheelHardware",
+   "piece": "WheelFR.WheelHardware",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    0.7753667235374451,
+    0.571474015712738,
+    -3.7540555000305176
+   ],
+   "rest_q": [
+    -0.9999999403953552,
+    8.940696005765858e-08,
+    0.0,
+    -5.960464477539063e-08
+   ],
+   "verts": 612
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelFR.Tyre",
+   "piece": "WheelFR.Tyre",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    0.7753667235374451,
+    0.571474015712738,
+    -3.7540555000305176
+   ],
+   "rest_q": [
+    -0.9999999403953552,
+    8.940696005765858e-08,
+    0.0,
+    -5.960464477539063e-08
+   ],
+   "verts": 1080
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelFR.TorquePlate",
+   "piece": "WheelFR.TorquePlate",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    0.7753667235374451,
+    0.571474015712738,
+    -3.7540555000305176
+   ],
+   "rest_q": [
+    -0.9999999403953552,
+    8.940696005765858e-08,
+    0.0,
+    -5.960464477539063e-08
+   ],
+   "verts": 92
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelFR.Disc",
+   "piece": "WheelFR.Disc",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    0.7753667235374451,
+    0.571474015712738,
+    -3.7540555000305176
+   ],
+   "rest_q": [
+    -0.9999999403953552,
+    8.940696005765858e-08,
+    0.0,
+    -5.960464477539063e-08
+   ],
+   "verts": 648
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelFR.Brake",
+   "piece": "WheelFR.Brake",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    0.7753667235374451,
+    0.571474015712738,
+    -3.7540555000305176
+   ],
+   "rest_q": [
+    -0.9999999403953552,
+    8.940696005765858e-08,
+    0.0,
+    -5.960464477539063e-08
+   ],
+   "verts": 622
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelFL.WheelOutboard",
+   "piece": "WheelFL.WheelOutboard",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    0.7753667235374451,
+    -0.5714752078056335,
+    -3.7540555000305176
+   ],
+   "rest_q": [
+    1.4901161193847656e-07,
+    -7.105427357601002e-15,
+    -8.940696716308594e-08,
+    -1.0
+   ],
+   "verts": 792
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelFL.WheelInboard",
+   "piece": "WheelFL.WheelInboard",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    0.7753667235374451,
+    -0.5714752078056335,
+    -3.7540555000305176
+   ],
+   "rest_q": [
+    1.4901161193847656e-07,
+    -7.105427357601002e-15,
+    -8.940696716308594e-08,
+    -1.0
+   ],
+   "verts": 648
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelFL.WheelHardware",
+   "piece": "WheelFL.WheelHardware",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    0.7753667235374451,
+    -0.5714752078056335,
+    -3.7540555000305176
+   ],
+   "rest_q": [
+    1.4901161193847656e-07,
+    -7.105427357601002e-15,
+    -8.940696716308594e-08,
+    -1.0
+   ],
+   "verts": 612
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelFL.Tyre",
+   "piece": "WheelFL.Tyre",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    0.7753667235374451,
+    -0.5714752078056335,
+    -3.7540555000305176
+   ],
+   "rest_q": [
+    1.4901161193847656e-07,
+    -7.105427357601002e-15,
+    -8.940696716308594e-08,
+    -1.0
+   ],
+   "verts": 1080
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelFL.TorquePlate",
+   "piece": "WheelFL.TorquePlate",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    0.7753667235374451,
+    -0.5714752078056335,
+    -3.7540555000305176
+   ],
+   "rest_q": [
+    1.4901161193847656e-07,
+    -7.105427357601002e-15,
+    -8.940696716308594e-08,
+    -1.0
+   ],
+   "verts": 92
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelFL.Disc",
+   "piece": "WheelFL.Disc",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    0.7753667235374451,
+    -0.5714752078056335,
+    -3.7540555000305176
+   ],
+   "rest_q": [
+    1.4901161193847656e-07,
+    -7.105427357601002e-15,
+    -8.940696716308594e-08,
+    -1.0
+   ],
+   "verts": 648
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelFL.Brake",
+   "piece": "WheelFL.Brake",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    0.7753667235374451,
+    -0.5714752078056335,
+    -3.7540555000305176
+   ],
+   "rest_q": [
+    1.4901161193847656e-07,
+    -7.105427357601002e-15,
+    -8.940696716308594e-08,
+    -1.0
+   ],
+   "verts": 622
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelAR2.WheelOutboard",
+   "piece": "WheelAR2.WheelOutboard",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    -0.7753669023513794,
+    1.7884348630905151,
+    -3.754055976867676
+   ],
+   "rest_q": [
+    -0.9999999403953552,
+    8.940696005765858e-08,
+    0.0,
+    -5.960464477539063e-08
+   ],
+   "verts": 792
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelAR2.WheelInboard",
+   "piece": "WheelAR2.WheelInboard",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    -0.7753669023513794,
+    1.7884348630905151,
+    -3.754055976867676
+   ],
+   "rest_q": [
+    -0.9999999403953552,
+    8.940696005765858e-08,
+    0.0,
+    -5.960464477539063e-08
+   ],
+   "verts": 648
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelAR2.WheelHardware",
+   "piece": "WheelAR2.WheelHardware",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    -0.7753669023513794,
+    1.7884348630905151,
+    -3.754055976867676
+   ],
+   "rest_q": [
+    -0.9999999403953552,
+    8.940696005765858e-08,
+    0.0,
+    -5.960464477539063e-08
+   ],
+   "verts": 612
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelAR2.Tyre",
+   "piece": "WheelAR2.Tyre",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    -0.7753669023513794,
+    1.7884348630905151,
+    -3.754055976867676
+   ],
+   "rest_q": [
+    -0.9999999403953552,
+    8.940696005765858e-08,
+    0.0,
+    -5.960464477539063e-08
+   ],
+   "verts": 1080
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelAR2.TorquePlate",
+   "piece": "WheelAR2.TorquePlate",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    -0.7753669023513794,
+    1.7884348630905151,
+    -3.754055976867676
+   ],
+   "rest_q": [
+    -0.9999999403953552,
+    8.940696005765858e-08,
+    0.0,
+    -5.960464477539063e-08
+   ],
+   "verts": 92
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelAR2.Disc",
+   "piece": "WheelAR2.Disc",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    -0.7753669023513794,
+    1.7884348630905151,
+    -3.754055976867676
+   ],
+   "rest_q": [
+    -0.9999999403953552,
+    8.940696005765858e-08,
+    0.0,
+    -5.960464477539063e-08
+   ],
+   "verts": 648
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelAR2.Brake",
+   "piece": "WheelAR2.Brake",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    -0.7753669023513794,
+    1.7884348630905151,
+    -3.754055976867676
+   ],
+   "rest_q": [
+    -0.9999999403953552,
+    8.940696005765858e-08,
+    0.0,
+    -5.960464477539063e-08
+   ],
+   "verts": 622
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelAR1.WheelOutboard",
+   "piece": "WheelAR1.WheelOutboard",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    -0.7753667831420898,
+    0.645485520362854,
+    -3.7540555000305176
+   ],
+   "rest_q": [
+    1.4901161193847656e-07,
+    -7.105427357601002e-15,
+    -8.940696716308594e-08,
+    -1.0
+   ],
+   "verts": 792
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelAR1.WheelInboard",
+   "piece": "WheelAR1.WheelInboard",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    -0.7753667831420898,
+    0.645485520362854,
+    -3.7540555000305176
+   ],
+   "rest_q": [
+    1.4901161193847656e-07,
+    -7.105427357601002e-15,
+    -8.940696716308594e-08,
+    -1.0
+   ],
+   "verts": 648
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelAR1.WheelHardware",
+   "piece": "WheelAR1.WheelHardware",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    -0.7753667831420898,
+    0.645485520362854,
+    -3.7540555000305176
+   ],
+   "rest_q": [
+    1.4901161193847656e-07,
+    -7.105427357601002e-15,
+    -8.940696716308594e-08,
+    -1.0
+   ],
+   "verts": 612
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelAR1.Tyre",
+   "piece": "WheelAR1.Tyre",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    -0.7753667831420898,
+    0.645485520362854,
+    -3.7540555000305176
+   ],
+   "rest_q": [
+    1.4901161193847656e-07,
+    -7.105427357601002e-15,
+    -8.940696716308594e-08,
+    -1.0
+   ],
+   "verts": 1080
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelAR1.TorquePlate",
+   "piece": "WheelAR1.TorquePlate",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    -0.7753667831420898,
+    0.645485520362854,
+    -3.7540555000305176
+   ],
+   "rest_q": [
+    1.4901161193847656e-07,
+    -7.105427357601002e-15,
+    -8.940696716308594e-08,
+    -1.0
+   ],
+   "verts": 92
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelAR1.Disc",
+   "piece": "WheelAR1.Disc",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    -0.7753667831420898,
+    0.645485520362854,
+    -3.7540555000305176
+   ],
+   "rest_q": [
+    1.4901161193847656e-07,
+    -7.105427357601002e-15,
+    -8.940696716308594e-08,
+    -1.0
+   ],
+   "verts": 648
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelAR1.Brake",
+   "piece": "WheelAR1.Brake",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    -0.7753667831420898,
+    0.645485520362854,
+    -3.7540555000305176
+   ],
+   "rest_q": [
+    1.4901161193847656e-07,
+    -7.105427357601002e-15,
+    -8.940696716308594e-08,
+    -1.0
+   ],
+   "verts": 622
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelAL2.WheelOutboard",
+   "piece": "WheelAL2.WheelOutboard",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    -0.7753666043281555,
+    -1.7884364128112793,
+    -3.7540550231933594
+   ],
+   "rest_q": [
+    1.4901161193847656e-07,
+    -7.105427357601002e-15,
+    -8.940696716308594e-08,
+    -1.0
+   ],
+   "verts": 792
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelAL2.WheelInboard",
+   "piece": "WheelAL2.WheelInboard",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    -0.7753666043281555,
+    -1.7884364128112793,
+    -3.7540550231933594
+   ],
+   "rest_q": [
+    1.4901161193847656e-07,
+    -7.105427357601002e-15,
+    -8.940696716308594e-08,
+    -1.0
+   ],
+   "verts": 648
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelAL2.WheelHardware",
+   "piece": "WheelAL2.WheelHardware",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    -0.7753666043281555,
+    -1.7884364128112793,
+    -3.7540550231933594
+   ],
+   "rest_q": [
+    1.4901161193847656e-07,
+    -7.105427357601002e-15,
+    -8.940696716308594e-08,
+    -1.0
+   ],
+   "verts": 612
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelAL2.Tyre",
+   "piece": "WheelAL2.Tyre",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    -0.7753666043281555,
+    -1.7884364128112793,
+    -3.7540550231933594
+   ],
+   "rest_q": [
+    1.4901161193847656e-07,
+    -7.105427357601002e-15,
+    -8.940696716308594e-08,
+    -1.0
+   ],
+   "verts": 1080
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelAL2.TorquePlate",
+   "piece": "WheelAL2.TorquePlate",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    -0.7753666043281555,
+    -1.7884364128112793,
+    -3.7540550231933594
+   ],
+   "rest_q": [
+    1.4901161193847656e-07,
+    -7.105427357601002e-15,
+    -8.940696716308594e-08,
+    -1.0
+   ],
+   "verts": 92
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelAL2.Disc",
+   "piece": "WheelAL2.Disc",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    -0.7753666043281555,
+    -1.7884364128112793,
+    -3.7540550231933594
+   ],
+   "rest_q": [
+    1.4901161193847656e-07,
+    -7.105427357601002e-15,
+    -8.940696716308594e-08,
+    -1.0
+   ],
+   "verts": 648
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelAL2.Brake",
+   "piece": "WheelAL2.Brake",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    -0.7753666043281555,
+    -1.7884364128112793,
+    -3.7540550231933594
+   ],
+   "rest_q": [
+    1.4901161193847656e-07,
+    -7.105427357601002e-15,
+    -8.940696716308594e-08,
+    -1.0
+   ],
+   "verts": 622
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelAL1.WheelOutboard",
+   "piece": "WheelAL1.WheelOutboard",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    -0.7753667831420898,
+    -0.6454871892929077,
+    -3.7540555000305176
+   ],
+   "rest_q": [
+    -0.9999999403953552,
+    8.940696005765858e-08,
+    0.0,
+    -5.960464477539063e-08
+   ],
+   "verts": 792
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelAL1.WheelInboard",
+   "piece": "WheelAL1.WheelInboard",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    -0.7753667831420898,
+    -0.6454871892929077,
+    -3.7540555000305176
+   ],
+   "rest_q": [
+    -0.9999999403953552,
+    8.940696005765858e-08,
+    0.0,
+    -5.960464477539063e-08
+   ],
+   "verts": 648
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelAL1.WheelHardware",
+   "piece": "WheelAL1.WheelHardware",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    -0.7753667831420898,
+    -0.6454871892929077,
+    -3.7540555000305176
+   ],
+   "rest_q": [
+    -0.9999999403953552,
+    8.940696005765858e-08,
+    0.0,
+    -5.960464477539063e-08
+   ],
+   "verts": 612
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelAL1.Tyre",
+   "piece": "WheelAL1.Tyre",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    -0.7753667831420898,
+    -0.6454871892929077,
+    -3.7540555000305176
+   ],
+   "rest_q": [
+    -0.9999999403953552,
+    8.940696005765858e-08,
+    0.0,
+    -5.960464477539063e-08
+   ],
+   "verts": 1080
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelAL1.TorquePlate",
+   "piece": "WheelAL1.TorquePlate",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    -0.7753667831420898,
+    -0.6454871892929077,
+    -3.7540555000305176
+   ],
+   "rest_q": [
+    -0.9999999403953552,
+    8.940696005765858e-08,
+    0.0,
+    -5.960464477539063e-08
+   ],
+   "verts": 92
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelAL1.Disc",
+   "piece": "WheelAL1.Disc",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    -0.7753667831420898,
+    -0.6454871892929077,
+    -3.7540555000305176
+   ],
+   "rest_q": [
+    -0.9999999403953552,
+    8.940696005765858e-08,
+    0.0,
+    -5.960464477539063e-08
+   ],
+   "verts": 648
+  },
+  {
+   "id": "ProcAeroParts_c5_main_WheelAL1.Brake",
+   "piece": "WheelAL1.Brake",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    -0.7753667831420898,
+    -0.6454871892929077,
+    -3.7540555000305176
+   ],
+   "rest_q": [
+    -0.9999999403953552,
+    8.940696005765858e-08,
+    0.0,
+    -5.960464477539063e-08
+   ],
+   "verts": 622
+  },
+  {
+   "id": "ProcAeroParts_c5_main_UpperPin",
+   "piece": "UpperPin",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    1.4901161193847656e-08,
+    -0.25345945358276367,
+    -1.3291261196136475
+   ],
+   "rest_q": [
+    -0.7071068286895752,
+    6.322026990801533e-08,
+    6.322026990801533e-08,
+    0.7071067094802856
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_c5_main_UpperLink",
+   "piece": "UpperLink",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    1.4901161193847656e-08,
+    -0.25345945358276367,
+    -1.3291261196136475
+   ],
+   "rest_q": [
+    -0.5991431474685669,
+    -0.3755362331867218,
+    -0.3755362927913666,
+    0.5991431474685669
+   ],
+   "verts": 1524
+  },
+  {
+   "id": "ProcAeroParts_c5_main_UpperArm",
+   "piece": "UpperArm",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    0.0,
+    0.4972171187400818,
+    0.41261014342308044
+   ],
+   "rest_q": [
+    0.3964313864707947,
+    -0.585527241230011,
+    0.585527241230011,
+    0.3964313864707947
+   ],
+   "verts": 1596
+  },
+  {
+   "id": "ProcAeroParts_c5_main_TriBogie",
+   "piece": "TriBogie",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    0.0,
+    -6.712774052175519e-07,
+    -3.7540555000305176
+   ],
+   "rest_q": [
+    -0.9999999403953552,
+    8.940696005765858e-08,
+    0.0,
+    -5.960464477539063e-08
+   ],
+   "verts": 3838
+  },
+  {
+   "id": "ProcAeroParts_c5_main_StrutPin",
+   "piece": "StrutPin",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    0.0,
+    0.23212318122386932,
+    -0.31572943925857544
+   ],
+   "rest_q": [
+    0.7071067690849304,
+    -6.322026990801533e-08,
+    6.322026990801533e-08,
+    0.7071067690849304
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_c5_main_SteerCollar",
+   "piece": "SteerCollar",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    0.0,
+    -2.3766627066379442e-07,
+    -1.3291261196136475
+   ],
+   "rest_q": [
+    -0.7071068286895752,
+    6.322026990801533e-08,
+    6.322026990801533e-08,
+    0.7071067094802856
+   ],
+   "verts": 1308
+  },
+  {
+   "id": "ProcAeroParts_c5_main_PitchTopPin",
+   "piece": "PitchTopPin",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    0.23936322331428528,
+    -4.470348358154297e-07,
+    -2.5674946308135986
+   ],
+   "rest_q": [
+    -0.9999999403953552,
+    8.940696005765858e-08,
+    0.0,
+    -5.960464477539063e-08
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_c5_main_PitchRod",
+   "piece": "PitchRod",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    0.32565397024154663,
+    -6.109476089477539e-07,
+    -3.5489821434020996
+   ],
+   "rest_q": [
+    -0.6754329204559326,
+    0.0,
+    0.7374213933944702,
+    -8.940696716308594e-08
+   ],
+   "verts": 398
+  },
+  {
+   "id": "ProcAeroParts_c5_main_PitchPin",
+   "piece": "PitchPin",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    0.0,
+    -6.712774052175519e-07,
+    -3.7540555000305176
+   ],
+   "rest_q": [
+    -0.9999999403953552,
+    8.940696005765858e-08,
+    0.0,
+    -5.960464477539063e-08
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_c5_main_PitchBody",
+   "piece": "PitchBody",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    0.23936322331428528,
+    -4.470348358154297e-07,
+    -2.5674946308135986
+   ],
+   "rest_q": [
+    -0.7374213337898254,
+    8.940696716308594e-08,
+    -0.6754330396652222,
+    0.0
+   ],
+   "verts": 682
+  },
+  {
+   "id": "ProcAeroParts_c5_main_PitchArmPin",
+   "piece": "PitchArmPin",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    0.32565397024154663,
+    -6.109476089477539e-07,
+    -3.5489821434020996
+   ],
+   "rest_q": [
+    -0.9999999403953552,
+    8.940696005765858e-08,
+    0.0,
+    -5.960464477539063e-08
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_c5_main_OleoPiston",
+   "piece": "OleoPiston",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    0.0,
+    -4.234701975747157e-07,
+    -2.3682169914245605
+   ],
+   "rest_q": [
+    -0.7071068286895752,
+    6.322026990801533e-08,
+    6.322026990801533e-08,
+    0.7071067094802856
+   ],
+   "verts": 3000
+  },
+  {
+   "id": "ProcAeroParts_c5_main_OleoCylinder",
+   "piece": "OleoCylinder",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    0.0,
+    -2.3766627066379442e-07,
+    -1.3291261196136475
+   ],
+   "rest_q": [
+    -0.7071068286895752,
+    6.322026990801533e-08,
+    6.322026990801533e-08,
+    0.7071067094802856
+   ],
+   "verts": 3999
+  },
+  {
+   "id": "ProcAeroParts_c5_main_LowerPin",
+   "piece": "LowerPin",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    2.9802322387695312e-08,
+    -0.2534596621990204,
+    -2.3682169914245605
+   ],
+   "rest_q": [
+    -0.7071068286895752,
+    6.322026990801533e-08,
+    6.322026990801533e-08,
+    0.7071067094802856
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_c5_main_LowerLink",
+   "piece": "LowerLink",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    2.9802322387695312e-08,
+    -0.2534596621990204,
+    -2.3682169914245605
+   ],
+   "rest_q": [
+    -0.5991430878639221,
+    0.3755362927913666,
+    0.37553635239601135,
+    0.5991430878639221
+   ],
+   "verts": 928
+  },
+  {
+   "id": "ProcAeroParts_c5_main_LowerArm",
+   "piece": "LowerArm",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    0.0,
+    0.23212318122386932,
+    -0.31572943925857544
+   ],
+   "rest_q": [
+    0.574949324131012,
+    0.41162267327308655,
+    -0.41162267327308655,
+    0.574949324131012
+   ],
+   "verts": 742
+  },
+  {
+   "id": "ProcAeroParts_c5_main_KneePin",
+   "piece": "KneePin",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    0.0,
+    0.38204267621040344,
+    0.12465420365333557
+   ],
+   "rest_q": [
+    0.3964313864707947,
+    -0.585527241230011,
+    0.585527241230011,
+    0.3964313864707947
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_c5_main_BasePin",
+   "piece": "BasePin",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    0.0,
+    0.4972171187400818,
+    0.41261014342308044
+   ],
+   "rest_q": [
+    -3.0908619663705394e-08,
+    -0.7071067690849304,
+    0.7071067690849304,
+    -3.0908619663705394e-08
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_c5_main_ApexPin",
+   "piece": "ApexPin",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    2.9802322387695312e-08,
+    -0.5050868988037109,
+    -1.8486716747283936
+   ],
+   "rest_q": [
+    -0.5991431474685669,
+    -0.3755362331867218,
+    -0.3755362927913666,
+    0.5991431474685669
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_c5_main_AirframeFitting",
+   "piece": "AirframeFitting",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    0.0,
+    0.4972171187400818,
+    0.41261014342308044
+   ],
+   "rest_q": [
+    -3.0908619663705394e-08,
+    -0.7071067690849304,
+    0.7071067690849304,
+    -3.0908619663705394e-08
+   ],
+   "verts": 1374
+  },
+  {
+   "id": "ProcAeroParts_c5_main_Airframe",
+   "piece": "Airframe",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    0.7071067690849304,
+    0.0,
+    0.0,
+    0.7071067690849304
+   ],
+   "verts": 1248
+  },
+  {
+   "id": "ProcAeroParts_c5_main_ActuatorStrutPin",
+   "piece": "ActuatorStrutPin",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    0.0,
+    0.07115298509597778,
+    0.2655463218688965
+   ],
+   "rest_q": [
+    0.7071067690849304,
+    -6.322026990801533e-08,
+    6.322026990801533e-08,
+    0.7071067690849304
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_c5_main_ActuatorRod",
+   "piece": "ActuatorRod",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    0.0,
+    0.07115298509597778,
+    0.2655463218688965
+   ],
+   "rest_q": [
+    0.08037406951189041,
+    -0.7025240063667297,
+    0.7025240063667297,
+    0.08037406951189041
+   ],
+   "verts": 398
+  },
+  {
+   "id": "ProcAeroParts_c5_main_ActuatorFramePin",
+   "piece": "ActuatorFramePin",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    0.0,
+    -0.9137978553771973,
+    0.03718557953834534
+   ],
+   "rest_q": [
+    0.7071067690849304,
+    0.0,
+    0.0,
+    0.7071067690849304
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_c5_main_ActuatorBarrel",
+   "piece": "ActuatorBarrel",
+   "pod": false,
+   "atlas": "asm_c5_main",
+   "rest_p": [
+    0.0,
+    -0.9137978553771973,
+    0.03718557953834534
+   ],
+   "rest_q": [
+    0.7025240063667297,
+    0.08037407696247101,
+    -0.08037407696247101,
+    0.7025240063667297
+   ],
+   "verts": 682
+  }
+ ],
+ "c5_nose": [
+  {
+   "id": "ProcAeroParts_c5_nose_Pod_PodDoor0",
+   "piece": "PodDoor0",
+   "pod": true,
+   "atlas": "shell_asm_c5_nose",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 1175,
+   "bounds": [
+    [
+     -2.538125514984131,
+     0.001995086669921875,
+     -0.35321474075317383
+    ],
+    [
+     0.845199704170227,
+     1.0479927062988281,
+     0.35173487663269043
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_c5_nose_Pod_PodDoor1",
+   "piece": "PodDoor1",
+   "pod": true,
+   "atlas": "shell_asm_c5_nose",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 1144,
+   "bounds": [
+    [
+     -2.5381250381469727,
+     -1.0480003356933594,
+     -0.35321497917175293
+    ],
+    [
+     0.8452004194259644,
+     -0.002002716064453125,
+     0.3507053852081299
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_c5_nose_Pod_PodShell",
+   "piece": "PodShell",
+   "pod": true,
+   "atlas": "shell_asm_c5_nose",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verts": 10905,
+   "bounds": [
+    [
+     -3.441044807434082,
+     -1.1039962768554688,
+     -0.322040319442749
+    ],
+    [
+     1.5473674535751343,
+     1.1039962768554688,
+     0.9314703941345215
+    ]
+   ]
+  },
+  {
+   "id": "ProcAeroParts_c5_nose_WheelR2.WheelOutboard",
+   "piece": "WheelR2.WheelOutboard",
+   "pod": false,
+   "atlas": "asm_c5_nose",
+   "rest_p": [
+    -1.9271311657576007e-08,
+    0.8026752471923828,
+    -2.0312659740448
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    2.9802322387695312e-08,
+    -8.742277657347586e-08
+   ],
+   "verts": 792
+  },
+  {
+   "id": "ProcAeroParts_c5_nose_WheelR2.WheelInboard",
+   "piece": "WheelR2.WheelInboard",
+   "pod": false,
+   "atlas": "asm_c5_nose",
+   "rest_p": [
+    -1.9271311657576007e-08,
+    0.8026752471923828,
+    -2.0312659740448
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    2.9802322387695312e-08,
+    -8.742277657347586e-08
+   ],
+   "verts": 792
+  },
+  {
+   "id": "ProcAeroParts_c5_nose_WheelR2.WheelHardware",
+   "piece": "WheelR2.WheelHardware",
+   "pod": false,
+   "atlas": "asm_c5_nose",
+   "rest_p": [
+    -1.9271311657576007e-08,
+    0.8026752471923828,
+    -2.0312659740448
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    2.9802322387695312e-08,
+    -8.742277657347586e-08
+   ],
+   "verts": 498
+  },
+  {
+   "id": "ProcAeroParts_c5_nose_WheelR2.Tyre",
+   "piece": "WheelR2.Tyre",
+   "pod": false,
+   "atlas": "asm_c5_nose",
+   "rest_p": [
+    -1.9271311657576007e-08,
+    0.8026752471923828,
+    -2.0312659740448
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    2.9802322387695312e-08,
+    -8.742277657347586e-08
+   ],
+   "verts": 1008
+  },
+  {
+   "id": "ProcAeroParts_c5_nose_WheelR.WheelOutboard",
+   "piece": "WheelR.WheelOutboard",
+   "pod": false,
+   "atlas": "asm_c5_nose",
+   "rest_p": [
+    4.774231854298705e-08,
+    0.41940197348594666,
+    -2.0312659740448
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    2.9802322387695312e-08,
+    -8.742277657347586e-08
+   ],
+   "verts": 792
+  },
+  {
+   "id": "ProcAeroParts_c5_nose_WheelR.WheelInboard",
+   "piece": "WheelR.WheelInboard",
+   "pod": false,
+   "atlas": "asm_c5_nose",
+   "rest_p": [
+    4.774231854298705e-08,
+    0.41940197348594666,
+    -2.0312659740448
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    2.9802322387695312e-08,
+    -8.742277657347586e-08
+   ],
+   "verts": 792
+  },
+  {
+   "id": "ProcAeroParts_c5_nose_WheelR.WheelHardware",
+   "piece": "WheelR.WheelHardware",
+   "pod": false,
+   "atlas": "asm_c5_nose",
+   "rest_p": [
+    4.774231854298705e-08,
+    0.41940197348594666,
+    -2.0312659740448
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    2.9802322387695312e-08,
+    -8.742277657347586e-08
+   ],
+   "verts": 498
+  },
+  {
+   "id": "ProcAeroParts_c5_nose_WheelR.Tyre",
+   "piece": "WheelR.Tyre",
+   "pod": false,
+   "atlas": "asm_c5_nose",
+   "rest_p": [
+    4.774231854298705e-08,
+    0.41940197348594666,
+    -2.0312659740448
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    2.9802322387695312e-08,
+    -8.742277657347586e-08
+   ],
+   "verts": 1008
+  },
+  {
+   "id": "ProcAeroParts_c5_nose_WheelL2.WheelOutboard",
+   "piece": "WheelL2.WheelOutboard",
+   "pod": false,
+   "atlas": "asm_c5_nose",
+   "rest_p": [
+    2.6141708531213226e-07,
+    -0.8026752471923828,
+    -2.0312659740448
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    2.9802322387695312e-08,
+    -1.3027008857350924e-15,
+    -1.0
+   ],
+   "verts": 792
+  },
+  {
+   "id": "ProcAeroParts_c5_nose_WheelL2.WheelInboard",
+   "piece": "WheelL2.WheelInboard",
+   "pod": false,
+   "atlas": "asm_c5_nose",
+   "rest_p": [
+    2.6141708531213226e-07,
+    -0.8026752471923828,
+    -2.0312659740448
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    2.9802322387695312e-08,
+    -1.3027008857350924e-15,
+    -1.0
+   ],
+   "verts": 792
+  },
+  {
+   "id": "ProcAeroParts_c5_nose_WheelL2.WheelHardware",
+   "piece": "WheelL2.WheelHardware",
+   "pod": false,
+   "atlas": "asm_c5_nose",
+   "rest_p": [
+    2.6141708531213226e-07,
+    -0.8026752471923828,
+    -2.0312659740448
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    2.9802322387695312e-08,
+    -1.3027008857350924e-15,
+    -1.0
+   ],
+   "verts": 498
+  },
+  {
+   "id": "ProcAeroParts_c5_nose_WheelL2.Tyre",
+   "piece": "WheelL2.Tyre",
+   "pod": false,
+   "atlas": "asm_c5_nose",
+   "rest_p": [
+    2.6141708531213226e-07,
+    -0.8026752471923828,
+    -2.0312659740448
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    2.9802322387695312e-08,
+    -1.3027008857350924e-15,
+    -1.0
+   ],
+   "verts": 1008
+  },
+  {
+   "id": "ProcAeroParts_c5_nose_WheelL.WheelOutboard",
+   "piece": "WheelL.WheelOutboard",
+   "pod": false,
+   "atlas": "asm_c5_nose",
+   "rest_p": [
+    1.944034551115692e-07,
+    -0.41940197348594666,
+    -2.0312659740448
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    2.9802322387695312e-08,
+    -1.3027008857350924e-15,
+    -1.0
+   ],
+   "verts": 792
+  },
+  {
+   "id": "ProcAeroParts_c5_nose_WheelL.WheelInboard",
+   "piece": "WheelL.WheelInboard",
+   "pod": false,
+   "atlas": "asm_c5_nose",
+   "rest_p": [
+    1.944034551115692e-07,
+    -0.41940197348594666,
+    -2.0312659740448
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    2.9802322387695312e-08,
+    -1.3027008857350924e-15,
+    -1.0
+   ],
+   "verts": 792
+  },
+  {
+   "id": "ProcAeroParts_c5_nose_WheelL.WheelHardware",
+   "piece": "WheelL.WheelHardware",
+   "pod": false,
+   "atlas": "asm_c5_nose",
+   "rest_p": [
+    1.944034551115692e-07,
+    -0.41940197348594666,
+    -2.0312659740448
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    2.9802322387695312e-08,
+    -1.3027008857350924e-15,
+    -1.0
+   ],
+   "verts": 498
+  },
+  {
+   "id": "ProcAeroParts_c5_nose_WheelL.Tyre",
+   "piece": "WheelL.Tyre",
+   "pod": false,
+   "atlas": "asm_c5_nose",
+   "rest_p": [
+    1.944034551115692e-07,
+    -0.41940197348594666,
+    -2.0312659740448
+   ],
+   "rest_q": [
+    1.3113415775478643e-07,
+    2.9802322387695312e-08,
+    -1.3027008857350924e-15,
+    -1.0
+   ],
+   "verts": 1008
+  },
+  {
+   "id": "ProcAeroParts_c5_nose_UpperPin",
+   "piece": "UpperPin",
+   "pod": false,
+   "atlas": "asm_c5_nose",
+   "rest_p": [
+    0.17496353387832642,
+    3.059158970586395e-08,
+    -0.9759653210639954
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    2.9802322387695312e-08,
+    -8.742277657347586e-08
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_c5_nose_UpperLink",
+   "piece": "UpperLink",
+   "pod": false,
+   "atlas": "asm_c5_nose",
+   "rest_p": [
+    0.17496353387832642,
+    3.059158970586395e-08,
+    -0.9759653210639954
+   ],
+   "rest_q": [
+    -0.847316324710846,
+    4.642924267272974e-08,
+    -0.5310885906219482,
+    -7.407474811316206e-08
+   ],
+   "verts": 1524
+  },
+  {
+   "id": "ProcAeroParts_c5_nose_UpperArm",
+   "piece": "UpperArm",
+   "pod": false,
+   "atlas": "asm_c5_nose",
+   "rest_p": [
+    -0.42181047797203064,
+    -3.687584282374701e-08,
+    0.49241000413894653
+   ],
+   "rest_q": [
+    -2.450622460514751e-08,
+    -0.8280616402626038,
+    -3.6195725527932154e-08,
+    0.5606370568275452
+   ],
+   "verts": 1596
+  },
+  {
+   "id": "ProcAeroParts_c5_nose_StrutPin",
+   "piece": "StrutPin",
+   "pod": false,
+   "atlas": "asm_c5_nose",
+   "rest_p": [
+    -0.1597234606742859,
+    -1.3963468603606088e-08,
+    -0.22766822576522827
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    -2.9802322387695312e-08,
+    -1.3027008857350924e-15,
+    1.0
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_c5_nose_SteerCollar",
+   "piece": "SteerCollar",
+   "pod": false,
+   "atlas": "asm_c5_nose",
+   "rest_p": [
+    5.8172066275119505e-08,
+    5.085563368941717e-15,
+    -0.9759653210639954
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    2.9802322387695312e-08,
+    -8.742277657347586e-08
+   ],
+   "verts": 1308
+  },
+  {
+   "id": "ProcAeroParts_c5_nose_OleoPiston",
+   "piece": "OleoPiston",
+   "pod": false,
+   "atlas": "asm_c5_nose",
+   "rest_p": [
+    1.07719785091831e-07,
+    9.417162382741647e-15,
+    -1.8072381019592285
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    2.9802322387695312e-08,
+    -8.742277657347586e-08
+   ],
+   "verts": 1708
+  },
+  {
+   "id": "ProcAeroParts_c5_nose_OleoCylinder",
+   "piece": "OleoCylinder",
+   "pod": false,
+   "atlas": "asm_c5_nose",
+   "rest_p": [
+    5.8172066275119505e-08,
+    5.085563368941717e-15,
+    -0.9759653210639954
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    2.9802322387695312e-08,
+    -8.742277657347586e-08
+   ],
+   "verts": 4021
+  },
+  {
+   "id": "ProcAeroParts_c5_nose_LowerPin",
+   "piece": "LowerPin",
+   "pod": false,
+   "atlas": "asm_c5_nose",
+   "rest_p": [
+    0.1749635934829712,
+    3.059159681129131e-08,
+    -1.8072381019592285
+   ],
+   "rest_q": [
+    -1.0,
+    0.0,
+    2.9802322387695312e-08,
+    -8.742277657347586e-08
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_c5_nose_LowerLink",
+   "piece": "LowerLink",
+   "pod": false,
+   "atlas": "asm_c5_nose",
+   "rest_p": [
+    0.1749635934829712,
+    3.059159681129131e-08,
+    -1.8072381019592285
+   ],
+   "rest_q": [
+    -0.847316324710846,
+    -4.6429235567302385e-08,
+    0.5310885906219482,
+    -7.407474811316206e-08
+   ],
+   "verts": 928
+  },
+  {
+   "id": "ProcAeroParts_c5_nose_LowerArm",
+   "piece": "LowerArm",
+   "pod": false,
+   "atlas": "asm_c5_nose",
+   "rest_p": [
+    -0.1597234606742859,
+    -1.3963468603606088e-08,
+    -0.22766822576522827
+   ],
+   "rest_q": [
+    -3.554174554665224e-08,
+    0.5821234583854675,
+    2.5445425322345727e-08,
+    0.8131003975868225
+   ],
+   "verts": 742
+  },
+  {
+   "id": "ProcAeroParts_c5_nose_KneePin",
+   "piece": "KneePin",
+   "pod": false,
+   "atlas": "asm_c5_nose",
+   "rest_p": [
+    -0.3079413175582886,
+    -2.692108580504282e-08,
+    0.20772065222263336
+   ],
+   "rest_q": [
+    -2.450622460514751e-08,
+    -0.8280616402626038,
+    -3.6195725527932154e-08,
+    0.5606370568275452
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_c5_nose_BasePin",
+   "piece": "BasePin",
+   "pod": false,
+   "atlas": "asm_c5_nose",
+   "rest_p": [
+    -0.42181047797203064,
+    -3.687584282374701e-08,
+    0.49241000413894653
+   ],
+   "rest_q": [
+    1.910685465164705e-15,
+    -1.0,
+    -4.371138828673793e-08,
+    -4.371138828673793e-08
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_c5_nose_ApexPin",
+   "piece": "ApexPin",
+   "pod": false,
+   "atlas": "asm_c5_nose",
+   "rest_p": [
+    0.37626537680625916,
+    6.57883276744542e-08,
+    -1.3916016817092896
+   ],
+   "rest_q": [
+    -0.847316324710846,
+    4.642924267272974e-08,
+    -0.5310885906219482,
+    -7.407474811316206e-08
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_c5_nose_AirframeFitting",
+   "piece": "AirframeFitting",
+   "pod": false,
+   "atlas": "asm_c5_nose",
+   "rest_p": [
+    -0.42181047797203064,
+    -3.687584282374701e-08,
+    0.49241000413894653
+   ],
+   "rest_q": [
+    1.910685465164705e-15,
+    -1.0,
+    -4.371138828673793e-08,
+    -4.371138828673793e-08
+   ],
+   "verts": 1374
+  },
+  {
+   "id": "ProcAeroParts_c5_nose_Airframe",
+   "piece": "Airframe",
+   "pod": false,
+   "atlas": "asm_c5_nose",
+   "rest_p": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "verts": 1248
+  },
+  {
+   "id": "ProcAeroParts_c5_nose_ActuatorStrutPin",
+   "piece": "ActuatorStrutPin",
+   "pod": false,
+   "atlas": "asm_c5_nose",
+   "rest_p": [
+    -0.10781717300415039,
+    -9.425676239516179e-09,
+    0.1867448091506958
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    -2.9802322387695312e-08,
+    -1.3027008857350924e-15,
+    1.0
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_c5_nose_ActuatorRod",
+   "piece": "ActuatorRod",
+   "pod": false,
+   "atlas": "asm_c5_nose",
+   "rest_p": [
+    -0.10781717300415039,
+    -9.425676239516179e-09,
+    0.1867448091506958
+   ],
+   "rest_q": [
+    -3.821629679379157e-09,
+    -0.9961707592010498,
+    -4.354400573447492e-08,
+    0.08742869645357132
+   ],
+   "verts": 398
+  },
+  {
+   "id": "ProcAeroParts_c5_nose_ActuatorFramePin",
+   "piece": "ActuatorFramePin",
+   "pod": false,
+   "atlas": "asm_c5_nose",
+   "rest_p": [
+    0.7755606174468994,
+    6.780166472708515e-08,
+    0.030482199043035507
+   ],
+   "rest_q": [
+    -4.371138828673793e-08,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "verts": 686
+  },
+  {
+   "id": "ProcAeroParts_c5_nose_ActuatorBarrel",
+   "piece": "ActuatorBarrel",
+   "pod": false,
+   "atlas": "asm_c5_nose",
+   "rest_p": [
+    0.7755606174468994,
+    6.780166472708515e-08,
+    0.030482199043035507
+   ],
+   "rest_q": [
+    -4.354400573447492e-08,
+    0.0874287337064743,
+    3.8216314557359965e-09,
+    0.9961707592010498
+   ],
+   "verts": 682
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\src\ProcAeroParts\Geometry\**\*.cs" Link="Geometry\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="..\..\src\ProcAeroParts\Physics\**\*.cs" Link="Physics\%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- two files of the game-side project that use nothing of the game: the duct's shape and mesh, and the jet engines' numbers -->
+    <Compile Include="..\..\src\ProcAeroParts.Ksa\Ksa\DuctGeometry.cs" Link="Ksa\DuctGeometry.cs" />
+    <Compile Include="..\..\src\ProcAeroParts.Ksa\Ksa\JetModel.cs" Link="Ksa\JetModel.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+</Project>

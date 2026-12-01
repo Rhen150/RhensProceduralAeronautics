@@ -1,0 +1,16 @@
+{
+ "L_outside": {
+  "size": 1024,
+  "seconds": 17,
+  "maps": [
+   "albedo",
+   "normal",
+   "orm",
+   "paint",
+   "shade"
+  ],
+  "normals turned round %": 0.0,
+  "texels left at the fill colour %": 14.5,
+  "black texels %": 0.0
+ }
+}

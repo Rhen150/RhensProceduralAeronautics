@@ -1,0 +1,18 @@
+# KSA reads this as a content mod, StarMap reads it as a code mod. One folder does both.
+name = "ProcAeroParts"
+
+# Listed one by one: a file left out of this list is never loaded, and nothing reports it.
+assets = [
+    "ProcAeroPartsAssets.xml",
+    "ProcAeroPartsGameData.xml",
+    "ProcAeroPartsWingAssets.xml",
+    "ProcAeroPartsWingGameData.xml",
+    "ProcAeroPartsExhaustAssets.xml",
+    "ProcAeroPartsJetAssets.xml",
+    "ProcAeroPartsJetGameData.xml",
+    "ProcAeroPartsDuctAssets.xml",
+    "ProcAeroPartsDuctGameData.xml",
+]
+
+[StarMap]
+EntryAssembly = "ProcAeroParts"

@@ -1,0 +1,641 @@
+{
+ "sheets": {
+  "R_inside": {
+   "size": 2048,
+   "rays": 13863063,
+   "seconds": 61,
+   "groups": {
+    "DoorLInner_in+DoorLLeg_in+DoorLOuter_in+DoorRInner_in+DoorRLeg_in+DoorROuter_in+Mounts_in+Shell_in": {
+     "rays": 13863063,
+     "missed": 68,
+     "in patches": 0,
+     "holes": 0,
+     "behind": 95482,
+     "far": 428,
+     "missed %": 0.0
+    }
+   },
+   "missed": 68,
+   "in patches": 0,
+   "holes": 0,
+   "behind": 95482,
+   "far": 428,
+   "missed %": 0.0,
+   "texels marked %": 0.761,
+   "under the game mesh, mm (1 % / median / 99 %)": [
+    -15.07,
+    0.0,
+    2.18
+   ],
+   "where missed (x, y, z in the part, rays)": [],
+   "where past the end": [],
+   "where behind": [
+    [
+     1.9,
+     -0.55,
+     -0.1,
+     1027.0
+    ],
+    [
+     1.9,
+     0.55,
+     -0.1,
+     1020.0
+    ],
+    [
+     1.9,
+     -0.6,
+     -0.1,
+     997.0
+    ],
+    [
+     1.9,
+     0.6,
+     -0.1,
+     990.0
+    ],
+    [
+     1.5,
+     -0.85,
+     -1.2,
+     943.0
+    ],
+    [
+     1.5,
+     0.85,
+     -1.2,
+     925.0
+    ],
+    [
+     0.85,
+     -0.85,
+     -1.2,
+     848.0
+    ],
+    [
+     0.6,
+     -0.85,
+     -1.2,
+     847.0
+    ]
+   ],
+   "where far": [
+    [
+     1.0,
+     1.3,
+     -0.75,
+     24.0
+    ],
+    [
+     0.3,
+     0.55,
+     -1.35,
+     19.0
+    ],
+    [
+     0.8,
+     0.5,
+     -1.4,
+     13.0
+    ],
+    [
+     0.1,
+     -1.0,
+     -1.1,
+     13.0
+    ],
+    [
+     0.1,
+     0.95,
+     -1.15,
+     11.0
+    ],
+    [
+     1.45,
+     -1.0,
+     -1.1,
+     10.0
+    ],
+    [
+     1.45,
+     1.0,
+     -1.1,
+     10.0
+    ],
+    [
+     1.15,
+     -1.2,
+     -0.85,
+     8.0
+    ]
+   ]
+  },
+  "R_outside": {
+   "size": 2048,
+   "rays": 13052997,
+   "seconds": 164,
+   "groups": {
+    "Fittings+Shell": {
+     "rays": 10732726,
+     "missed": 54,
+     "in patches": 0,
+     "holes": 0,
+     "behind": 1980,
+     "far": 1,
+     "missed %": 0.001
+    },
+    "DoorLInner": {
+     "rays": 328328,
+     "missed": 0,
+     "in patches": 0,
+     "holes": 0,
+     "behind": 0,
+     "far": 0,
+     "missed %": 0.0
+    },
+    "DoorLOuter": {
+     "rays": 635210,
+     "missed": 0,
+     "in patches": 0,
+     "holes": 0,
+     "behind": 0,
+     "far": 0,
+     "missed %": 0.0
+    },
+    "DoorRInner": {
+     "rays": 328371,
+     "missed": 0,
+     "in patches": 0,
+     "holes": 0,
+     "behind": 0,
+     "far": 0,
+     "missed %": 0.0
+    },
+    "DoorROuter": {
+     "rays": 635246,
+     "missed": 0,
+     "in patches": 0,
+     "holes": 0,
+     "behind": 0,
+     "far": 0,
+     "missed %": 0.0
+    },
+    "DoorLLeg": {
+     "rays": 196540,
+     "missed": 0,
+     "in patches": 0,
+     "holes": 0,
+     "behind": 0,
+     "far": 0,
+     "missed %": 0.0
+    },
+    "DoorRLeg": {
+     "rays": 196576,
+     "missed": 0,
+     "in patches": 0,
+     "holes": 0,
+     "behind": 0,
+     "far": 1,
+     "missed %": 0.0
+    }
+   },
+   "missed": 54,
+   "in patches": 0,
+   "holes": 0,
+   "behind": 1980,
+   "far": 2,
+   "missed %": 0.0,
+   "texels marked %": 0.027,
+   "under the game mesh, mm (1 % / median / 99 %)": [
+    -2.81,
+    -0.91,
+    0.07
+   ],
+   "where missed (x, y, z in the part, rays)": [],
+   "where past the end": [],
+   "where behind": [
+    [
+     0.6,
+     -0.45,
+     -1.45,
+     135.0
+    ],
+    [
+     0.6,
+     0.45,
+     -1.45,
+     131.0
+    ],
+    [
+     0.7,
+     1.35,
+     -0.65,
+     101.0
+    ],
+    [
+     0.7,
+     -1.35,
+     -0.65,
+     100.0
+    ],
+    [
+     1.7,
+     1.0,
+     -1.15,
+     94.0
+    ],
+    [
+     2.2,
+     -1.0,
+     -1.15,
+     92.0
+    ],
+    [
+     0.45,
+     -0.45,
+     -1.45,
+     88.0
+    ],
+    [
+     2.05,
+     1.0,
+     -1.15,
+     75.0
+    ]
+   ],
+   "where far": [
+    [
+     0.65,
+     0.45,
+     -1.45,
+     1.0
+    ],
+    [
+     2.1,
+     -1.0,
+     -1.15,
+     1.0
+    ]
+   ]
+  }
+ },
+ "sources": {
+  "Detail": {
+   "cm2": {
+    "met": 2424.1,
+    "hidden": 55.0,
+    "gap": 283.5
+   },
+   "not met cm2": 283.5,
+   "where not met (x, y, z in the part, cm2)": [
+    [
+     0.1,
+     -0.9,
+     -1.2,
+     2.18
+    ],
+    [
+     0.1,
+     -0.75,
+     -1.3,
+     2.13
+    ],
+    [
+     0.45,
+     -0.45,
+     -1.45,
+     2.09
+    ],
+    [
+     1.5,
+     0.75,
+     -1.3,
+     2.09
+    ],
+    [
+     2.4,
+     -0.9,
+     -1.2,
+     2.08
+    ],
+    [
+     0.55,
+     -0.45,
+     -1.45,
+     2.01
+    ],
+    [
+     2.35,
+     -0.95,
+     -1.15,
+     2.01
+    ],
+    [
+     1.5,
+     -0.75,
+     -1.3,
+     2.01
+    ],
+    [
+     1.1,
+     -0.75,
+     -1.3,
+     1.99
+    ],
+    [
+     0.45,
+     0.45,
+     -1.45,
+     1.99
+    ],
+    [
+     0.1,
+     0.75,
+     -1.3,
+     1.95
+    ],
+    [
+     2.1,
+     0.75,
+     -1.3,
+     1.92
+    ]
+   ]
+  },
+  "DoorLInner": {
+   "cm2": {
+    "met": 4117.1,
+    "hidden": 108.1
+   },
+   "not met cm2": 0.0,
+   "where not met (x, y, z in the part, cm2)": []
+  },
+  "DoorLInner_in": {
+   "cm2": {
+    "met": 5292.8,
+    "hidden": 1627.6
+   },
+   "not met cm2": 0.0,
+   "where not met (x, y, z in the part, cm2)": []
+  },
+  "DoorLLeg": {
+   "cm2": {
+    "met": 2443.3,
+    "hidden": 86.2
+   },
+   "not met cm2": 0.0,
+   "where not met (x, y, z in the part, cm2)": []
+  },
+  "DoorLLeg_in": {
+   "cm2": {
+    "met": 3300.2,
+    "hidden": 774.1
+   },
+   "not met cm2": 0.0,
+   "where not met (x, y, z in the part, cm2)": []
+  },
+  "DoorLOuter": {
+   "cm2": {
+    "met": 8115.6,
+    "hidden": 59.5
+   },
+   "not met cm2": 0.0,
+   "where not met (x, y, z in the part, cm2)": []
+  },
+  "DoorLOuter_in": {
+   "cm2": {
+    "met": 10221.0,
+    "hidden": 1428.4
+   },
+   "not met cm2": 0.0,
+   "where not met (x, y, z in the part, cm2)": []
+  },
+  "DoorRInner": {
+   "cm2": {
+    "met": 4117.1,
+    "hidden": 108.1
+   },
+   "not met cm2": 0.0,
+   "where not met (x, y, z in the part, cm2)": []
+  },
+  "DoorRInner_in": {
+   "cm2": {
+    "met": 5280.1,
+    "hidden": 1640.3
+   },
+   "not met cm2": 0.0,
+   "where not met (x, y, z in the part, cm2)": []
+  },
+  "DoorRLeg": {
+   "cm2": {
+    "met": 2443.5,
+    "hidden": 86.0
+   },
+   "not met cm2": 0.0,
+   "where not met (x, y, z in the part, cm2)": []
+  },
+  "DoorRLeg_in": {
+   "cm2": {
+    "met": 3300.2,
+    "hidden": 774.1
+   },
+   "not met cm2": 0.0,
+   "where not met (x, y, z in the part, cm2)": []
+  },
+  "DoorROuter": {
+   "cm2": {
+    "met": 8116.8,
+    "hidden": 58.3
+   },
+   "not met cm2": 0.0,
+   "where not met (x, y, z in the part, cm2)": []
+  },
+  "DoorROuter_in": {
+   "cm2": {
+    "met": 10221.0,
+    "hidden": 1428.4
+   },
+   "not met cm2": 0.0,
+   "where not met (x, y, z in the part, cm2)": []
+  },
+  "Fittings": {
+   "cm2": {
+    "met": 1562.9,
+    "hidden": 326.8
+   },
+   "not met cm2": 0.0,
+   "where not met (x, y, z in the part, cm2)": []
+  },
+  "Mounts_in": {
+   "cm2": {
+    "met": 24473.5
+   },
+   "not met cm2": 0.0,
+   "where not met (x, y, z in the part, cm2)": []
+  },
+  "Shell": {
+   "cm2": {
+    "met": 272932.2,
+    "hidden": 1611.6,
+    "gap": 207.3
+   },
+   "not met cm2": 207.3,
+   "where not met (x, y, z in the part, cm2)": [
+    [
+     0.6,
+     0.4,
+     -1.45,
+     14.78
+    ],
+    [
+     0.6,
+     -0.4,
+     -1.45,
+     14.78
+    ],
+    [
+     1.8,
+     1.0,
+     -1.15,
+     10.95
+    ],
+    [
+     0.45,
+     0.4,
+     -1.45,
+     7.39
+    ],
+    [
+     0.5,
+     -0.4,
+     -1.45,
+     7.39
+    ],
+    [
+     0.7,
+     -0.4,
+     -1.45,
+     7.39
+    ],
+    [
+     0.7,
+     0.4,
+     -1.45,
+     7.39
+    ],
+    [
+     0.75,
+     -0.4,
+     -1.45,
+     7.39
+    ],
+    [
+     0.75,
+     0.4,
+     -1.45,
+     7.39
+    ],
+    [
+     0.85,
+     1.4,
+     -0.6,
+     7.39
+    ],
+    [
+     2.1,
+     -1.0,
+     -1.1,
+     7.39
+    ],
+    [
+     2.1,
+     1.0,
+     -1.1,
+     7.39
+    ]
+   ]
+  },
+  "Shell_in": {
+   "cm2": {
+    "met": 239393.3,
+    "hidden": 132.5,
+    "gap": 50.9
+   },
+   "not met cm2": 50.9,
+   "where not met (x, y, z in the part, cm2)": [
+    [
+     0.05,
+     1.15,
+     -0.85,
+     6.7
+    ],
+    [
+     0.05,
+     -0.1,
+     -1.45,
+     1.63
+    ],
+    [
+     0.05,
+     0.1,
+     -1.45,
+     1.54
+    ],
+    [
+     0.05,
+     1.25,
+     -0.7,
+     1.0
+    ],
+    [
+     2.95,
+     -1.25,
+     -0.7,
+     1.0
+    ],
+    [
+     2.95,
+     0.7,
+     -1.25,
+     1.0
+    ],
+    [
+     0.05,
+     -1.4,
+     -0.25,
+     1.0
+    ],
+    [
+     0.05,
+     1.35,
+     -0.5,
+     0.91
+    ],
+    [
+     2.95,
+     0.5,
+     -1.35,
+     0.91
+    ],
+    [
+     2.95,
+     -1.35,
+     -0.5,
+     0.91
+    ],
+    [
+     2.95,
+     -1.15,
+     -0.85,
+     0.91
+    ],
+    [
+     2.95,
+     -1.3,
+     -0.6,
+     0.91
+    ]
+   ]
+  }
+ }
+}

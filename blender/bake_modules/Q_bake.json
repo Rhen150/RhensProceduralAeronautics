@@ -1,0 +1,30 @@
+{
+ "Q_inside": {
+  "size": 1024,
+  "seconds": 33,
+  "maps": [
+   "albedo",
+   "normal",
+   "orm",
+   "paint",
+   "shade"
+  ],
+  "normals turned round %": 1.8,
+  "texels left at the fill colour %": 6.1,
+  "black texels %": 0.0
+ },
+ "Q_outside": {
+  "size": 1024,
+  "seconds": 65,
+  "maps": [
+   "albedo",
+   "normal",
+   "orm",
+   "paint",
+   "shade"
+  ],
+  "normals turned round %": 0.07,
+  "texels left at the fill colour %": 4.1,
+  "black texels %": 0.0
+ }
+}

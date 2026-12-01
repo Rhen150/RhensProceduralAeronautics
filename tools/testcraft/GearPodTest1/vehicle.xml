@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VehicleSaveData Id="GearPodTest1" ActiveSequence="0">
+  <RootPartRef InstanceOf="CoreCommandC_Prefab_ProbeCoreLargeA" LocalInstanceId="1" Stage="0">
+    <Transform><Position X="0" Y="0" Z="0" /><Rotation X="0" Y="0" Z="0" /><Scale X="1" Y="1" Z="1" /></Transform>
+    <SubPartRef InstanceOf="CoreSurfacesB_Subpart_TrussEFoilA" LocalInstanceId="2" Stage="0" />
+    <SubPartRef InstanceOf="CoreElectricalA_Subpart_RadialBatteryACaseA" LocalInstanceId="3" Stage="0" />
+    <SubPartRef InstanceOf="CoreElectricalA_Subpart_RadialBatteryACaseA" LocalInstanceId="4" Stage="0" />
+    <!-- nose gear pod -->
+    <PartRef InstanceOf="ProcAeroParts_Gear_nose" LocalInstanceId="5" Stage="0">
+      <Transform><Position X="-0.5335" Y="0.0000" Z="-2.7782" /><Rotation X="0" Y="1.5708" Z="0" /><Scale X="1" Y="1" Z="1" /></Transform>
+      <PartConnectorRef Index="0" ConnectedLocalInstanceId="1" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_Pod_PodDoor0" LocalInstanceId="6" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_Pod_PodDoor1" LocalInstanceId="7" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_Pod_PodShell" LocalInstanceId="8" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_WheelR.WheelOutboard" LocalInstanceId="9" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_WheelR.WheelInboard" LocalInstanceId="10" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_WheelR.WheelHardware" LocalInstanceId="11" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_WheelR.Tyre" LocalInstanceId="12" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_WheelL.WheelOutboard" LocalInstanceId="13" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_WheelL.WheelInboard" LocalInstanceId="14" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_WheelL.WheelHardware" LocalInstanceId="15" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_WheelL.Tyre" LocalInstanceId="16" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_UpperPin" LocalInstanceId="17" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_UpperLink" LocalInstanceId="18" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_UpperArm" LocalInstanceId="19" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_StrutPin" LocalInstanceId="20" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_SteerCollar" LocalInstanceId="21" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_OleoPiston" LocalInstanceId="22" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_OleoCylinder" LocalInstanceId="23" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_LowerPin" LocalInstanceId="24" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_LowerLink" LocalInstanceId="25" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_LowerArm" LocalInstanceId="26" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_KneePin" LocalInstanceId="27" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_BasePin" LocalInstanceId="28" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_ApexPin" LocalInstanceId="29" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_AirframeFitting" LocalInstanceId="30" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_Airframe" LocalInstanceId="31" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_ActuatorStrutPin" LocalInstanceId="32" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_ActuatorRod" LocalInstanceId="33" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_ActuatorFramePin" LocalInstanceId="34" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_ActuatorBarrel" LocalInstanceId="35" Stage="0" />
+    </PartRef>
+    <!-- trail gear pod -->
+    <PartRef InstanceOf="ProcAeroParts_Gear_trail" LocalInstanceId="36" Stage="0">
+      <Transform><Position X="-0.2553" Y="-1.6000" Z="2.0828" /><Rotation X="0" Y="1.5708" Z="0" /><Scale X="1" Y="1" Z="1" /></Transform>
+      <PartConnectorRef Index="0" ConnectedLocalInstanceId="1" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_Pod_PodDoor0" LocalInstanceId="37" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_Pod_PodDoor1" LocalInstanceId="38" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_Pod_PodShell" LocalInstanceId="39" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_WheelR.WheelOutboard" LocalInstanceId="40" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_WheelR.WheelInboard" LocalInstanceId="41" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_WheelR.WheelHardware" LocalInstanceId="42" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_WheelR.Tyre" LocalInstanceId="43" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_WheelR.TorquePlate" LocalInstanceId="44" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_WheelR.Disc" LocalInstanceId="45" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_WheelR.Brake" LocalInstanceId="46" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_WheelL.WheelOutboard" LocalInstanceId="47" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_WheelL.WheelInboard" LocalInstanceId="48" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_WheelL.WheelHardware" LocalInstanceId="49" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_WheelL.Tyre" LocalInstanceId="50" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_WheelL.TorquePlate" LocalInstanceId="51" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_WheelL.Disc" LocalInstanceId="52" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_WheelL.Brake" LocalInstanceId="53" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_UpperArm" LocalInstanceId="54" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_TrailLeg" LocalInstanceId="55" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_TrailArm" LocalInstanceId="56" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_StrutPin" LocalInstanceId="57" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_ShockTopPin" LocalInstanceId="58" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_ShockPiston" LocalInstanceId="59" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_ShockBody" LocalInstanceId="60" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_ShockArmPin" LocalInstanceId="61" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_PivotPin" LocalInstanceId="62" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_LowerArm" LocalInstanceId="63" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_KneePin" LocalInstanceId="64" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_BasePin" LocalInstanceId="65" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_AirframeFitting" LocalInstanceId="66" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_Airframe" LocalInstanceId="67" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_ActuatorStrutPin" LocalInstanceId="68" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_ActuatorRod" LocalInstanceId="69" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_ActuatorFramePin" LocalInstanceId="70" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_ActuatorBarrel" LocalInstanceId="71" Stage="0" />
+    </PartRef>
+    <!-- trail gear pod -->
+    <PartRef InstanceOf="ProcAeroParts_Gear_trail" LocalInstanceId="72" Stage="0">
+      <Transform><Position X="-0.2553" Y="1.6000" Z="2.0828" /><Rotation X="0" Y="1.5708" Z="0" /><Scale X="1" Y="1" Z="1" /></Transform>
+      <PartConnectorRef Index="0" ConnectedLocalInstanceId="1" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_Pod_PodDoor0" LocalInstanceId="73" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_Pod_PodDoor1" LocalInstanceId="74" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_Pod_PodShell" LocalInstanceId="75" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_WheelR.WheelOutboard" LocalInstanceId="76" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_WheelR.WheelInboard" LocalInstanceId="77" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_WheelR.WheelHardware" LocalInstanceId="78" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_WheelR.Tyre" LocalInstanceId="79" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_WheelR.TorquePlate" LocalInstanceId="80" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_WheelR.Disc" LocalInstanceId="81" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_WheelR.Brake" LocalInstanceId="82" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_WheelL.WheelOutboard" LocalInstanceId="83" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_WheelL.WheelInboard" LocalInstanceId="84" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_WheelL.WheelHardware" LocalInstanceId="85" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_WheelL.Tyre" LocalInstanceId="86" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_WheelL.TorquePlate" LocalInstanceId="87" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_WheelL.Disc" LocalInstanceId="88" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_WheelL.Brake" LocalInstanceId="89" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_UpperArm" LocalInstanceId="90" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_TrailLeg" LocalInstanceId="91" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_TrailArm" LocalInstanceId="92" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_StrutPin" LocalInstanceId="93" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_ShockTopPin" LocalInstanceId="94" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_ShockPiston" LocalInstanceId="95" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_ShockBody" LocalInstanceId="96" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_ShockArmPin" LocalInstanceId="97" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_PivotPin" LocalInstanceId="98" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_LowerArm" LocalInstanceId="99" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_KneePin" LocalInstanceId="100" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_BasePin" LocalInstanceId="101" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_AirframeFitting" LocalInstanceId="102" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_Airframe" LocalInstanceId="103" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_ActuatorStrutPin" LocalInstanceId="104" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_ActuatorRod" LocalInstanceId="105" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_ActuatorFramePin" LocalInstanceId="106" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_trail_ActuatorBarrel" LocalInstanceId="107" Stage="0" />
+    </PartRef>
+  </RootPartRef>
+</VehicleSaveData>

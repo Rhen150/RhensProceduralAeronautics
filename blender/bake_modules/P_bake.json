@@ -1,0 +1,16 @@
+{
+ "P_outside": {
+  "size": 2048,
+  "seconds": 62,
+  "maps": [
+   "albedo",
+   "normal",
+   "orm",
+   "paint",
+   "shade"
+  ],
+  "normals turned round %": 0.0,
+  "texels left at the fill colour %": 25.2,
+  "black texels %": 0.0
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "E_inside": {
+  "size": 2048,
+  "seconds": 262,
+  "maps": [
+   "albedo",
+   "normal",
+   "orm",
+   "paint",
+   "shade"
+  ],
+  "normals turned round %": 0.01,
+  "texels left at the fill colour %": 17.7,
+  "black texels %": 0.0
+ },
+ "E_kit": {
+  "size": 2048,
+  "seconds": 181,
+  "maps": [
+   "albedo",
+   "emissive",
+   "normal",
+   "orm",
+   "paint",
+   "shade"
+  ],
+  "normals turned round %": 7.39,
+  "texels left at the fill colour %": 3.5,
+  "black texels %": 0.0
+ },
+ "E_outside": {
+  "size": 2048,
+  "seconds": 293,
+  "maps": [
+   "albedo",
+   "normal",
+   "orm",
+   "paint",
+   "shade"
+  ],
+  "normals turned round %": 0.02,
+  "texels left at the fill colour %": 14.4,
+  "black texels %": 0.0
+ }
+}

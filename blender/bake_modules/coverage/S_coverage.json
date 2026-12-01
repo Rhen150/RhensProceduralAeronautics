@@ -1,0 +1,128 @@
+{
+ "sheets": {
+  "S_outside": {
+   "size": 1024,
+   "rays": 3416324,
+   "seconds": 5,
+   "groups": {
+    "Shell": {
+     "rays": 3416324,
+     "missed": 1,
+     "in patches": 0,
+     "holes": 0,
+     "behind": 0,
+     "far": 0,
+     "missed %": 0.0
+    }
+   },
+   "missed": 1,
+   "in patches": 0,
+   "holes": 0,
+   "behind": 0,
+   "far": 0,
+   "missed %": 0.0,
+   "texels marked %": 0.0,
+   "under the game mesh, mm (1 % / median / 99 %)": [
+    -5.93,
+    -1.42,
+    0.1
+   ],
+   "where missed (x, y, z in the part, rays)": [],
+   "where past the end": [],
+   "where behind": [],
+   "where far": []
+  }
+ },
+ "sources": {
+  "Detail": {
+   "cm2": {
+    "met": 6147.7,
+    "hidden": 291.9
+   },
+   "not met cm2": 0.0,
+   "where not met (x, y, z in the part, cm2)": []
+  },
+  "Shell": {
+   "cm2": {
+    "met": 134027.4,
+    "hidden": 6456.8,
+    "gap": 29.5
+   },
+   "not met cm2": 29.5,
+   "where not met (x, y, z in the part, cm2)": [
+    [
+     0.0,
+     -0.2,
+     -1.0,
+     1.36
+    ],
+    [
+     0.0,
+     1.0,
+     -0.2,
+     1.22
+    ],
+    [
+     0.0,
+     0.65,
+     -0.75,
+     0.83
+    ],
+    [
+     0.0,
+     -0.75,
+     -0.65,
+     0.83
+    ],
+    [
+     2.2,
+     0.75,
+     -0.65,
+     0.83
+    ],
+    [
+     0.0,
+     0.35,
+     -0.95,
+     0.76
+    ],
+    [
+     2.2,
+     0.95,
+     -0.35,
+     0.76
+    ],
+    [
+     0.0,
+     -0.95,
+     -0.35,
+     0.76
+    ],
+    [
+     0.0,
+     -0.05,
+     -1.0,
+     0.76
+    ],
+    [
+     0.0,
+     0.45,
+     -0.9,
+     0.76
+    ],
+    [
+     2.2,
+     -0.45,
+     -0.9,
+     0.76
+    ],
+    [
+     0.0,
+     -0.9,
+     -0.45,
+     0.76
+    ]
+   ]
+  }
+ }
+}

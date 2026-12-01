@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>ProcAeroParts.Ksa</RootNamespace>
+    <!-- StarMap loads "<EntryAssembly>.dll" named in mod.toml, so this must match it. -->
+    <AssemblyName>ProcAeroParts</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <Version>0.1.0</Version>
+    <!-- No local paths in the shipped DLL: a reproducible build with the source folder mapped to a neutral root, and
+         the debug symbols embedded under that root (otherwise the PDB's full path on the build machine is written in). -->
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=/src/ProcAeroParts.Ksa</PathMap>
+    <DebugType>embedded</DebugType>
+    <KsaDir Condition="'$(KsaDir)' == ''">C:\Program Files\Kitten Space Agency\</KsaDir>
+    <StarMapDir Condition="'$(StarMapDir)' == ''">$(USERPROFILE)\Tools\StarMap\</StarMapDir>
+  </PropertyGroup>
+
+  <!-- The game-free geometry and physics, shared with the tests and the catalogue tool. -->
+  <ItemGroup>
+    <Compile Include="..\ProcAeroParts\Geometry\**\*.cs" Link="Geometry\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="..\ProcAeroParts\Physics\**\*.cs" Link="Physics\%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="mod.toml" CopyToOutputDirectory="Always" />
+    <None Update="ProcAeroParts*.xml" CopyToOutputDirectory="Always" />
+    <None Update="pods.json" CopyToOutputDirectory="Always" />
+    <None Update="parts.json" CopyToOutputDirectory="Always" />
+    <None Update="jets.json" CopyToOutputDirectory="Always" />
+    <None Update="jet_intakes.json" CopyToOutputDirectory="Always" />
+    <None Update="Meshes\**\*.glb" CopyToOutputDirectory="Always" />
+    <None Update="Textures\**\*.png" CopyToOutputDirectory="Always" />
+  </ItemGroup>
+
+  <!-- Game and loader assemblies are already loaded at runtime; never copy them. -->
+  <ItemGroup>
+    <Reference Include="$(KsaDir)KSA.dll" Private="false" />
+    <Reference Include="$(KsaDir)Brutal.Numerics.dll" Private="false" />
+    <Reference Include="$(KsaDir)Brutal.Core.dll" Private="false" />
+    <Reference Include="$(KsaDir)Brutal.Strings.dll" Private="false" />
+    <Reference Include="$(KsaDir)Brutal.ImGui.dll" Private="false" />
+    <Reference Include="$(KsaDir)Brutal.Glfw.dll" Private="false" />
+    <Reference Include="$(KsaDir)Brutal.ImGui.Abstractions.dll" Private="false" />
+    <Reference Include="$(KsaDir)BepuPhysics.dll" Private="false" />
+    <Reference Include="$(KsaDir)BepuUtilities.dll" Private="false" />
+    <Reference Include="$(KsaDir)Brutal.Collections.dll" Private="false" />
+    <Reference Include="$(KsaDir)Planet.Render.Core.dll" Private="false" />
+    <Reference Include="$(KsaDir)Brutal.Render.Mesh.dll" Private="false" />
+    <Reference Include="$(KsaDir)Brutal.Vulkan.dll" Private="false" />
+    <Reference Include="$(StarMapDir)StarMap.API.dll" Private="false" />
+    <Reference Include="$(StarMapDir)0Harmony.dll" Private="false" />
+  </ItemGroup>
+
+</Project>

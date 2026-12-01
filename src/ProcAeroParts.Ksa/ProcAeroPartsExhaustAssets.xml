@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Exhaust plumes and trails for the jet engines (blender/build_jet_engine.py: turbojet, turbofan,
+  combined cycle). Owner, 2026-11-24: "lets try making some".
+
+  KSA draws a plume as a glowing volume from a recipe, a VolumetricExhaustTemplate, and shapes it
+  itself from the nozzle's size, the chamber pressure and the air pressure outside. A recipe sets
+  colour, brightness, smoke, shock diamonds and flicker. Blocks left out here (the start-up and
+  shut-down curves, the pressure and throttle curves) take the game's defaults: its
+  VolumetricExhaustTemplate.OnDataLoad fills the two transients and treats the modifiers as optional.
+
+  These are written from scratch, not copied from the stock recipes. Until the jet engines are parts,
+  they are tried on any engine from the "ProcAeroParts plumes" window in flight (Ksa/PlumePreview.cs).
+
+  First guesses, to be tuned by eye in the game. Not yet known: which end of the four-colour
+  gradient is the hot core; whether Absorption Density has a useful range between 0 and the
+  stock RCS recipe's 330000.
+-->
+<Assets>
+  <!-- Turbojet, dry thrust: almost nothing to see. A faint blue-grey shimmer and heat haze, no diamonds. -->
+  <VolumetricExhaustTemplate Id="ProcAero_JetDry">
+    <LengthWeights>
+      <RadiusWeight Value="0.2" />
+      <NozzlePressureWeight Value="8.0" />
+      <JetExpansionWeight Value="40.0" />
+      <ExitMachNumberWeight Value="1.0" />
+    </LengthWeights>
+    <Absorption>
+      <Density Value="0.0" />
+      <ScatteringBrightness Value="0.1" />
+      <ScatteringPhaseEccentricity Value="0.2" />
+      <RefractionIntensity Value="1.5" />
+    </Absorption>
+    <Emission>
+      <Brightness Value="1.5" />
+      <ColorGradient>
+        <Color0 R="0.55" G="0.62" B="0.80" />
+        <Color1 R="0.40" G="0.45" B="0.62" />
+        <Color2 R="0.28" G="0.30" B="0.42" />
+        <Color3 R="0.12" G="0.13" B="0.20" />
+      </ColorGradient>
+      <Flow>
+        <MachDiamonds>
+          <Brightness Value="0.0" />
+        </MachDiamonds>
+      </Flow>
+    </Emission>
+    <Noise>
+      <DensityNoise>
+        <Size Value="14" />
+        <Intensity Value="0.8" />
+      </DensityNoise>
+      <ShapeNoise>
+        <Size Value="8" />
+        <Intensity Value="0.15" />
+      </ShapeNoise>
+      <RadialShapeNoise>
+        <Size Value="0.1" />
+        <Speed Value="25" />
+        <Intensity Value="0.2" />
+      </RadialShapeNoise>
+    </Noise>
+    <Quality VolumetricVesselShadows="false">
+      <SampleCount Value="16" />
+      <SelfShadowSampleCount Value="0" />
+    </Quality>
+  </VolumetricExhaustTemplate>
+
+  <!-- Turbojet, afterburner: a long orange flame with a pale blue-white root and a string of bright shock diamonds. -->
+  <VolumetricExhaustTemplate Id="ProcAero_JetAfterburner">
+    <LengthWeights>
+      <RadiusWeight Value="0.25" />
+      <NozzlePressureWeight Value="30.0" />
+      <JetExpansionWeight Value="120.0" />
+      <ExitMachNumberWeight Value="1.2" />
+    </LengthWeights>
+    <Absorption>
+      <Density Value="0.0" />
+      <ScatteringBrightness Value="0.3" />
+      <ScatteringPhaseEccentricity Value="0.2" />
+      <RefractionIntensity Value="1.2" />
+    </Absorption>
+    <Emission>
+      <Brightness Value="70" />
+      <ColorGradient>
+        <Color0 R="0.92" G="0.95" B="1.00" />
+        <Color1 R="1.00" G="0.78" B="0.42" />
+        <Color2 R="1.00" G="0.45" B="0.12" />
+        <Color3 R="0.55" G="0.16" B="0.05" />
+      </ColorGradient>
+      <Flow>
+        <MachDiamonds>
+          <Brightness Value="9" />
+          <Color R="1.0" G="0.86" B="0.62" />
+          <LeadIn Value="0.18" />
+          <LeadOut Value="0.55" />
+          <MiddleRadius Value="0.9" />
+          <IncidentShockHeight Value="0.5" />
+          <IncidentShockCurve Value="1.0" />
+        </MachDiamonds>
+      </Flow>
+    </Emission>
+    <Noise>
+      <DensityNoise>
+        <Size Value="18" />
+        <Intensity Value="1.0" />
+      </DensityNoise>
+      <ShapeNoise>
+        <Size Value="9" />
+        <Intensity Value="0.22" />
+      </ShapeNoise>
+      <RadialShapeNoise>
+        <Size Value="0.1" />
+        <Speed Value="30" />
+        <Intensity Value="0.3" />
+      </RadialShapeNoise>
+    </Noise>
+    <Quality VolumetricVesselShadows="false">
+      <SampleCount Value="26" />
+      <SelfShadowSampleCount Value="0" />
+    </Quality>
+  </VolumetricExhaustTemplate>
+
+  <!-- Turbofan: no flame at all. Heat haze behind the core, and a little grey so it reads against a bright sky. -->
+  <VolumetricExhaustTemplate Id="ProcAero_FanHaze">
+    <LengthWeights>
+      <RadiusWeight Value="0.3" />
+      <NozzlePressureWeight Value="4.0" />
+      <JetExpansionWeight Value="20.0" />
+      <ExitMachNumberWeight Value="0.6" />
+    </LengthWeights>
+    <Absorption>
+      <Density Value="0.0" />
+      <ScatteringBrightness Value="0.05" />
+      <ScatteringPhaseEccentricity Value="0.2" />
+      <RefractionIntensity Value="2.0" />
+    </Absorption>
+    <Emission>
+      <Brightness Value="0.15" />
+      <ColorGradient>
+        <Color0 R="0.30" G="0.30" B="0.32" />
+        <Color1 R="0.22" G="0.22" B="0.24" />
+        <Color2 R="0.15" G="0.15" B="0.16" />
+        <Color3 R="0.08" G="0.08" B="0.09" />
+      </ColorGradient>
+      <Flow>
+        <MachDiamonds>
+          <Brightness Value="0.0" />
+        </MachDiamonds>
+      </Flow>
+    </Emission>
+    <Noise>
+      <DensityNoise>
+        <Size Value="12" />
+        <Intensity Value="1.0" />
+      </DensityNoise>
+      <ShapeNoise>
+        <Size Value="6" />
+        <Intensity Value="0.3" />
+      </ShapeNoise>
+      <RadialShapeNoise>
+        <Size Value="0.15" />
+        <Speed Value="12" />
+        <Intensity Value="0.3" />
+      </RadialShapeNoise>
+    </Noise>
+    <Quality VolumetricVesselShadows="false">
+      <SampleCount Value="13" />
+      <SelfShadowSampleCount Value="0" />
+    </Quality>
+  </VolumetricExhaustTemplate>
+
+  <!-- Combined cycle, breathing air: hydrogen burnt with air. A short, dim, pale blue flame with faint diamonds. -->
+  <VolumetricExhaustTemplate Id="ProcAero_CombinedAir">
+    <LengthWeights>
+      <RadiusWeight Value="0.2" />
+      <NozzlePressureWeight Value="18.0" />
+      <JetExpansionWeight Value="90.0" />
+      <ExitMachNumberWeight Value="1.0" />
+    </LengthWeights>
+    <Absorption>
+      <Density Value="0.0" />
+      <ScatteringBrightness Value="0.2" />
+      <ScatteringPhaseEccentricity Value="0.2" />
+      <RefractionIntensity Value="1.3" />
+    </Absorption>
+    <Emission>
+      <Brightness Value="14" />
+      <ColorGradient>
+        <Color0 R="0.80" G="0.90" B="1.00" />
+        <Color1 R="0.50" G="0.68" B="1.00" />
+        <Color2 R="0.30" G="0.42" B="0.90" />
+        <Color3 R="0.14" G="0.16" B="0.50" />
+      </ColorGradient>
+      <Flow>
+        <MachDiamonds>
+          <Brightness Value="2" />
+          <Color R="0.75" G="0.85" B="1.0" />
+          <LeadIn Value="0.2" />
+          <LeadOut Value="0.6" />
+          <MiddleRadius Value="1.0" />
+          <IncidentShockHeight Value="0.45" />
+          <IncidentShockCurve Value="1.0" />
+        </MachDiamonds>
+      </Flow>
+    </Emission>
+    <Noise>
+      <DensityNoise>
+        <Size Value="18" />
+        <Intensity Value="0.9" />
+      </DensityNoise>
+      <ShapeNoise>
+        <Size Value="10" />
+        <Intensity Value="0.2" />
+      </ShapeNoise>
+      <RadialShapeNoise>
+        <Size Value="0.1" />
+        <Speed Value="20" />
+        <Intensity Value="0.25" />
+      </RadialShapeNoise>
+    </Noise>
+    <Quality VolumetricVesselShadows="false">
+      <SampleCount Value="20" />
+      <SelfShadowSampleCount Value="0" />
+    </Quality>
+  </VolumetricExhaustTemplate>
+
+  <!-- Combined cycle, rocket mode: hydrogen with liquid oxygen. Bright, long, blue-white, with hard white diamonds. -->
+  <VolumetricExhaustTemplate Id="ProcAero_CombinedRocket">
+    <LengthWeights>
+      <RadiusWeight Value="0.2" />
+      <NozzlePressureWeight Value="25.0" />
+      <JetExpansionWeight Value="150.0" />
+      <ExitMachNumberWeight Value="1.0" />
+    </LengthWeights>
+    <Absorption>
+      <Density Value="0.0" />
+      <ScatteringBrightness Value="0.25" />
+      <ScatteringPhaseEccentricity Value="0.2" />
+      <RefractionIntensity Value="1.0" />
+    </Absorption>
+    <Emission>
+      <Brightness Value="90" />
+      <ColorGradient>
+        <Color0 R="1.00" G="1.00" B="1.00" />
+        <Color1 R="0.72" G="0.86" B="1.00" />
+        <Color2 R="0.40" G="0.55" B="1.00" />
+        <Color3 R="0.20" G="0.22" B="0.70" />
+      </ColorGradient>
+      <Flow>
+        <MachDiamonds>
+          <Brightness Value="7" />
+          <Color R="1" G="1" B="1" />
+          <LeadIn Value="0.16" />
+          <LeadOut Value="0.5" />
+          <MiddleRadius Value="1.0" />
+          <IncidentShockHeight Value="0.45" />
+          <IncidentShockCurve Value="1.0" />
+        </MachDiamonds>
+      </Flow>
+    </Emission>
+    <Noise>
+      <DensityNoise>
+        <Size Value="20" />
+        <Intensity Value="1.0" />
+      </DensityNoise>
+      <ShapeNoise>
+        <Size Value="10" />
+        <Intensity Value="0.2" />
+      </ShapeNoise>
+      <RadialShapeNoise>
+        <Size Value="0.1" />
+        <Speed Value="20" />
+        <Intensity Value="0.25" />
+      </RadialShapeNoise>
+    </Noise>
+    <Quality VolumetricVesselShadows="false">
+      <SampleCount Value="26" />
+      <SelfShadowSampleCount Value="0" />
+    </Quality>
+  </VolumetricExhaustTemplate>
+
+  <!--
+    A contrail's recipe for the game's long-lived trail system (the one that draws a solid booster's
+    smoke). Every jet's air nozzle has it (tools/gen_jet_xml.py); the mod's code switches it on only in
+    air cold and damp enough for what the engine burns (JetContrail in JetModel.cs, JetParts.Plumes).
+
+    White, thin and narrow: ice, not smoke. The first figures (density 0.35, 45 m across at its end)
+    drew a thick rolling cloud behind the owner's 2 m turbojet that read as a rocket's smoke (picture
+    of 2026-11-25, exports/screenshots/ksa_20261125_165136_1920x1080.png). A trail takes its colour
+    from the light on it, so at sunset it is orange, as a real one is.
+
+    Still read as a booster's smoke at 0.12 and 18 m (owner, 2026-11-30), because it started at the
+    nozzle and covered the jet's own faint plume. ContrailHook.cs now starts it behind the engine and
+    narrower; density 0.09 and 12 m across at its end thin it further. Blue is 0.998, not 1: that tag is
+    how ContrailCold knows the trail's pieces as ours and keeps them from glowing orange like a booster's.
+  -->
+  <PlumeTrailTemplate Id="ProcAero_Contrail" DensityMultiplier="0.09">
+    <Color R="1" G="1" B="0.998" />
+    <EndRadius M="12" />
+    <Lifetime Seconds="180" />
+  </PlumeTrailTemplate>
+</Assets>

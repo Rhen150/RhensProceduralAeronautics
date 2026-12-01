@@ -1,0 +1,30 @@
+{
+ "H_inside": {
+  "size": 2048,
+  "seconds": 112,
+  "maps": [
+   "albedo",
+   "normal",
+   "orm",
+   "paint",
+   "shade"
+  ],
+  "normals turned round %": 7.93,
+  "texels left at the fill colour %": 7.8,
+  "black texels %": 0.0
+ },
+ "H_outside": {
+  "size": 1024,
+  "seconds": 27,
+  "maps": [
+   "albedo",
+   "normal",
+   "orm",
+   "paint",
+   "shade"
+  ],
+  "normals turned round %": 0.02,
+  "texels left at the fill colour %": 13.2,
+  "black texels %": 0.0
+ }
+}

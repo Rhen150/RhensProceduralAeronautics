@@ -1,0 +1,16 @@
+{
+ "K_outside": {
+  "size": 1024,
+  "seconds": 16,
+  "maps": [
+   "albedo",
+   "normal",
+   "orm",
+   "paint",
+   "shade"
+  ],
+  "normals turned round %": 0.0,
+  "texels left at the fill colour %": 13.2,
+  "black texels %": 0.0
+ }
+}

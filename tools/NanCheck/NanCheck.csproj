@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <!-- Geometry/ holds no game types, so it compiles here wholesale and needs no KSA install. -->
+  <ItemGroup>
+    <Compile Include="..\..\src\ProcAeroParts\Geometry\**\*.cs" Link="Geometry\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="..\..\src\ProcAeroParts\Physics\**\*.cs" Link="Physics\%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

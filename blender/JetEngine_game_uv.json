@@ -1,0 +1,322 @@
+{
+ "turbojet": {
+  "meshes": 28,
+  "islands": 1543,
+  "faces laid out again by Smart UV Project": 36,
+  "most of one mesh laid out again": "4 % of 'Game turbojet: nozzle petal 01'",
+  "packer": "UVPackmaster",
+  "pixels per metre at 2048": 339.3,
+  "sheet used %": 86.0,
+  "claimed more than once %": 0.0,
+  "stretch, 95th percentile": 1.04,
+  "stretch, worst": 3.4,
+  "meshes outside the sheet": 0,
+  "most stretched meshes (95th percentile)": [
+   [
+    1.41,
+    "Game turbojet: nozzle petal 01"
+   ],
+   [
+    1.13,
+    "Game turbojet: core"
+   ],
+   [
+    1.03,
+    "Game turbojet: nozzle carrier"
+   ]
+  ],
+  "drawing": "JetEngine_uv_sheet_turbojet.png"
+ },
+ "turbofan": {
+  "meshes": 3,
+  "islands": 345,
+  "faces laid out again by Smart UV Project": 36,
+  "most of one mesh laid out again": "4 % of 'Game turbofan: nozzle'",
+  "packer": "UVPackmaster",
+  "pixels per metre at 2048": 422.2,
+  "sheet used %": 89.0,
+  "claimed more than once %": 0.0,
+  "stretch, 95th percentile": 1.16,
+  "stretch, worst": 5.07,
+  "meshes outside the sheet": 0,
+  "most stretched meshes (95th percentile)": [
+   [
+    1.58,
+    "Game turbofan: nozzle"
+   ],
+   [
+    1.14,
+    "Game turbofan: core"
+   ],
+   [
+    1.04,
+    "Game turbofan: casing"
+   ]
+  ],
+  "drawing": "JetEngine_uv_sheet_turbofan.png"
+ },
+ "combined": {
+  "meshes": 16,
+  "islands": 737,
+  "faces laid out again by Smart UV Project": 10,
+  "most of one mesh laid out again": "0 % of 'Game combined: core'",
+  "packer": "UVPackmaster",
+  "pixels per metre at 2048": 353.3,
+  "sheet used %": 83.5,
+  "claimed more than once %": 0.0,
+  "stretch, 95th percentile": 1.28,
+  "stretch, worst": 1.8,
+  "meshes outside the sheet": 0,
+  "most stretched meshes (95th percentile)": [
+   [
+    1.69,
+    "Game combined: bell 4"
+   ],
+   [
+    1.69,
+    "Game combined: bell 3"
+   ],
+   [
+    1.69,
+    "Game combined: bell 1"
+   ]
+  ],
+  "drawing": "JetEngine_uv_sheet_combined.png"
+ },
+ "bigjet_outside": {
+  "meshes": 22,
+  "islands": 1396,
+  "faces laid out again by Smart UV Project": 0,
+  "most of one mesh laid out again": "0 % of ''",
+  "packer": "UVPackmaster",
+  "pixels per metre at 2048": 174.3,
+  "sheet used %": 84.9,
+  "claimed more than once %": 0.0,
+  "stretch, 95th percentile": 1.01,
+  "stretch, worst": 1.02,
+  "meshes outside the sheet": 0,
+  "most stretched meshes (95th percentile)": [
+   [
+    1.01,
+    "Game large: nozzle strut 5 rod"
+   ],
+   [
+    1.01,
+    "Game large: nozzle frame"
+   ],
+   [
+    1.0,
+    "Game large: nozzle tail seal 01"
+   ]
+  ],
+  "drawing": "JetEngine_uv_sheet_bigjet_outside.png"
+ },
+ "bigjet_inside": {
+  "meshes": 1,
+  "islands": 1157,
+  "faces laid out again by Smart UV Project": 24,
+  "most of one mesh laid out again": "0 % of 'Game large: core'",
+  "packer": "UVPackmaster",
+  "pixels per metre at 2048": 182.2,
+  "sheet used %": 78.2,
+  "claimed more than once %": 0.0,
+  "stretch, 95th percentile": 1.08,
+  "stretch, worst": 3.37,
+  "meshes outside the sheet": 0,
+  "most stretched meshes (95th percentile)": [
+   [
+    1.08,
+    "Game large: core"
+   ]
+  ],
+  "drawing": "JetEngine_uv_sheet_bigjet_inside.png"
+ },
+ "intakes": {
+  "meshes": 4,
+  "islands": 165,
+  "faces laid out again by Smart UV Project": 44,
+  "most of one mesh laid out again": "6 % of 'Game intake: cone'",
+  "packer": "UVPackmaster",
+  "pixels per metre at 2048": 275.9,
+  "sheet used %": 87.1,
+  "claimed more than once %": 0.01,
+  "stretch, 95th percentile": 1.13,
+  "stretch, worst": 3.86,
+  "meshes outside the sheet": 0,
+  "most stretched meshes (95th percentile)": [
+   [
+    1.48,
+    "Game intake: cone"
+   ],
+   [
+    1.07,
+    "Game intake: pitot"
+   ],
+   [
+    1.03,
+    "Game intake: chin"
+   ]
+  ],
+  "drawing": "JetEngine_uv_sheet_intakes.png"
+ },
+ "combined_small": {
+  "meshes": 7,
+  "islands": 623,
+  "faces laid out again by Smart UV Project": 10,
+  "most of one mesh laid out again": "0 % of 'Game combined small: core'",
+  "packer": "UVPackmaster",
+  "pixels per metre at 2048": 698.0,
+  "sheet used %": 83.0,
+  "claimed more than once %": 0.0,
+  "stretch, 95th percentile": 1.11,
+  "stretch, worst": 1.78,
+  "meshes outside the sheet": 0,
+  "most stretched meshes (95th percentile)": [
+   [
+    1.69,
+    "Game combined small: bell 1"
+   ],
+   [
+    1.07,
+    "Game combined small: core"
+   ],
+   [
+    1.04,
+    "Game combined small: nozzle"
+   ]
+  ],
+  "drawing": "JetEngine_uv_sheet_combined_small.png"
+ },
+ "combined_large_outside": {
+  "meshes": 2,
+  "islands": 199,
+  "faces laid out again by Smart UV Project": 0,
+  "most of one mesh laid out again": "0 % of ''",
+  "packer": "UVPackmaster",
+  "pixels per metre at 2048": 206.2,
+  "sheet used %": 82.0,
+  "claimed more than once %": 0.0,
+  "stretch, 95th percentile": 1.03,
+  "stretch, worst": 1.04,
+  "meshes outside the sheet": 0,
+  "most stretched meshes (95th percentile)": [
+   [
+    1.04,
+    "Game combined large: nozzle"
+   ],
+   [
+    1.02,
+    "Game combined large: casing"
+   ]
+  ],
+  "drawing": "JetEngine_uv_sheet_combined_large_outside.png"
+ },
+ "combined_large_inside": {
+  "meshes": 14,
+  "islands": 675,
+  "faces laid out again by Smart UV Project": 0,
+  "most of one mesh laid out again": "0 % of ''",
+  "packer": "UVPackmaster",
+  "pixels per metre at 2048": 180.8,
+  "sheet used %": 72.7,
+  "claimed more than once %": 0.0,
+  "stretch, 95th percentile": 1.48,
+  "stretch, worst": 1.8,
+  "meshes outside the sheet": 0,
+  "most stretched meshes (95th percentile)": [
+   [
+    1.69,
+    "Game combined large: bell 4"
+   ],
+   [
+    1.69,
+    "Game combined large: bell 3"
+   ],
+   [
+    1.69,
+    "Game combined large: bell 2"
+   ]
+  ],
+  "drawing": "JetEngine_uv_sheet_combined_large_inside.png"
+ },
+ "hybrid": {
+  "meshes": 4,
+  "islands": 615,
+  "faces laid out again by Smart UV Project": 55,
+  "most of one mesh laid out again": "1 % of 'Game hybrid: nozzle'",
+  "packer": "UVPackmaster",
+  "pixels per metre at 2048": 413.5,
+  "sheet used %": 86.9,
+  "claimed more than once %": 0.0,
+  "stretch, 95th percentile": 1.16,
+  "stretch, worst": 1.93,
+  "meshes outside the sheet": 0,
+  "most stretched meshes (95th percentile)": [
+   [
+    1.2,
+    "Game hybrid: nozzle"
+   ],
+   [
+    1.14,
+    "Game hybrid: core"
+   ],
+   [
+    1.05,
+    "Game hybrid: casing"
+   ]
+  ],
+  "drawing": "JetEngine_uv_sheet_hybrid.png"
+ },
+ "combined_huge_outside": {
+  "meshes": 2,
+  "islands": 217,
+  "faces laid out again by Smart UV Project": 0,
+  "most of one mesh laid out again": "0 % of ''",
+  "packer": "UVPackmaster",
+  "pixels per metre at 2048": 136.9,
+  "sheet used %": 81.3,
+  "claimed more than once %": 0.0,
+  "stretch, 95th percentile": 1.03,
+  "stretch, worst": 1.04,
+  "meshes outside the sheet": 0,
+  "most stretched meshes (95th percentile)": [
+   [
+    1.04,
+    "Game combined huge: nozzle"
+   ],
+   [
+    1.02,
+    "Game combined huge: casing"
+   ]
+  ],
+  "drawing": "JetEngine_uv_sheet_combined_huge_outside.png"
+ },
+ "combined_huge_inside": {
+  "meshes": 23,
+  "islands": 781,
+  "faces laid out again by Smart UV Project": 6,
+  "most of one mesh laid out again": "0 % of 'Game combined huge: core'",
+  "packer": "UVPackmaster",
+  "pixels per metre at 2048": 119.7,
+  "sheet used %": 71.4,
+  "claimed more than once %": 0.0,
+  "stretch, 95th percentile": 1.46,
+  "stretch, worst": 1.86,
+  "meshes outside the sheet": 0,
+  "most stretched meshes (95th percentile)": [
+   [
+    1.73,
+    "Game combined huge: bell 6"
+   ],
+   [
+    1.72,
+    "Game combined huge: bell 7"
+   ],
+   [
+    1.7,
+    "Game combined huge: bell 4"
+   ]
+  ],
+  "drawing": "JetEngine_uv_sheet_combined_huge_inside.png"
+ }
+}

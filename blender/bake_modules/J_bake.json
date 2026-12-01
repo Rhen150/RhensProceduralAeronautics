@@ -1,0 +1,31 @@
+{
+ "J_inside": {
+  "size": 2048,
+  "seconds": 94,
+  "maps": [
+   "albedo",
+   "emissive",
+   "normal",
+   "orm",
+   "paint",
+   "shade"
+  ],
+  "normals turned round %": 4.9,
+  "texels left at the fill colour %": 4.3,
+  "black texels %": 0.0
+ },
+ "J_outside": {
+  "size": 2048,
+  "seconds": 103,
+  "maps": [
+   "albedo",
+   "normal",
+   "orm",
+   "paint",
+   "shade"
+  ],
+  "normals turned round %": 0.14,
+  "texels left at the fill colour %": 23.0,
+  "black texels %": 0.0
+ }
+}

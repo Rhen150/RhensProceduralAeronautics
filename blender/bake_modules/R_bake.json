@@ -1,0 +1,30 @@
+{
+ "R_inside": {
+  "size": 2048,
+  "seconds": 185,
+  "maps": [
+   "albedo",
+   "normal",
+   "orm",
+   "paint",
+   "shade"
+  ],
+  "normals turned round %": 1.87,
+  "texels left at the fill colour %": 3.8,
+  "black texels %": 0.0
+ },
+ "R_outside": {
+  "size": 2048,
+  "seconds": 332,
+  "maps": [
+   "albedo",
+   "normal",
+   "orm",
+   "paint",
+   "shade"
+  ],
+  "normals turned round %": 0.04,
+  "texels left at the fill colour %": 14.7,
+  "black texels %": 0.0
+ }
+}

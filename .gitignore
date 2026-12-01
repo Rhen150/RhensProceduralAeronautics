@@ -1,0 +1,32 @@
+bin/
+obj/
+*.user
+.vs/
+.claude/worktrees/
+blender/out/
+blender/renders/
+*.blend1
+blender/*.blend
+# KSA mod build output and generated art (tools/export_ksa.py rebuilds them)
+src/ProcAeroParts.Ksa/bin/
+src/ProcAeroParts.Ksa/obj/
+src/ProcAeroParts.Ksa/Meshes/
+src/ProcAeroParts.Ksa/Textures/
+
+# Python caches, and what the jet pipeline derives afresh on every run
+__pycache__/
+blender/bake_jet/kept_layouts.npz
+# review renders of the jet engines (the scripts draw them again)
+blender/JetEngine_*.png
+
+# Jet sound candidates (tools/make_jet_sounds.py): downloaded recordings and the clips cut from them. Rebuilt by the script.
+sound/Sounds/
+
+# The spaceplane timelapse: its pictures, a second apart (the film beside them is kept).
+recordings/frames_*/
+backup_before_owner_reshape_2026-11-28/
+blender/cages/kitten_head_points.npy
+
+# Logs (local paths) and release output
+*.log
+dist/

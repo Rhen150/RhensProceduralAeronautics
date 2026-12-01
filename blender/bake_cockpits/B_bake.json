@@ -1,0 +1,31 @@
+{
+ "B_inside": {
+  "size": 2048,
+  "seconds": 340,
+  "maps": [
+   "albedo",
+   "emissive",
+   "normal",
+   "orm",
+   "paint",
+   "shade"
+  ],
+  "normals turned round %": 3.34,
+  "texels left at the fill colour %": 7.9,
+  "black texels %": 0.0
+ },
+ "B_outside": {
+  "size": 2048,
+  "seconds": 340,
+  "maps": [
+   "albedo",
+   "normal",
+   "orm",
+   "paint",
+   "shade"
+  ],
+  "normals turned round %": 0.14,
+  "texels left at the fill colour %": 25.2,
+  "black texels %": 0.0
+ }
+}

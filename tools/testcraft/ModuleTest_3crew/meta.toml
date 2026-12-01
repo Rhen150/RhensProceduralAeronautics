@@ -1,0 +1,5 @@
+name = "ModuleTest_3crew"
+created = 2026-11-28T00:00:00
+updated = 2026-11-28T00:00:00
+version = "v2026.11.16.5901"
+systems = [ "Sol", ]

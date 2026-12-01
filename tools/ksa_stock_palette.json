@@ -1,0 +1,14 @@
+{
+  "about": "Surface values measured from stock KSA part atlases (v2026.11 install, Content/Core/Textures, mip 1), for matching this mod's own baked materials to the stock look. Numbers only: no stock texture is copied into the mod. sRGB 0-255; rough and metal 0-1 (stock PBR map is AoRoughMetal: R ao, G rough, B metal).",
+  "measured": "2026-11-22",
+  "surfaces": {
+    "landing_leg_metal":   {"srgb": [116, 115, 115], "rough": 0.63, "metal": 1.0, "from": "CoreLandingA, 30% of the used atlas"},
+    "landing_leg_light":   {"srgb": [130, 129, 128], "rough": 0.66, "metal": 1.0, "from": "CoreLandingA"},
+    "landing_leg_recess":  {"srgb": [108, 107, 107], "rough": 0.90, "metal": 1.0, "from": "CoreLandingA, where ao is about 0.6"},
+    "structural_metal":    {"srgb": [133, 132, 132], "rough": 0.52, "metal": 1.0, "from": "CoreStructuralA"},
+    "structural_light":    {"srgb": [152, 151, 151], "rough": 0.47, "metal": 1.0, "from": "CoreStructuralA"},
+    "engine_dark_metal":   {"srgb": [84, 84, 84],    "rough": 0.65, "metal": 1.0, "from": "CorePropulsionA"},
+    "white_paint":         {"srgb": [208, 208, 208], "rough": 0.52, "metal": 0.0, "from": "CorePropulsionA"},
+    "red_paint":           {"srgb": [125, 63, 54],   "rough": 0.71, "metal": 0.0, "from": "CorePropulsionA"}
+  }
+}
