@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<VehicleSaveData Id="SimplePassenger_004" ActiveSequence="0">
+<VehicleSaveData Id="SimplePassenger_007" ActiveSequence="0">
   <RootPartRef InstanceOf="ProcAeroParts_Cockpit_D_kestrel" LocalInstanceId="1" Stage="0">
     <Transform>
       <Position X="0.911" Y="0.0442" Z="-0.1471" />
@@ -40,7 +40,7 @@
           <PartRef InstanceOf="ProcAeroParts_Module_M_kestrel" LocalInstanceId="20" Stage="0">
             <Transform>
               <Position X="0.911" Y="0.0441" Z="4.9969" />
-              <Rotation X="0" Y="-1.5708" Z="-3.1416" />
+              <Rotation X="0" Y="-1.5708" Z="3.1416" />
               <Scale X="1" Y="1" Z="1" />
             </Transform>
             <PartConnectorRef Index="0" ConnectedLocalInstanceId="18" />
@@ -74,7 +74,7 @@
           <PartRef InstanceOf="ProcAeroParts_Module_S_kestrel" LocalInstanceId="33" Stage="0">
             <Transform>
               <Position X="0.911" Y="0.0441" Z="4.9969" />
-              <Rotation X="0" Y="-1.5708" Z="-3.1416" />
+              <Rotation X="0" Y="-1.5708" Z="3.1416" />
               <Scale X="1" Y="1" Z="1" />
             </Transform>
             <PartConnectorRef Index="0" ConnectedLocalInstanceId="18" />
@@ -90,7 +90,7 @@
           <PartRef InstanceOf="CoreFairingA_Prefab_Nosecone2WCantedA" LocalInstanceId="36" Stage="0">
             <Transform>
               <Position X="0.911" Y="0.044" Z="9.005" />
-              <Rotation X="0" Y="-1.5708" Z="-3.1416" />
+              <Rotation X="0" Y="-1.5708" Z="3.1416" />
               <Scale X="1" Y="1" Z="1" />
             </Transform>
             <PartConnectorRef Index="0" ConnectedLocalInstanceId="18" />
@@ -146,7 +146,7 @@
         <PartRef InstanceOf="ProcAeroParts_Module_M_kestrel" LocalInstanceId="50" Stage="0">
           <Transform>
             <Position X="0.911" Y="0.0441" Z="2.4969" />
-            <Rotation X="0" Y="-1.5708" Z="-3.1416" />
+            <Rotation X="0" Y="-1.5708" Z="3.1416" />
             <Scale X="1" Y="1" Z="1" />
           </Transform>
           <PartConnectorRef Index="0" ConnectedLocalInstanceId="16" />
@@ -181,7 +181,7 @@
           <Transform>
             <Position X="1.9089" Y="0.0441" Z="2.8845" />
             <Rotation X="0" Y="1.5708" Z="-0.013" />
-            <Scale X="1.0062099481489999" Y="1.001093845279" Z="1.000805319981" />
+            <Scale X="1.005705862173" Y="1.001093978149" Z="1.000838874413" />
           </Transform>
           <PartConnectorRef Index="0" ConnectedLocalInstanceId="16" />
           <SymmetryRef>
@@ -197,7 +197,7 @@
           <Transform>
             <Position X="1.9089" Y="0.0441" Z="2.8845" />
             <Rotation X="0" Y="1.5708" Z="-3.1286" />
-            <Scale X="1.0062099481489999" Y="1.001160954143" Z="1.000805319981" />
+            <Scale X="1.005705862173" Y="1.001161087013" Z="1.000838874413" />
           </Transform>
           <PartConnectorRef Index="0" ConnectedLocalInstanceId="16" />
           <SubPartRef InstanceOf="ProcAeroParts_Wing_Panel" LocalInstanceId="67" Stage="0" />
@@ -206,7 +206,7 @@
         <PartRef InstanceOf="ProcAeroParts_Module_S_kestrel" LocalInstanceId="69" Stage="0">
           <Transform>
             <Position X="0.911" Y="0.0441" Z="2.4969" />
-            <Rotation X="0" Y="-1.5708" Z="3.1416" />
+            <Rotation X="0" Y="-1.5708" Z="-3.1416" />
             <Scale X="1" Y="1" Z="1" />
           </Transform>
           <PartConnectorRef Index="0" ConnectedLocalInstanceId="16" />
@@ -306,7 +306,7 @@
       <PartRef InstanceOf="ProcAeroParts_Module_M_kestrel" LocalInstanceId="134" Stage="0">
         <Transform>
           <Position X="0.911" Y="0.0442" Z="-0.0031" />
-          <Rotation X="0" Y="-1.5708" Z="3.1416" />
+          <Rotation X="0" Y="-1.5708" Z="-3.1416" />
           <Scale X="1" Y="1" Z="1" />
         </Transform>
         <PartConnectorRef Index="0" ConnectedLocalInstanceId="14" />
@@ -340,7 +340,7 @@
       <PartRef InstanceOf="ProcAeroParts_Module_S_kestrel" LocalInstanceId="147" Stage="0">
         <Transform>
           <Position X="0.911" Y="0.0442" Z="-0.0031" />
-          <Rotation X="0" Y="-1.5708" Z="-3.1416" />
+          <Rotation X="0" Y="-1.5708" Z="3.1416" />
           <Scale X="1" Y="1" Z="1" />
         </Transform>
         <PartConnectorRef Index="0" ConnectedLocalInstanceId="14" />
@@ -409,45 +409,71 @@
         <SubPartRef InstanceOf="ProcAeroParts_Jet_turbofan_Casing" LocalInstanceId="161" Stage="0" SequenceGroup="2" />
         <EngineController InstanceOf="PAJ-10 Turbofan" LocalInstanceId="158" ActiveInStage="false" Sequence="1" />
       </PartRef>
+      <PartRef InstanceOf="ProcAeroParts_Wing" LocalInstanceId="164" Stage="0">
+        <Transform>
+          <Position X="0.4271" Y="1.0439" Z="3.2819" />
+          <Rotation X="0" Y="1.5708" Z="0" />
+          <Scale X="1.001544291473" Y="1.000034850849" Z="1.000805348288" />
+        </Transform>
+        <PartConnectorRef Index="0" ConnectedLocalInstanceId="14" />
+        <SymmetryRef>
+          <Layer BaseLocalInstanceId="14" Order="2">
+            <PartRef>164</PartRef>
+            <PartRef>167</PartRef>
+          </Layer>
+        </SymmetryRef>
+        <SubPartRef InstanceOf="ProcAeroParts_Wing_Panel" LocalInstanceId="165" Stage="0" />
+        <SubPartRef InstanceOf="ProcAeroParts_Wing_Surface" LocalInstanceId="166" Stage="0" />
+      </PartRef>
+      <PartRef InstanceOf="ProcAeroParts_Wing" LocalInstanceId="167" Stage="0">
+        <Transform>
+          <Position X="0.4271" Y="-0.9557" Z="3.2819" />
+          <Rotation X="0" Y="1.5708" Z="-3.1416" />
+          <Scale X="1.001544291473" Y="1.000101959713" Z="1.000805348288" />
+        </Transform>
+        <PartConnectorRef Index="0" ConnectedLocalInstanceId="14" />
+        <SubPartRef InstanceOf="ProcAeroParts_Wing_Panel" LocalInstanceId="168" Stage="0" />
+        <SubPartRef InstanceOf="ProcAeroParts_Wing_Surface" LocalInstanceId="169" Stage="0" />
+      </PartRef>
       <SubPartRef InstanceOf="ProcAeroParts_Module_K_Shell" LocalInstanceId="15" Stage="0" />
     </PartRef>
-    <PartRef InstanceOf="ProcAeroParts_Gear_nose" LocalInstanceId="164" Stage="0">
+    <PartRef InstanceOf="ProcAeroParts_Gear_nose" LocalInstanceId="170" Stage="0">
       <Transform>
         <Position X="-0.4512" Y="0.0442" Z="-0.2203" />
         <Rotation X="0" Y="1.5566" Z="0" />
         <Scale X="1" Y="1" Z="1" />
       </Transform>
       <PartConnectorRef Index="0" ConnectedLocalInstanceId="1" />
-      <SubPartRef InstanceOf="ProcAeroParts_nose_Pod_PodDoor0" LocalInstanceId="165" Stage="0" />
-      <SubPartRef InstanceOf="ProcAeroParts_nose_Pod_PodDoor1" LocalInstanceId="166" Stage="0" />
-      <SubPartRef InstanceOf="ProcAeroParts_nose_Pod_PodShell" LocalInstanceId="167" Stage="0" />
-      <SubPartRef InstanceOf="ProcAeroParts_nose_WheelR.WheelOutboard" LocalInstanceId="168" Stage="0" />
-      <SubPartRef InstanceOf="ProcAeroParts_nose_WheelR.WheelInboard" LocalInstanceId="169" Stage="0" />
-      <SubPartRef InstanceOf="ProcAeroParts_nose_WheelR.WheelHardware" LocalInstanceId="170" Stage="0" />
-      <SubPartRef InstanceOf="ProcAeroParts_nose_WheelR.Tyre" LocalInstanceId="171" Stage="0" />
-      <SubPartRef InstanceOf="ProcAeroParts_nose_WheelL.WheelOutboard" LocalInstanceId="172" Stage="0" />
-      <SubPartRef InstanceOf="ProcAeroParts_nose_WheelL.WheelInboard" LocalInstanceId="173" Stage="0" />
-      <SubPartRef InstanceOf="ProcAeroParts_nose_WheelL.WheelHardware" LocalInstanceId="174" Stage="0" />
-      <SubPartRef InstanceOf="ProcAeroParts_nose_WheelL.Tyre" LocalInstanceId="175" Stage="0" />
-      <SubPartRef InstanceOf="ProcAeroParts_nose_UpperPin" LocalInstanceId="176" Stage="0" />
-      <SubPartRef InstanceOf="ProcAeroParts_nose_UpperLink" LocalInstanceId="177" Stage="0" />
-      <SubPartRef InstanceOf="ProcAeroParts_nose_UpperArm" LocalInstanceId="178" Stage="0" />
-      <SubPartRef InstanceOf="ProcAeroParts_nose_StrutPin" LocalInstanceId="179" Stage="0" />
-      <SubPartRef InstanceOf="ProcAeroParts_nose_SteerCollar" LocalInstanceId="180" Stage="0" />
-      <SubPartRef InstanceOf="ProcAeroParts_nose_OleoPiston" LocalInstanceId="181" Stage="0" />
-      <SubPartRef InstanceOf="ProcAeroParts_nose_OleoCylinder" LocalInstanceId="182" Stage="0" />
-      <SubPartRef InstanceOf="ProcAeroParts_nose_LowerPin" LocalInstanceId="183" Stage="0" />
-      <SubPartRef InstanceOf="ProcAeroParts_nose_LowerLink" LocalInstanceId="184" Stage="0" />
-      <SubPartRef InstanceOf="ProcAeroParts_nose_LowerArm" LocalInstanceId="185" Stage="0" />
-      <SubPartRef InstanceOf="ProcAeroParts_nose_KneePin" LocalInstanceId="186" Stage="0" />
-      <SubPartRef InstanceOf="ProcAeroParts_nose_BasePin" LocalInstanceId="187" Stage="0" />
-      <SubPartRef InstanceOf="ProcAeroParts_nose_ApexPin" LocalInstanceId="188" Stage="0" />
-      <SubPartRef InstanceOf="ProcAeroParts_nose_AirframeFitting" LocalInstanceId="189" Stage="0" />
-      <SubPartRef InstanceOf="ProcAeroParts_nose_Airframe" LocalInstanceId="190" Stage="0" />
-      <SubPartRef InstanceOf="ProcAeroParts_nose_ActuatorStrutPin" LocalInstanceId="191" Stage="0" />
-      <SubPartRef InstanceOf="ProcAeroParts_nose_ActuatorRod" LocalInstanceId="192" Stage="0" />
-      <SubPartRef InstanceOf="ProcAeroParts_nose_ActuatorFramePin" LocalInstanceId="193" Stage="0" />
-      <SubPartRef InstanceOf="ProcAeroParts_nose_ActuatorBarrel" LocalInstanceId="194" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_Pod_PodDoor0" LocalInstanceId="171" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_Pod_PodDoor1" LocalInstanceId="172" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_Pod_PodShell" LocalInstanceId="173" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_WheelR.WheelOutboard" LocalInstanceId="174" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_WheelR.WheelInboard" LocalInstanceId="175" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_WheelR.WheelHardware" LocalInstanceId="176" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_WheelR.Tyre" LocalInstanceId="177" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_WheelL.WheelOutboard" LocalInstanceId="178" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_WheelL.WheelInboard" LocalInstanceId="179" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_WheelL.WheelHardware" LocalInstanceId="180" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_WheelL.Tyre" LocalInstanceId="181" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_UpperPin" LocalInstanceId="182" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_UpperLink" LocalInstanceId="183" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_UpperArm" LocalInstanceId="184" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_StrutPin" LocalInstanceId="185" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_SteerCollar" LocalInstanceId="186" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_OleoPiston" LocalInstanceId="187" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_OleoCylinder" LocalInstanceId="188" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_LowerPin" LocalInstanceId="189" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_LowerLink" LocalInstanceId="190" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_LowerArm" LocalInstanceId="191" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_KneePin" LocalInstanceId="192" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_BasePin" LocalInstanceId="193" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_ApexPin" LocalInstanceId="194" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_AirframeFitting" LocalInstanceId="195" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_Airframe" LocalInstanceId="196" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_ActuatorStrutPin" LocalInstanceId="197" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_ActuatorRod" LocalInstanceId="198" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_ActuatorFramePin" LocalInstanceId="199" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_ActuatorBarrel" LocalInstanceId="200" Stage="0" />
     </PartRef>
     <SubPartRef InstanceOf="ProcAeroParts_Cockpit_D_Glass_kestrel" LocalInstanceId="7" Stage="0" />
     <SubPartRef InstanceOf="ProcAeroParts_Cockpit_D_Hatch_kestrel" LocalInstanceId="8" Stage="0" />

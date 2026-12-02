@@ -37,7 +37,7 @@ internal static class FlightHud
     /// <summary>The old window is open for the two test sections, jets and plume.</summary>
     public static bool TestOpen;
 
-    private static bool _classic, _open, _loaded;
+    private static bool _classic, _open, _loaded, _guidance;
     /// <summary>For the in-game test's picture: the panel drawn open without the player's choice being changed or saved.</summary>
     public static bool ForceOpen;
     private static bool Open => _open || ForceOpen;
@@ -216,29 +216,70 @@ internal static class FlightHud
             // holds the heading flown now and level flight, and the line under says what it is flying and, when that is
             // less climb than asked, why.
             x = x0;
-            x += Chip("hold", new Vector2(x, y), HeadingHold.Heading ? "HOLD HEADING" : "HOLD RATE", HeadingHold.Heading ? Teal : Dim, false,
+            // The assist and what it holds, as plainly as the panel can say it (Rhen, 2026-12-01: clicking "HOLD RATE" to be
+            // rid of it switched the heading hold on, and "something is still controlling it"). ASSIST ON/OFF is the T key;
+            // HOLDS picks RATE or HEADING, the one lit is the one set. Choosing HEADING arms it for this craft and switches
+            // the assist on; with the assist off neither does anything and the stick is the pilot's alone.
+            bool assistOn = v.FlightComputer.AttitudeMode != FlightComputerAttitudeMode.Manual;
+            void ToggleAssist() => InputEvents.VehicleInputBuffer.Add(new InputEvents.VehicleInputData { Vehicle = v, Action = InputAction.ToggleStabilization, KeyAction = Brutal.GlfwApi.GlfwKeyAction.Press });
+            x += Chip("assist-onoff", new Vector2(x, y), assistOn ? "ASSIST ON (T)" : "ASSIST OFF (T)", assistOn ? Teal : Dim, false, ToggleAssist) + 14f * s;
+            x += P.Text(new Vector2(x, y), "HOLDS", Dim, 1f, 11f * s) + 6f * s;
+            x += Chip("hold-rate", new Vector2(x, y), "RATE", !HeadingHold.Heading ? Ink : Dim, !HeadingHold.Heading,
+                () => { HeadingHold.Heading = false; Save(); }) + 6f * s;
+            x += Chip("hold", new Vector2(x, y), "HEADING", HeadingHold.Heading ? Teal : Dim, HeadingHold.Heading,
                 () =>
                 {
-                    HeadingHold.Heading = !HeadingHold.Heading;
-                    if (HeadingHold.Heading && v.FlightComputer.AttitudeMode == FlightComputerAttitudeMode.Manual)
-                        InputEvents.VehicleInputBuffer.Add(new InputEvents.VehicleInputData { Vehicle = v, Action = InputAction.ToggleStabilization, KeyAction = Brutal.GlfwApi.GlfwKeyAction.Press });
+                    HeadingHold.Heading = true;
+                    HeadingHold.Arm(v);
+                    if (!assistOn) ToggleAssist();
                     Save();
                 }) + 14f * s;
-            if (HeadingHold.Heading)
+            x += Chip("guidance", new Vector2(x, y), "SET GUIDANCE", _guidance ? Ink : Dim, _guidance, () => { _guidance = !_guidance; Save(); });
+            if (HeadingHold.Heading || _guidance)
             {
-                x += Stepper("hdg", x, y, string.Create(CultureInfo.InvariantCulture, $"HDG {HeadingHold.HeadingDeg:000}"),
-                    d => HeadingHold.HeadingDeg = ((Math.Round(HeadingHold.HeadingDeg / 5.0) * 5.0 + d * 5.0) % 360.0 + 360.0) % 360.0,
-                    d => HeadingHold.HeadingDeg = ((HeadingHold.HeadingDeg + d * 0.5) % 360.0 + 360.0) % 360.0) + 12f * s;
-                x += Stepper("climb", x, y, string.Create(CultureInfo.InvariantCulture, $"CLIMB {HeadingHold.ClimbDeg:+0;-0;0}"),
-                    d => HeadingHold.ClimbDeg = Math.Clamp(Math.Round(HeadingHold.ClimbDeg) + d, -30.0, 30.0),
-                    d => HeadingHold.ClimbDeg = Math.Clamp(HeadingHold.ClimbDeg + d * 0.05, -30.0, 30.0)) + 12f * s;
-                x += Chip("level", new Vector2(x, y), "LEVEL", Ink, false, () => { HeadingHold.HeadingDeg = Math.Round(HeadingHold.NowHeadingDeg); HeadingHold.ClimbDeg = 0.0; }) + 12f * s;
-                Drag("keyrate", x, y, string.Create(CultureInfo.InvariantCulture, $"KEYS {HeadingHold.KeyRate:0}"),
-                    d => { HeadingHold.KeyRate = (float)Math.Clamp(HeadingHold.KeyRate + d * 0.05, 1.0, 45.0); Save(); });
+                // SET GUIDANCE (Rhen, 2026-12-01: "a new menu ... called 'set guidance' where the user can set heading climb
+                // and anything else that the hold guidance uses"): open, every number the hold flies by, each with arrows
+                // and dragging; closed, only the heading and climb wanted.
+                y += 18f * s; x = x0;
+                if (_guidance)
+                {
+                    x += Stepper("hdg", x, y, string.Create(CultureInfo.InvariantCulture, $"HDG {HeadingHold.HeadingDeg:000}"),
+                        d => HeadingHold.HeadingDeg = ((Math.Round(HeadingHold.HeadingDeg / 5.0) * 5.0 + d * 5.0) % 360.0 + 360.0) % 360.0,
+                        d => HeadingHold.HeadingDeg = ((HeadingHold.HeadingDeg + d * 0.5) % 360.0 + 360.0) % 360.0) + 12f * s;
+                    x += Stepper("climb", x, y, string.Create(CultureInfo.InvariantCulture, $"CLIMB {HeadingHold.ClimbDeg:+0;-0;0}"),
+                        d => HeadingHold.ClimbDeg = Math.Clamp(Math.Round(HeadingHold.ClimbDeg) + d, -30.0, 30.0),
+                        d => HeadingHold.ClimbDeg = Math.Clamp(HeadingHold.ClimbDeg + d * 0.05, -30.0, 30.0)) + 12f * s;
+                    x += Chip("take", new Vector2(x, y), "TAKE CURRENT", Ink, false, HeadingHold.TakeCurrent) + 12f * s;
+                    Chip("level", new Vector2(x, y), "LEVEL", Ink, false, () => { HeadingHold.HeadingDeg = Math.Round(HeadingHold.NowHeadingDeg); HeadingHold.ClimbDeg = 0.0; });
+                    y += 18f * s; x = x0;
+                    x += Stepper("bank", x, y, string.Create(CultureInfo.InvariantCulture, $"MAX BANK {HeadingHold.MaxBankDeg:0}"),
+                        d => { HeadingHold.MaxBankDeg = Math.Clamp(Math.Round(HeadingHold.MaxBankDeg / 5.0) * 5.0 + 5.0 * d, 10.0, 60.0); Save(); },
+                        d => { HeadingHold.MaxBankDeg = Math.Clamp(HeadingHold.MaxBankDeg + d * 0.1, 10.0, 60.0); Save(); }) + 12f * s;
+                    x += Stepper("turnrate", x, y, string.Create(CultureInfo.InvariantCulture, $"TURN {HeadingHold.TurnRateDeg:0.0} DEG/S"),
+                        d => { HeadingHold.TurnRateDeg = Math.Clamp(Math.Round(HeadingHold.TurnRateDeg * 2.0) / 2.0 + 0.5 * d, 1.0, 6.0); Save(); },
+                        d => { HeadingHold.TurnRateDeg = Math.Clamp(HeadingHold.TurnRateDeg + d * 0.01, 1.0, 6.0); Save(); }) + 12f * s;
+                    Stepper("keyrate", x, y, string.Create(CultureInfo.InvariantCulture, $"KEYS {HeadingHold.KeyRate:0} DEG/S"),
+                        d => { HeadingHold.KeyRate = (float)Math.Clamp(Math.Round(HeadingHold.KeyRate) + d, 1.0, 45.0); Save(); },
+                        d => { HeadingHold.KeyRate = (float)Math.Clamp(HeadingHold.KeyRate + d * 0.05, 1.0, 45.0); Save(); });
+                }
+                else
+                {
+                    // closed: the heading and climb with their arrows still (Rhen, 2026-12-01: "adjust the heading and climb
+                    // with arrow keys in the menu like it used to have"); the rest is under SET GUIDANCE
+                    x += Stepper("hdg", x, y, string.Create(CultureInfo.InvariantCulture, $"HDG {HeadingHold.HeadingDeg:000}"),
+                        d => HeadingHold.HeadingDeg = ((Math.Round(HeadingHold.HeadingDeg / 5.0) * 5.0 + d * 5.0) % 360.0 + 360.0) % 360.0,
+                        d => HeadingHold.HeadingDeg = ((HeadingHold.HeadingDeg + d * 0.5) % 360.0 + 360.0) % 360.0) + 12f * s;
+                    x += Stepper("climb", x, y, string.Create(CultureInfo.InvariantCulture, $"CLIMB {HeadingHold.ClimbDeg:+0;-0;0}"),
+                        d => HeadingHold.ClimbDeg = Math.Clamp(Math.Round(HeadingHold.ClimbDeg) + d, -30.0, 30.0),
+                        d => HeadingHold.ClimbDeg = Math.Clamp(HeadingHold.ClimbDeg + d * 0.05, -30.0, 30.0)) + 12f * s;
+                    Chip("take", new Vector2(x, y), "TAKE CURRENT", Ink, false, HeadingHold.TakeCurrent);
+                }
                 y += 16f * s;
-                string line = HeadingHold.Flying
-                    ? string.Create(CultureInfo.InvariantCulture, $"flying: heading {HeadingHold.NowHeadingDeg:000}  climb {HeadingHold.NowClimbDeg:+0.0;-0.0}  bank {HeadingHold.NowBankDeg:+0;-0;0}") +
-                      (HeadingHold.Easing.Length > 0 ? string.Create(CultureInfo.InvariantCulture, $"  (climbing {HeadingHold.ClimbFlownDeg:+0;-0;0}: {HeadingHold.Easing})") : "  (A D turn, W S climb)")
+                string line = HeadingHold.Flying && HeadingHold.Takeoff.Length > 0
+                    ? $"THE HOLD IS FLYING THE TAKE-OFF: {HeadingHold.Takeoff}  (RATE or T to fly it yourself)"
+                    : HeadingHold.Flying
+                    ? string.Create(CultureInfo.InvariantCulture, $"THE HOLD IS FLYING THE CRAFT: heading {HeadingHold.NowHeadingDeg:000}  climb {HeadingHold.NowClimbDeg:+0.0;-0.0}  bank {HeadingHold.NowBankDeg:+0;-0;0}") +
+                      (HeadingHold.Easing.Length > 0 ? string.Create(CultureInfo.InvariantCulture, $"  (climbing {HeadingHold.ClimbFlownDeg:+0;-0;0}: {HeadingHold.Easing})") : "  (A D set the heading, W S the climb; RATE or T to fly by hand)")
                     : HeadingHold.Why;
                 P.Text(new Vector2(x0, y), Up(line), HeadingHold.Flying ? (HeadingHold.Easing.Length > 0 ? Amber : Dim) : Amber, 1f, 10f * s);
             }
@@ -612,6 +653,9 @@ internal static class FlightHud
                     case "hold": HeadingHold.Heading = val.Equals("heading", StringComparison.OrdinalIgnoreCase); break;
                     case "backing": if (float.TryParse(val, NumberStyles.Float, CultureInfo.InvariantCulture, out float bk)) _backing = Math.Clamp(bk, 0f, 1f); break;
                     case "key_rate": if (float.TryParse(val, NumberStyles.Float, CultureInfo.InvariantCulture, out float kr)) HeadingHold.KeyRate = Math.Clamp(kr, 1f, 45f); break;
+                    case "max_bank": if (double.TryParse(val, NumberStyles.Float, CultureInfo.InvariantCulture, out double mb)) HeadingHold.MaxBankDeg = Math.Clamp(mb, 10.0, 60.0); break;
+                    case "turn_rate": if (double.TryParse(val, NumberStyles.Float, CultureInfo.InvariantCulture, out double tr)) HeadingHold.TurnRateDeg = Math.Clamp(tr, 1.0, 6.0); break;
+                    case "guidance_open": _guidance = val.Equals("true", StringComparison.OrdinalIgnoreCase); break;
                 }
             }
             if (float.IsFinite(px) && float.IsFinite(py)) _place = new Vector2(px, py);
@@ -633,6 +677,9 @@ internal static class FlightHud
                 "# hold: what the assist (T) holds, rate or heading (HeadingHold); key_rate: degrees a second the keys turn the heading and climb",
                 $"hold = {(HeadingHold.Heading ? "heading" : "rate")}",
                 string.Create(CultureInfo.InvariantCulture, $"key_rate = {HeadingHold.KeyRate:0.#}"),
+                string.Create(CultureInfo.InvariantCulture, $"max_bank = {HeadingHold.MaxBankDeg:0.#}"),
+                string.Create(CultureInfo.InvariantCulture, $"turn_rate = {HeadingHold.TurnRateDeg:0.#}"),
+                $"guidance_open = {(_guidance ? "true" : "false")}",
                 "# backing: how dark the black behind the panel is, 0 (clear) to 1 (solid); the fade grip left of the move button sets it",
                 string.Create(CultureInfo.InvariantCulture, $"backing = {_backing:0.##}"),
             };

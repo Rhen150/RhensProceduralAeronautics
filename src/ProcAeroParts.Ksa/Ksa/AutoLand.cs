@@ -332,11 +332,17 @@ internal static class AutoLand
     /// the most bank, and the stage to go on with. One place for it, because it is used twice: to fly the craft
     /// (Tick), and to work out where that flying will take it, for the path drawn on the screen (Predict).
     /// </summary>
+    private const double HoldPace = 0.05, PathPace = 0.1;
+
     private static (double Chi, double Sink, double Bank, Stage Next) Law(Stage stage, double x, double y, double h, double chi, double ground, double speed, double vz,
         double runIn, double fixHeight, double tanSlope, double aim, double length, double over, double closing)
     {
         double vx = ground * Math.Cos(chi);
-        double hold = Math.Clamp(0.1 * (fixHeight - h), -0.12 * speed, 0.1 * speed);        // to the circuit's height, and held there
+        // To the circuit's height, and held there; and below, the glide path's height. Each metre off asks for HeightPace
+        // m/s of climb or sink. At 0.1 and 0.25 (until 2026-12-01) Rhen's SimplePassenger_007, whose climb follows the
+        // one asked about 6 s late, swung from the top of its range to the bottom every 30 s down the whole approach,
+        // 6 degrees up to 11.5 down, and met the runway sinking at 13 m/s.
+        double hold = Math.Clamp(HoldPace * (fixHeight - h), -0.12 * speed, 0.1 * speed);
         if (stage == Stage.ToFix)
         {
             // Not yet out beyond the run-in point: down the side of the strip to a point abeam it, then the turn in
@@ -359,7 +365,7 @@ internal static class AutoLand
         double pathHeight = Math.Max(0.0, (aim - x) * tanSlope);
         // down the glide path only once on the line and pointing along it
         bool established = Established(x, y, chi);
-        double sinkWanted = !established ? Math.Min(hold, 0.0) : x < -runIn - 500.0 ? hold : Math.Clamp(-vx * tanSlope + 0.25 * (pathHeight - h), -0.2 * speed, 0.1 * speed);
+        double sinkWanted = !established ? Math.Min(hold, 0.0) : x < -runIn - 500.0 ? hold : Math.Clamp(-vx * tanSlope + PathPace * (pathHeight - h), -0.2 * speed, 0.1 * speed);
         bool overIt = Math.Abs(y) < HalfWidth - 5.0 && Math.Abs(chi) < 0.12;
         Stage next = over < Math.Clamp(closing * FlareSeconds, 8.0, 40.0) && x > -1500.0 && established && overIt ? Stage.Flare
                    : x > -700.0 && !overIt ? Stage.ToFix                     // at the threshold and not over the strip: round again

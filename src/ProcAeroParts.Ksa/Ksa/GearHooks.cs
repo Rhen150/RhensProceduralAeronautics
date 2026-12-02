@@ -31,7 +31,7 @@ internal static class GearPrepareHook
             var vehicle = __instance;
             bool controlled = ReferenceEquals(Program.ControlledVehicle, vehicle);
             bool brake = GearScenario.BrakeOverride ?? AutoLand.BrakeFor(vehicle) ?? (controlled && GearKeys.Brake);
-            float steer = GearScenario.SteerOverride ?? AutoLand.SteerFor(vehicle) ?? (controlled ? GearKeys.SteerDeg : 0f);
+            float steer = GearScenario.SteerOverride ?? AutoLand.SteerFor(vehicle) ?? HeadingHold.SteerFor(vehicle) ?? (controlled ? GearKeys.SteerDeg : 0f);
             var contacts = GearParts.Step(vehicle, simStep.DeltaTime, brake, steer);
             // The in-game test's tow (a push at the centre of mass, body axes, N), for its braking check.
             if (GearScenario.TowFor(vehicle) is { } tow) contacts.Add((vehicle.CenterOfMassAsmb, tow));

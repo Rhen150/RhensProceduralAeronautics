@@ -62,6 +62,23 @@ internal static class HeadingHold
     /// <summary>Set by the in-game flight tests (GearScenario): RATE whatever the panel says, so a test flies the same for
     /// everyone. Rhen's panel was on HEADING on 2026-11-30, and the hold took the test craft in its climb.</summary>
     public static bool TestOff;
+    /// <summary>For the in-game tests: armed whatever craft is flown.</summary>
+    public static bool TestArmed;
+    private static Vehicle? _armedFor, _capturedFor;
+    private static bool _assistWas;
+    /// <summary>
+    /// The heading and climb the craft has now become the ones wanted (the panel's TAKE CURRENT, and the T key): the way
+    /// the nose points on the ground, and near the ground a climb of at least 5 degrees.
+    /// </summary>
+    public static void TakeCurrent()
+    {
+        HeadingDeg = Math.Round(NowHeadingDeg) % 360.0;
+        ClimbDeg = Math.Round(Math.Clamp(NowClimbDeg, -15.0, 15.0));
+        if (AglM < GroundM) ClimbDeg = Math.Max(ClimbDeg, 5.0);
+    }
+
+    /// <summary>The pilot switched HEADING on while flying this craft (the panel's HOLD switch): it may take this craft.</summary>
+    public static void Arm(Vehicle? v) => _armedFor = v;
     /// <summary>For the in-game test: a roll held as if by the pilot's Q or E (-1 to 1), or null.</summary>
     public static double? TestRoll;
     /// <summary>For the tests: the length of the last physics step the law ran on, s.</summary>
@@ -72,6 +89,22 @@ internal static class HeadingHold
     private static Vehicle? _touchCraft;
     /// <summary>For the panel: whether it has the craft now, the heading and climb it has, and a line saying why not.</summary>
     public static bool Flying { get; private set; }
+    /// <summary>
+    /// The take-off, flown by the hold (Rhen's goal, 2026-12-01: "get the passenger aircraft to fly off the runway").
+    /// With HEADING armed, the assist on (T) and the throttle at least half open on the ground, the hold has the craft from
+    /// the brakes' release: wings level, the nose wheel and rudder on the heading taken at T, the stick neutral until the
+    /// rotation speed (RotateOverStall times the stall), then the nose raised at RotateRate to TakeoffMarginDeg under the
+    /// main wing's stall angle and held there until the craft can be handed to the climb law (the usual engagement rules:
+    /// AfterTouchS off the ground, MinOnM up, OnOverStall over the stall). The trim it found goes on into the climb.
+    /// SimplePassenger_006, its 5 % wing stalling at 8.5 degrees, rolled off the runway at the rotation every time it
+    /// was flown by hand; held under the stall angle the craft cannot drop a wing.
+    /// </summary>
+    public static string Takeoff = "";
+    private const double RotateOverStall = 1.15, RotateRate = 3.0, TakeoffMarginDeg = 3.0;
+    private static bool _takeoff, _touchingNow;
+    private static float _steerDeg;
+    /// <summary>The nose wheel's steering while the hold flies the take-off roll, degrees left +, or null.</summary>
+    public static float? SteerFor(Vehicle v) => Flying && _takeoff && _touchingNow && ReferenceEquals(v, _craft) ? _steerDeg : null;
     public static double NowHeadingDeg, NowClimbDeg, NowBankDeg;
     public static string Why = "";
 
@@ -83,19 +116,27 @@ internal static class HeadingHold
     private const double PathRate = 0.5, PitchW = 2.5, PitchZeta = 0.8;
     /// <summary>How fast the climb aimed at follows the one wanted, degrees a second; how much the path's rate of change is damped.</summary>
     private const double RefRate = 3.0, GammaDamp = 0.6;
-    private static double _ref = double.NaN, _lastGamma = double.NaN, _gammaDot;
+    private static double _ref = double.NaN, _lastGamma = double.NaN, _gammaDot, _speedPrev = double.NaN, _vDot;
     /// <summary>The most bank a turn is flown with, degrees, where the speed allows it.</summary>
-    private const double BankMostDeg = 55.0;
+    /// <summary>The most bank a turn is flown with, degrees, where the speed allows it; set on the panel's SET GUIDANCE.</summary>
+    public static double MaxBankDeg = 55.0;
+    private static double BankMostDeg => MaxBankDeg;
     /// <summary>The fastest the heading is turned, rad/s: a standard rate turn (3 degrees a second), whatever the speed.</summary>
-    private const double TurnRateMost = 3.0 * Math.PI / 180.0;
+    /// <summary>How fast the heading is turned at most, degrees a second; set on the panel's SET GUIDANCE (3 is a standard rate turn).</summary>
+    public static double TurnRateDeg = 3.0;
+    private static double TurnRateMost => TurnRateDeg * Math.PI / 180.0;
     /// <summary>The hold comes on only this far over the stall speed.</summary>
     private const double OnOverStall = 1.2;
     /// <summary>The quickest loop a physics step of dt seconds can follow is StepFloor / dt rad/s.</summary>
+    // (0.3, tried 2026-12-01 against the Viper's nose bobbing at 30x, made the roll too slow to finish a turn: the
+    // SimplePassenger's wings rocked 5 degrees at 10x and 30x, where at 0.5 it passed every stage)
     private const double StepFloor = 0.5;
     /// <summary>For the panel and the tests: the climb flown just now, degrees (the one wanted, eased for speed and the ground).</summary>
     public static double ClimbFlownDeg;
     /// <summary>For the panel: why the climb flown is not the one wanted ("" when it is).</summary>
     public static string Easing = "";
+    /// <summary>For the panel and the tests: the stall speed the hold reckons with, m/s.</summary>
+    public static double StallMs = double.NaN;
 
 
     /// <summary>
@@ -136,6 +177,7 @@ internal static class HeadingHold
             _stall = double.IsNaN(_stall) ? stallNow : _stall + (stallNow - _stall) * Math.Min(1.0, dt / 3.0);
         }
         double stall = double.IsNaN(_stall) ? 60.0 : _stall;
+        StallMs = stall;
 
         // Roll: the bank that turns the track toward the heading wanted (none on it: wings level), then the roll
         // rate that takes the craft to that bank. Q and E roll by hand while held.
@@ -159,13 +201,28 @@ internal static class HeadingHold
         double rollTime = fl.Control.Y > 1e-3 ? Math.Max(fl.RollFull, 0.3) / fl.Control.Y : 1.0;
         double rollEase = Math.Min(1.0, StepFloor * rollTime / dt);
         double rollStick = pilot.Y != 0.0 ? pilot.Y : Math.Clamp(rollEase * (2.0 * rollWanted - fl.Rates.Y) / Math.Max(fl.RollFull, 0.3), -1.0, 1.0);
+        if (_takeoff) return TakeoffLaw(v, fl, dt, speed, ground, track, gamma, phi, stall, wMost, rollEase);
 
         // Pitch: the climb angle is steered through the pitch rate. Speed comes first: from 40 % over the stall down to 15 %
         // over it, the climb flown is eased from the one wanted to 3 degrees down, whatever the panel says (the number set
         // is kept and comes back as the speed does). And near the ground (under GroundM) it is not let down much below
         // level: at most 3 degrees down at GroundM, nothing at the ground.
-        double spare = Math.Clamp((speed / stall - 1.15) / 0.25, 0.0, 1.0);
-        double climbFlown = spare * ClimbDeg + (1.0 - spare) * Math.Min(ClimbDeg, -3.0);
+        // The speed it goes by is the speed four seconds ahead at the rate it is falling (none taken for a rising speed),
+        // and below 50 % over the stall the climb is eased toward a glide: 6 degrees down, 10 within 10 % of the stall.
+        // The first rule eased only to 3 degrees down, from 40 % over: with its engines run dry at a 30x warp the
+        // Concordia_005 held its height until it stalled (in-game test, 2026-12-01; a jet without thrust needs a steeper
+        // path than 3 degrees to keep its speed).
+        double vDotNow = double.IsNaN(_speedPrev) ? 0.0 : (speed - _speedPrev) / dt;
+        _speedPrev = speed;
+        _vDot += (vDotNow - _vDot) * Math.Min(1.0, dt / 1.0);
+        double vAhead = speed + Math.Min(0.0, _vDot) * 4.0;
+        // The climb asked is flown in full from 35 % over the stall (by the speed four seconds ahead, so an accelerating
+        // craft is not held back), eased to a glide below that, 6 degrees down at 15 % over and 14 at 5 %. (From 50 % over,
+        // tried first, held Rhen's SimplePassenger level after its take-off with 30 degrees asked: "it flew straight the
+        // whole time", 2026-12-01.)
+        double spare = Math.Clamp((vAhead / stall - 1.15) / 0.2, 0.0, 1.0);
+        double glide = Math.Min(ClimbDeg, -6.0 - 8.0 * Math.Clamp((1.15 * stall - vAhead) / (0.1 * stall), 0.0, 1.0));
+        double climbFlown = spare * ClimbDeg + (1.0 - spare) * glide;
         if (agl < GroundM) climbFlown = Math.Max(climbFlown, -3.0 * Math.Max(agl, 0.0) / GroundM);
         ClimbFlownDeg = climbFlown;
         Easing = Math.Abs(climbFlown - ClimbDeg) < 0.5 ? "" : spare < 1.0 ? "kept from the stall" : "near the ground";
@@ -210,6 +267,64 @@ internal static class HeadingHold
         double yawStick = Math.Clamp((3.0 * beta - 1.5 * (fl.Rates.Z - turnYaw) + 0.3 * rollStick) * easeYaw, -1.0, 1.0);
         _cmd = new double3(_stick, rollStick, yawStick);
         return _cmd;
+    }
+
+    /// <summary>
+    /// The take-off (Takeoff has the rules). Roll: wings level. Yaw: the nose wheel and rudder turn the track onto the
+    /// heading, as the autolander's roll-out steers (AutoLand, Stage.Rollout). Pitch: neutral on the roll; from the
+    /// rotation speed a pitch rate of at most RotateRate toward the angle of attack wanted, and no steeper a climb than
+    /// the one set, through the same rate loop and trim as the climb law.
+    /// </summary>
+    private static double3 TakeoffLaw(Vehicle v, WingFlight.Flight fl, double dt, double speed, double ground, double track, double gamma, double phi, double stall, double wMost, double rollEase)
+    {
+        // wings level (the pilot's Q and E still roll)
+        double3 pilot = WingFlight.PilotKeys(v);
+        double rollWanted = Math.Clamp(Math.Min(1.5, wMost) * phi, -0.6, 0.6);
+        double rollStick = pilot.Y != 0.0 ? pilot.Y : Math.Clamp(rollEase * (2.0 * rollWanted - fl.Rates.Y) / Math.Max(fl.RollFull, 0.3), -1.0, 1.0);
+        // the heading: everything here is to the right +, the nose wheel's angle is to the left +
+        double off = Wrap(HeadingDeg * D - track);
+        double pace = Math.Max(ground, 10.0);
+        double turnRate = Math.Clamp(0.5 * off, -2.0 / pace, 2.0 / pace);
+        double turnShort = turnRate - fl.Rates.Z;
+        double wheelBase = 6.0;
+        var gear = GearParts.Gear(v);
+        if (gear.Count() >= 3)
+        {
+            var nose = gear.MaxBy(g => g.Unit.Ahead)!;
+            wheelBase = Math.Max(2.0, nose.Unit.Ahead - gear.Where(g => !ReferenceEquals(g.Unit, nose.Unit)).Average(g => g.Unit.Ahead));
+        }
+        _steerDeg = (float)(Math.Clamp(-wheelBase / pace * (turnRate + 3.0 * turnShort), -0.35, 0.35) * 180.0 / Math.PI);
+        var (alpha, beta) = WingFlight.Incidence(v);
+        double yawStick = Math.Clamp(3.0 * off + 2.0 * turnShort + (_touchingNow ? 0.0 : 3.0 * beta), -0.6, 0.6);
+        // pitch
+        double rotate = RotateOverStall * stall;
+        double alphaWanted = (fl.StallAlphaDeg - TakeoffMarginDeg) * D;
+        string phase;
+        double stickWanted;
+        if (_touchingNow && speed < rotate)
+        {
+            phase = $"TAKE-OFF ROLL, ROTATE AT {rotate:F0} M/S";
+            _trim = 0.0;
+            stickWanted = 0.0;
+        }
+        else
+        {
+            phase = _touchingNow ? $"ROTATING TO {alphaWanted / D:F0} DEG" : "CLIMBING OUT";
+            double qWanted = Math.Clamp(1.0 * (alphaWanted - alpha), -RotateRate * D, RotateRate * D);
+            // no steeper than the climb set (and at least 5 degrees of it near the ground, Tick)
+            if (!_touchingNow) qWanted = Math.Min(qWanted, PathRate * (Math.Max(ClimbDeg, 3.0) * D - gamma));
+            double c = Math.Max(fl.Control.X, 0.05);
+            double w = Math.Min(PitchW, wMost);
+            double kq = Math.Min(2.0 * PitchZeta * w / c, 3.0), ki = Math.Min(w * w / c, 6.0);
+            double qErr = qWanted - fl.Rates.X;
+            double raw = _trim + kq * qErr;
+            if (!((raw >= 1.0 && qErr > 0.0) || (raw <= -1.0 && qErr < 0.0))) _trim = Math.Clamp(_trim + ki * qErr * dt, -1.0, 1.0);
+            stickWanted = Math.Clamp(_trim + kq * qErr, -1.0, 1.0);
+        }
+        _stick += Math.Clamp(stickWanted - _stick, -4.0 * dt, 4.0 * dt);
+        Takeoff = phase;
+        _cmd = new double3(_stick, rollStick, yawStick);
+        return _cmd.Value;
     }
 
     /// <summary>For the tests: the surfaces' command it gave last, while it flies the craft, or null.</summary>
@@ -259,15 +374,63 @@ internal static class HeadingHold
         double now = Universe.GetElapsedSeconds();
         if (touching || !ReferenceEquals(v, _touchCraft)) { _lastTouch = now; _touchCraft = v; }
         bool on = was && ReferenceEquals(v, _craft);
+        // Pressing T (the assist coming on) takes the heading and climb the craft has as the ones wanted, on the runway too:
+        // the way the nose points, and near the ground a climb-out of at least 5 degrees. The hold then flies those when it
+        // takes the craft, not what it finds at lift-off (Rhen, 2026-12-01: "when T is pressed it should set a new
+        // heading, not default to 000. so when pressing T on the runway it should be using that heading. same with climb").
+        bool assistOn = v.FlightComputer.AttitudeMode != FlightComputerAttitudeMode.Manual;
+        if (assistOn && (!_assistWas || !ReferenceEquals(v, _capturedFor)))
+        {
+            _capturedFor = v;
+            HeadingDeg = Math.Round(NowHeadingDeg) % 360.0;
+            ClimbDeg = Math.Round(Math.Clamp(NowClimbDeg, -15.0, 15.0));
+            if (agl < GroundM || touching) ClimbDeg = Math.Max(ClimbDeg, 5.0);
+        }
+        if (!assistOn) _capturedFor = null;
+        _assistWas = assistOn;
+        _touchingNow = touching;
+
+        // The take-off (Takeoff has the rules): on the ground with the throttle open, and on from there until the climb
+        // law may have the craft.
+        bool armedHere = ReferenceEquals(_armedFor, v) || TestArmed;
+        double stallHere = fl.GAvailable > 0.05 && speed > 25.0 ? speed / Math.Sqrt(fl.GAvailable) : double.NaN;
+        bool climbMay = !touching && now - _lastTouch >= AfterTouchS && agl >= MinOnM && speed >= 25.0
+                        && (double.IsNaN(stallHere) || speed >= OnOverStall * stallHere);
+        bool takeoffNow = Heading && !TestOff && assistOn && armedHere && !AutoLand.Flying
+                          && (touching ? WingFlight.EngineInputs(v).Throttle >= 0.5f : _takeoff && was && ReferenceEquals(v, _craft) && !climbMay);
+        if (takeoffNow)
+        {
+            if (!_takeoff || !was || !ReferenceEquals(v, _craft))
+            {
+                _craft = v;
+                _trim = 0.0; _stick = 0.0; _stall = double.NaN;
+                // The parking brake off: the throttle opened with the hold armed is a take-off. The panel's brake is one
+                // switch for every craft, and the autolander leaves it on when it has stopped one: the next craft spawned
+                // on the runway crept along it braked and ran off the far end (in-game test, 2026-12-01).
+                if (GearPanel.BrakesOn) { GearPanel.BrakesOn = false; Log.Info("heading hold: parking brake released for the take-off"); }
+                Log.Info($"heading hold: flying the take-off, heading {HeadingDeg:F0}, climb {ClimbDeg:F0} deg");
+            }
+            _takeoff = true;
+            Why = "";
+            Flying = true;
+            return;
+        }
+        bool fromTakeoff = _takeoff && was && ReferenceEquals(v, _craft);
+        _takeoff = false;
+        Takeoff = "";
         Why = !Heading || TestOff ? "RATE: the assist holds where the craft stops"
             : v.FlightComputer.AttitudeMode == FlightComputerAttitudeMode.Manual ? "HEADING is set: switch the assist on (T)"
             : AutoLand.Flying ? "the autolander has the craft"
-            : touching ? "on the ground"
+            : touching ? (ReferenceEquals(_armedFor, v) || TestArmed ? "on the ground: open the throttle past half and the hold flies the take-off" : "on the ground")
             : speed < 25.0 ? "too slow"
             // It comes on once the wheels have been off the ground AfterTouchS seconds and the craft is MinOnM up, so it can
             // be switched on for the climb-out (Rhen, 2026-12-01: "it wasn't working well for me"; it used to wait for
             // 150 m and 15 s, and on the plain assist meanwhile the craft sank back onto the runway). It lets go under
             // a third of that, sinking: that is a landing, and the pilot's.
+            // Only a craft the pilot armed it for: clicking HOLD HEADING arms it for the craft flown then. A HEADING left on
+            // from earlier, or from another craft, took Rhen's SimplePassenger two seconds after its take-off and felt like
+            // "some other input controlling it" (2026-12-01).
+            : !on && !ReferenceEquals(_armedFor, v) && !TestArmed ? "HEADING is not armed for this craft: click HOLD HEADING"
             : now - _lastTouch < AfterTouchS && !on ? "just off the ground"
             // Nor close to the stall: the CabinFlyer, held from 2 s after lift-off at 69 m/s, a few over its stall, fell
             // into a stall and a roll no pitch law could have caught (in-game test, 2026-12-01). The assist (RATE) has the
@@ -278,20 +441,29 @@ internal static class HeadingHold
         if (Why.Length > 0) { _craft = null; return; }
 
         // coming on: take the heading and climb the craft has
-        if (!was || !ReferenceEquals(v, _craft))
+        if (fromTakeoff && Why.Length == 0)
+        {
+            _ref = double.NaN; _lastGamma = double.NaN; _gammaDot = 0.0; _speedPrev = double.NaN; _vDot = 0.0;
+            Log.Info($"heading hold: take-off done, climbing at {speed:F0} m/s, {agl:F0} m up, trim {_trim:F2}");
+        }
+        else if (!was || !ReferenceEquals(v, _craft))
         {
             _craft = v;
-            HeadingDeg = NowHeadingDeg;
-            // the climb it has, but no steeper than 15 degrees either way: taken in a steep climb-out it held 30 degrees
-            // until the craft was under its stall (in-game test, 2026-11-30: 128 m/s down to 68, stall 75)
-            ClimbDeg = Math.Round(Math.Clamp(NowClimbDeg, -15.0, 15.0));
-            // near the ground it climbs: switched on in the climb-out, at least 5 degrees
-            if (agl < GroundM) ClimbDeg = Math.Max(ClimbDeg, 5.0);
+            // the heading and climb taken when T was pressed stand; otherwise the ones the craft has now
+            if (!ReferenceEquals(_capturedFor, v))
+            {
+                HeadingDeg = NowHeadingDeg;
+                // the climb it has, but no steeper than 15 degrees either way: taken in a steep climb-out it held 30 degrees
+                // until the craft was under its stall (in-game test, 2026-11-30: 128 m/s down to 68, stall 75)
+                ClimbDeg = Math.Round(Math.Clamp(NowClimbDeg, -15.0, 15.0));
+                // near the ground it climbs: switched on in the climb-out, at least 5 degrees
+                if (agl < GroundM) ClimbDeg = Math.Max(ClimbDeg, 5.0);
+            }
             // From the assist's learned trim, the steady stick that held this craft. Not the stick it gave at that instant:
             // just after the rotation that was a hard push (the cabin flyer, -0.52), taken as the trim it dived the craft
             // into the ground two seconds after take-off (in-game test, 2026-12-01).
             _trim = Math.Clamp(WingFlight.PitchTrimOf(v), -1.0, 1.0); _stick = _trim; _stall = double.NaN;
-            _ref = double.NaN; _lastGamma = double.NaN; _gammaDot = 0.0;
+            _ref = double.NaN; _lastGamma = double.NaN; _gammaDot = 0.0; _speedPrev = double.NaN; _vDot = 0.0;
             Log.Info($"heading hold on: heading {HeadingDeg:F0}, climb {ClimbDeg:F0} deg, {speed:F0} m/s");
         }
         Flying = true;

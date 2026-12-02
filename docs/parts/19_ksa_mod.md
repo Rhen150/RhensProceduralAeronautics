@@ -350,3 +350,69 @@ climb loop then waits: it asks for no pitch rate and learns no trim until the ro
 degrees (`HeadingHold`, `steep`). The test's last stage, "roll upset", holds the roll hard over by hand for 2.5 s
 (`HeadingHold.TestRoll`, as Q or E would) and lets go; it is scored like the others, on the heading and climb it is
 back on.
+
+### Time warp, idle engines, wobble (2026-12-01, later)
+
+- **The law runs every physics step** (`HeadingHold.Fly`, called from `WingFlight.Assist` with the step's length), no
+  longer once a drawn frame; its loops are made no quicker than the step can follow (`StepFloor` 0.5 over the step;
+  0.3 was tried and made the roll too slow to finish turns).
+- **Long warp steps soften the wings' own damping** (`WingFlight.Sum.TurnEase`, `WarpDampStep`) so the game's
+  integrator does not overshoot; at an ordinary step nothing changes.
+- **Turns** go at a standard 3 degrees a second (`TurnRateMost`) with up to 55 degrees of bank; the heading gain gives
+  at most 6 degrees of bank a degree off, so fast craft do not rock on the heading.
+- **Stall protection looks four seconds ahead** at a falling speed and eases the climb to a 6 degree glide, 14 degrees
+  within a tenth of the stall. With the engines at idle every craft tested kept over its stall.
+- **The test** (`airhold`, over the sea at `-4.5,40.5`, 5000 m, 120 m/s; heights from the sea surface, not the seabed):
+  engines idle, then 30x level, turn, climb, a 10x descent, a 30x half turn, and 10x level and turn, each scored for
+  accuracy and wobble (nose and wing spread, stick movement). `GEAR_WARP_MAX=30` runs the 30x stages (another session
+  set the default to 10); `GEAR_THROTTLE="Craft=0.6,..."` sets a craft's throttle. SimplePassenger_004 passed every
+  stage at 30x. Craft that run dry at 30x (the Viper, 1.4 t of fuel) are a test limit, not the hold's.
+- **Rhen's verdict, 2026-12-01:** "it's already working better than i expected."
+
+## Wings flown in spanwise slices (2026-12-01)
+
+`WingFlight.Apply` used to evaluate each wing panel at one point (its mean quarter chord). A half-wing therefore
+stalled all at once, and the side that passed its stall first lost its whole lift in one step. Rhen's
+SimplePassenger_005 (16 m half-wings, NACA 0005, CLmax 0.85) snapped over at 120 deg/s at 60 % stick, 2,000 m,
+125 m/s ("a very strong roll force spontaneously when i pull up").
+
+Each panel is now cut into `WingFlight.Slices` (6) strips (`WingFlight.Cut`): own area, chord, quarter-chord point,
+twist (nose down by TwistDeg x span share, as `WingPanelShape.Place` draws it) and its part of the built-in surface.
+The lift slope stays the whole wing's (aspect ratio, sweep). The panel's single Point/Normal/Chord are kept for the
+assist's and G limiter's sums. Twist was ignored by the flight model before this; it now counts.
+
+Measured, same pull test (air start 2,000 m, 130 m/s, stick 0.3 / 0.6 / 1.0 for 3 s, assist off):
+
+| Craft | Worst roll rate | Result |
+|---|---|---|
+| SimplePassenger_005, one point per panel | 123 deg/s | inverted, spin entry |
+| SimplePassenger_005 (twist -4, tips nose UP), slices | 83 deg/s | inverted |
+| Same with twist +4 (washout), slices | 21 deg/s | wing drop of ~35 deg, recovers; full stick drops it ~12 deg/s |
+
+The heading hold turned 60 degrees and climbed 8 on both versions with no overshoot after the change.
+
+## The hold flies the take-off; the autolander's height paces (2026-12-01)
+
+Rhen's goal: "get the passenger aircraft to fly off the runway ... and land successfully".
+
+**Why SimplePassenger could not take off.** 18.9 t, about 55 m2 of lifting wing, the Kilimanjaro runway 3,700 m
+up (air density about 0.82). With the NACA 0005 main wing (CLmax 0.85, stall near 8.5 degrees) the stall speed is
+about 98 m/s, and a rotation by hand stalled one wing first and rolled it off. SimplePassenger_006 set the main wing's
+twist from -4 (tips nose UP: wash-in) to +4 (washout); SimplePassenger_007 also gave it NACA 2412 (CLmax 1.36, stall
+near 11.5 degrees): its stall speed there is 65-67 m/s.
+
+**HeadingHold take-off** (`HeadingHold.Takeoff`, `TakeoffLaw`). HEADING armed (click HOLD HEADING), the assist on (T)
+and the throttle at least half open on the ground: the hold flies from the brakes' release. Wings level; nose wheel
+and rudder on the heading taken at T (the autolander's roll-out steering); stick neutral to RotateOverStall (1.15) x
+the stall speed; then a pitch rate of at most 3 deg/s to the main wing's stall angle less 3 degrees
+(`Flight.StallAlphaDeg`, from the biggest lifting wing's section), no steeper a climb than the one set; handed to the
+climb law under the usual rules (2 s off the ground, 10 m up, 20 % over the stall) with the trim it found. Measured on
+SimplePassenger_007: rotate at 75 m/s, off at about 90 m/s, climbing 5-6 degrees, wings within 1 degree of level.
+
+**Autolander height paces** (`AutoLand.HoldPace` 0.05, `PathPace` 0.1 m/s of climb per metre off; were 0.1 and 0.25).
+SimplePassenger_007's climb follows the one asked about 6 s late; at the old paces the climb asked swung between its
+limits (+6 and -11.5 degrees) every 30 s down the whole approach and the craft met the runway sinking 13 m/s. At the
+new paces: on the glide path within a few metres, 3-4 m/s sink, touch-down and roll-out of 944 m on the centre line.
+
+Note for anyone flying at Kilimanjaro: the runway's 130 heading points almost at the summit (15 km, 2.2 km higher);
+at a 5-6 degree climb a straight climb-out meets the mountain. Turn right (south-west) after take-off.

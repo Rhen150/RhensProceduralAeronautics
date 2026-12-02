@@ -52,7 +52,7 @@ Built for **KSA v2026.11.16.5901** with **StarMap 0.5.4**. KSA changes quickly; 
    ```
 
 4. Optional: two example aircraft are in `tools\testcraft\`: `Showcase_Concordia_005` (a four-engine delta airliner)
-   and `SimplePassenger_004` (a small twin-jet passenger plane). Copy a folder into
+   and `SimplePassenger_007` (a small twin-jet passenger plane that flies off the high Kilimanjaro runway). Copy a folder into
    `Documents\My Games\Kitten Space Agency\Vehicles\` to load it in the vehicle editor.
 
 ## Flying
@@ -62,6 +62,10 @@ Built for **KSA v2026.11.16.5901** with **StarMap 0.5.4**. KSA changes quickly; 
   Set the numbers with the `<` `>` arrows, by dragging them, or with A/D (heading) and W/S (climb) while it flies;
   **LEVEL** holds the current heading and level flight. It takes over two seconds after the wheels leave the ground,
   once the craft is 20 % over its stall speed, so it can fly the climb-out.
+- **Take-off by the hold:** on the runway, click **HOLD HEADING**, press **T**, and open the throttle past half. The
+  hold releases the parking brake, keeps the wings level and the nose on the heading, rotates at 1.15x the stall
+  speed, holds the wing 3 degrees under its stall angle, and hands over to the climb. Pull the throttle under half or
+  switch to RATE to fly it yourself.
 - **G** raises and lowers all gear; each gear can also be set on its own from the panel.
 - **AUTOLAND** picks a known runway and flies the circuit, approach, flare and roll-out.
 

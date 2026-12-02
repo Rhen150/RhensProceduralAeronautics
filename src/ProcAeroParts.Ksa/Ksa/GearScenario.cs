@@ -138,17 +138,23 @@ internal static class GearScenario
         // At 30x from the start (Rhen, 2026-12-01: "can we just start with 30x and skip the 1x?"; the 1x set took five
         // minutes a craft and passed on every craft tried). The seconds are the test's own (real) ones: at 30x a 90 degree
         // turn at 3 degrees a second is a real second, and the last ten seconds scored are five simulated minutes.
+        // the engines at idle for forty seconds of ordinary time: the hold has to give height for speed and stay over the
+        // stall (scored on that alone: the climb asked is not what it should fly)
+        ("engines idle", 40, 0, 0, 1),
+        // (the descent at 10x: at 30x its 15 real seconds were 7.5 simulated minutes, and with the idle glide before it the
+        // Concordia_005 lost 5 km and reached the sea)
         ("30x level", 15, 0, 0, 30), ("30x turn right 90", 15, 90, 0, 30), ("30x climb 5", 15, 90, 5, 30),
-        ("30x descend 3", 15, 90, -3, 30), ("30x turn left 180", 15, -90, 0, 30),
+        ("10x descend 3", 15, 90, -3, 10), ("30x turn left 180", 15, -90, 0, 30),
         ("10x level", 15, -90, 0, 10), ("10x turn right 90", 15, 0, 0, 10),
     };
     private static int _hhStage = -1;
     private static double _hhStart, _hhH0, _hhNext, _hhHdgAt, _hhClimbAt, _hhOver, _hhBank, _hhMinSpeed, _hhAlt0;
     private static int _hhSamples, _hhOff;
-    private static readonly List<(double HdgErr, double Climb, double Q, double Bank, double Stick, double Roll)> _hhTail = new();
+    private static readonly List<(double HdgErr, double Climb, double Q, double Bank, double Stick, double Roll, double Flown)> _hhTail = new();
     private static readonly List<string> _hhResults = new();
     private static int _hhFails;
     private static bool _hhWasHeading, _hhClimbed;
+    private static float _hhThrottle = -1f;
 
     private static void HoldTest(Vehicle v, double t)
     {
@@ -157,6 +163,7 @@ internal static class GearScenario
             _hhWasHeading = HeadingHold.Heading;
             HeadingHold.TestOff = false;
             HeadingHold.Heading = true;
+            HeadingHold.TestArmed = true;
             if (v.FlightComputer.AttitudeMode == FlightComputerAttitudeMode.Manual)
                 InputEvents.VehicleInputBuffer.Add(new InputEvents.VehicleInputData { Vehicle = v, Action = InputAction.ToggleStabilization, KeyAction = Brutal.GlfwApi.GlfwKeyAction.Press });
             _hhStage = 0; _hhStart = t; _hhH0 = double.NaN; _hhResults.Clear(); _hhFails = 0; _hhNext = t; _hhClimbed = false;
@@ -193,14 +200,14 @@ internal static class GearScenario
         {
             var flt = WingFlight.FlightOf(v);
             double3 cmdNow = HeadingHold.CommandFor(v) ?? default;
-            _hhTail.Add((Math.Abs(err), HeadingHold.NowClimbDeg, (flt?.Rates.X ?? 0.0) * 180.0 / Math.PI, HeadingHold.NowBankDeg, cmdNow.X, cmdNow.Y));
+            _hhTail.Add((Math.Abs(err), HeadingHold.NowClimbDeg, (flt?.Rates.X ?? 0.0) * 180.0 / Math.PI, HeadingHold.NowBankDeg, cmdNow.X, cmdNow.Y, HeadingHold.ClimbFlownDeg));
         }
         if (t >= _hhNext)
         {
             _hhNext = t + 1.0;
             var fl = WingFlight.FlightOf(v);
             Report($"TRACE hold {st.Name} +{el:F0} s: heading {HeadingHold.NowHeadingDeg:000} (want {want:000}, off {err:+0.0;-0.0}), climb {HeadingHold.NowClimbDeg:+0.0;-0.0} (want {st.Climb:+0;-0;0}), " +
-                   $"bank {HeadingHold.NowBankDeg:+0;-0;0}, {Speed(v):F0} m/s, {Height(v):F0} m, {(HeadingHold.Flying ? "flying" : "NOT: " + HeadingHold.Why)}, step {HeadingHold.LastStepS * 1000:F0} ms, damping kept {WingFlight.FlightOf(v)?.WarpEase ?? 1.0:F2}, cmd {HeadingHold.CommandFor(v)?.ToString() ?? "-"}, rates {fl?.Rates.ToString() ?? "-"}");
+                   $"bank {HeadingHold.NowBankDeg:+0;-0;0}, {Speed(v):F0} m/s, {Height(v):F0} m, {(HeadingHold.Flying ? "flying" : "NOT: " + HeadingHold.Why)}, step {HeadingHold.LastStepS * 1000:F0} ms, damping kept {WingFlight.FlightOf(v)?.WarpEase ?? 1.0:F2}, jets {string.Join(" ", JetParts.Jets(v).Select(j => $"{j.Unit.Throttle:F2}/{j.Unit.Applied / 1000:F0}kN/{j.Unit.Supply:F2}"))} active {v.IsAnyEngineActive()} pilot {WingFlight.EngineInputs(v).Throttle:F2}, cmd {HeadingHold.CommandFor(v)?.ToString() ?? "-"}, rates {fl?.Rates.ToString() ?? "-"}");
         }
         if (v.Parts.Parts.Length < _seamParts) { HoldEnd(false, $"something came off in '{st.Name}'"); return; }
         if (Height(v) < 120.0) { HoldEnd(false, $"down to {Height(v):F0} m in '{st.Name}'"); return; }
@@ -221,10 +228,15 @@ internal static class GearScenario
         for (int i = 1; i < _hhTail.Count; i++) busy += Math.Abs(_hhTail[i].Stick - _hhTail[i - 1].Stick) + Math.Abs(_hhTail[i].Roll - _hhTail[i - 1].Roll);
         busy /= tailSeconds * Math.Max(1.0, Universe.GetSimulationSpeed());     // per simulated second
         bool calm = qSd < 0.3 && bankSd < 1.0 && busy < 0.5;
-        bool ok = _hhOff <= 0.05 * _hhSamples && meanErr < 3.0 && Math.Abs(meanClimb - st.Climb) < 1.0 && spread < 0.5 && _hhOver < 10.0 && calm;
+        // The climb is scored against the one the hold chose to fly: where the speed or the ground made it fly less than
+        // the stage asks (HeadingHold.Easing), that is the hold doing its job (Concordia_005 at 60 % throttle, 2026-12-01).
+        double flownMean = _hhTail.Count > 0 ? _hhTail.Average(x => x.Flown) : st.Climb;
+        bool ok = _hhOff <= 0.05 * _hhSamples && meanErr < 3.0 && Math.Abs(meanClimb - flownMean) < 1.0 && spread < 0.5 && _hhOver < 10.0 && calm;
+        if (st.Name == "engines idle")
+            ok = _hhOff <= 0.05 * _hhSamples && _hhMinSpeed > 1.05 * HeadingHold.StallMs && qSd < 1.0 && bankSd < 1.0;
         if (!ok) _hhFails++;
         string line = $"{st.Name}: {(ok ? "good" : "POOR")}, heading within 5 deg after {(double.IsNaN(_hhHdgAt) ? "never" : $"{_hhHdgAt:F0} s")}, climb within 1 deg after {(double.IsNaN(_hhClimbAt) ? "never" : $"{_hhClimbAt:F0} s")}, " +
-                      $"overshoot {_hhOver:F1} deg, bank up to {_hhBank:F0}, last 10 s: heading off {meanErr:F1}, climb {meanClimb:+0.0;-0.0} (spread {spread:F2}), slowest {_hhMinSpeed:F0} m/s, hold off {_hhOff} of {_hhSamples} frames, height {Height(v):F0} m, warp {Universe.GetSimulationSpeed():F0}x, fuel {v.PropellantMass:F0} kg; wobble: nose {qSd:F2} deg/s, wings {bankSd:F2} deg, stick {busy:F2}/s{(calm ? "" : " TOO MUCH")}";
+                      $"overshoot {_hhOver:F1} deg, bank up to {_hhBank:F0}, last 10 s: heading off {meanErr:F1}, climb {meanClimb:+0.0;-0.0} (flying {flownMean:+0.0;-0.0}, spread {spread:F2}), slowest {_hhMinSpeed:F0} m/s (stall {HeadingHold.StallMs:F0}), hold off {_hhOff} of {_hhSamples} frames, height {Height(v):F0} m, warp {Universe.GetSimulationSpeed():F0}x, fuel {v.PropellantMass:F0} kg; wobble: nose {qSd:F2} deg/s, wings {bankSd:F2} deg, stick {busy:F2}/s{(calm ? "" : " TOO MUCH")}";
         _hhResults.Add(line);
         Report("HOLD " + line);
         _hhStage++;
@@ -249,6 +261,8 @@ internal static class GearScenario
         double err0 = ((HeadingHold.NowHeadingDeg - want + 540.0) % 360.0) - 180.0;
         _hhTurnSign = st.Name == "roll upset" ? 0 : err0 < 0.0 ? 1 : -1;            // a turn from below the heading overshoots above it (none for the upset)
         if (Math.Abs(Universe.GetSimulationSpeed() - st.Warp) > 1e-3) Universe.SetSimulationSpeed(st.Warp, alert: false);
+        if (st.Name == "engines idle") { _hhThrottle = WingFlight.EngineInputs(v).Throttle; WingFlight.Engines(v, true, 0f); }
+        else if (_hhThrottle >= 0f) { WingFlight.Engines(v, true, _hhThrottle); _hhThrottle = -1f; }
         _hhStageT0 = t; _hhNext = t; _hhHdgAt = double.NaN; _hhClimbAt = double.NaN; _hhOver = 0.0; _hhBank = 0.0;
         _hhMinSpeed = double.MaxValue; _hhSamples = 0; _hhOff = 0; _hhTail.Clear();
     }
@@ -258,6 +272,7 @@ internal static class GearScenario
         HeadingHold.Heading = _hhWasHeading;
         HeadingHold.TestOff = true;
         HeadingHold.TestRoll = null;
+        HeadingHold.TestArmed = false;
         if (Universe.GetSimulationSpeed() != 1.0) Universe.SetSimulationSpeed(1.0, alert: false);
         _hhStage = -1;
         _towed = null;
@@ -2463,7 +2478,9 @@ internal static class GearScenario
 
     /// <summary>Puts a craft from the vehicle library on the home body's ground at a latitude and longitude, aglM above it (Airships' SpawnCraft).</summary>
     /// <summary>The "airhold" mode's start: height over the ground, m, and speed along the nose, m/s.</summary>
-    private const double AirStartM = 1500.0, AirStartSpeed = 120.0;
+    // (5000 m: at 30x a 3 degree descent of 15 real seconds is 7.5 simulated minutes, 7 km at 300 m/s, and from 1500 m
+    // Concordia_005 reached the sea, 2026-12-01)
+    private const double AirStartM = 5000.0, AirStartSpeed = 120.0;
 
     private static void SpawnCraft(string craft, double lat, double lon, double aglM, double speedAlongNose = 0.0)
     {

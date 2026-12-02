@@ -43,7 +43,32 @@ internal static class WingFlight
         public float Angle;
         /// <summary>The craft's own sum, the same object on every wing of a craft: the workers leave the wings' load there.</summary>
         public Sum? Total;
+        /// <summary>
+        /// The wing cut along its span (Slices across): each slice meets the air at its own place, with its own twist, and
+        /// stalls on its own. Apply flies these; Point, Normal and Chord above stay the whole panel's, for the assist's sums.
+        /// </summary>
+        public Slice[]? Slices;
     }
+
+    /// <summary>One spanwise slice of a wing, in the craft's frame like the Wing it belongs to.</summary>
+    public sealed class Slice
+    {
+        public required WingSection Section;
+        public double3 Point, SurfacePoint, Normal, Chord;
+        /// <summary>Last step's angle of attack (deg) and lift coefficient, for the bridge's `wings` readout.</summary>
+        public float AlphaDeg, Lift;
+    }
+
+    /// <summary>The controlled craft's wings as Prepare last built them, with the part each is (for the bridge's `wings` readout).</summary>
+    public static (int Ordinal, Part Part, Wing Wing)[] ControlledWings = Array.Empty<(int, Part, Wing)>();
+
+    /// <summary>
+    /// How many slices a wing is flown as. One point for a whole panel made each half-wing stall all at once: Rhen's
+    /// SimplePassenger_005 snapped over at 120 degrees a second the moment one side passed its stall (2026-12-01: "a very
+    /// strong roll force spontaneously when i pull up"). With slices the stall spreads from wherever the wing meets the
+    /// air steepest, twist counts, and a rolling wing damps the roll along its whole span, as a real one does.
+    /// </summary>
+    private const int Slices = 6;
 
     /// <summary>What a craft's wings push with together, for the G limiter and the flight menu.</summary>
     public sealed class Sum
@@ -94,6 +119,8 @@ internal static class WingFlight
         public double GBase => Pitch.Base;
         public double Trim => Pitch.Trim;
         /// <summary>How fast a full roll stick would roll the craft here, rad/s, worked out from its surfaces and its wings' resistance to rolling (Prepare), and the share of the stick the roll limiter lets through.</summary>
+        /// <summary>The angle of attack, deg, at which the craft's biggest lifting wing stalls at its root (HeadingHold's take-off rotates to under it).</summary>
+        public double StallAlphaDeg = 12.0;
         public double RollFull, RollAuthority = 1.0;
         /// <summary>How much faster than its wings say the craft has shown itself to roll (the roll limiter's own correction), and its spin about its pitch, roll and yaw axes at the last step, rad/s.</summary>
         public double RollTrim = 1.0;
@@ -241,6 +268,8 @@ internal static class WingFlight
         public double3 Scale;
         public WingSection? Section;
         public Vector3 QuarterChord, SurfaceAt, HingeOrigin, HingeAxis, Up, Forward;
+        /// <summary>The slices in the part's frame (Slice's vectors as Vector3), worked out with the shape.</summary>
+        public (WingSection Section, Vector3 Point, Vector3 SurfaceAt, Vector3 Up, Vector3 Forward)[]? Cut;
         public float Deflection, Posed = float.NaN;
         public bool MassChanged;
         /// <summary>An all-moving wing (WingParts.IsMoving): the whole panel turns about HingeAxis through HingeOrigin. And how far whatever steers on this wing travels each way, rad.</summary>
@@ -655,6 +684,7 @@ internal static class WingFlight
             Piece? flap = WingPanel.Build(s).FirstOrDefault(p => p.Name == "Surface");
             if (flap?.HingeAxis is { } axis) { st.HingeOrigin = flap.Origin; st.HingeAxis = axis; }
         }
+        st.Cut = Cut(s, st.Section, finish);
         st.Moving = WingParts.IsMoving(wing);
         st.Travel = st.Moving ? (float)(WingParts.MovingTravelDeg(s) * Math.PI / 180.0) : st.Section.SurfaceMaxRad;
         if (st.Moving)
@@ -669,6 +699,40 @@ internal static class WingFlight
         // A wing whose shape has just been read (a craft fresh from its file) gets its own mass.
         st.MassChanged = WingBody.ApplyMass(wing);
         return st;
+    }
+
+    /// <summary>
+    /// The panel cut into Slices strips along its span. Each strip has its own area and chord, its quarter-chord point, its
+    /// twist (WingPanelShape.Place: nose down by TwistDeg x span share, about the quarter chord), and the part of the
+    /// built-in surface that lies in it. The lift slope stays the whole wing's (its aspect ratio and sweep), so a strip
+    /// is a share of the wing, not a little wing of its own.
+    /// </summary>
+    private static (WingSection, Vector3, Vector3, Vector3, Vector3)[] Cut(WingPanelShape s, WingSection whole, Matrix4x4 finish)
+    {
+        var cut = new (WingSection, Vector3, Vector3, Vector3, Vector3)[Slices];
+        for (int k = 0; k < Slices; k++)
+        {
+            double e0 = (double)k / Slices, e1 = (double)(k + 1) / Slices, mid = 0.5 * (e0 + e1);
+            double area = 0.5 * (s.ChordAt(e0) + s.ChordAt(e1)) * (e1 - e0) * s.Span;
+            double share = 0.0, at = mid;
+            if (s.HasSurface)
+            {
+                double o0 = Math.Max(e0, s.SurfaceInner), o1 = Math.Min(e1, s.SurfaceOuter);
+                if (o1 > o0)
+                {
+                    share = 0.5 * (s.ChordAt(o0) + s.ChordAt(o1)) * (o1 - o0) * s.Span / area;
+                    at = 0.5 * (o0 + o1);
+                }
+            }
+            double th = s.TwistDeg * mid * Math.PI / 180.0;
+            var forward = new Vector3((float)Math.Cos(th), 0f, (float)-Math.Sin(th));
+            var up = new Vector3((float)Math.Sin(th), 0f, (float)Math.Cos(th));
+            WingSection sec = whole with { Area = (float)area, MeanChord = (float)s.ChordAt(mid), SurfaceShare = (float)share };
+            cut[k] = (sec, Vector3.Transform(s.Place(mid, 0.25, 0.0), finish),
+                      Vector3.Transform(s.Place(at, 1.0 - 0.5 * s.SurfaceChordShare, 0.0), finish),
+                      Vector3.Normalize(Vector3.TransformNormal(up, finish)), Vector3.Normalize(Vector3.TransformNormal(forward, finish)));
+        }
+        return cut;
     }
 
     /// <summary>Main thread, once a physics step: every wing aboard read, its surface moved toward the command and posed.</summary>
@@ -703,9 +767,17 @@ internal static class WingFlight
             double3 P(Vector3 v) => new double3(v.X, v.Y, v.Z).Transform(q) + at;
             double3 D(Vector3 v) => new double3(v.X, v.Y, v.Z).Transform(q);
             var w = new Wing { Section = st.Section, Point = P(st.QuarterChord), SurfacePoint = P(st.SurfaceAt), Normal = D(st.Up), Chord = D(st.Forward) };
+            if (st.Cut is { } cut)
+            {
+                w.Slices = new Slice[cut.Length];
+                for (int k = 0; k < cut.Length; k++)
+                    w.Slices[k] = new Slice { Section = cut[k].Section, Point = P(cut[k].Point), SurfacePoint = P(cut[k].SurfaceAt), Normal = D(cut[k].Up), Chord = D(cut[k].Forward) };
+            }
             (read ??= new()).Add((part, st, w, ordinal));
         }
         if (massChanged) vehicle.Parts.RefreshStaticMass();
+        if (read is not null && ReferenceEquals(vehicle, Program.ControlledVehicle))
+            ControlledWings = read.Select(r => (r.Ordinal, r.Part, r.W)).ToArray();
         if (read is null) { Flights.Remove(vehicle); return Array.Empty<Wing>(); }
 
         Flight fl = Flights.GetValue(vehicle, _ => new Flight());
@@ -723,6 +795,16 @@ internal static class WingFlight
         double liftArea = 0.0;
         foreach (var (_, _, w, _) in read) liftArea += w.Section.Area * w.Section.MaxLift * Math.Abs(double3.Dot(w.Normal, top));
         fl.GAvailable = fl.Q * liftArea / weight;
+        {
+            double biggest = 0.0;
+            foreach (var (_, _, w, _) in read)
+            {
+                double size = w.Section.Area * Math.Abs(double3.Dot(w.Normal, top));
+                if (size <= biggest) continue;
+                biggest = size;
+                fl.StallAlphaDeg = (w.Section.ZeroLiftRad + w.Section.MaxLift / WingLift.Slope(w.Section, (float)fl.Mach)) * 180.0 / Math.PI;
+            }
+        }
         fl.Total.Up = top;
         fl.GNow = fl.Total.Normal / weight;
         fl.GAvailable = Math.Max(fl.GAvailable, 0.0);
@@ -886,6 +968,8 @@ internal static class WingFlight
                     double3 Turned(double3 x) => x * cos + double3.Cross(hinge, x) * sin + hinge * (double3.Dot(hinge, x) * (1.0 - cos));
                     w.Normal = Turned(w.Normal);
                     w.Chord = Turned(w.Chord);
+                    if (w.Slices is { } turning)
+                        foreach (Slice sl in turning) { sl.Normal = Turned(sl.Normal); sl.Chord = Turned(sl.Chord); }
                     w.Deflection = 0f;
                 }
                 else w.Deflection = st.Deflection;
@@ -936,28 +1020,39 @@ internal static class WingFlight
         bool first = true;
         foreach (Wing w in wings)
         {
-            double3 arm = w.Point - com;
-            double3 v = airBody + double3.Cross(turnBody, arm) * (w.Total?.TurnEase ?? 1.0);
-            // Only the flow in the section's own plane (chord and upper side) makes lift; the flow along the span does not.
-            double along = double3.Dot(v, w.Chord), up = double3.Dot(v, w.Normal);
-            double speed2 = along * along + up * up;
-            if (speed2 < 1.0) continue;
-            double speed = Math.Sqrt(speed2);
-            float alpha = (float)Math.Atan2(-up, along);
-            float mach = soundSpeed > 1.0 ? (float)(speed / soundSpeed) : 0f;
-            WingLift.Coefficients c = WingLift.At(w.Section, alpha, w.Deflection, mach);
-            double q = 0.5 * density * speed2 * w.Section.Area;
-            // Drag against the flow, lift square to it toward the upper side, both in the section's plane.
-            double3 flow = (w.Chord * along + w.Normal * up) / speed;
-            double3 lift = w.Normal * (along / speed) - w.Chord * (up / speed);
-            result.AddForceBody(arm, q * (c.Lift * lift - c.Drag * flow));
-            force += q * ((c.Lift + c.SurfaceLift) * lift - c.Drag * flow);
-            liftSum += q * (c.Lift + c.SurfaceLift);
-            dragSum += q * c.Drag;
-            if (first) { LastAlphaDeg = alpha * 180.0 / Math.PI; first = false; }
-            if (c.SurfaceLift != 0f) result.AddForceBody(w.SurfacePoint - com, q * c.SurfaceLift * lift);
-            // The camber's pitching moment: about the span, nose down when negative.
-            if (c.Moment != 0f) result.AddPureTorqueBody(double3.Cross(w.Chord, w.Normal) * (q * w.Section.MeanChord * c.Moment));
+            Slice[]? slices = w.Slices;
+            int count = slices?.Length ?? 1;
+            for (int k = 0; k < count; k++)
+            {
+                WingSection section = slices is null ? w.Section : slices[k].Section;
+                double3 point = slices is null ? w.Point : slices[k].Point, surfacePoint = slices is null ? w.SurfacePoint : slices[k].SurfacePoint;
+                double3 normal = slices is null ? w.Normal : slices[k].Normal, chord = slices is null ? w.Chord : slices[k].Chord;
+                bool report = first && k == count / 2;
+                double3 arm = point - com;
+                double3 v = airBody + double3.Cross(turnBody, arm) * (w.Total?.TurnEase ?? 1.0);
+                // Only the flow in the section's own plane (chord and upper side) makes lift; the flow along the span does not.
+                double along = double3.Dot(v, chord), up = double3.Dot(v, normal);
+                double speed2 = along * along + up * up;
+                if (speed2 < 1.0) continue;
+                double speed = Math.Sqrt(speed2);
+                float alpha = (float)Math.Atan2(-up, along);
+                float mach = soundSpeed > 1.0 ? (float)(speed / soundSpeed) : 0f;
+                WingLift.Coefficients c = WingLift.At(section, alpha, w.Deflection, mach);
+                double q = 0.5 * density * speed2 * section.Area;
+                // Drag against the flow, lift square to it toward the upper side, both in the section's plane.
+                double3 flow = (chord * along + normal * up) / speed;
+                double3 lift = normal * (along / speed) - chord * (up / speed);
+                result.AddForceBody(arm, q * (c.Lift * lift - c.Drag * flow));
+                force += q * ((c.Lift + c.SurfaceLift) * lift - c.Drag * flow);
+                liftSum += q * (c.Lift + c.SurfaceLift);
+                dragSum += q * c.Drag;
+                if (report) LastAlphaDeg = alpha * 180.0 / Math.PI;
+                if (slices is not null) { slices[k].AlphaDeg = alpha * 180f / MathF.PI; slices[k].Lift = c.Lift + c.SurfaceLift; }
+                if (c.SurfaceLift != 0f) result.AddForceBody(surfacePoint - com, q * c.SurfaceLift * lift);
+                // The camber's pitching moment: about the span, nose down when negative.
+                if (c.Moment != 0f) result.AddPureTorqueBody(double3.Cross(chord, normal) * (q * section.MeanChord * c.Moment));
+            }
+            first = false;
         }
         LastLift = liftSum;
         LastDrag = dragSum;
