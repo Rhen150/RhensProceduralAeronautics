@@ -26,6 +26,9 @@ How a cockpit is put to the game, and why (KSA 2026.11, read from its code and i
   builds its aerodynamic mesh from colliders, so the hull follows the nose.
 """
 import json
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from editor_tags import refs as editor_tag_refs  # the mod's own editor category
 import os
 import shutil
 import sys
@@ -160,7 +163,7 @@ def gamedata(c):
                f'    <!-- {blurb} -->',
                thumbnail(c),
                '    <EditorTags Modify="Extend">',
-               f'      <EditorTag Ref="{c.get("editor_tag", "Structural")}" />',
+               f'      {editor_tag_refs(c.get("editor_tag", "Structural"))}',
                '    </EditorTags>',
                '    <Diameters Modify="Extend">',
                f'      <Diameter M="{c["diameter"]:g}" />',
@@ -199,7 +202,7 @@ def gamedata(c):
            f'    <!-- {blurb} -->',
            thumbnail(c),
            '    <EditorTags Modify="Extend">',
-           f'      <EditorTag Ref="{c.get("editor_tag", "Capsules")}" />',
+           f'      {editor_tag_refs(c.get("editor_tag", "Capsules"))}',
            '    </EditorTags>',
            '    <Diameters Modify="Extend">',
            f'      <Diameter M="{c["diameter"]:g}" />',

@@ -8,7 +8,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
-    <Version>0.5.0</Version>
+    <Version>0.5.1</Version>
     <!-- No local paths in the shipped DLL: a reproducible build with the source folder mapped to a neutral root, and
          the debug symbols embedded under that root (otherwise the PDB's full path on the build machine is written in). -->
     <Deterministic>true</Deterministic>

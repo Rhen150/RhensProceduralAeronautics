@@ -8,7 +8,7 @@
        (worked out with the game's own maths library, 2026-11-25). -->
   <Part Id="ProcAeroParts_Wing" Modify="Patch" DisplayName="Procedural wing">
     <ThumbnailRotation X="-1.5708" />
-    <EditorTags Modify="Extend"><EditorTag Ref="Structural" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsStructural" /></EditorTags>
     <InertMasses Modify="Extend">
       <SolidCuboidMass>
         <Mass Kg="100" />
@@ -30,7 +30,7 @@
   </Part>
   <Part Id="ProcAeroParts_WingMoving" Modify="Patch" DisplayName="Procedural all-moving wing">
     <ThumbnailRotation X="-1.5708" />
-    <EditorTags Modify="Extend"><EditorTag Ref="Structural" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsStructural" /></EditorTags>
     <InertMasses Modify="Extend">
       <SolidCuboidMass>
         <Mass Kg="100" />

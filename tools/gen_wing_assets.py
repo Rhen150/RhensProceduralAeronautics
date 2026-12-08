@@ -14,6 +14,9 @@ written directly, with the attributes KSA uploads (position, normal, uv) and 32-
     python tools/gen_wing_assets.py
 """
 import json
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from editor_tags import refs as editor_tag_refs  # the mod's own editor category
 import os
 import struct
 import zlib
@@ -307,7 +310,7 @@ game = HEAD + """  <!-- Mass and collider are stand-ins: the mod sizes both from
        (worked out with the game's own maths library, 2026-11-25). -->
   <Part Id="ProcAeroParts_Wing" Modify="Patch" DisplayName="Procedural wing">
     <ThumbnailRotation X="-1.5708" />
-    <EditorTags Modify="Extend"><EditorTag Ref="Structural" /></EditorTags>
+    <EditorTags Modify="Extend">""" + editor_tag_refs("Structural") + """</EditorTags>
     <InertMasses Modify="Extend">
       <SolidCuboidMass>
         <Mass Kg="100" />
@@ -329,7 +332,7 @@ game = HEAD + """  <!-- Mass and collider are stand-ins: the mod sizes both from
   </Part>
   <Part Id="ProcAeroParts_WingMoving" Modify="Patch" DisplayName="Procedural all-moving wing">
     <ThumbnailRotation X="-1.5708" />
-    <EditorTags Modify="Extend"><EditorTag Ref="Structural" /></EditorTags>
+    <EditorTags Modify="Extend">""" + editor_tag_refs("Structural") + """</EditorTags>
     <InertMasses Modify="Extend">
       <SolidCuboidMass>
         <Mass Kg="100" />

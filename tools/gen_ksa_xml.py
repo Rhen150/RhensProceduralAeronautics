@@ -16,6 +16,9 @@ position (Airships' notes: removing one kills the game on every save holding the
     python tools/gen_ksa_xml.py
 """
 import json
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from editor_tags import refs as editor_tag_refs  # the mod's own editor category
 import os
 import re
 
@@ -123,7 +126,7 @@ for gear, entries in parts.items():
     mass = max(20.0, 0.035 * static_kn * 1000.0 / 9.81)
     label = LABEL.get(f"asm_{gear}", gear)
     game.append(f'  <Part Id="ProcAeroParts_Gear_{gear}" Modify="Patch" DisplayName="Gear pod: {label.split(":")[0]}">')
-    game.append('    <EditorTags Modify="Extend"><EditorTag Ref="Landing" /></EditorTags>')
+    game.append(f'    <EditorTags Modify="Extend">{editor_tag_refs("Landing")}</EditorTags>')
     game.append('    <InertMasses Modify="Extend">')
     game.append("      <SolidCuboidMass>")
     game.append(f'        <Mass Kg="{mass:.0f}" />')

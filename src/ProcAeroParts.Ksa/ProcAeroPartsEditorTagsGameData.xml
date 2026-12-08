@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by tools/editor_tags.py. The mod's category in the editor's parts list, and hidden tags that
+     give each part the flags of the stock category it would otherwise be in. -->
+<Assets>
+  <EditorTagDef Id="Proc Aero" />
+  <EditorTagDef Id="ProcAeroParts.AsCapsules" FaceSnapBlacklist="true" RootPartWhitelist="true" FaceSnapTargetWhitelist="true" DiameterFilterlist="true" NotaCategory="true" />
+  <EditorTagDef Id="ProcAeroParts.AsEngines" FaceSnapBlacklist="true" RootPartWhitelist="true" DiameterFilterlist="true" NotaCategory="true" />
+  <EditorTagDef Id="ProcAeroParts.AsStructural" RootPartWhitelist="true" FaceSnapTargetWhitelist="true" DiameterFilterlist="true" NotaCategory="true" />
+  <EditorTagDef Id="ProcAeroParts.AsFuelTanks" RootPartWhitelist="true" FaceSnapTargetWhitelist="true" DiameterFilterlist="true" NotaCategory="true" />
+</Assets>

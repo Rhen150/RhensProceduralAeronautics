@@ -3,6 +3,7 @@ name = "ProcAeroParts"
 
 # Listed one by one: a file left out of this list is never loaded, and nothing reports it.
 assets = [
+    "ProcAeroPartsEditorTagsGameData.xml",
     "ProcAeroPartsAssets.xml",
     "ProcAeroPartsGameData.xml",
     "ProcAeroPartsWingAssets.xml",

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.1 (2026-12-08)
+
+- **All the mod's parts in one place.** The editor's parts list has a category of its own, **PROC AERO**, holding
+  every wing, engine, intake, landing gear, cockpit and fuselage module. They were spread over the stock Capsules,
+  Engines, Fuel Tanks, Landing and Structural categories. Each part keeps its old rules (which parts can be the
+  root part, face snapping, the diameter filter), so building works as before.
+
 ## 0.5.0 (2026-12-08)
 
 - **Now Rhenium Aerospace Procedural Aeronautics**, the label Rhen publishes his KSA mods under. The folder, the DLL

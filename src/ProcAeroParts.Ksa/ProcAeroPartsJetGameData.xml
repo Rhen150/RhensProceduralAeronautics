@@ -23,7 +23,7 @@
   </SubPart>
   <Part Id="ProcAeroParts_Jet_Turbojet" Modify="Patch" DisplayName="TJA1-155 Caracal, afterburning turbojet 1 m">
     <ThumbnailRotation X="-1.5708" Z="-1.5708" />
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsEngines" /></EditorTags>
     <Diameters Modify="Extend"><Diameter M="1" /></Diameters>
     <RocketEngineControllers Modify="Extend">
       <RocketEngineController Key="PAJ-10 Turbojet">
@@ -106,7 +106,7 @@
   </SubPart>
   <Part Id="ProcAeroParts_Jet_Turbofan" Modify="Patch" DisplayName="TFC1-46 Lynx, turbofan 1 m">
     <ThumbnailRotation X="-1.5708" Z="-1.5708" />
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsEngines" /></EditorTags>
     <Diameters Modify="Extend"><Diameter M="1" /></Diameters>
     <RocketEngineControllers Modify="Extend">
       <RocketEngineController Key="PAJ-10 Turbofan">
@@ -301,7 +301,7 @@
   </SubPart>
   <Part Id="ProcAeroParts_Jet_Combined" Modify="Patch" DisplayName="DMR1-110 Margay, dual mode, air and oxygen 1 m">
     <ThumbnailRotation X="-1.5708" Z="-1.5708" />
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsEngines" /></EditorTags>
     <Diameters Modify="Extend"><Diameter M="1" /></Diameters>
     <RocketEngineControllers Modify="Extend">
       <RocketEngineController Key="PAJ-10 Dual mode">
@@ -431,7 +431,7 @@
   </SubPart>
   <Part Id="ProcAeroParts_Jet_Large" Modify="Patch" DisplayName="TJM2-500 Leopard, methane cruise turbojet 2 m">
     <ThumbnailRotation X="-1.5708" Z="-1.5708" />
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsEngines" /></EditorTags>
     <Diameters Modify="Extend"><Diameter M="2" /></Diameters>
     <RocketEngineControllers Modify="Extend">
       <RocketEngineController Key="PAJ-20 Turbojet">
@@ -529,7 +529,7 @@
   </SubPart>
   <Part Id="ProcAeroParts_Jet_CombinedSmall" Modify="Patch" DisplayName="DMR0.5-28 Chinchilla, dual mode, air and oxygen 0.5 m">
     <ThumbnailRotation X="-1.5708" Z="-1.5708" />
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsEngines" /></EditorTags>
     <Diameters Modify="Extend"><Diameter M="0.5" /></Diameters>
     <RocketEngineControllers Modify="Extend">
       <RocketEngineController Key="PAJ-05 Dual mode">
@@ -755,7 +755,7 @@
   </SubPart>
   <Part Id="ProcAeroParts_Jet_CombinedLarge" Modify="Patch" DisplayName="DMR2-440 Irbis, dual mode, air and oxygen 2 m">
     <ThumbnailRotation X="-1.5708" Z="-1.5708" />
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsEngines" /></EditorTags>
     <Diameters Modify="Extend"><Diameter M="2" /></Diameters>
     <RocketEngineControllers Modify="Extend">
       <RocketEngineController Key="PAJ-20 Dual mode">
@@ -885,7 +885,7 @@
   </SubPart>
   <Part Id="ProcAeroParts_Jet_Hybrid" Modify="Patch" DisplayName="HEF1-80 Serval, electric-assisted fan 1 m">
     <ThumbnailRotation X="-1.5708" Z="-1.5708" />
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsEngines" /></EditorTags>
     <Diameters Modify="Extend"><Diameter M="1" /></Diameters>
     <RocketEngineControllers Modify="Extend">
       <RocketEngineController Key="PAJ-10 Hybrid">
@@ -979,7 +979,7 @@
   </SubPart>
   <Part Id="ProcAeroParts_Jet_HybridSmall" Modify="Patch" DisplayName="HEF0.5-20 Jerboa, electric-assisted fan 0.5 m">
     <ThumbnailRotation X="-1.5708" Z="-1.5708" />
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsEngines" /></EditorTags>
     <Diameters Modify="Extend"><Diameter M="0.5" /></Diameters>
     <RocketEngineControllers Modify="Extend">
       <RocketEngineController Key="PAJ-05 Hybrid">
@@ -1073,7 +1073,7 @@
   </SubPart>
   <Part Id="ProcAeroParts_Jet_HybridLarge" Modify="Patch" DisplayName="HEF2-320 Panther, electric-assisted fan 2 m">
     <ThumbnailRotation X="-1.5708" Z="-1.5708" />
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsEngines" /></EditorTags>
     <Diameters Modify="Extend"><Diameter M="2" /></Diameters>
     <RocketEngineControllers Modify="Extend">
       <RocketEngineController Key="PAJ-20 Hybrid">
@@ -1167,7 +1167,7 @@
   </SubPart>
   <Part Id="ProcAeroParts_Jet_Large3m" Modify="Patch" DisplayName="TJM3-1125 Sabretooth, methane cruise turbojet 3 m">
     <ThumbnailRotation X="-1.5708" Z="-1.5708" />
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsEngines" /></EditorTags>
     <Diameters Modify="Extend"><Diameter M="3" /></Diameters>
     <RocketEngineControllers Modify="Extend">
       <RocketEngineController Key="PAJ-30 Turbojet">
@@ -1475,7 +1475,7 @@
   </SubPart>
   <Part Id="ProcAeroParts_Jet_CombinedHuge" Modify="Patch" DisplayName="DMR3-990 Sphinx, dual mode, air and oxygen 3 m">
     <ThumbnailRotation X="-1.5708" Z="-1.5708" />
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsEngines" /></EditorTags>
     <Diameters Modify="Extend"><Diameter M="3" /></Diameters>
     <RocketEngineControllers Modify="Extend">
       <RocketEngineController Key="PAJ-30 Dual mode">
@@ -1629,7 +1629,7 @@
   </SubPart>
   <Part Id="ProcAeroParts_Jet_HybridHuge" Modify="Patch" DisplayName="HEF3-720 Jaguar, electric-assisted fan 3 m">
     <ThumbnailRotation X="-1.5708" Z="-1.5708" />
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsEngines" /></EditorTags>
     <Diameters Modify="Extend"><Diameter M="3" /></Diameters>
     <RocketEngineControllers Modify="Extend">
       <RocketEngineController Key="PAJ-30 Hybrid">
@@ -1723,7 +1723,7 @@
   </SubPart>
   <Part Id="ProcAeroParts_Jet_TurbojetSmall" Modify="Patch" DisplayName="TJA0.5-39 Chipmunk, afterburning turbojet 0.5 m">
     <ThumbnailRotation X="-1.5708" Z="-1.5708" />
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsEngines" /></EditorTags>
     <Diameters Modify="Extend"><Diameter M="0.5" /></Diameters>
     <RocketEngineControllers Modify="Extend">
       <RocketEngineController Key="PAJ-05 Turbojet">
@@ -1806,7 +1806,7 @@
   </SubPart>
   <Part Id="ProcAeroParts_Jet_TurbojetLarge" Modify="Patch" DisplayName="TJA2-620 Cheetah, afterburning turbojet 2 m">
     <ThumbnailRotation X="-1.5708" Z="-1.5708" />
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsEngines" /></EditorTags>
     <Diameters Modify="Extend"><Diameter M="2" /></Diameters>
     <RocketEngineControllers Modify="Extend">
       <RocketEngineController Key="PAJ-20 Turbojet">
@@ -1889,7 +1889,7 @@
   </SubPart>
   <Part Id="ProcAeroParts_Jet_TurbojetHuge" Modify="Patch" DisplayName="TJA3-1395 Lion, afterburning turbojet 3 m">
     <ThumbnailRotation X="-1.5708" Z="-1.5708" />
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsEngines" /></EditorTags>
     <Diameters Modify="Extend"><Diameter M="3" /></Diameters>
     <RocketEngineControllers Modify="Extend">
       <RocketEngineController Key="PAJ-30 Turbojet">
@@ -1972,7 +1972,7 @@
   </SubPart>
   <Part Id="ProcAeroParts_Jet_TurbofanSmall" Modify="Patch" DisplayName="TFC0.5-12 Dormouse, turbofan 0.5 m">
     <ThumbnailRotation X="-1.5708" Z="-1.5708" />
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsEngines" /></EditorTags>
     <Diameters Modify="Extend"><Diameter M="0.5" /></Diameters>
     <RocketEngineControllers Modify="Extend">
       <RocketEngineController Key="PAJ-05 Turbofan">
@@ -2047,7 +2047,7 @@
   </SubPart>
   <Part Id="ProcAeroParts_Jet_TurbofanLarge" Modify="Patch" DisplayName="TFC2-184 Cougar, turbofan 2 m">
     <ThumbnailRotation X="-1.5708" Z="-1.5708" />
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsEngines" /></EditorTags>
     <Diameters Modify="Extend"><Diameter M="2" /></Diameters>
     <RocketEngineControllers Modify="Extend">
       <RocketEngineController Key="PAJ-20 Turbofan">
@@ -2122,7 +2122,7 @@
   </SubPart>
   <Part Id="ProcAeroParts_Jet_TurbofanHuge" Modify="Patch" DisplayName="TFC3-414 Tiger, turbofan 3 m">
     <ThumbnailRotation X="-1.5708" Z="-1.5708" />
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsEngines" /></EditorTags>
     <Diameters Modify="Extend"><Diameter M="3" /></Diameters>
     <RocketEngineControllers Modify="Extend">
       <RocketEngineController Key="PAJ-30 Turbofan">
@@ -2197,7 +2197,7 @@
   </SubPart>
   <Part Id="ProcAeroParts_Jet_Large05m" Modify="Patch" DisplayName="TJM0.5-31 Marmot, methane cruise turbojet 0.5 m">
     <ThumbnailRotation X="-1.5708" Z="-1.5708" />
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsEngines" /></EditorTags>
     <Diameters Modify="Extend"><Diameter M="0.5" /></Diameters>
     <RocketEngineControllers Modify="Extend">
       <RocketEngineController Key="PAJ-05 Turbojet">
@@ -2280,7 +2280,7 @@
   </SubPart>
   <Part Id="ProcAeroParts_Jet_Large1m" Modify="Patch" DisplayName="TJM1-125 Bobcat, methane cruise turbojet 1 m">
     <ThumbnailRotation X="-1.5708" Z="-1.5708" />
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsEngines" /></EditorTags>
     <Diameters Modify="Extend"><Diameter M="1" /></Diameters>
     <RocketEngineControllers Modify="Extend">
       <RocketEngineController Key="PAJ-10 Turbojet">
@@ -2342,7 +2342,7 @@
     </InertMasses>
   </Part>
   <Part Id="ProcAeroParts_Intake_Pitot_0p5m" Modify="Patch" DisplayName="Air intake: pitot, subsonic, 0.5 m">
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsEngines" /></EditorTags>
     <Diameters Modify="Extend"><Diameter M="0.5" /></Diameters>
     <InertMasses Modify="Extend">
       <SolidCuboidMass>
@@ -2354,7 +2354,7 @@
     <Connectors Modify="Extend"><Connector Key="_outlet" Modify="Patch"><Flags>ToSurface</Flags></Connector></Connectors>
   </Part>
   <Part Id="ProcAeroParts_Intake_Pitot_1p0m" Modify="Patch" DisplayName="Air intake: pitot, subsonic, 1 m">
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsEngines" /></EditorTags>
     <Diameters Modify="Extend"><Diameter M="1" /></Diameters>
     <InertMasses Modify="Extend">
       <SolidCuboidMass>
@@ -2366,7 +2366,7 @@
     <Connectors Modify="Extend"><Connector Key="_outlet" Modify="Patch"><Flags>ToSurface</Flags></Connector></Connectors>
   </Part>
   <Part Id="ProcAeroParts_Intake_Pitot_2p0m" Modify="Patch" DisplayName="Air intake: pitot, subsonic, 2 m">
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsEngines" /></EditorTags>
     <Diameters Modify="Extend"><Diameter M="2" /></Diameters>
     <InertMasses Modify="Extend">
       <SolidCuboidMass>
@@ -2378,7 +2378,7 @@
     <Connectors Modify="Extend"><Connector Key="_outlet" Modify="Patch"><Flags>ToSurface</Flags></Connector></Connectors>
   </Part>
   <Part Id="ProcAeroParts_Intake_Pitot_3p0m" Modify="Patch" DisplayName="Air intake: pitot, subsonic, 3 m">
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsEngines" /></EditorTags>
     <Diameters Modify="Extend"><Diameter M="3" /></Diameters>
     <InertMasses Modify="Extend">
       <SolidCuboidMass>
@@ -2390,7 +2390,7 @@
     <Connectors Modify="Extend"><Connector Key="_outlet" Modify="Patch"><Flags>ToSurface</Flags></Connector></Connectors>
   </Part>
   <Part Id="ProcAeroParts_Intake_Cone_0p5m" Modify="Patch" DisplayName="Air intake: shock cone, supersonic, 0.5 m">
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsEngines" /></EditorTags>
     <Diameters Modify="Extend"><Diameter M="0.5" /></Diameters>
     <InertMasses Modify="Extend">
       <SolidCuboidMass>
@@ -2402,7 +2402,7 @@
     <Connectors Modify="Extend"><Connector Key="_outlet" Modify="Patch"><Flags>ToSurface</Flags></Connector></Connectors>
   </Part>
   <Part Id="ProcAeroParts_Intake_Cone_1p0m" Modify="Patch" DisplayName="Air intake: shock cone, supersonic, 1 m">
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsEngines" /></EditorTags>
     <Diameters Modify="Extend"><Diameter M="1" /></Diameters>
     <InertMasses Modify="Extend">
       <SolidCuboidMass>
@@ -2414,7 +2414,7 @@
     <Connectors Modify="Extend"><Connector Key="_outlet" Modify="Patch"><Flags>ToSurface</Flags></Connector></Connectors>
   </Part>
   <Part Id="ProcAeroParts_Intake_Cone_2p0m" Modify="Patch" DisplayName="Air intake: shock cone, supersonic, 2 m">
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsEngines" /></EditorTags>
     <Diameters Modify="Extend"><Diameter M="2" /></Diameters>
     <InertMasses Modify="Extend">
       <SolidCuboidMass>
@@ -2426,7 +2426,7 @@
     <Connectors Modify="Extend"><Connector Key="_outlet" Modify="Patch"><Flags>ToSurface</Flags></Connector></Connectors>
   </Part>
   <Part Id="ProcAeroParts_Intake_Cone_3p0m" Modify="Patch" DisplayName="Air intake: shock cone, supersonic, 3 m">
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsEngines" /></EditorTags>
     <Diameters Modify="Extend"><Diameter M="3" /></Diameters>
     <InertMasses Modify="Extend">
       <SolidCuboidMass>
@@ -2438,7 +2438,7 @@
     <Connectors Modify="Extend"><Connector Key="_outlet" Modify="Patch"><Flags>ToSurface</Flags></Connector></Connectors>
   </Part>
   <Part Id="ProcAeroParts_Intake_Ramp_0p5m" Modify="Patch" DisplayName="Air intake: ramp, supersonic, 0.5 m">
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsEngines" /></EditorTags>
     <Diameters Modify="Extend"><Diameter M="0.5" /></Diameters>
     <InertMasses Modify="Extend">
       <SolidCuboidMass>
@@ -2450,7 +2450,7 @@
     <Connectors Modify="Extend"><Connector Key="_outlet" Modify="Patch"><Flags>ToSurface</Flags></Connector></Connectors>
   </Part>
   <Part Id="ProcAeroParts_Intake_Ramp_1p0m" Modify="Patch" DisplayName="Air intake: ramp, supersonic, 1 m">
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsEngines" /></EditorTags>
     <Diameters Modify="Extend"><Diameter M="1" /></Diameters>
     <InertMasses Modify="Extend">
       <SolidCuboidMass>
@@ -2462,7 +2462,7 @@
     <Connectors Modify="Extend"><Connector Key="_outlet" Modify="Patch"><Flags>ToSurface</Flags></Connector></Connectors>
   </Part>
   <Part Id="ProcAeroParts_Intake_Ramp_2p0m" Modify="Patch" DisplayName="Air intake: ramp, supersonic, 2 m">
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsEngines" /></EditorTags>
     <Diameters Modify="Extend"><Diameter M="2" /></Diameters>
     <InertMasses Modify="Extend">
       <SolidCuboidMass>
@@ -2474,7 +2474,7 @@
     <Connectors Modify="Extend"><Connector Key="_outlet" Modify="Patch"><Flags>ToSurface</Flags></Connector></Connectors>
   </Part>
   <Part Id="ProcAeroParts_Intake_Ramp_3p0m" Modify="Patch" DisplayName="Air intake: ramp, supersonic, 3 m">
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsEngines" /></EditorTags>
     <Diameters Modify="Extend"><Diameter M="3" /></Diameters>
     <InertMasses Modify="Extend">
       <SolidCuboidMass>
@@ -2486,7 +2486,7 @@
     <Connectors Modify="Extend"><Connector Key="_outlet" Modify="Patch"><Flags>ToSurface</Flags></Connector></Connectors>
   </Part>
   <Part Id="ProcAeroParts_Intake_Chin_0p5m" Modify="Patch" DisplayName="Air intake: chin, bean mouth, 0.5 m">
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsEngines" /></EditorTags>
     <Diameters Modify="Extend"><Diameter M="0.5" /></Diameters>
     <InertMasses Modify="Extend">
       <SolidCuboidMass>
@@ -2498,7 +2498,7 @@
     <Connectors Modify="Extend"><Connector Key="_outlet" Modify="Patch"><Flags>ToSurface</Flags></Connector></Connectors>
   </Part>
   <Part Id="ProcAeroParts_Intake_Chin_1p0m" Modify="Patch" DisplayName="Air intake: chin, bean mouth, 1 m">
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsEngines" /></EditorTags>
     <Diameters Modify="Extend"><Diameter M="1" /></Diameters>
     <InertMasses Modify="Extend">
       <SolidCuboidMass>
@@ -2510,7 +2510,7 @@
     <Connectors Modify="Extend"><Connector Key="_outlet" Modify="Patch"><Flags>ToSurface</Flags></Connector></Connectors>
   </Part>
   <Part Id="ProcAeroParts_Intake_Chin_2p0m" Modify="Patch" DisplayName="Air intake: chin, bean mouth, 2 m">
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsEngines" /></EditorTags>
     <Diameters Modify="Extend"><Diameter M="2" /></Diameters>
     <InertMasses Modify="Extend">
       <SolidCuboidMass>
@@ -2522,7 +2522,7 @@
     <Connectors Modify="Extend"><Connector Key="_outlet" Modify="Patch"><Flags>ToSurface</Flags></Connector></Connectors>
   </Part>
   <Part Id="ProcAeroParts_Intake_Chin_3p0m" Modify="Patch" DisplayName="Air intake: chin, bean mouth, 3 m">
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend"><EditorTag Ref="Proc Aero" /><EditorTag Ref="ProcAeroParts.AsEngines" /></EditorTags>
     <Diameters Modify="Extend"><Diameter M="3" /></Diameters>
     <InertMasses Modify="Extend">
       <SolidCuboidMass>

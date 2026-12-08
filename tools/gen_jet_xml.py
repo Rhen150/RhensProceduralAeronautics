@@ -28,6 +28,9 @@ How an engine is put together for KSA (2026.11):
     plain PartModel, so the game steers the thrust and the mod's code turns the nozzle to match.
 """
 import json
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from editor_tags import refs as editor_tag_refs  # the mod's own editor category
 import math
 import os
 import re
@@ -484,7 +487,7 @@ def main():
         # its top up (JetThumbnailHook.cs has the rest: where the camera stands, and the smaller engines shown smaller).
         data.append(f'''  <Part Id="{spec["id"]}" Modify="Patch" DisplayName="{display(kind, spec)}">
     <ThumbnailRotation X="-1.5708" Z="-1.5708" />
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend">{editor_tag_refs("Engines")}</EditorTags>
     <Diameters Modify="Extend"><Diameter M="{spec["diameter"]:g}" /></Diameters>
     <RocketEngineControllers Modify="Extend">
       <RocketEngineController Key="{spec["controller"]}">
@@ -537,7 +540,7 @@ def main():
   </Part>
 ''')
         data.append(f'''  <Part Id="{pid}" Modify="Patch" DisplayName="{INTAKE_NAMES[m["kind"]]}, {m["outlet"]:g} m">
-    <EditorTags Modify="Extend"><EditorTag Ref="Engines" /></EditorTags>
+    <EditorTags Modify="Extend">{editor_tag_refs("Engines")}</EditorTags>
     <Diameters Modify="Extend"><Diameter M="{m["outlet"]:g}" /></Diameters>
     <InertMasses Modify="Extend">
       <SolidCuboidMass>
