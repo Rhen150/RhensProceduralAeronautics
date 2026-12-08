@@ -19,6 +19,10 @@
 - **AUTOLAND knows the Cape's three runways**, and the bridge command `autoland go` picks the nearest runway at least
   2 km long.
 - The Cape airfield package no longer reads files from an installed Rhen's Space Launch Catapult beside it.
+- **The stall limiter no longer hunts on brisk aircraft.** On a craft whose nose answers fast (the Harpia) it cut the
+  stick in and out about twice a second in a hard pull; it now holds at the limit.
+- **SAVE REPORT** (bottom of the FLY tab): one zip with the craft, the last 2.5 minutes of the flight recorder, the
+  versions, mods, settings and logs, for bug reports. Your user folder name is taken out of it.
 - The plume preview test window is gone.
 
 ## 0.3.0 (2026-12-08)

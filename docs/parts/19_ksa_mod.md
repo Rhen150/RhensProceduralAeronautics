@@ -1294,3 +1294,42 @@ Rhen: "can we change rate to max out at 100deg/s? and default to 30deg/s" (`Assi
 
 Rhen: "lets remove plume preview from the mods, that was just a test". `PlumePreview.cs` is gone; the recipe lookup
 the afterburner plume needs is `ExhaustRecipes.Ours()`.
+
+## The stall limiter hunted on a brisk craft (2026-12-08)
+
+Rhen, flying the K20 Harpia after the G limit went to 18 g: "there is a new oscilation that is showing up in the harpia
+when pulling up, it doesnt seem to allow me to pull the gs i want to even though i have plenty of speed and authority".
+The recording (`logs/procaeroparts_flight_harpia_pull_osc.csv`, the bridge's `record`) has the angle-of-attack
+limiter, not the G limiter: at 230 m/s with the pull key held, its ceiling flipped between +0.3 and -0.03 of the stick
+about twice a second, the angle of attack between 4.4 and 10.7 degrees (stall about 12.5) and the load between 2 and
+8 g with 11 available. Before that day the G limiter, at 6 g, cut the pull first.
+
+Two faults in `AlphaGuard.Limit`, found offline (`AlphaGuardTests.A_brisk_craft_read_a_step_late_is_held_without_hunting`):
+
+- **The share is read a step late** (the wing's state is read before the physics step the stick acts in), and it was
+  compared with the model as it is now. A craft told the truth about itself hunted from a swing of about 7 radians a
+  second at 72 steps a second; the Harpia's pitch swings at about 10 (alpha peaks 0.32 s after a step at 150 m/s).
+  `Seen` (1 in the game, `WingFlight.Flight.Alpha` and `.Slip`) compares the share with the model as it was when the
+  share was read: a Smith predictor.
+- **The line under the limit counted from a stale Base.** Base, the stick that holds the share where it is, is only
+  followed while the share stands still. A brisk craft brought to the limit straight from a pull found it still at the
+  centred stick: the line pushed to nothing at the limit, the share fell, the settled limit let the stick back, and
+  round again. On a craft that restores itself (swing known, PerStick under the cap) the line now counts from the
+  model's stick when that is further toward the pull. Craft that barely restore themselves keep Base (their tests).
+
+Offline the Harpia's case (and swings of 7 to 20 rad/s) now holds within 0.04 of the limit. Separately, the figures
+the limiter is told for the Harpia are about three times off: a full stick worth 2.9 stall angles and a swing of 3.4,
+where it flies about 1 and 10. Something resists its pitch that the mod's wing sums leave out, most likely the game's
+own aero on the fuselage. The limiter holds through that error offline; the figures themselves are not mended. Not
+yet flown.
+
+## SAVE REPORT: a bug report in one zip (2026-12-08)
+
+Rhen: "we also need some debug tools, mainly we need an easy way for people to export a craft file and the flight
+recorder for that craft, so when other people say they have problems we can analyze them". The FLY tab's SAVE REPORT
+chip (and the bridge's `report`) writes `exports/ProcAeroParts/reports/report_<time>_<craft>.zip` and selects it in
+Explorer (`DebugReport.cs`): the craft as it flies (`VehicleSaveData.Create(id, v.Parts).WriteTo`, with a meta.toml, so
+it opens in the editor from Vehicles\), the flight recorder's 2.5 minutes, this session's roll recordings, info.txt
+(versions, mods, the craft's state, the limiters' figures, its saved flight settings and the panel's), and the last
+3000 lines of the mod's and the game's logs. The profile folder is written %USERPROFILE% in every text file. Rhen's
+first report (the Harpia, 107 s) read back whole; its pulls showed the limiter fix holding.

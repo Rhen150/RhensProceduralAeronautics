@@ -128,6 +128,22 @@ public sealed class AlphaGuard
     private bool _fresh = true;
 
     /// <summary>
+    /// How many steps old the shares the caller gives are (0 to 3). In the game they are one step old: the wing's
+    /// state is read before the physics step that the stick let through acts in. The share is then compared with the
+    /// model as it was that many steps ago (a Smith predictor), not with the model now.
+    /// <para>Why. Rhen, 2026-12-08, the K20 Harpia: "there is a new oscilation that is showing up in the harpia when
+    /// pulling up, it doesnt seem to allow me to pull the gs i want to even though i have plenty of speed and
+    /// authority" (logs, procaeroparts_flight_harpia_pull_osc.csv: at 230 m/s the limiter's ceiling flipped between
+    /// +0.3 and -0.03 of the stick about twice a second, the angle of attack between 4.4 and 10.7 degrees and the
+    /// load between 2 and 8 g). The Harpia's pitch swings at about 10 radians a second. Offline, a craft told the
+    /// truth about itself and read one step late hunts from a swing of about 7 radians a second (at 72 steps a
+    /// second); read at once, it holds at the limit at 14. Until that day the G limiter, at 6 g, cut the pull before
+    /// this limiter was reached; with the G limit raised to 18 g the same day, it was this one that held.</para>
+    /// </summary>
+    public int Seen;
+    private readonly double[] _past = new double[4];
+
+    /// <summary>
     /// The model's damping (of critical). Its swing is the caller's, as worked out. In the offline runs a model up to a
     /// quarter faster than the craft still held a stick thrown from stop to stop (0.91 of the stall at worst), and one
     /// slower held that too but was late to push when the balance was thrown from outside as the stick let go.
@@ -153,6 +169,7 @@ public sealed class AlphaGuard
     {
         _fresh = true; RateUp = RateDown = 0.0; ModelStick = stick; Model = held ? 0.0 : stick; ModelRate = 0.0; Ceiling = 1.0; Floor = -1.0; Limiting = 0;
         Base = held ? 0.0 : stick;
+        Array.Fill(_past, Model);
     }
 
     /// <summary>The stick as the limiter lets it through, -1 to 1 (nose up +).</summary>
@@ -178,7 +195,7 @@ public sealed class AlphaGuard
         double gate = Math.Clamp((most - Up - Math.Max(RateUp, 0.0) * GroundLead) / Math.Max(GroundBand, 0.01), -Math.Clamp(Push, 0.0, 1.0), 1.0);
         double let = Math.Min(stick, gate);
         // the model as Rest(held) leaves it: the surfaces have followed the stick, the craft has not
-        ModelStick = let; Model = 0.0; ModelRate = 0.0; Ceiling = gate; Floor = -1.0; Limiting = let < stick - 1e-4 ? 1 : 0;
+        ModelStick = let; Model = 0.0; ModelRate = 0.0; Ceiling = gate; Floor = -1.0; Limiting = let < stick - 1e-4 ? 1 : 0; Array.Fill(_past, 0.0);
         Base = 0.0;
         return let;
     }
@@ -195,8 +212,10 @@ public sealed class AlphaGuard
         // the craft's own pace; not known (wings that would not restore it): taken as brisk
         double swing = Swing > 0.0 ? Math.Clamp(Swing, 0.5, 20.0) : 3.0;
         double lead = Math.Max(Lead, 1.2 / swing);
-        // what is not the stick's doing: the share less the model's
-        double restUp = Up - per * Model, restDown = Down - per * Model;
+        // what is not the stick's doing: the share less the model's, as it was when the share was read
+        int seen = Math.Clamp(Seen, 0, 3);
+        double then = seen == 0 ? Model : _past[seen - 1];
+        double restUp = Up - per * then, restDown = Down - per * then;
         double Top(double coming) => (most - restUp - coming) / per;
         double Bottom(double coming) => -(most + restDown + coming) / per;
         double top = Top(Math.Max(RateUp, 0.0) * lead), bottom = Bottom(Math.Min(RateDown, 0.0) * lead);
@@ -233,11 +252,17 @@ public sealed class AlphaGuard
             // dropped and the nose fell back at 9 degrees a second with the pull held.
             double lineUp = k * (most - Up - RateUp * OpenLead), lineDown = k * (most + Down + RateDown * OpenLead);
             double openUp = lineUp - k * OpenBand * Math.Clamp(RateUp / 0.2, 0.0, 1.0), openDown = lineDown - k * OpenBand * Math.Clamp(-RateDown / 0.2, 0.0, 1.0);
-            // both counted from the stick that holds the share where it is (Base)
+            // Both counted from the stick that holds the share where it is: Base, or on a craft that restores itself (its
+            // swing known, its PerStick under the cap) the model's, if that is further toward the stick. Base is only
+            // followed while the share stands still, so a brisk craft brought to the limit straight from a pull found it
+            // still at the centred stick of before: the line pushed to nothing at the limit, the share fell, the
+            // settled limit let the stick back, and round again, about twice a second (the Harpia, 2026-12-08; Seen).
+            bool restores = Swing > 0.0 && PerStick < 7.9;
+            double holdUp = restores ? Math.Max(Base, then) : Base, holdDown = restores ? Math.Min(Base, then) : Base;
             if (Base + openUp > Ceiling) Ceiling = Math.Min(1.0, Base + openUp);
             if (Base - openDown < Floor) Floor = Math.Max(-1.0, Base - openDown);
-            if (lineUp < 0.0 && Base + lineUp < Ceiling) Ceiling = Math.Max(-push, Base + lineUp);
-            if (lineDown < 0.0 && Base - lineDown > Floor) Floor = Math.Min(push, Base - lineDown);
+            if (lineUp < 0.0 && holdUp + lineUp < Ceiling) Ceiling = Math.Max(-push, holdUp + lineUp);
+            if (lineDown < 0.0 && holdDown - lineDown > Floor) Floor = Math.Min(push, holdDown - lineDown);
         }
         bool below = Down + Math.Min(RateDown, 0.0) * lead > 0.0, above = Up + Math.Max(RateUp, 0.0) * lead < 0.0;
         if (below) Floor = Floor > 0.0 ? 0.0 : -1.0;
@@ -251,6 +276,8 @@ public sealed class AlphaGuard
         else if (Limiting == 0 && Trim > 1.0) Trim = Math.Max(1.0, Trim - 0.02 * step);
         // the model, a step on: the stick through the surfaces' rate, then through a craft of this swing. In short
         // steps, so that a long step of the game's (time warp) does not shake it.
+        for (int i = _past.Length - 1; i > 0; i--) _past[i] = _past[i - 1];
+        _past[0] = Model;
         int parts = Math.Max(1, (int)Math.Ceiling(step * swing / 0.2));
         double h = step / parts, slew = Math.Max(Slew, 0.2);
         for (int i = 0; i < parts; i++)

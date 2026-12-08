@@ -442,4 +442,40 @@ public class AlphaGuardTests(ITestOutputHelper output)
         Assert.True(now.At < Math.Max(2.0, before.At), $"the wing took {now.At:F2} s to reach 0.85 of its stall, {before.At:F2} s before");
         Assert.True(now.Peak < 0.9, $"the share reached {now.Peak:F2}");
     }
+
+    /// <summary>
+    /// A brisk craft, read one step late as the game reads it (AlphaGuard.Seen), held at the limit with the pull key
+    /// down. The K20 Harpia, 2026-12-08 (logs, procaeroparts_flight_harpia_pull_osc.csv): its pitch swings at about
+    /// 10 radians a second, and the limiter hunted between 0.3 and 0.8 of the stall about twice a second. Read one
+    /// step late with the model compared as it is now, a craft hunts from a swing of about 7; and the line counted
+    /// from a stale Base pushed it to nothing at the limit. The last case is the Harpia as the limiter was told it
+    /// (a full stick worth 3 stall angles, a swing of 3.4) against what it flew (1 and 10).
+    /// </summary>
+    [Theory]
+    [InlineData(1.0, 1.0, 7.0, 7.0, 0.5)]
+    [InlineData(1.0, 1.0, 10.0, 10.0, 0.5)]
+    [InlineData(3.0, 3.0, 10.0, 10.0, 0.5)]
+    [InlineData(1.0, 1.0, 20.0, 20.0, 0.4)]
+    [InlineData(1.0, 3.0, 10.0, 3.4, 0.5)]
+    public void A_brisk_craft_read_a_step_late_is_held_without_hunting(double per, double told, double omega, double toldSwing, double zeta)
+    {
+        const double Step = 1.0 / 72.0;
+        var g = new AlphaGuard { PerStick = told, Swing = toldSwing, Power = omega * omega * per, Seen = 1 };
+        double share = 0.1, rate = 0.0, surface = 0.0, read = share, low = 9.0, high = -9.0, peak = share;
+        for (double t = 0.0; t < 10.0; t += Step)
+        {
+            g.Up = read; g.Down = read;
+            double let = g.Limit(t > 1.0 ? 1.0 : 0.0, Step);
+            read = share;
+            surface += Math.Clamp(let - surface, -Slew * Step, Slew * Step);
+            rate += (omega * omega * (0.05 + per * surface - share) - 2.0 * zeta * omega * rate) * Step;
+            share += rate * Step;
+            peak = Math.Max(peak, share);
+            if (t > 6.0) { low = Math.Min(low, share); high = Math.Max(high, share); }
+        }
+        output.WriteLine($"per {per} (told {told}), swing {omega} (told {toldSwing}): peak {peak:F2}, last 4 s between {low:F2} and {high:F2}");
+        Assert.True(peak < 1.0, $"the share reached {peak:F2}");
+        Assert.True(high - low < 0.04, $"still hunting between {low:F2} and {high:F2}");
+        Assert.True(low > AlphaGuard.Most - 0.06, $"held at {low:F2}, under the limit's {AlphaGuard.Most:F2}");
+    }
 }

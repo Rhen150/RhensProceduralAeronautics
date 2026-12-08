@@ -659,6 +659,12 @@ internal static class FlightHud
             if (starved) P.Text(new Vector2(x, y), "NO FUEL", Warn, 1f, 12f * s);
             y += 20f * s;
         }
+        // A bug report in one zip: the craft, the flight recorder, the logs (DebugReport; Rhen, 2026-12-08)
+        float rx = x0 + Pick("report", x0, y, "SAVE REPORT", false, () => DebugReport.Save(v)) + 12f * s;
+        if (now - DebugReport.LastAt < 8.0)
+            P.Text(new Vector2(rx, y + 2f * s), DebugReport.Last.Length > 0 ? "saved to exports/ProcAeroParts/reports" : "report failed: see ProcAeroParts.log",
+                DebugReport.Last.Length > 0 ? Dim : Warn, DebugReport.Last.Length > 0 ? DimA : 1f, 10f * s);
+        y += 20f * s;
         return y;
     }
 

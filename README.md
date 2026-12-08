@@ -90,6 +90,9 @@ Built for **KSA v2026.11.16.5901** with **StarMap 0.5.4**. KSA changes quickly; 
 - **AUTOLAND** picks a known runway and flies the circuit, approach, flare and roll-out. The runways it knows are
   Kilimanjaro's and the Cape's (with the Cape airfield or Rhen's Space Launch Catapult installed).
 
+Something wrong in flight? Click **SAVE REPORT** at the bottom of the FLY tab right after it happens and attach the zip
+it shows you (in `Documents\My Games\Kitten Space Agency\exports\ProcAeroPartseports`) to your report.
+
 In the vehicle editor, a part placed with symmetry shows three mirror buttons under it, one for each axis (X red,
 Y green, Z blue). Click one to mirror the part across that plane; hover to see the plane.
 

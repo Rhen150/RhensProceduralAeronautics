@@ -137,9 +137,9 @@ internal static class WingFlight
         /// that strip's stall angle (1 is the stall), toward the craft's top and toward its underside. ShareKnown: the
         /// wings have flown a step, so those are real. StallRad: the least stall angle among those strips, from zero lift.
         /// </summary>
-        public readonly AlphaGuard Alpha = new();
+        public readonly AlphaGuard Alpha = new() { Seen = 1 };     // the wing is read before the step its stick acts in (AlphaGuard.Seen)
         /// <summary>The sideslip limiter: the same working on the yaw stick, the share being the sideslip over SlipLimitDeg (Prepare).</summary>
-        public readonly AlphaGuard Slip = new() { Hold = SlipHold };
+        public readonly AlphaGuard Slip = new() { Hold = SlipHold, Seen = 1 };
         /// <summary>How much of the engine gimbals' swing the sideslip limiter leaves: 1, and down to 0 while it is cutting the rudder (GimbalCalmHook.SetHold).</summary>
         public double GimbalFree = 1.0;
         /// <summary>The sideslip limiter is at work at this step (Prepare), and how much of the roll command it leaves (1, down to 0: see there).</summary>
