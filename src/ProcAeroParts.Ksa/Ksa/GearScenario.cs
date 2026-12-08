@@ -61,7 +61,7 @@ internal static class GearScenario
     private static double _limit;
 
     private static string RequestPath => Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "My Games", "Kitten Space Agency", "logs", "procaeroparts_scenario.txt");
+        global::KSA.Constants.DocumentsFolderPath /* the profile; a Borea instance moves it */, "logs", "procaeroparts_scenario.txt");
 
     private static void Report(string line) => Log.Info("SCENARIO " + line);
 
@@ -320,7 +320,7 @@ internal static class GearScenario
     /// (Rhen, 2026-11-25: "make it ~15% longer with more frames").
     /// </summary>
     private const double FilmEvery = 1.0 / 1.15;
-    private static readonly string _filmFrom = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "My Games", "Kitten Space Agency", "exports", "screenshots");
+    private static readonly string _filmFrom = System.IO.Path.Combine(global::KSA.Constants.DocumentsFolderPath /* the profile; a Borea instance moves it */, "exports", "screenshots");
     private static readonly string _filmTo = System.IO.Path.Combine(_filmFrom, "film");
     private static DateTime _filmBegan = DateTime.MaxValue;
     private static double _filmSwept;
@@ -1086,7 +1086,7 @@ internal static class GearScenario
                     return;
                 case Phase.Warp:
                 {
-                    // Standing on its gear through a time warp, as a player waiting for daylight has it (Rhen,
+                    // Standing on its gear through a time warp, as a player waiting for daylight has it (owner,
                     // 2026-11-25: the gear "broke beause it was night time and i had to use time warp, once moving
                     // through the 10x -> 4x speeds"): 4x, 10x, back to 4x, then normal speed. At 4x and up a physics
                     // step is too long for the gear's spring, and the gear is held (GearParts.Hold). Passed if the

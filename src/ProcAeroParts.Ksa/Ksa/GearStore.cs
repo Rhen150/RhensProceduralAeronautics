@@ -36,7 +36,7 @@ internal static class GearStore
     {
         try
         {
-            string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "My Games", "Kitten Space Agency", "ProcAeroParts");
+            string dir = Path.Combine(global::KSA.Constants.DocumentsFolderPath /* the profile; a Borea instance moves it */, "ProcAeroParts");
             Directory.CreateDirectory(dir);
             return Path.Combine(dir, "gear.json");
         }

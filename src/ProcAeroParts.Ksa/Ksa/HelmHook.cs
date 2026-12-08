@@ -66,7 +66,7 @@ internal static class HelmHook
 
     /// <summary>For a test only: the file logs/procaeroparts_nohelm.txt switches the turn and the cockpit pick off for
     /// the whole launch, to compare a flight with and without them.</summary>
-    public static readonly bool Off = File.Exists(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "My Games", "Kitten Space Agency", "logs", "procaeroparts_nohelm.txt"));
+    public static readonly bool Off = File.Exists(Path.Combine(global::KSA.Constants.DocumentsFolderPath /* the profile; a Borea instance moves it */, "logs", "procaeroparts_nohelm.txt"));
 
     private static void Postfix(Vehicle __instance, ref doubleQuat __result)
     {

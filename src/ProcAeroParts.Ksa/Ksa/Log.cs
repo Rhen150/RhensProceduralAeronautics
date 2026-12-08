@@ -5,7 +5,7 @@ internal static class Log
 {
     private static readonly object Gate = new();
     internal static readonly string FilePath = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "My Games", "Kitten Space Agency", "logs", "ProcAeroParts.log");
+        global::KSA.Constants.DocumentsFolderPath /* the profile; a Borea instance moves it */, "logs", "ProcAeroParts.log");
 
     public static void Info(string m) => Write("info", m);
     public static void Error(string m) => Write("ERROR", m);

@@ -74,7 +74,9 @@ internal static class ModuleGear
         try
         {
             string mine = Path.GetDirectoryName(typeof(ModuleGear).Assembly.Location)!;
-            string dir = Path.Combine(Path.GetDirectoryName(mine)!, "ProcAeroPartsCockpits");
+            // The release carries the cockpits inside this mod's own folder (Rhen, 2026-12-08: "those should all be
+            // tied into one mod"); the development install keeps them in mods/ProcAeroPartsCockpits beside it.
+            string dir = File.Exists(Path.Combine(mine, "modules.json")) ? mine : Path.Combine(Path.GetDirectoryName(mine)!, "ProcAeroPartsCockpits");
             string file = Path.Combine(dir, "modules.json");
             if (!File.Exists(file)) { Log.Info($"gear halves: no {file}, the cockpits mod is not installed"); return; }
             var all = JsonNode.Parse(File.ReadAllText(file))!.AsObject();

@@ -175,7 +175,7 @@ internal static class FlightHud
     private const float W = 330f, Gap = 36f;
 
     private static readonly string FilePath = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "My Games", "Kitten Space Agency", "ProcAeroParts", "flight_panel.txt");
+        global::KSA.Constants.DocumentsFolderPath /* the profile; a Borea instance moves it */, "ProcAeroParts", "flight_panel.txt");
 
     private sealed record Ctx(Vehicle V, WingFlight.Flight? Fl, bool Wings, List<(Part Part, GearParts.Type Type, GearParts.Unit Unit)> Gear,
         List<(Part Part, JetParts.Type Type, JetParts.Unit Unit)> Jets);

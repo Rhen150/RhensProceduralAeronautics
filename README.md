@@ -1,4 +1,6 @@
-# Rhen's Procedural Aeronautics
+# Rhenium Aerospace Procedural Aeronautics
+
+Rhenium Aerospace is the label Rhen (GitHub [Rhen150](https://github.com/Rhen150)) publishes his Kitten Space Agency mods under.
 
 A Kitten Space Agency mod for building and flying aircraft: procedural wings and control surfaces, landing gear
 with real springs and brakes, jet engines with intakes and ducts, crewed cockpits and fuselage modules, and a
@@ -34,33 +36,27 @@ Built for **KSA v2026.11.16.5901** with **StarMap 0.5.4**. KSA changes quickly; 
   (HEADING, with A/D and W/S turning the heading and climb); an automatic landing; and the jets' thrust and air.
   Angle-of-attack and sideslip limiters keep the craft out of the stall and the spin; a PITCH setting sets RATE's
   pitch rate and a STALL setting how strict the stall protection is. The heading hold works in time warp up to 30x on most craft.
-- **The Cape airfield** (separate folder, optional). A military-style airfield with eight hangars, an airship
-  hangar and three runways (09R, 09L and 06), each a launch site: a craft launched there starts on its wheels,
-  facing out of the hangar door or down the runway. Its runway, taxiway, obstruction and floodlights come on at
-  night, and the automatic landing knows its runways.
+- **The Cape airfield** is in Rhenium Aerospace Launch Facilities
+  ([RhensSpaceLaunchCatapult](https://github.com/Rhen150/RhensSpaceLaunchCatapult)): a military-style airfield with
+  eight hangars, an airship hangar and three runways, each a launch site, lit at night. The automatic landing knows its
+  runways when it is installed.
 
 ## Installing
 
+With [Borea](https://github.com/KSAModding/Borea), install **Rhenium Aerospace Procedural Aeronautics**; it ticks
+Launch Facilities by default. By hand:
+
 1. Install [StarMap](https://github.com/StarMapLoader/StarMap) 0.5.4 or later and start KSA through it once.
-2. Download the release zip and unpack it into `Documents\My Games\Kitten Space Agency\mods\`. You get three folders:
-   - `ProcAeroParts` (the code and most parts)
-   - `ProcAeroPartsCockpits` (the cockpits and fuselage modules)
-   - `RhensCapeAirfield` (the Cape airfield, optional). Leave it out if you have Rhen's Space Launch Catapult
-     installed: that mod already holds the same airfield.
-3. Start KSA through StarMap. The mods should be listed and enabled in
+2. Download `ProcAeroParts-<version>.zip` from the releases and unpack it into
+   `Documents\My Games\Kitten Space Agency\mods\`. It is one folder, `ProcAeroParts`, with the cockpits and
+   fuselage modules inside. Updating from 0.4 or older: delete the old `ProcAeroPartsCockpits` and
+   `RhensCapeAirfield` folders and their lines in `manifest.toml`.
+3. Start KSA through StarMap. The mod should be listed and enabled in
    `Documents\My Games\Kitten Space Agency\manifest.toml`:
 
    ```toml
    [[mods]]
    id = "ProcAeroParts"
-   enabled = true
-
-   [[mods]]
-   id = "ProcAeroPartsCockpits"
-   enabled = true
-
-   [[mods]]
-   id = "RhensCapeAirfield"
    enabled = true
    ```
 
@@ -88,10 +84,11 @@ Built for **KSA v2026.11.16.5901** with **StarMap 0.5.4**. KSA changes quickly; 
   switch to RATE to fly it yourself.
 - **G** raises and lowers all gear; each gear can also be set on its own from the panel.
 - **AUTOLAND** picks a known runway and flies the circuit, approach, flare and roll-out. The runways it knows are
-  Kilimanjaro's and the Cape's (with the Cape airfield or Rhen's Space Launch Catapult installed).
+  Kilimanjaro's and the Cape's (with Rhenium Aerospace Launch Facilities installed).
 
 Something wrong in flight? Click **SAVE REPORT** at the bottom of the FLY tab right after it happens and attach the zip
-it shows you (in `Documents\My Games\Kitten Space Agency\exports\ProcAeroPartseports`) to your report.
+it shows you (in `Documents\My Games\Kitten Space Agency\exports\ProcAeroParts
+eports`) to your report.
 
 In the vehicle editor, a part placed with symmetry shows three mirror buttons under it, one for each axis (X red,
 Y green, Z blue). Click one to mirror the part across that plane; hover to see the plane.

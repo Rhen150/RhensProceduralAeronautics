@@ -31,7 +31,7 @@ internal static class JetThumbnailHook
     private static bool _complained;
     private const bool JetEngineIcons = false;
     /// <summary>For a test only: logs/procaeroparts_nojeticon.txt leaves the engines' pictures as the game takes them.</summary>
-    private static readonly bool NoJetHook = File.Exists(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "My Games", "Kitten Space Agency", "logs", "procaeroparts_nojeticon.txt"));
+    private static readonly bool NoJetHook = File.Exists(Path.Combine(global::KSA.Constants.DocumentsFolderPath /* the profile; a Borea instance moves it */, "logs", "procaeroparts_nojeticon.txt"));
     /// <summary>The engines whose picture has been placed here, for one log line each: proof that the game takes its pictures after the mod is in.</summary>
     private static readonly HashSet<string> Placed = new();
 

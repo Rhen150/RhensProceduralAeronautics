@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.5.0 (2026-12-08)
+
+- **Now Rhenium Aerospace Procedural Aeronautics**, the label Rhen publishes his KSA mods under. The folder, the DLL
+  and every part id keep the name ProcAeroParts, so saved craft load as before.
+- **One folder.** The cockpits and fuselage modules are now inside `ProcAeroParts`. When updating, **delete the old
+  `ProcAeroPartsCockpits` folder** and its line in `manifest.toml`, or every cockpit part is there twice.
+- **The Cape airfield moved to Rhenium Aerospace Launch Facilities** (the electromagnetic catapult on Kilimanjaro
+  and the Cape airfield, https://github.com/Rhen150/RhensSpaceLaunchCatapult). **Delete the old `RhensCapeAirfield`
+  folder** before installing it, or the airfield is placed twice.
+- **Works in a Borea instance.** The mod kept its settings, logs and reports in `Documents\My Games\Kitten Space
+  Agency` by a fixed path, so in a Borea instance (a game profile in a folder of its own) it read and wrote the
+  wrong folder. It now asks the game for the profile folder, which StarMap moves to the instance.
+- The release zip is `ProcAeroParts-<version>.zip`, one folder, as mod managers expect.
+
 ## 0.4.0 (2026-12-08)
 
 - **Mirror buttons on the part.** In the editor a part placed with symmetry shows a mirror button for each axis
