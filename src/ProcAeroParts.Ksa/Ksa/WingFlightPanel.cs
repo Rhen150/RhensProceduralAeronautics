@@ -42,7 +42,7 @@ internal static class WingFlightPanel
             ImGui.SameLine();
             if (ImGui.Checkbox("Limit yaw", ref onYaw)) { set.LimitYaw = onYaw; FlightStore.Touch(); }
             float max = set.MaxG;
-            if (ImGui.SliderFloat("Most load, g (both)", ref max, 1f, 20f, "%.1f")) { set.MaxG = Math.Clamp(max, 1f, 20f); FlightStore.Touch(); }
+            if (ImGui.SliderFloat("Most load, g (both)", ref max, FlightStore.Craft.MinG, FlightStore.Craft.TopG, "%.1f")) { set.MaxG = Math.Clamp(max, FlightStore.Craft.MinG, FlightStore.Craft.TopG); FlightStore.Touch(); }
             ImGui.Text($"A full stick here would pull about {fl.GFull:F1} g");
             ImGui.Text($"Side load now {fl.Yaw.Now:F1} g; a full rudder here would pull about {fl.Yaw.Full:F1} g");
             ImGui.Text($"Pitch: {(on ? $"held to {100.0 * fl.Authority:F0} % of the surfaces' travel now" : "not limited")}");

@@ -32,11 +32,12 @@ Built for **KSA v2026.11.16.5901** with **StarMap 0.5.4**. KSA changes quickly; 
 - **The flight panel.** Gear, brakes, flaps and airbrake; a G limiter for pitch, yaw and roll; a stability assist
   that holds the attitude the craft stops at (RATE) or flies a compass heading and climb angle, wings level
   (HEADING, with A/D and W/S turning the heading and climb); an automatic landing; and the jets' thrust and air.
-  Angle-of-attack and sideslip limiters keep the craft out of the stall and the spin, and an ASSIST setting for
-  each mode sets how strongly the assist steps in. The heading hold works in time warp up to 30x on most craft.
+  Angle-of-attack and sideslip limiters keep the craft out of the stall and the spin; a PITCH setting sets RATE's
+  pitch rate and a STALL setting how strict the stall protection is. The heading hold works in time warp up to 30x on most craft.
 - **The Cape airfield** (separate folder, optional). A military-style airfield with eight hangars, an airship
   hangar and three runways (09R, 09L and 06), each a launch site: a craft launched there starts on its wheels,
-  facing out of the hangar door or down the runway.
+  facing out of the hangar door or down the runway. Its runway, taxiway, obstruction and floodlights come on at
+  night, and the automatic landing knows its runways.
 
 ## Installing
 
@@ -75,9 +76,10 @@ Built for **KSA v2026.11.16.5901** with **StarMap 0.5.4**. KSA changes quickly; 
   **LEVEL** holds the current heading and level flight. It takes over two seconds after the wheels leave the ground,
   once the craft is 20 % over its stall speed, so it can fly the climb-out. The climb can be set anywhere from -90
   to +90 degrees.
-- **ASSIST** (under the HOLD switch) sets how strongly the assist steps in, 0 to 100 %. In RATE it governs the pitch
-  rate and the stall limit; in HEADING, how much speed margin over the stall the climb keeps. 0 flies your input
-  or your climb as given.
+- **PITCH** (RATE only, under the HOLD switch) is the pitch rate a full pitch key asks for, 3 to 100 deg/s
+  (default 30).
+- **STALL** sets the stall protection, 0 to 100 %. In RATE it is the angle-of-attack limit (under 50 % a held pull
+  can go past it); in HEADING, how much speed margin over the stall the climb keeps. 0 is none.
 - **Limit angle of attack** and **Limit sideslip** on the FLY tab hold the wing under its stall angle and the craft
   out of a sideslip spin. They are on by default for each craft.
 - **Take-off by the hold:** on the runway, click **HOLD HEADING**, press **T**, and open the throttle past half. The
@@ -85,7 +87,11 @@ Built for **KSA v2026.11.16.5901** with **StarMap 0.5.4**. KSA changes quickly; 
   speed, holds the wing 3 degrees under its stall angle, and hands over to the climb. Pull the throttle under half or
   switch to RATE to fly it yourself.
 - **G** raises and lowers all gear; each gear can also be set on its own from the panel.
-- **AUTOLAND** picks a known runway and flies the circuit, approach, flare and roll-out.
+- **AUTOLAND** picks a known runway and flies the circuit, approach, flare and roll-out. The runways it knows are
+  Kilimanjaro's and the Cape's (with the Cape airfield or Rhen's Space Launch Catapult installed).
+
+In the vehicle editor, a part placed with symmetry shows three mirror buttons under it, one for each axis (X red,
+Y green, Z blue). Click one to mirror the part across that plane; hover to see the plane.
 
 ## Building from source
 

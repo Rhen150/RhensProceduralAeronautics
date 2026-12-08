@@ -50,6 +50,71 @@ public class WingLiftTests
         Assert.Equal(-WingLift.At(w, 6 * Deg, 0f, 0.2f).Lift, WingLift.At(w, -6 * Deg, 0f, 0.2f).Lift, 4);
     }
 
+    // ---- the stall, reworked 2026-12-08 (WingLift's summary) ---------------------------------------------------------
+
+    [Fact]
+    public void TheLiftCurveBendsOverBeforeItsPeakAndHasNoStepAnywhere()
+    {
+        WingSection w = Plain();
+        float a = WingLift.Slope(w, 0.2f), reach = w.MaxLift / a, peak = WingLift.StallAngle(w, a, 0f);
+        Assert.Equal(WingLift.PeakShare * reach, peak, 4);
+        // straight below the knee, bent over above it, the greatest lift at the peak
+        Assert.Equal(a * 0.7f * reach, WingLift.At(w, 0.7f * reach, 0f, 0.2f).Lift, 3);
+        Assert.True(WingLift.At(w, reach, 0f, 0.2f).Lift < 0.97f * w.MaxLift);
+        Assert.Equal(w.MaxLift, WingLift.At(w, peak, 0f, 0.2f).Lift, 3);
+        // no step and no corner from 0 to 60 degrees: the change over a tenth of a degree stays small and moves slowly
+        float step = 0.1f * Deg, last = WingLift.At(w, 0f, 0f, 0.2f).Lift, lastRise = a * step;
+        for (float x = step; x < 60f * Deg; x += step)
+        {
+            float cl = WingLift.At(w, x, 0f, 0.2f).Lift, rise = cl - last;
+            Assert.True(MathF.Abs(rise) < 1.2f * a * step, $"step of {rise} at {x / Deg:0.0} deg");
+            Assert.True(MathF.Abs(rise - lastRise) < 0.12f * a * step, $"corner at {x / Deg:0.0} deg: {lastRise} then {rise}");
+            last = cl; lastRise = rise;
+        }
+    }
+
+    /// <summary>The limiter holds 0.88 of the stall angle at its strictest (AssistLevel.Most): with the peak where the
+    /// lift really peaks, that is nearly all the wing can lift, not 88 % of it.</summary>
+    [Fact]
+    public void TheLimitersHoldIsNearlyTheGreatestLift()
+    {
+        WingSection w = Plain();
+        float a = WingLift.Slope(w, 0.2f);
+        Assert.True(WingLift.At(w, 0.88f * WingLift.StallAngle(w, a, 0f), 0f, 0.2f).Lift > 0.97f * w.MaxLift);
+    }
+
+    [Fact]
+    public void ASweptStubbyWingKeepsItsLiftPastThePeakLongerThanAStraightLongOne()
+    {
+        WingSection straight = Plain();                                                   // aspect ratio 8, no sweep
+        WingSection swept = WingSection.From(new WingPanelShape(Span: 2.7, RootChord: 1.52, TipShare: 0.48, SweepDeg: 21.5).WithNaca("0012")!); // K15's planform
+        Assert.Equal(8f * Deg, WingLift.StallEase(straight), 4);
+        Assert.True(WingLift.StallEase(swept) > 1.4f * WingLift.StallEase(straight));
+        float Kept(WingSection w)
+        {
+            float peak = WingLift.StallAngle(w, WingLift.Slope(w, 0.2f), 0f);
+            return WingLift.At(w, peak + 6f * Deg, 0f, 0.2f).Lift / w.MaxLift;
+        }
+        Assert.True(Kept(swept) > Kept(straight) + 0.1f, $"{Kept(swept)} {Kept(straight)}");
+        Assert.True(Kept(swept) > 0.8f);
+    }
+
+    [Fact]
+    public void AStalledStripsSurfaceStillHasSomeSay()
+    {
+        var wing = WingSection.From(new WingPanelShape(Span: 6, RootChord: 1.5, TipShare: 1, SweepDeg: 0, SurfaceInner: 0.5, SurfaceOuter: 1.0, SurfaceChordShare: 0.25));
+        float deep = 35f * Deg;                                                            // well past the stall
+        var down = WingLift.At(wing, deep, 20f * Deg, 0.2f);
+        var none = WingLift.At(wing, deep, 0f, 0.2f);
+        var up = WingLift.At(wing, deep, -20f * Deg, 0.2f);
+        Assert.True(down.Lift + down.SurfaceLift > none.Lift + none.SurfaceLift + 0.01f);
+        Assert.True(up.Lift + up.SurfaceLift < none.Lift + none.SurfaceLift - 0.01f);
+        Assert.True(down.SurfaceLift > 0f && up.SurfaceLift < 0f);
+        // but less than attached
+        var low = WingLift.At(wing, 2f * Deg, 20f * Deg, 0.2f);
+        Assert.True(down.SurfaceLift < 0.6f * low.SurfaceLift);
+    }
+
     [Fact]
     public void ASurfaceDownAddsLiftWhereTheSurfaceIsAndUpTakesItAway()
     {

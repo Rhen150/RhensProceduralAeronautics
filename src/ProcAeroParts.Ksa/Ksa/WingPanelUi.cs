@@ -31,11 +31,11 @@ internal static class WingPanelUi
     private static string? _attachNote, _attachWhy;
     /// <summary>The pointer is over the mod's window (Panel): read only, the panels no longer keep it themselves.</summary>
     // A click on one of the wing's handles (WingHandles) is not a click on the part behind it either.
-    private static bool _hovered { get => Panel.Over || WingHandles.Busy; set { } }
+    private static bool _hovered { get => Panel.Over || WingHandles.Busy || MirrorWidget.Busy; set { } }
 
     /// <summary>The wing the window is open for, if any (WingHandles draws on it).</summary>
     /// Only while the wing is on the craft now in the editor: after "new craft" or loading another one the old
-    /// craft's parts keep their tree, and the handles were drawn in mid-air where its wing had been (Rhen,
+    /// craft's parts keep their tree, and the handles were drawn in mid-air where its wing had been (owner,
     /// 2026-12-01: "i can see the spatial UI for wing editing when there is no wing").
     internal static Part? Wing => _current is not null && _current.TryGetTarget(out Part? w) && w.Tree is { } tree
         && ReferenceEquals(tree, Program.Editor?.EditingSpace?.Parts) ? w : null;
@@ -509,7 +509,7 @@ internal static class WingPanelUi
         double best = double.MaxValue;
         foreach (Part p in four)
             if (ReferenceEquals(p.TreeParent, twinParent))
-                for (int axis = 0; axis < 3; axis++) best = Math.Min(best, MirrorError(fin, p, anchor, BuildingAxes[axis]));
+                for (int axis = 0; axis < 3; axis++) best = Math.Min(best, MirrorError(fin, p, anchor, 1 << axis));
         bool ok = four.Count == 4 && closest > 0.05 && best < 0.01;
         return (ok, $"nested mirror: a wing put with symmetry 2 on {parent.Template.Id} '{parent.Id}' made {four.Count} parts ({layers}); " +
                     $"after mirroring, the closest two stand {closest:F2} m apart, the new wing's twin is {best * 100:F1} cm from its mirror image");
@@ -803,7 +803,7 @@ internal static class WingPanelUi
     }
 
     /// <summary>
-    /// The same for a wing still in the hand, hovering over the part it would go on (Rhen,
+    /// The same for a wing still in the hand, hovering over the part it would go on (owner,
     /// 2026-11-23: "it places correctly on click now but the preview is incorrect when on mouse hover").
     /// Called right after the editor has written its seat onto the grabbed wing (WingPreviewHook).
     /// Only where the loose wing's frame is the craft's own, which is how the editor holds it.
@@ -851,6 +851,9 @@ internal static class WingPanelUi
     /// </summary>
     private static void MirrorPair(Part wing)
     {
+        // A part hung on one that is not itself a copy, in one symmetry layer: its group is laid out by the mirror
+        // buttons by the part (MirrorSets, owner 2026-12-08). What follows is the nested case, a part on a copy.
+        if (MirrorSets.Simple(wing)) { MirrorSets.Arrange(wing); return; }
         if (wing.SymmetryLink is not { } link || wing.TreeParent is null || wing.Grabbed || wing.Tree?.Root is not { } root) return;
         // Which of its symmetry layers the wing is in, and where in it: the partner in another layer is the one at the
         // same place in its own (the game clones a layer's parts in order: KSA VehicleEditor.HandleInheritMirror).
@@ -883,17 +886,13 @@ internal static class WingPanelUi
                 // A full part's place and rotation are kept in the craft's frame (Part.PositionVehicleAsmb
                 // returns PositionParentAsmb for anything that is not a sub-part), so no parent frame comes into it.
                 double3 anchor = anchorPart.PositionParentAsmb;
-                // The plane stands across one of the BUILDING's axes, not the root part's (Rhen,
+                // The plane stands across one of the BUILDING's axes, not the root part's (owner,
                 // 2026-11-23: turning the capsule turned the mirror with it). First seen, it is the
                 // building axis the wing is further out along, of the two that are not the long axis
                 // of the part the wings hang from; the window's button steps through all three.
-                double3 p = wing.PositionParentAsmb - anchor;
                 if (!AcrossY.TryGetValue(wing, out var side))
                 {
-                    double3 along = double3.UnitX.Transform(anchorPart.Asmb2ParentAsmb);
-                    int longAxis = Math.Abs(along.X) >= Math.Abs(along.Y) && Math.Abs(along.X) >= Math.Abs(along.Z) ? 0 : Math.Abs(along.Y) >= Math.Abs(along.Z) ? 1 : 2;
-                    int a = (longAxis + 1) % 3, b = (longAxis + 2) % 3;
-                    int guess = Math.Abs(double3.Dot(p, BuildingAxes[a])) >= Math.Abs(double3.Dot(p, BuildingAxes[b])) ? a : b;
+                    int guess = GuessAxis(wing, anchorPart);
                     // But first what the pair itself says. The choice is not in the craft file, and a
                     // craft loaded from one comes with its pair already standing as mirror images across
                     // the plane they were built on: if the other part is where one of the three planes
@@ -906,7 +905,7 @@ internal static class WingPanelUi
                     double least = 0.05;
                     for (int axis = 0; axis < 3; axis++)
                     {
-                        double off = MirrorError(wing, other, anchor, BuildingAxes[axis]);
+                        double off = MirrorError(wing, other, anchor, 1 << axis);
                         if (off < least) { least = off; kept = axis; }
                     }
                     side = new(kept >= 0 ? kept : guess);
@@ -915,7 +914,7 @@ internal static class WingPanelUi
                 }
                 AcrossY.Remove(other);
                 AcrossY.Add(other, side);
-                MirrorOne(wing, other, anchor, BuildingAxes[side.Value]);
+                MirrorOne(wing, other, anchor, 1 << side.Value);
             }
         }
     }
@@ -934,24 +933,28 @@ internal static class WingPanelUi
     /// the two places, plus how far apart the two attitudes' X and Y axes point (a unit of that counted as
     /// a metre). Next to nothing for the plane a pair was built on.
     /// </summary>
-    private static double MirrorError(Part src, Part dst, double3 anchor, double3 n)
+    internal static double MirrorError(Part src, Part dst, double3 anchor, int axes)
     {
-        double3 M(double3 v) => v - 2.0 * double3.Dot(v, n) * n;
+        double3 M(double3 v) => Reflect(v, axes);
+        bool odd = Odd(axes);
         doubleQuat r = src.Asmb2ParentAsmb, have = dst.Asmb2ParentAsmb;
         double3 wantPos = anchor + M(src.PositionParentAsmb - anchor);
         double3 ex = M(double3.UnitX.Transform(r)), ey = M(double3.UnitY.Transform(r));
-        if (!(WingParts.Is(src) && WingParts.Is(dst))) ey = -ey;
+        if (odd && !(WingParts.Is(src) && WingParts.Is(dst))) ey = -ey;
         return (dst.PositionParentAsmb - wantPos).Length() + (double3.UnitX.Transform(have) - ex).Length() + (double3.UnitY.Transform(have) - ey).Length();
     }
 
-    private static void MirrorOne(Part src, Part dst, double3 anchor, double3 n)
+    internal static void MirrorOne(Part src, Part dst, double3 anchor, int axes)
     {
-        double3 M(double3 v) => v - 2.0 * double3.Dot(v, n) * n;
+        double3 M(double3 v) => Reflect(v, axes);
+        // An odd number of mirrors is a reflection, so one of the part's own axes is flipped to keep it a turn;
+        // an even number (two planes: a half turn about the line where they cross) is a turn already.
+        bool odd = Odd(axes);
         bool wings = WingParts.Is(src) && WingParts.Is(dst);
         doubleQuat r = src.Asmb2ParentAsmb;
         double3 wantPos = anchor + M(src.PositionParentAsmb - anchor);
         double3 ex = M(double3.UnitX.Transform(r)), ey = M(double3.UnitY.Transform(r)), ez = M(double3.UnitZ.Transform(r));
-        if (wings) ez = -ez; else ey = -ey;
+        if (odd) { if (wings) ez = -ez; else ey = -ey; }
         doubleQuat q = FromAxes(ex, ey, ez);
         // Whichever way the library reads a quaternion, the one that sends X and Y where they must go.
         if ((double3.UnitX.Transform(q) - ex).Length() + (double3.UnitY.Transform(q) - ey).Length() > 1e-3) q = doubleQuat.Conjugate(q);
@@ -960,36 +963,61 @@ internal static class WingPanelUi
         if ((double3.UnitX.Transform(have) - ex).Length() + (double3.UnitY.Transform(have) - ey).Length() > 1e-6) dst.Asmb2ParentAsmb = q;
         if (wings)
         {
-            // The shape: the same, with the Mirrored bit the other way.
+            // The shape: the same, with the Mirrored bit the other way after an odd number of mirrors.
             var (mine, roles, shaped) = WingParts.Read(src);
             // (Also for a wing nobody has shaped yet: its copy still has to be the mirrored default,
             // or a pair fresh from the part list is two wings of the same hand.)
             _ = shaped;
-            if (WingParts.Shape(dst) != mine with { Mirrored = !mine.Mirrored })
+            WingPanelShape want = mine with { Mirrored = mine.Mirrored ^ odd };
+            if (WingParts.Shape(dst) != want)
             {
-                WingParts.SetShape(dst, mine with { Mirrored = !mine.Mirrored }, roles);
+                WingParts.SetShape(dst, want, roles);
                 WingParts.Refresh(dst);
             }
         }
         if (DuctParts.Is(src) && DuctParts.Is(dst))
         {
             // An intake's twin wears the mirror image of the leader's shape (DuctParts.Mirrored): turned as it now
-            // is, the same shape would put both intakes on the same side of the craft.
-            DuctShape want = DuctParts.Mirrored(DuctParts.Read(src).Shape);
+            // is, the same shape would put both intakes on the same side of the craft. Two mirrors away it is a
+            // turned copy, and wears the same shape.
+            DuctShape mine = DuctParts.Read(src).Shape;
+            DuctShape want = odd ? DuctParts.Mirrored(mine) : mine;
             if (DuctParts.Read(dst).Shape != want) DuctParts.SetShape(dst, want);
         }
         // Children, matched in order: KSA copies a part's whole subtree for its symmetry copy.
         var mine2 = src.TreeChildren.Where(c => !c.IsSubPart).ToList();
         var theirs = dst.TreeChildren.Where(c => !c.IsSubPart).ToList();
         for (int i = 0; i < Math.Min(mine2.Count, theirs.Count); i++)
-            if (mine2[i].Template.Id == theirs[i].Template.Id) MirrorOne(mine2[i], theirs[i], anchor, n);
+            if (mine2[i].Template.Id == theirs[i].Template.Id) MirrorOne(mine2[i], theirs[i], anchor, axes);
     }
 
     /// <summary>The window's line for a wing in a pair: which side axis the mirror stands across, and the button that swaps it.</summary>
     private static readonly double3[] BuildingAxes = { double3.UnitX, double3.UnitY, double3.UnitZ };
 
+    /// <summary>A vector mirrored across the building's axes named in <paramref name="axes"/> (1 X, 2 Y, 4 Z).</summary>
+    internal static double3 Reflect(double3 v, int axes) =>
+        new((axes & 1) != 0 ? -v.X : v.X, (axes & 2) != 0 ? -v.Y : v.Y, (axes & 4) != 0 ? -v.Z : v.Z);
+
+    /// <summary>Whether an odd number of mirrors is named: the image is then the other hand.</summary>
+    internal static bool Odd(int axes) => (System.Numerics.BitOperations.PopCount((uint)axes) & 1) == 1;
+
+    /// <summary>
+    /// The first guess at a pair's mirror plane: the building axis the part stands further out along, of the two
+    /// that are not the long axis of the part it hangs from.
+    /// </summary>
+    internal static int GuessAxis(Part part, Part anchorPart)
+    {
+        double3 p = part.PositionParentAsmb - anchorPart.PositionParentAsmb;
+        double3 along = double3.UnitX.Transform(anchorPart.Asmb2ParentAsmb);
+        int longAxis = Math.Abs(along.X) >= Math.Abs(along.Y) && Math.Abs(along.X) >= Math.Abs(along.Z) ? 0 : Math.Abs(along.Y) >= Math.Abs(along.Z) ? 1 : 2;
+        int a = (longAxis + 1) % 3, b = (longAxis + 2) % 3;
+        return Math.Abs(double3.Dot(p, BuildingAxes[a])) >= Math.Abs(double3.Dot(p, BuildingAxes[b])) ? a : b;
+    }
+
     private static void MirrorRow(Part wing)
     {
+        // The mirror buttons by the part do this now (Rhen, 2026-12-08); the row stays for a part on a copy.
+        if (MirrorSets.Simple(wing)) { Panel.Note("Mirror: the X, Y and Z buttons by the part turn each mirror on or off."); return; }
         if (!AcrossY.TryGetValue(wing, out var side)) return;
         ImGui.Text($"Mirror plane: across the building's {"XYZ"[side.Value]} axis");
         ImGui.SameLine();
@@ -1036,8 +1064,10 @@ internal static class WingPanelUi
                 foreach (Part other in sym.Parts)
                 {
                     if (ReferenceEquals(other, wing) || !WingParts.Is(other)) continue;
-                    // The other wing of a pair is the mirror image; round a fin ring every copy is the same.
-                    WingPanelShape theirs = sym.Order == 2 ? shape with { Mirrored = !shape.Mirrored } : shape;
+                    // A mirror image is the other hand; round a fin ring every copy is the same. In a mirror set
+                    // (MirrorSets) a copy two mirrors away is a turned copy, the same hand.
+                    bool flip = MirrorSets.Flipped(wing, other) ?? sym.Order == 2;
+                    WingPanelShape theirs = flip ? shape with { Mirrored = !shape.Mirrored } : shape;
                     WingParts.SetShape(other, theirs, roles);
                     WingParts.Refresh(other);
                 }

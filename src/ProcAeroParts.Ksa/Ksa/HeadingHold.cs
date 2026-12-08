@@ -37,7 +37,7 @@ namespace ProcAeroParts.Ksa;
 ///     ground under the craft.
 ///   - Climb. A flight path angle, -90 to +90 degrees (0 is level flight whatever the nose does; +-30 until Rhen
 ///     asked for 90, 2026-12-07), eased toward a glide as the speed nears the stall by as much as the hold's ASSIST
-///     strength asks (Assist), and near the ground (under GroundM) kept from going much below
+///     stall protection asks (AssistLevel.Protection), and near the ground (under GroundM) kept from going much below
 ///     level. Its error asks for a pitch rate (PathRate), with the turn's own pitch rate added in a bank, and the
 ///     pitch rate is held by a loop sized from what this craft's elevators can do here and now (Flight.Control),
 ///     whose integral is the trim: it holds 0.1 degree in level flight on every craft tested.
@@ -54,12 +54,6 @@ internal static class HeadingHold
     /// <summary>The heading wanted, degrees from north, east +; the climb wanted, degrees; how fast the keys turn them, degrees a second.</summary>
     public static double HeadingDeg, ClimbDeg;
     public static float KeyRate = 10f;
-    /// <summary>
-    /// The hold's stall protection, 0 to 1 (the flight panel's ASSIST row in HEADING, key `hold_assist`): how far over
-    /// the stall the climb asked is flown in full and the bank allowed (ProcAeroParts.Physics.AssistLevel.HoldMargins).
-    /// 1 is the margins the hold had until 2026-12-07, 0 flies the climb asked whatever the speed.
-    /// </summary>
-    public static double Assist = ProcAeroParts.Physics.AssistLevel.Default;
     /// <summary>
     /// The most the heading wanted may lead the heading flown, degrees either way (Rhen, 2026-12-06: "can you make
     /// heading limted only to 90 degrees?"). The keys turn the heading wanted at KeyRate, which is faster than the
@@ -209,7 +203,7 @@ internal static class HeadingHold
 
         // Roll: the bank that turns the track toward the heading wanted (none on it: wings level), then the roll
         // rate that takes the craft to that bank. Q and E roll by hand while held.
-        var (fullMargin, glideMargin) = ProcAeroParts.Physics.AssistLevel.HoldMargins(Assist);
+        var (fullMargin, glideMargin) = ProcAeroParts.Physics.AssistLevel.HoldMargins(ProcAeroParts.Physics.AssistLevel.Protection);
         double room = Math.Min(1.0, (1.0 + glideMargin) * stall / Math.Max(speed, 1.0));
         // (up to BankMostDeg: at 30, tried first, a craft at 165 m/s turned 2 degrees a second, and a half turn took 90 s)
         double bankMost = Math.Min(BankMostDeg, Math.Max(5.0, Math.Acos(Math.Min(1.0, room * room)) / D)) * D;

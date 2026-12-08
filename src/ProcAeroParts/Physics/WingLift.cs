@@ -113,20 +113,77 @@ public static class WingLoad
 /// A wing panel's lift, drag and pitching moment (SPEC 6.3), game-free.
 ///
 /// Below Mach 0.85: the finite wing's lift slope (Helmbold with sweep and Prandtl-Glauert), the
-/// camber's zero-lift angle, a stall that eases over 8 degrees into a flat plate's lift, induced drag
-/// at span efficiency 0.8, profile drag from thickness. Above Mach 1.25: the thin supersonic wing,
+/// camber's zero-lift angle, a rounded stall (below), induced drag at span efficiency 0.8, profile drag from
+/// thickness. Above Mach 1.25: the thin supersonic wing,
 /// 4 / sqrt(M2 - 1), with wave drag from thickness and lift. A straight blend between.
 /// The control surface is a change in the angle of zero lift, tau times its deflection over the share
 /// of the panel it spans; its lift is reported apart so it can be put where the surface is.
 /// A strip of a wing has a share of the wing's lift slope by its place along the span (WingSection.Load, WingLoad).
 /// Not modelled: leading-edge suction, vortex lift on slender deltas, hinge moments.
 /// </summary>
+///
+/// The stall (reworked 2026-12-08; Rhen: "do you think our smoothing between stable flow and stall is too strict?",
+/// then "please fix the stall, i think it's what has been causing my control issues"). Before, lift ran straight up
+/// to the greatest lift, turned a sharp corner there, fell to a flat plate's lift over a fixed 8 degrees whatever the
+/// planform, and a stalled strip's control surface did nothing. Real wings are softer in all three:
+///
+///   - The knee. A real lift curve bends over before its peak, from about three quarters of the greatest lift, and
+///     peaks later than the straight line reaches that lift: NACA 0012 near Re 3 million lifts about 0.11 per degree,
+///     whose line reaches its CL 1.4 at about 12.7 degrees, and peaks near 16 (Abbott and von Doenhoff), a quarter
+///     later. Here: straight to Knee of the greatest lift, then a parabola that meets the line's slope there and
+///     tops out at the greatest lift at PeakShare (1.25) times the angle at which the line reaches it. The stall
+///     angle every limiter and readout uses (StallAngle) is that peak.
+///   - The fall past the peak, smooth (no corner at the peak) and over a width set by the planform (StallEase): 8
+///     degrees for a thin straight wing of aspect ratio 6 or more, which does stall that sharply, widening with sweep
+///     and with low aspect ratio, whose tip vortices and spanwise flow keep a swept fighter wing's lift up long past
+///     its first stall.
+///   - A stalled strip's control surface keeps ResidualSurface (0.4) of its effect, as a flap in separated flow
+///     still turns the flow behind it, on the flat plate's angle.
+/// </summary>
 public static class WingLift
 {
     public readonly record struct Coefficients(float Lift, float SurfaceLift, float Drag, float Moment);
 
     public const float SpanEfficiency = 0.8f;
-    private const float StallEase = 8f * MathF.PI / 180f;
+    /// <summary>The share of the greatest lift where the lift curve starts to bend over.</summary>
+    public const float Knee = 0.75f;
+    /// <summary>Where the lift peaks, over the angle at which the straight line reaches the greatest lift.</summary>
+    public const float PeakShare = 2f - Knee;
+    /// <summary>The share of a control surface's effect left when its strip has stalled.</summary>
+    public const float ResidualSurface = 0.4f;
+    private const float Deg = MathF.PI / 180f;
+
+    /// <summary>
+    /// The angle from zero lift (radians) at which a strip's lift peaks: its stall. `surface` is the control surface's
+    /// shift of the zero-lift angle (SurfaceEffect x SurfaceShare x deflection, radians), which raises the lift it can
+    /// reach by half of what it adds.
+    /// </summary>
+    public static float StallAngle(WingSection w, float slope, float surface) =>
+        PeakShare * (w.MaxLift + 0.5f * slope * MathF.Abs(surface)) / MathF.Max(slope, 1e-3f);
+
+    /// <summary>
+    /// How far past the peak (radians) the lift takes to fall to a flat plate's: 8 degrees for a straight wing of
+    /// aspect ratio 6 or more, wider with sweep (to 1.8 times at 45 degrees) and with low aspect ratio (to 2 times at
+    /// 3 or less), at most 30 degrees.
+    /// </summary>
+    public static float StallEase(WingSection w)
+    {
+        float sweep = 1f + 1.1f * MathF.Sin(MathF.Min(MathF.Abs(w.SweepRad), 45f * Deg));
+        float stubby = Math.Clamp(6f / MathF.Max(w.AspectRatio, 0.1f), 1f, 2f);
+        return MathF.Min(8f * Deg * sweep * stubby, 30f * Deg);
+    }
+
+    /// <summary>The lift of a strip on its attached-flow curve, as a share of its greatest lift: x is its angle from
+    /// zero lift over the angle at which the straight line reaches the greatest lift. Straight to Knee, then a
+    /// parabola to 1 at PeakShare with no corner at either end.</summary>
+    public static float Curve(float x)
+    {
+        float ax = MathF.Abs(x);
+        if (ax <= Knee) return x;
+        if (ax >= PeakShare) return MathF.Sign(x);
+        float d = ax - Knee;
+        return MathF.Sign(x) * (ax - d * d / (2f * (PeakShare - Knee)));
+    }
 
     /// <summary>
     /// The level-flight stall speed, m/s, of a craft of this mass (kg) in air of this density (kg/m3), whose wings
@@ -163,20 +220,25 @@ public static class WingLift
         float effective = alphaRad - w.ZeroLiftRad + surface;
         // The surface down raises the lift the section can reach, by about half of what it adds.
         float maxLift = w.MaxLift + 0.5f * a * MathF.Abs(surface);
-        float stallAt = maxLift / a;
-        float linear = a * effective;
+        float reach = maxLift / MathF.Max(a, 1e-3f);          // where the straight line reaches the greatest lift
+        float peakAt = PeakShare * reach;
         float lift, attached;
-        if (MathF.Abs(effective) <= stallAt) { lift = linear; attached = 1f; }
+        if (MathF.Abs(effective) <= peakAt) { lift = maxLift * Curve(effective / reach); attached = 1f; }
         else
         {
-            // Past the stall: ease from the peak into a flat plate's lift, 2 sin a cos a.
-            float past = Math.Clamp((MathF.Abs(effective) - stallAt) / StallEase, 0f, 1f);
-            float plate = 0.9f * 2f * MathF.Sin(alphaRad) * MathF.Cos(alphaRad);
+            // Past the peak: ease from the greatest lift into a flat plate's, 2 sin a cos a, smoothly (smoothstep), so
+            // there is no corner at the peak. The plate's angle carries part of the surface (ResidualSurface).
+            float past = Math.Clamp((MathF.Abs(effective) - peakAt) / StallEase(w), 0f, 1f);
+            past = past * past * (3f - 2f * past);
+            float plateAngle = alphaRad + ResidualSurface * surface;
+            float plate = 0.9f * 2f * MathF.Sin(plateAngle) * MathF.Cos(plateAngle);
             lift = (1f - past) * MathF.Sign(effective) * maxLift + past * plate;
             attached = 1f - past;
         }
         // The surface's part of the lift, so it can act where the surface is.
-        float surfaceLift = attached * a * surface;
+        // Attached, what the surface adds on the straight line; stalled, what it turns the plate by (the plate's slope,
+        // 1.8 cos 2a, times the share of the surface's angle the plate carries).
+        float surfaceLift = attached * a * surface + (1f - attached) * 1.8f * ResidualSurface * surface * MathF.Cos(2f * alphaRad);
         float profile = 0.006f + 0.02f * w.Thickness + 0.3f * w.SurfaceShare * deflectionRad * deflectionRad;
         float drag = profile + attached * lift * lift / (MathF.PI * SpanEfficiency * w.AspectRatio)
                    + (1f - attached) * 2f * MathF.Sin(alphaRad) * MathF.Sin(alphaRad);

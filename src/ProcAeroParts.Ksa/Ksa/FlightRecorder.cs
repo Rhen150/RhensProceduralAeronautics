@@ -83,7 +83,7 @@ internal static class FlightRecorder
             {
                 float slope = WingLift.Slope(sl.Section, (float)fl.Mach);
                 float surface = sl.Section.SurfaceEffect * sl.Section.SurfaceShare * w.Deflection;
-                float stallAt = (sl.Section.MaxLift + 0.5f * slope * MathF.Abs(surface)) / slope * (float)Deg;
+                float stallAt = WingLift.StallAngle(sl.Section, slope, surface) * (float)Deg;
                 float effective = sl.AlphaDeg - (sl.Section.ZeroLiftRad - surface) * (float)Deg;
                 float margin = stallAt - MathF.Abs(effective);
                 if (right) { marginR = MathF.Min(marginR, margin); if (margin < 0f) stalledR++; }

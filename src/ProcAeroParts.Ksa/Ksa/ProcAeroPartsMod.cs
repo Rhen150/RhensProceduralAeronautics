@@ -12,7 +12,7 @@ namespace ProcAeroParts.Ksa;
 public sealed class ProcAeroPartsMod
 {
     private Harmony? _harmony;
-    private bool _plumeFailed, _jetFailed;
+    private bool _jetFailed;
 
     [StarMapAllModsLoaded]
     public void OnAllModsLoaded()
@@ -59,6 +59,7 @@ public sealed class ProcAeroPartsMod
         try { WingPanelUi.Draw(); }
         catch (Exception e) { Log.Error($"wing panel: {e.Message}"); }
         WingHandles.Draw();
+        MirrorWidget.Draw();
         try { WingFlightPanel.Draw(); }
         catch (Exception e) { Log.Error($"flight panel: {e.Message}"); }
         try { DuctPanelUi.Draw(); }
@@ -67,8 +68,6 @@ public sealed class ProcAeroPartsMod
         catch (Exception e) { if (!_jetFailed) { _jetFailed = true; Log.Error($"jet panel: {e}"); } }
         try { AutoLand.Draw(); }
         catch (Exception e) { if (!_landDrawFailed) { _landDrawFailed = true; Log.Error($"autoland path: {e}"); } }
-        try { PlumePreview.Draw(); }
-        catch (Exception e) { if (!_plumeFailed) { _plumeFailed = true; Log.Error($"plume preview: {e}"); } }
         try { IconSheet.Draw(); }
         catch (Exception e) { IconSheet.Show = false; Log.Error($"icon sheet: {e}"); }
     }

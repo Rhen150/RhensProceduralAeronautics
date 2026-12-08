@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.4.0 (2026-12-08)
+
+- **Mirror buttons on the part.** In the editor a part placed with symmetry shows a mirror button for each axis
+  under it; a click mirrors the part across that plane, and the buttons can be combined. Wings, ducts and other
+  parts get the mirror image of their shape where the count of planes makes it the other hand.
+- **The editor froze for minutes** the first time a fuselage module was placed in a session (a landing-gear layout
+  search ran on the game's main thread). Fixed.
+- RATE: the ASSIST row is split in two. **PITCH** is the pitch rate a full pitch key asks for, 3 to 100 deg/s
+  (default 30); **STALL** is the stall protection, 0 to 100 %, shared with HEADING.
+- The G limit for pitch and yaw can be set up to 50 g (was 20) and starts at 18 g (was 6). Craft with a value
+  saved keep it.
+- **The stall is rounder.** Lift bends over before the peak and falls off without a corner past it, more gently on
+  swept and low-aspect-ratio wings; a stalled control surface keeps some effect. The limiters all hold a share of
+  the same stall angle.
+- **The Cape airfield lights up at night**: runway edge, centre line and threshold lights, taxiway lights, guard
+  lights, obstruction lights and the hangar floodlights.
+- **AUTOLAND knows the Cape's three runways**, and the bridge command `autoland go` picks the nearest runway at least
+  2 km long.
+- The Cape airfield package no longer reads files from an installed Rhen's Space Launch Catapult beside it.
+- The plume preview test window is gone.
+
 ## 0.3.0 (2026-12-08)
 
 - **The Cape airfield**, a separate optional folder (`RhensCapeAirfield`): a military-style airfield with eight

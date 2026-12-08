@@ -113,7 +113,7 @@ namespace ProcAeroParts.Ksa;
 /// A steady few metres to one side of the line (7 m all the way down, that landing) is taken out slowly by
 /// turning the track wanted a little (the line trim).
 ///
-/// The rudder, and going round again. The spaceplane's fourth landing ended in the ground (owner: "the
+/// The rudder, and going round again. The spaceplane's fourth landing ended in the ground (Rhen: "the
 /// autopilot took the craft into a nose dive when it didnt see a landing solution. the 'no landing solution'
 /// alternative route needs more work too so it doesnt crash the vehicle"). What the flight's record showed: on
 /// its run-in at 95 m/s, gear down, the craft began to slide sideways; the steering asked for bank to the
@@ -140,7 +140,7 @@ namespace ProcAeroParts.Ksa;
 /// twentieth of the distance to go), and a craft that is not lined up holds its height or goes on down to
 /// the run-in's height: it does not climb back up to it.
 ///
-/// Game time. Everything here is counted in the game's seconds, not the clock's: with time sped up (Rhen,
+/// Game time. Everything here is counted in the game's seconds, not the clock's: with time sped up (owner,
 /// 2026-11-26, during the spaceplane's third landing: "it may have something to do with my time warp") the
 /// steering counted a fifth of the time the craft flew, turned in late and came to the threshold 60 m to one
 /// side, where it flared beside the runway and sank past it. And so, whatever the cause: a craft that is not
@@ -236,6 +236,10 @@ internal static class AutoLand
         if (_home is not null && _homeOf == v.Id && ReferenceEquals(_home.Body, body)) list.Add(_home);
         if (CatapultRunway() is { } ends && ReferenceEquals(ends.Body, body))
             list.Add(new Strip("Kilimanjaro airfield runway", ends.Body, ends.A, ends.B, RestHeight.TryGetValue(v.Id, out double rest) ? rest : 2.5));
+        // The Cape airfield's three runways (Rhen, 2026-12-08: the autolander did not know them)
+        foreach (var s in CatapultStrips())
+            if (ReferenceEquals(s.Body, body))
+                list.Add(new Strip($"{s.Name} runway", s.Body, s.A, s.B, RestHeight.TryGetValue(v.Id, out double rest2) ? rest2 : 2.5));
         double3 here = v.Orbit.StateVectors.PositionCci.Transform(body.GetCci2Ccf());
         list.Sort((p, q) => Near(p, here).CompareTo(Near(q, here)));
         return list;
@@ -253,6 +257,18 @@ internal static class AutoLand
             return runway?.GetProperty("Ends", any)?.GetValue(null) as (Celestial, double3, double3)?;
         }
         catch (Exception) { return null; }
+    }
+
+    /// <summary>The LaunchCatapult mod's other runways (Runway.Strips: the Cape airfield's), or none.</summary>
+    private static List<(string Name, Celestial Body, double3 A, double3 B)> CatapultStrips()
+    {
+        try
+        {
+            System.Type? runway = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(a => a.GetName().Name == "LaunchCatapult")?.GetType("LaunchCatapult.Runway");
+            const System.Reflection.BindingFlags any = System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic;
+            return runway?.GetProperty("Strips", any)?.GetValue(null) as List<(string, Celestial, double3, double3)> ?? new();
+        }
+        catch (Exception) { return new(); }
     }
 
     public static void Engage(Vehicle v, Strip strip)

@@ -1065,9 +1065,9 @@ internal static class WingFlight
                 if (size <= biggest) continue;
                 biggest = size;
                 // the slice that stalls first: with the load's spread along the span (Loads) that is not every slice at once
-                double first = w.Section.ZeroLiftRad + w.Section.MaxLift / WingLift.Slope(w.Section, (float)fl.Mach);
+                double first = w.Section.ZeroLiftRad + WingLift.StallAngle(w.Section, WingLift.Slope(w.Section, (float)fl.Mach), 0f);
                 if (w.Slices is { } sl)
-                    foreach (Slice one in sl) first = Math.Min(first, one.Section.ZeroLiftRad + one.Section.MaxLift / WingLift.Slope(one.Section, (float)fl.Mach));
+                    foreach (Slice one in sl) first = Math.Min(first, one.Section.ZeroLiftRad + WingLift.StallAngle(one.Section, WingLift.Slope(one.Section, (float)fl.Mach), 0f));
                 fl.StallAlphaDeg = first * 180.0 / Math.PI;
             }
         }
@@ -1096,7 +1096,7 @@ internal static class WingFlight
                         double slope = WingLift.Slope(one.Section, (float)fl.Mach);
                         if (slope <= 1e-3) continue;
                         double surface = one.Section.SurfaceEffect * one.Section.SurfaceShare * w.Deflection;
-                        double stallAt = (one.Section.MaxLift + 0.5 * slope * Math.Abs(surface)) / slope;
+                        double stallAt = WingLift.StallAngle(one.Section, (float)slope, (float)surface);
                         double share = sense * (one.AlphaDeg * Math.PI / 180.0 - one.Section.ZeroLiftRad + surface) / stallAt;
                         up = Math.Max(up, share); down = Math.Min(down, share); stallRad = Math.Min(stallRad, stallAt); known = true;
                     }
@@ -1238,11 +1238,11 @@ internal static class WingFlight
             bool mineNow = ReferenceEquals(vehicle, Program.ControlledVehicle);
             // How much of it, and where it holds the wing, is the assist's strength (AssistLevel; Rhen, 2026-12-06: "i
             // think im going to want stall protection off by default, possibly even removed. it takes way too much
-            // control away from the aircraft", and then the one slider for it and the pitch rate). In MANUAL there is
+            // control away from the aircraft"; since 2026-12-08 the STALL row, AssistLevel.Protection). In MANUAL there is
             // none: that is the mode with nothing between the keys and the surfaces. A test that forces it on
             // (TestAlphaLimit) has all of it at AlphaGuard.Most, as before.
             bool forcedFull = mineNow && TestAlphaLimit == true;
-            double assistLevel = vehicle.FlightComputer.AttitudeMode == FlightComputerAttitudeMode.Manual ? 0.0 : Math.Clamp(RateLaw.Assist, 0.0, 1.0);
+            double assistLevel = vehicle.FlightComputer.AttitudeMode == FlightComputerAttitudeMode.Manual ? 0.0 : Math.Clamp(ProcAeroParts.Physics.AssistLevel.Protection, 0.0, 1.0);
             double strength = forcedFull ? 1.0 : ProcAeroParts.Physics.AssistLevel.Limiter(assistLevel);
             fl.Alpha.Hold = forcedFull ? null : ProcAeroParts.Physics.AssistLevel.Most(assistLevel, ProcAeroParts.Physics.AlphaGuard.Most);
             bool guard = strength > 0.0 && (mineNow && TestAlphaLimit is { } forced ? forced : set.LimitAlpha) && fl.ShareKnown && fl.Speed > 20.0 && fl.Alpha.PerStick > 1e-3

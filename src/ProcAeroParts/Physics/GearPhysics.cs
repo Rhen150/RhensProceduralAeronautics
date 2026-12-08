@@ -209,7 +209,12 @@ public sealed record GearModel(OleoModel Oleo, TyreModel Tyre, int Wheels, Brake
     /// <summary>The model for a gear assembly, from the same plan its mesh is built from.</summary>
     public static GearModel For(GearAssemblySpec s)
     {
-        var g = GearAssembly.Plan(s);
+        // The strut, wheels and tyres only: they come out of the plan the same with or without the compact
+        // mounts, which move only the drag brace and the actuator. A spec with no stored mount layout
+        // (GearMountsPresets) searched for one here, minutes on the game's main thread: the cockpits' gear halves
+        // ask for the twist gear at 0.65 times their diameter, and the first module part placed in the editor
+        // froze the game (Rhen, 2026-12-08, "a crash with one of the dual fuselage structural frame pieces").
+        var g = GearAssembly.Plan(s with { CompactMounts = false });
         // The trailing-link and twist-knuckle gears have no oleo of their own in the plan: an equivalent
         // strut sized as the oleo gear of the same size would be.
         float k = (float)s.Size;

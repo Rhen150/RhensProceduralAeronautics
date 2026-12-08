@@ -13,7 +13,7 @@ namespace ProcAeroParts.Physics;
 /// angle of attack by itself until the wing stalls.
 ///
 /// The measure is the "share": a strip's angle of attack from its zero-lift angle, over the angle at which it
-/// stalls (WingLift.At's `effective` over its `stallAt`). 1 is the stall; lift goes with it below that. The
+/// stalls (WingLift.At's `effective` over WingLift.StallAngle, where the lift peaks). 1 is the stall. The
 /// caller gives the highest share among the main wing's strips, signed toward the craft's top (Up), and the
 /// lowest (Down, negative with the wing loaded from above). Both are the strips' own figures wherever they
 /// stand: Down is above nothing while every strip is loaded from below, and it has to be, so that its rate

@@ -45,7 +45,7 @@ internal static class BridgeCommands
             MethodInfo regTele = Method(bridge, "RegisterTelemetry", typeof(string), typeof(Func<object, JsonNode?>));
             MethodInfo regAxes = Method(bridge, "RegisterAxes", typeof(Func<object, double[]?>));
 
-            reg.Invoke(null, new object[] { "autoland", (Func<JsonObject, JsonObject>)Land, "ProcAeroParts autolander: args go (true: engage it on the longest strip known, as the panel's LAND), else only read; answers its stage, status and why" });
+            reg.Invoke(null, new object[] { "autoland", (Func<JsonObject, JsonObject>)Land, "ProcAeroParts autolander: args go (true: engage it on the nearest runway at least 2 km long), else only read; answers its stage, status and why" });
             reg.Invoke(null, new object[] { "wings", (Func<JsonObject, JsonObject>)Wings, "ProcAeroParts: every wing of the controlled craft, slice by slice from root to tip: its angle of attack and the angle it stalls at (deg), its lift coefficient, and the sideslip" });
             reg.Invoke(null, new object[] { "record", (Func<JsonObject, JsonObject>)Record, "ProcAeroParts flight recorder (the controlled craft, the last 2.5 minutes, a row a physics step): args name (writes logs/procaeroparts_flight_<name>.csv); answers the file, its rows, and how many uncommanded rolls it has caught by itself (logs/procaeroparts_roll_*.csv)" });
             reg.Invoke(null, new object[] { "alphalimit", (Func<JsonObject, JsonObject>)AlphaLimit, "ProcAeroParts angle-of-attack limiter: args on (true/false forces it for the controlled craft, \"craft\" gives the craft's own setting back), most (share of the stall angle held to), lead (s), push (0 to 1); and the sideslip limiter: slip (true/false/\"craft\"), slip_deg (the sideslip counted as 1), slip_hold (the share of it held to); answers its state" });
@@ -91,8 +91,9 @@ internal static class BridgeCommands
         Vehicle v = Controlled();
         var strips = AutoLand.Strips(v);
         if (strips.Count == 0) throw new InvalidOperationException("no landing strip known on this body");
-        // the longest strip known (the airfield's runway, not a few hundred metres ahead of where the craft stood)
-        var st = strips.OrderByDescending(x => (x.B - x.A).Length()).First();
+        // the nearest runway (not a few hundred metres ahead of where the craft stood; with the Cape's runways the
+        // longest could be on the other side of the world)
+        var st = Runway(strips);
         Celestial body = st.Body;
         double step = Math.Clamp(Num(a, "step") ?? 5.0, 0.5, 50.0), side = Math.Clamp(Num(a, "side") ?? 6.0, 0.0, 40.0), jump = Math.Clamp(Num(a, "jump") ?? 0.05, 0.005, 5.0);
         double3 along = st.B - st.A;
@@ -177,7 +178,7 @@ internal static class BridgeCommands
             var alpha = new JsonArray(); var stall = new JsonArray(); var lift = new JsonArray(); var load = new JsonArray();
             foreach (var sl in slices)
             {
-                double at = (sl.Section.MaxLift / ProcAeroParts.Physics.WingLift.Slope(sl.Section, 0f) + sl.Section.ZeroLiftRad) * 180.0 / Math.PI;
+                double at = (ProcAeroParts.Physics.WingLift.StallAngle(sl.Section, ProcAeroParts.Physics.WingLift.Slope(sl.Section, 0f), 0f) + sl.Section.ZeroLiftRad) * 180.0 / Math.PI;
                 alpha.Add(Math.Round(sl.AlphaDeg, 1)); stall.Add(Math.Round(at, 1)); lift.Add(Math.Round(sl.Lift, 2)); load.Add(Math.Round(sl.Section.Load, 2));
             }
             double3 side = w.Point;
@@ -186,7 +187,11 @@ internal static class BridgeCommands
         return new JsonObject { ["craft"] = v.Id.ToString(), ["wings"] = list };
     }
 
-    /// <summary>The autolander, engaged as the flight panel's LAND chip does (on the longest strip known) or only read.</summary>
+    /// <summary>The nearest strip at least 2 km long (the list comes nearest first), else the longest.</summary>
+    private static AutoLand.Strip Runway(List<AutoLand.Strip> strips) =>
+        strips.FirstOrDefault(x => (x.B - x.A).Length() >= 2000.0) ?? strips.OrderByDescending(x => (x.B - x.A).Length()).First();
+
+    /// <summary>The autolander, engaged on the nearest runway at least 2 km long (Runway), or only read.</summary>
     private static JsonObject Land(JsonObject a)
     {
         Vehicle v = Controlled();
@@ -195,7 +200,7 @@ internal static class BridgeCommands
         {
             var strips = AutoLand.Strips(v);
             if (strips.Count == 0) throw new InvalidOperationException("no landing strip known on this body");
-            AutoLand.Engage(v, strips.OrderByDescending(x => (x.B - x.A).Length()).First());
+            AutoLand.Engage(v, Runway(strips));
         }
         return new JsonObject { ["stage"] = AutoLand.Now.ToString(), ["strip"] = AutoLand.Target?.Name, ["status"] = AutoLand.Status, ["why"] = AutoLand.Why };
     }
@@ -339,12 +344,12 @@ internal static class BridgeCommands
     private static JsonObject RateLawCommand(JsonObject a)
     {
         if (a["on"] is JsonValue on && on.TryGetValue(out bool b)) RateLaw.On = b;
-        if (Num(a, "pitch_deg") is { } deg) RateLaw.PitchKeyDeg = Math.Clamp(deg, 3.0, 40.0);
-        if (Num(a, "assist") is { } level) RateLaw.Assist = Math.Clamp(level, 0.0, 1.0);
-        if (Num(a, "brisk_deg") is { } brisk) ProcAeroParts.Physics.AssistLevel.BriskDeg = Math.Clamp(brisk, 3.0, 40.0);
+        // rate_deg: the PITCH row; stall (or the old name, assist): the STALL row, 0 to 1
+        if (Num(a, "rate_deg") is { } deg) ProcAeroParts.Physics.AssistLevel.RateDeg = Math.Clamp(deg, ProcAeroParts.Physics.AssistLevel.RateMinDeg, ProcAeroParts.Physics.AssistLevel.RateMaxDeg);
+        if ((Num(a, "stall") ?? Num(a, "assist")) is { } level) ProcAeroParts.Physics.AssistLevel.Protection = Math.Clamp(level, 0.0, 1.0);
         return new JsonObject
         {
-            ["on"] = RateLaw.On, ["pitch_deg"] = RateLaw.PitchKeyDeg, ["assist"] = RateLaw.Assist, ["brisk_deg"] = ProcAeroParts.Physics.AssistLevel.BriskDeg,
+            ["on"] = RateLaw.On, ["rate_deg"] = ProcAeroParts.Physics.AssistLevel.RateDeg, ["stall"] = ProcAeroParts.Physics.AssistLevel.Protection,
             ["flying"] = RateLaw.Flying, ["trim"] = Math.Round(RateLaw.TrimNow, 3),
             ["held_nose_deg"] = double.IsNaN(RateLaw.HeldNoseDeg) ? null : Math.Round(RateLaw.HeldNoseDeg, 2),
             ["held_bank_deg"] = double.IsNaN(RateLaw.HeldBankDeg) ? null : Math.Round(RateLaw.HeldBankDeg, 2),

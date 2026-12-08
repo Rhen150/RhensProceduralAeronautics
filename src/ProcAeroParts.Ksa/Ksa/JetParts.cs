@@ -640,7 +640,7 @@ internal static class JetParts
                 ContrailHook.Mark(set.Trail);   // starts behind the nozzle, narrower (ContrailHook)
                 set.Built = cur.FxState.VolumetricExhaust;
                 set.Showing = 0;
-                if (type.Spec.WetThrust > type.Spec.DryThrust && PlumePreview.Ours().FirstOrDefault(t => t.Id == "ProcAero_JetAfterburner") is { } hot)
+                if (type.Spec.WetThrust > type.Spec.DryThrust && ExhaustRecipes.Ours().FirstOrDefault(t => t.Id == "ProcAero_JetAfterburner") is { } hot)
                     set.Other = new VolumetricExhaustInstance(hot);
             }
             // 0 as built, 1 the afterburner's, 2 nothing
@@ -670,7 +670,7 @@ internal static class JetParts
     {
         Vehicle? v = Program.ControlledVehicle;
         if (v is null || Program.EditorFlag) return;
-        if (FlightHud.InUse && !FlightHud.TestOpen) return;     // opened from the flight panel's JETS AND PLUME chip
+        if (FlightHud.InUse && !FlightHud.TestOpen) return;     // opened from the flight panel's TEST WINDOW chip
         var jets = Jets(v);
         if (jets.Count == 0) return;
         if (Panel.Begin() && Panel.Section("Jet engines", false))

@@ -16,7 +16,7 @@ namespace ProcAeroParts.Ksa;
 ///     whose full elevator is worth eight times its stall angle that is all or nothing, and the angle-of-attack
 ///     limiter then cut it to a twentieth. The heading hold never asks for a stick: it asks for a pitch rate, and a
 ///     loop sized from what this craft's elevators can do (Flight.Control) finds the stick for it. Here a pitch key
-///     asks for a pitch rate the same way (PitchKeyDeg at most, and no more than the wings can carry).
+///     asks for a pitch rate the same way (the flight panel's PITCH row, AssistLevel.RateDeg).
 ///   - With the keys let go RATE held the craft's attitude in space, about its own three axes, each by itself. An
 ///     aeroplane left in a bank turns; held in space while its path turns, it builds sideslip, the yaw hold fights the
 ///     turn, and the roll answers the sideslip. The heading hold holds a bank against the ground, lets the nose come
@@ -37,13 +37,6 @@ internal static class RateLaw
 {
     /// <summary>The flight panel has no switch for this; the bridge's `ratelaw` has (off: the assist's own law everywhere).</summary>
     public static bool On = true;
-    /// <summary>The pitch rate a full pitch key asks for at most, degrees a second.</summary>
-    public static double PitchKeyDeg = 12.0;
-    /// <summary>
-    /// The assist's strength, 0 to 1 (ProcAeroParts.Physics.AssistLevel has what it governs and Rhen's words;
-    /// the flight panel's ASSIST row sets it and FlightHud keeps it, key `assist`). One setting for every craft.
-    /// </summary>
-    public static double Assist = ProcAeroParts.Physics.AssistLevel.Default;
 
     private const double D = Math.PI / 180.0;
     /// <summary>The heading hold's own (HeadingHold.PitchW, PitchZeta, StepFloor): the pitch rate loop's pace and damping, and how quick a loop a step can follow.</summary>
@@ -104,15 +97,6 @@ internal static class RateLaw
             // held it, 10 m up, until the wing tip met the runway. A roll key lets go of it as of any held bank.
             if (now - st.LastTouch < AirborneS + 1.0) { st.BankHeld = true; st.Bank = 0.0; }
         }
-        // The strength at nothing: the keys are the surfaces and nothing is held, as MANUAL (AssistLevel). The trim
-        // is kept for when the strength comes back up.
-        double level = Math.Clamp(Assist, 0.0, 1.0), direct = ProcAeroParts.Physics.AssistLevel.Direct(level);
-        if (level < 0.005)
-        {
-            st.Stick = pilot.X; st.PitchHeld = st.BankHeld = false; st.SincePitch = st.QuietPitch = st.SinceRoll = st.QuietRoll = 0.0;
-            if (mine) { Flying = true; TrimNow = st.Trim; Captured = 0; HeldNoseDeg = HeldBankDeg = double.NaN; }
-            return pilot;
-        }
         var (lean, upright) = WingFlight.Bank(v);
         double phi = Math.Asin(Math.Clamp(lean, -1.0, 1.0));
         if (!upright) phi = (lean >= 0.0 ? Math.PI : -Math.PI) - phi;
@@ -137,17 +121,16 @@ internal static class RateLaw
             rollStick = Math.Clamp(rollEase * (2.0 * rollWanted - fl.Rates.Y) / Math.Max(fl.RollFull, 0.3), -1.0, 1.0);
         }
 
-        // Pitch. What a key asks for is a pitch rate: as much as loads the wings to four fifths of what they can carry
-        // here, between 3 degrees a second and PitchKeyDeg. In a bank the nose has to come round with the turn, and that
-        // rate ((g/V) tan(bank) sin(bank), the heading hold's) is asked for besides, up to what a key would ask.
-        // Banked past 65 degrees or upside down a pull does not hold the nose up, so nothing is held there but the rate.
-        bool steep = !upright || Math.Abs(phi) > 65.0 * D;
-        // That sizing is the strength at its full. It came to 3 degrees a second at the speeds SimplePassenger_016
+        // Pitch. What a key asks for is a pitch rate: the flight panel's PITCH row (AssistLevel.RateDeg, 3 to 100 degrees
+        // a second), the same at any speed. Until 2026-12-08 it was sized to the wing at the strictest setting (four
+        // fifths of the load the wings can carry), which came to 3 degrees a second at the speeds SimplePassenger_016
         // lands at, and Rhen read it as the craft not being his to fly (2026-12-06: "when i try to pull up it pulls up
-        // very slowly", "i'm not landing at 100m/s"). At the default strength a key asks for AssistLevel.BriskDeg at
-        // any speed, and the wing's limit is the limiter's business alone.
-        double strictRate = Math.Clamp((0.8 * fl.GAvailable - 1.0) * 9.81 / Math.Max(speed, 20.0), 3.0 * D, Math.Max(3.0, PitchKeyDeg) * D);
-        double keyRate = ProcAeroParts.Physics.AssistLevel.KeyRate(level, strictRate, ProcAeroParts.Physics.AssistLevel.BriskDeg * D);
+        // very slowly"); now he picks the rate, and the wing's limit is the G limiter's and the stall protection's.
+        // In a bank the nose has to come round with the turn, and that rate ((g/V) tan(bank) sin(bank), the heading
+        // hold's) is asked for besides, up to what a key would ask. Banked past 65 degrees or upside down a pull does
+        // not hold the nose up, so nothing is held there but the rate.
+        bool steep = !upright || Math.Abs(phi) > 65.0 * D;
+        double keyRate = Math.Clamp(ProcAeroParts.Physics.AssistLevel.RateDeg, ProcAeroParts.Physics.AssistLevel.RateMinDeg, ProcAeroParts.Physics.AssistLevel.RateMaxDeg) * D;
         double turnPitch = steep ? 0.0 : Math.Min(keyRate, 9.81 / Math.Max(speed, 20.0) * Math.Tan(Math.Clamp(phi, -1.2, 1.2)) * Math.Sin(phi));
         double qWanted;
         if (pilot.X != 0.0) { qWanted = pilot.X * keyRate + turnPitch; st.PitchHeld = false; st.SincePitch = st.QuietPitch = 0.0; }
@@ -171,12 +154,9 @@ internal static class RateLaw
         double kq = Math.Min(2.0 * PitchZeta * w / c, 3.0), ki = Math.Min(w * w / c, 6.0);
         double qErr = qWanted - fl.Rates.X, raw = st.Trim + kq * qErr;
         // the trim does not wind up against a stick at its end, nor against a limiter that is cutting it that way
-        // nor while part of a held key is the elevator itself (strength under a half): the rate is then not the loop's to answer for
-        bool keyed = pilot.X != 0.0 && direct > 0.0;
-        bool stopped = keyed || raw >= 1.0 && qErr > 0.0 || raw <= -1.0 && qErr < 0.0 || fl.Alpha.Limiting > 0 && qErr > 0.0 || fl.Alpha.Limiting < 0 && qErr < 0.0;
+        bool stopped = raw >= 1.0 && qErr > 0.0 || raw <= -1.0 && qErr < 0.0 || fl.Alpha.Limiting > 0 && qErr > 0.0 || fl.Alpha.Limiting < 0 && qErr < 0.0;
         if (!stopped) st.Trim = Math.Clamp(st.Trim + ki * qErr * dt, -1.0, 1.0);
         double stickWanted = Math.Clamp(st.Trim + kq * qErr, -1.0, 1.0);
-        if (keyed) stickWanted += (Math.Clamp(st.Trim + pilot.X, -1.0, 1.0) - stickWanted) * direct;
         st.Stick += Math.Clamp(stickWanted - st.Stick, -4.0 * dt, 4.0 * dt);
 
         // The rudder. A key is the stick. Let go: against the sideslip, against any yaw that is not the turn's own, a

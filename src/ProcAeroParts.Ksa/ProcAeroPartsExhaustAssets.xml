@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Exhaust plumes and trails for the jet engines (blender/build_jet_engine.py: turbojet, turbofan,
-  combined cycle). Owner, 2026-11-24: "lets try making some".
+  combined cycle). Rhen, 2026-11-24: "lets try making some".
 
   KSA draws a plume as a glowing volume from a recipe, a VolumetricExhaustTemplate, and shapes it
   itself from the nozzle's size, the chamber pressure and the air pressure outside. A recipe sets
@@ -9,8 +9,8 @@
   shut-down curves, the pressure and throttle curves) take the game's defaults: its
   VolumetricExhaustTemplate.OnDataLoad fills the two transients and treats the modifiers as optional.
 
-  These are written from scratch, not copied from the stock recipes. Until the jet engines are parts,
-  they are tried on any engine from the "ProcAeroParts plumes" window in flight (Ksa/PlumePreview.cs).
+  These are written from scratch, not copied from the stock recipes. The jets' afterburner plume is built
+  from one (Ksa/JetParts.cs, through Ksa/ExhaustRecipes.cs).
 
   First guesses, to be tuned by eye in the game. Not yet known: which end of the four-colour
   gradient is the hot core; whether Absorption Density has a useful range between 0 and the

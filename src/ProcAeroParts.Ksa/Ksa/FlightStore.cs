@@ -26,8 +26,14 @@ internal static class FlightStore
         /// pitch and limit yaw different, and name them as such as well"). Both hold to MaxG.
         /// </summary>
         public bool LimitYaw { get; set; }
-        /// <summary>The load the limiter holds the wings to, in g.</summary>
-        public float MaxG { get; set; } = 6f;
+        /// <summary>
+        /// The load the limiter holds the wings to, in g, pitch and yaw alike: MinG to TopG, DefaultG to start.
+        /// 1 to 20 and 6 until 2026-12-08 (Rhen: "there is one more thing limiting our ability to pull high pitch
+        /// and i think it's the pitch g-limiter. can we set that so it can be set to 50g? with a default of 18g.
+        /// same with yaw").
+        /// </summary>
+        public float MaxG { get; set; } = DefaultG;
+        public const float MinG = 1f, TopG = 50f, DefaultG = 18f;
         /// <summary>
         /// The angle-of-attack limiter (AlphaGuard, WingFlight.Prepare): the pitch stick is held so the main wing stays
         /// under its stall. On unless switched off (Rhen, 2026-12-05, of the roll at the stall: "make fixes and test
@@ -138,7 +144,7 @@ internal static class FlightStore
         try
         {
             // only craft with something set: a craft merely flown leaves no entry
-            var keep = Values.Where(kv => kv.Value.LimitG || kv.Value.LimitYaw || kv.Value.MaxG != 6f || !kv.Value.LimitAlpha || !kv.Value.LimitSlip || !kv.Value.Smooth || !kv.Value.LimitRoll || kv.Value.MaxRoll != 200f || kv.Value.Wings.Count > 0).ToDictionary(kv => kv.Key, kv => kv.Value);
+            var keep = Values.Where(kv => kv.Value.LimitG || kv.Value.LimitYaw || kv.Value.MaxG != Craft.DefaultG || !kv.Value.LimitAlpha || !kv.Value.LimitSlip || !kv.Value.Smooth || !kv.Value.LimitRoll || kv.Value.MaxRoll != 200f || kv.Value.Wings.Count > 0).ToDictionary(kv => kv.Key, kv => kv.Value);
             File.WriteAllText(FilePath, JsonSerializer.Serialize(keep, new JsonSerializerOptions { WriteIndented = true }));
         }
         catch (Exception e)

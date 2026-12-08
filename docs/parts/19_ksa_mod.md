@@ -1,6 +1,6 @@
 # The KSA mod: gear pods in the game (physics phase 4)
 
-Owner, 2026-11-19: "usable and polished landing gear with proper physics"; KSA only once the Houdini
+Rhen, 2026-11-19: "usable and polished landing gear with proper physics"; KSA only once the Houdini
 render has freed the GPU (it had by 2026-11-20). Project `src/ProcAeroParts.Ksa` (StarMap code mod
 plus KSA content, Rhen's Airships mod as the template; KSA 2026.11.16.5901).
 
@@ -23,7 +23,7 @@ Meshes and textures are generated (`src/ProcAeroParts.Ksa/Meshes`, `Textures`; n
 
 ## Hand-made fairings in the mod (2026-11-22)
 
-Owner: "see if you can get them into the game once you're done." Rhen's hand-made fairings
+Rhen: "see if you can get them into the game once you're done." Rhen's hand-made fairings
 (docs/parts/21_shell_structure.md) take the generated pods' place in the mod, gear by gear, with no
 change to how the mod poses things:
 
@@ -53,7 +53,7 @@ only the mod's own two test craft held them (regenerated).
 
 ## First look in the game: every piece on its side (2026-11-22)
 
-Owner: "the translations are all incorrect ... everything looks like it's on its side." The automated
+Rhen: "the translations are all incorrect ... everything looks like it's on its side." The automated
 test had passed three times; it measures forces and heights and cannot see a mesh. Screenshots showed
 each piece in the right place but rolled a quarter turn about its own X: the leg lying flat, the
 fairing's opening facing sideways, the doors flat on the grass.
@@ -68,7 +68,7 @@ fault.
 
 ## KSP gear parity (Rhen's goal, 2026-11-22)
 
-Owner: "keep working until the gear have the same functionality as landing gear in KSP", and "for the
+Rhen: "keep working until the gear have the same functionality as landing gear in KSP", and "for the
 goal they don't need lights". Against a stock KSP gear's right-click menu:
 
 | KSP gear | Here | State |
@@ -193,7 +193,7 @@ sliders and the editor's "start retracted" window.
 A craft spawned on a launch pad cannot test the deck: KSA holds it on rails, standing for launch.
 The deck code is for a craft that rolls or lands onto a pad.
 
-Owner's report: the craft stuttered up and down while driving, and bounced when the gear finished
+Rhen's report: the craft stuttered up and down while driving, and bounced when the gear finished
 extending under it. Two changes in `GearRuntime.Step`:
 
 - The tyre's normal force is taken implicitly (the force that holds at the end of the step). A tyre
@@ -268,7 +268,7 @@ are 4 cm smaller than the tyres, the pod has a box), as at the pad deck's side a
 
 ### Wheels stopped and broken by small bumps on the pad (2026-11-23)
 
-Owner: "the wheels are still getting easily destroyed and stopped by tiny bumps on the launch pad".
+Rhen: "the wheels are still getting easily destroyed and stopped by tiny bumps on the launch pad".
 Two causes, both in how the gear met the pad's real pieces once `PadSurface` made them count:
 
 - **The tyre colliders.** Each tyre sub-part carried a cylinder collider only 4 cm smaller than the
@@ -1022,7 +1022,7 @@ that band down is the next step if the pull is still too slow for Rhen. There we
 Rhen's in that recording, so it is not a clean one. A steep slow climb left alone afterwards (`slow_fix_1`): the
 nose was lowered from 31 to -6 degrees as the speed fell to 49 m/s, wings level throughout, and held there.
 
-### One strength for the RATE assist: the ASSIST row (2026-12-06)
+### One strength for the RATE assist: the ASSIST row (2026-12-06) (replaced 2026-12-08 by PITCH and STALL, below)
 
 After the flights above Rhen had the limiter switched off through the bridge and found the pull no quicker: "it
 doesnt feel any better with it off, something is limiting my pitch rate". The recording
@@ -1153,3 +1153,144 @@ the installed `ProcAeroPartsModuleGameData.xml` has all of it). 016's halves are
 connector to connector (its craft file lists the joint on both sides), and the game passes fuel across a joint
 whose two connectors both carry `BulkFluid` (`Part.Connection.HasCapabilities`). The note in
 `25_showcase_aircraft.md` that a frame's stack connectors carry no fluid was from before that change.
+
+## The ASSIST row split in two: PITCH and STALL (2026-12-08)
+
+Rhen: "for stability assist what do you think about one slider to control rate (3deg/s - 10deg/s) and one to
+control stall protection (0% = nothing 100% = strict protection)", then "lets do 25 deg/s and also have a readout
+for what deg/s on the actual rate slider. ideally if there are units that we can use for the assist that would make
+it somewhat intuitive that would help too."
+
+`ProcAeroParts.Physics.AssistLevel` now holds two settings, both for every craft:
+
+- `RateDeg` (the PITCH row, RATE only; settings key `rate_deg`; bridge `ratelaw` arg `rate_deg`): the pitch rate a
+  full pitch key asks for, 3 to 25 deg/s, default 10, the same at any speed. The old sizing to the wing (four fifths
+  of the load it can carry) and the "keys direct" end under 50 % are gone: MANUAL is the mode for the keys straight
+  to the surfaces. `RateLaw.PitchKeyDeg` and `AssistLevel.BriskDeg`, `KeyRate`, `Direct` were removed.
+- `Protection` (the STALL row, RATE and HEADING alike; settings key `stall_protection` in percent; bridge `ratelaw`
+  arg `stall`, or the old `assist`): 0 to 1, default 0.5. In RATE (and wherever the angle-of-attack limiter works) it
+  is `Limiter` and `Most` as before: 100 % holds the wing to AlphaGuard.Most (0.88) of its stall angle, 50 % at the
+  stall angle, under 50 % the cut is let through by degrees. In HEADING it is `HoldMargins` as before. Until now the
+  limiter took RATE's ASSIST and HEADING's margins took HEADING's own ASSIST; one setting serves both now.
+
+The readouts, standard terms only. PITCH: the number in deg/s. STALL: the number in percent, then in RATE "HARD, AOA
+10.6 deg" (from 50 %; the angle the limiter holds the wing to, Most times this craft's StallAlphaDeg) or "SOFT, AOA
+12.0 deg" (under 50 %: a held pull goes through, as Boeing's soft limits), in HEADING "1.18 Vs" (the speed over the
+stall from which the climb asked is flown in full), and "OFF" at 0. A settings file from before keeps its `assist` as
+the stall protection; `hold_assist` is dropped. The row is `FlightHud.SliderRow`, which replaced `AssistRow`.
+
+Not flown yet.
+
+## Shift and Ctrl as throttle: added, then taken out (2026-12-08)
+
+Rhen: "the throttle is stuck at 5%", then "shift and control are supposed to be throttle not up and down arrow".
+KSA 2026.11.16's own throttle keys are the Up and Down arrows; Shift is Sprint and Left Ctrl is CameraDown
+(`Input.cs` defaults). Only the LTAK airships have Shift and Ctrl (`Airships/src/Airships/Ksa/AirshipKeys.cs`). A
+craft the bridge spawned with `throttle: 0` sat at the jets' 5% minimum (`MinimumThrottle 0.05`) and Shift did
+nothing; a craft launched from the editor starts at 100%, which is why it had not shown. A diagnostic logger
+(`ThrottleWatch.cs`, removed) showed no arrow press reaching the game in the failing session.
+
+A `ThrottleKeys.cs` gave mod craft Shift and Ctrl (and let the steering keys match under them); Rhen confirmed Shift
+worked. Then, the same day: "can we make the mod just not change any defaults with keybinds unless they are specific
+to our mod?" It was taken out: the throttle is the arrows, as in stock KSA.
+
+**The rule from here: the mod changes no stock key.** It may give its own features keys the stock game does not use
+in a craft. Audit, 2026-12-08, against the stock defaults:
+
+- G (gear up/down) and B (brakes): stock binds them to Supplies and Board, which act only on a kitten on EVA
+  (`Program.cs`, `KittenEva.cs`). The mod reads them only for a craft (`GearKeys.cs`). No clash.
+- The yaw keys steer the nose wheel and, with TAXI on, the pitch keys drive the taxi motors: the mod reads the game's
+  own key state for its own parts; the keys keep their stock meaning.
+- T (ToggleStabilization): stock. The panel's buttons send the game's own T event; the mod does not rebind it.
+- Escape: closes the mod's own pop-up only.
+
+Rhen's own Shift/Ctrl throttle and arrow-key pitch and roll live in a separate local-only mod,
+`KSA_Modding/PersonalKeys` (never released), so the released mods keep stock keys.
+
+## The stall made rounder (2026-12-08)
+
+Rhen: "do you think our smoothing between stable flow and stall is too strict?", then "please fix the stall, i think
+it's what has been causing my control issues". `WingLift.At` (core library) had lift straight up to the greatest
+lift, a sharp corner there, a fall to a flat plate's lift over a fixed 8 degrees whatever the planform, and no
+control-surface effect on a stalled strip. Now (details in `WingLift`'s summary):
+
+- the curve bends over from 75% of the greatest lift and peaks at 1.25 times the angle where the straight line
+  reaches it (NACA 0012: line reaches CL 1.4 near 12.7 deg, real peak near 16 deg);
+- the fall past the peak has no corner and takes 8 deg for a straight wing of aspect ratio 6 or more, wider with
+  sweep and low aspect ratio (K15's wing: 14 deg);
+- a stalled strip's surface keeps 0.4 of its effect, on the flat plate's angle.
+
+`WingLift.StallAngle` is the one stall angle now (the peak). The limiters, the panel's STALL row, the flight
+recorder's stall margin and the bridge's `wings` all read it, so every limiter setting holds the same share of the
+real peak: at the strictest (0.88) K15's wing now holds CL 0.95 at 15.0 deg, where it held 0.86 at 12.0 deg.
+Curves: `docs/parts/stall_curves_2026-12-08.png`. 683 tests pass. Not flown yet.
+
+## Mirror buttons on the part (2026-12-08)
+
+Owner, after the canvas mock-up "Mirror toggles on the part": "make it part of the parts as a spatial UI like
+the current wing widgets rather than something in the UI panel ... a mirror symbol for each axis to activate or
+deactivate that axis (like 2 boxes with a vertical line split to indicate a mirror)". Then "i like it, lets build
+that".
+
+`Ksa/MirrorWidget.cs`. Three buttons, X red, Y green, Z blue, under the wing, gear leg, jet engine or intake last
+picked up or clicked (or picked in the outliner). Each is two boxes split by a line; the boxes lie along that
+building axis as it runs on screen, so the split line lies along the mirror plane. Colour means on. The pointer on
+a button shows the planes (through the part the group hangs on) and what a click will do; a click turns that
+mirror on or off. Each mirror on doubles the parts: one axis a pair, two axes four, three axes eight.
+
+How (`MirrorSets`):
+
+- The copies are KSA's own symmetry copies. A click rebuilds the group from the part clicked: the other copies
+  leave the symmetry group (KSA deletes all of a part's copies with it, `Part.Disconnect`), are deleted with the
+  editor's `DeletePart`, and `VehicleEditor.CreateRadialCopies` makes 2, 4 or 8 again. One undo step.
+- Each part keeps the set of mirrors (bits 1 X, 2 Y, 4 Z) that takes the group's first part to it. Mirrors across
+  the building's axes commute, so the copy of A standing as B is A in the mirrors of both sets combined (XOR). An
+  odd count is the other hand (a wing's Mirrored bit, a gear's side axis flipped, an intake's mirrored shape); an
+  even count is a half turn, the same hand. `MirrorOne` and `MirrorError` take the set of axes now, not a normal.
+- A group with no set yet (a craft loaded, a pair just placed) is read from where its parts stand. A pair matching
+  no plane is mirrored across the guessed axis, as before. A ring of 3, 4, 6 or 8 matching none is KSA's radial
+  symmetry and is left alone until a button is clicked, which turns it into a mirror set.
+- Only for a part hung on one that is not itself a copy, in one symmetry layer. A part on a copy (a fin on one of
+  two tailplanes) keeps the nested path in `WingPanelUi.MirrorPair` and its "Next axis" row in the panel. For the
+  rest that row is replaced by a note pointing at the buttons.
+- `WingPanelUi.Apply` gives a copy the other hand only when it is an odd number of mirrors away.
+
+Built and unit tests pass (683). Tried by Rhen in the editor on K15_004, 2026-12-08: "looks good to me".
+
+## The gear halves froze the editor (2026-12-08)
+
+Rhen: "i just had a crash with one of the dual fuselage structural frame pieces", then, with it happening: "i just
+used the part just now for the fuselage frame. it's freezing now". Three stack samples of the hung game
+(`dotnet-stack report`) all stood in `GearMounts.Search`, called from `ModuleGear.Load` through `GearModel.For`.
+The first module part placed in a session (any `ProcAeroParts_Module_*`) loads the gear halves, which size the twist
+gear at 0.65 times the half's diameter. No mount layout is stored for that size (`GearMountsPresets`), so the full
+brace and actuator search ran on the game's main thread: about 8 minutes, after which the game went on. Once a
+session, as the plan is cached.
+
+`GearModel.For` now plans with `CompactMounts = false`: the strut, wheels and tyres it reads are the same either way
+(the mounts move only the brace and the actuator). `GearModelPlanTests` checks that for every catalogue gear with a
+stored layout, and that a half's model takes under 2 s.
+
+## Autoland knows the Cape runways (2026-12-08)
+
+`AutoLand.Strips` adds LaunchCatapult's `Runway.Strips` (the Cape airfield's three runways, from
+`LaunchCatapultCapeRunways.txt`) to the Kilimanjaro runway. The bridge's `autoland go` and `deck` took the longest strip
+known, which with the Cape's equal runways could be the other airfield; they take the nearest one at least 2 km long now.
+The panel's AUTOLAND list was nearest first already. Not yet flown.
+
+## G limit up to 50 g, 18 g to start (2026-12-08)
+
+Rhen: "there is one more thing limiting our ability to pull high pitch and i think it's the pitch g-limiter. can we
+set that so it can be set to 50g? with a default of 18g. same with yaw". The one limit both rows hold to
+(`FlightStore.Craft.MaxG`) now goes 1 to 50 g (`MinG`, `TopG`) and starts at 18 (`DefaultG`); it was 1 to 20 and 6.
+Craft already in `flight.json` keep the value saved for them; several sat at the old top, 20.
+
+## RATE's pitch rate 3 to 100 deg/s, 30 to start (2026-12-08)
+
+Rhen: "can we change rate to max out at 100deg/s? and default to 30deg/s" (`AssistLevel.RateMaxDeg`,
+`RateDefaultDeg`; were 25 and 10). A value already saved in `flight_panel.txt` is kept.
+
+## The plume preview taken out (2026-12-08)
+
+Rhen: "lets remove plume preview from the mods, that was just a test". `PlumePreview.cs` is gone; the recipe lookup
+the afterburner plume needs is `ExhaustRecipes.Ours()`.

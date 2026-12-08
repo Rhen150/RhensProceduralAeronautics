@@ -484,10 +484,31 @@ internal static class FlightHud
                 if (line.Length > 0) y = Wrapped(x0, y, line, right - x0, HeadingHold.Takeoff.Length > 0 ? Ink : Amber, 1f);
             }
 
-            // RATE's one setting (AssistLevel has what it governs and Rhen's words for it), and HEADING's own: its stall
-            // protection (AssistLevel.HoldMargins; Rhen, 2026-12-07: "i think the heading should get an assist slider too")
-            if (mode == "RATE") y = AssistRow(x0, y, right, "assist", "pitch rate and stall limit; 0 is direct", () => RateLaw.Assist, to => RateLaw.Assist = to);
-            else if (mode == "HEADING") y = AssistRow(x0, y, right, "hassist", "stall protection on the climb; 0 is none", () => HeadingHold.Assist, to => HeadingHold.Assist = to);
+            // The assist's two settings (AssistLevel has what they govern and Rhen's words; 2026-12-08): RATE's pitch
+            // rate, and the stall protection RATE and HEADING share. Its readout says what it means in this mode: the
+            // angle of attack the limiter holds the wing to in RATE (hard from 50 %, soft under it, where a held pull goes
+            // through), the speed over the stall the climb is flown in full from in HEADING.
+            if (mode is "RATE" or "HEADING")
+            {
+                double prot = Math.Clamp(ProcAeroParts.Physics.AssistLevel.Protection, 0.0, 1.0);
+                string readout;
+                if (prot < 0.005) readout = "OFF";
+                else if (mode == "RATE")
+                {
+                    double stallDeg = c.Fl?.StallAlphaDeg ?? double.NaN;
+                    double most = ProcAeroParts.Physics.AssistLevel.Most(prot, ProcAeroParts.Physics.AlphaGuard.Most);
+                    string kind = prot < 0.5 ? "SOFT" : "HARD";
+                    readout = double.IsFinite(stallDeg) ? string.Create(CultureInfo.InvariantCulture, $"{kind}, AOA {most * stallDeg:0.0} deg") : kind;
+                }
+                else readout = string.Create(CultureInfo.InvariantCulture, $"{1.0 + ProcAeroParts.Physics.AssistLevel.HoldMargins(prot).Full:0.00} Vs");
+                if (mode == "RATE")
+                    y = SliderRow(x0, y, right, "prate", "PITCH", "pitch rate a full pitch key asks for", ProcAeroParts.Physics.AssistLevel.RateMinDeg,
+                        ProcAeroParts.Physics.AssistLevel.RateMaxDeg, ProcAeroParts.Physics.AssistLevel.RateDefaultDeg,
+                        () => ProcAeroParts.Physics.AssistLevel.RateDeg, to => ProcAeroParts.Physics.AssistLevel.RateDeg = to, "deg/s", "");
+                y = SliderRow(x0, y, right, "stall", "STALL", mode == "RATE" ? "stall protection: max AOA; under 50 a pull goes past it" : "stall protection: speed over the stall for the full climb",
+                    0.0, 100.0, ProcAeroParts.Physics.AssistLevel.Default * 100.0,
+                    () => ProcAeroParts.Physics.AssistLevel.Protection * 100.0, to => ProcAeroParts.Physics.AssistLevel.Protection = to / 100.0, "%", readout);
+            }
 
             if (AutoLand.Flying)
             {
@@ -597,8 +618,8 @@ internal static class FlightHud
                 double pitchMax = Math.Max(1.0, Math.Max(Math.Max(f.GAvailable, cs.MaxG), Math.Max(f.GFull, gNow))) * 1.1;
                 y = LimitRow("pitch", x0, y, right, nameW, "PITCH", "g limit; ticks: max available, full stick", gNow, pitchMax, cs.MaxG, cs.LimitG, f.GFull, f.GAvailable,
                     gText, string.Create(CultureInfo.InvariantCulture, $"{cs.MaxG:0.0}"), "g", gCol,
-                    () => { cs.LimitG = !cs.LimitG; FlightStore.Touch(); }, d => { cs.MaxG = (float)Math.Clamp(cs.MaxG + d, 1.0, 20.0); FlightStore.Touch(); },
-                    cs.MaxG, val => { cs.MaxG = (float)Math.Clamp(val, 1.0, 20.0); FlightStore.Touch(); });
+                    () => { cs.LimitG = !cs.LimitG; FlightStore.Touch(); }, d => { cs.MaxG = (float)Math.Clamp(cs.MaxG + d, FlightStore.Craft.MinG, FlightStore.Craft.TopG); FlightStore.Touch(); },
+                    cs.MaxG, val => { cs.MaxG = (float)Math.Clamp(val, FlightStore.Craft.MinG, FlightStore.Craft.TopG); FlightStore.Touch(); });
 
                 double rollNow = Math.Abs(f.Rates.Y) * 180.0 / Math.PI, rollFull = f.RollFull * 180.0 / Math.PI;
                 double rollMax = Math.Max(30.0, Math.Max(cs.MaxRoll, Math.Max(rollFull, rollNow))) * 1.1;
@@ -611,8 +632,8 @@ internal static class FlightHud
                 double yawNow = Math.Abs(f.Yaw.Now), yawMax = Math.Max(1.0, Math.Max(cs.MaxG, Math.Max(f.Yaw.Full, yawNow))) * 1.1;
                 y = LimitRow("yaw", x0, y, right, nameW, "YAW", "lateral g limit, shared with pitch", yawNow, yawMax, cs.MaxG, cs.LimitYaw, f.Yaw.Full, double.NaN,
                     string.Create(CultureInfo.InvariantCulture, $"{yawNow:0.0}"), string.Create(CultureInfo.InvariantCulture, $"{cs.MaxG:0.0}"), "g", Ink,
-                    () => { cs.LimitYaw = !cs.LimitYaw; FlightStore.Touch(); }, d => { cs.MaxG = (float)Math.Clamp(cs.MaxG + d, 1.0, 20.0); FlightStore.Touch(); },
-                    cs.MaxG, val => { cs.MaxG = (float)Math.Clamp(val, 1.0, 20.0); FlightStore.Touch(); });
+                    () => { cs.LimitYaw = !cs.LimitYaw; FlightStore.Touch(); }, d => { cs.MaxG = (float)Math.Clamp(cs.MaxG + d, FlightStore.Craft.MinG, FlightStore.Craft.TopG); FlightStore.Touch(); },
+                    cs.MaxG, val => { cs.MaxG = (float)Math.Clamp(val, FlightStore.Craft.MinG, FlightStore.Craft.TopG); FlightStore.Touch(); });
             }
             y += 2f * s;
         }
@@ -1153,35 +1174,46 @@ internal static class FlightHud
     }
 
     /// <summary>
-    /// The RATE assist's strength as a row: its name, a bar pulled left and right with a mark where it stands and a
-    /// short tick at the default, and the percentage, which can be pulled too and typed by a double-click. With the
-    /// pointer on the name the bar gives way to a line saying what it sets (as LimitRow does).
+    /// One of the assist's settings as a row: its name, a bar from `lo` to `hi` pulled left and right with a mark where it
+    /// stands and a short tick at the default, then its number and unit, which can be pulled too and typed by a
+    /// double-click, and at the right a dim readout of what the setting means now (room kept for the widest, so the bar
+    /// does not change length as it changes). With the pointer on the name the bar gives way to a line saying what it
+    /// sets (as LimitRow does).
     /// </summary>
-    private static float AssistRow(float x0, float y, float right, string id, string hint, Func<double> get, Action<double> put)
+    private static float SliderRow(float x0, float y, float right, string id, string name, string hint, double lo, double hi, double def,
+        Func<double> get, Action<double> put, string unit, string readout)
     {
-        float size = 12f * s, b0 = x0 + 50f * s;
-        float nw = P.Text(new Vector2(x0, y), "ASSIST", Dim, DimA, 11f * s);
+        float size = 12f * s, small = 10.5f * s, b0 = x0 + 50f * s;
+        float nw = P.Text(new Vector2(x0, y), name, Dim, DimA, 11f * s);
         if (ForceHints || Over(new Vector2(x0 - 2f * s, y - 9f * s), new Vector2(x0 + nw + 4f * s, y + 9f * s)))
         {
             Hint(true, b0, right, y, hint);
             return y + 20f * s;
         }
-        double level = Math.Clamp(get(), 0.0, 1.0);
-        void Set(double to) { put(Math.Clamp(to, 0.0, 1.0)); Save(); }
-        float xr = right, uw = P.TextWidth("%", 10.5f * s);
-        P.Text(new Vector2(xr - uw, y), "%", Dim, DimA, 10.5f * s);
+        double span = Math.Max(hi - lo, 1e-9), val = Math.Clamp(get(), lo, hi);
+        void Set(double to) { put(Math.Clamp(to, lo, hi)); Save(); }
+        float xr = right;
+        if (readout.Length > 0)
+        {
+            float rw = MathF.Max(P.TextWidth("HARD, AOA 00.0 deg", small), P.TextWidth(readout, small));
+            P.Text(new Vector2(xr - rw, y), readout, Dim, DimA, small);
+            xr -= rw + 8f * s;
+        }
+        float uw = P.TextWidth("deg/s", small);
+        P.Text(new Vector2(xr - uw, y), unit, Dim, DimA, small);
         xr -= uw + 4f * s;
         float lw = P.TextWidth("100", size), numMax = xr;
-        P.Text(new Vector2(xr, y), string.Create(CultureInfo.InvariantCulture, $"{level * 100.0:0}"), Ink, 1f, size, 1f);
+        P.Text(new Vector2(xr, y), string.Create(CultureInfo.InvariantCulture, $"{val:0}"), Ink, 1f, size, 1f);
         xr -= lw + 10f * s;
-        float len = MathF.Max(20f * s, xr - b0), at = b0 + len * (float)level, mid = b0 + len * (float)ProcAeroParts.Physics.AssistLevel.Default;
+        float len = MathF.Max(20f * s, xr - b0);
+        float X(double at) => b0 + len * (float)Math.Clamp((at - lo) / span, 0.0, 1.0);
         P.Line(new Vector2(b0, y), new Vector2(b0 + len, y), Ink, 0.45f);
-        P.Line(new Vector2(b0, y), new Vector2(at, y), Ink, 1f, 3f);
-        P.Line(new Vector2(mid, y + 1f * s), new Vector2(mid, y + 6f * s), Ink, 0.9f);
-        P.Line(new Vector2(at, y - 6f * s), new Vector2(at, y + 6f * s), Amber, 1f, 1.6f);
-        Hits.Add(new Hit(id + ":bar", new Vector2(b0 - 4f * s, y - 8f * s), new Vector2(b0 + len + 4f * s, y + 8f * s), null, d => Set(get() + d.X / len)));
-        Hits.Add(new Hit(id + ":num", new Vector2(numMax - lw - 2f * s, y - 8f * s), new Vector2(numMax + 2f * s, y + 8f * s), null, d => Set(get() + d.X / len),
-            new Typing((level * 100.0).ToString("0", CultureInfo.InvariantCulture), val => Set(val / 100.0))));
+        P.Line(new Vector2(b0, y), new Vector2(X(val), y), Ink, 1f, 3f);
+        P.Line(new Vector2(X(def), y + 1f * s), new Vector2(X(def), y + 6f * s), Ink, 0.9f);
+        P.Line(new Vector2(X(val), y - 6f * s), new Vector2(X(val), y + 6f * s), Amber, 1f, 1.6f);
+        Hits.Add(new Hit(id + ":bar", new Vector2(b0 - 4f * s, y - 8f * s), new Vector2(b0 + len + 4f * s, y + 8f * s), null, d => Set(get() + d.X / len * span)));
+        Hits.Add(new Hit(id + ":num", new Vector2(numMax - lw - 2f * s, y - 8f * s), new Vector2(numMax + 2f * s, y + 8f * s), null, d => Set(get() + d.X / len * span),
+            new Typing(val.ToString("0", CultureInfo.InvariantCulture), typed => Set(typed))));
         return y + 20f * s;
     }
 
@@ -1366,6 +1398,7 @@ internal static class FlightHud
             if (!File.Exists(FilePath)) { Save(); return; }
             var places = new float[Panes.Length, 2];
             for (int k = 0; k < Panes.Length; k++) { places[k, 0] = float.NaN; places[k, 1] = float.NaN; }
+            bool sawProtection = false;
             foreach (string line in File.ReadAllLines(FilePath))
             {
                 string[] kv = line.Split('=', 2);
@@ -1384,8 +1417,10 @@ internal static class FlightHud
                     case "panel": Panes[0].State = val == "minimized" ? 1 : val == "closed" ? 2 : 0; break;
                     case "hold": HeadingHold.Heading = val.Equals("heading", StringComparison.OrdinalIgnoreCase); break;
                     case "key_rate": if (F(out float kr)) HeadingHold.KeyRate = Math.Clamp(kr, 1f, 45f); break;
-                    case "assist": if (double.TryParse(val, NumberStyles.Float, CultureInfo.InvariantCulture, out double al)) RateLaw.Assist = Math.Clamp(al / 100.0, 0.0, 1.0); break;
-                    case "hold_assist": if (double.TryParse(val, NumberStyles.Float, CultureInfo.InvariantCulture, out double ha)) HeadingHold.Assist = Math.Clamp(ha / 100.0, 0.0, 1.0); break;
+                    case "rate_deg": if (double.TryParse(val, NumberStyles.Float, CultureInfo.InvariantCulture, out double rd)) ProcAeroParts.Physics.AssistLevel.RateDeg = Math.Clamp(rd, ProcAeroParts.Physics.AssistLevel.RateMinDeg, ProcAeroParts.Physics.AssistLevel.RateMaxDeg); break;
+                    case "stall_protection": if (double.TryParse(val, NumberStyles.Float, CultureInfo.InvariantCulture, out double sp)) { ProcAeroParts.Physics.AssistLevel.Protection = Math.Clamp(sp / 100.0, 0.0, 1.0); sawProtection = true; } break;
+                    // before 2026-12-08: RATE's one strength, whose stall part the STALL row now is (taken only if the file has no stall_protection)
+                    case "assist": if (!sawProtection && double.TryParse(val, NumberStyles.Float, CultureInfo.InvariantCulture, out double al)) ProcAeroParts.Physics.AssistLevel.Protection = Math.Clamp(al / 100.0, 0.0, 1.0); break;
                     case "max_bank": if (double.TryParse(val, NumberStyles.Float, CultureInfo.InvariantCulture, out double mb)) HeadingHold.MaxBankDeg = Math.Clamp(mb, 10.0, 60.0); break;
                     case "turn_rate": if (double.TryParse(val, NumberStyles.Float, CultureInfo.InvariantCulture, out double tr)) HeadingHold.TurnRateDeg = Math.Clamp(tr, 1.0, 6.0); break;
                     case "glide": if (F(out float gl)) AutoLand.SlopeDeg = Math.Clamp(gl, 2f, 12f); break;
@@ -1431,10 +1466,10 @@ internal static class FlightHud
                 "# hold: what the assist (T) holds, rate or heading (HeadingHold); key_rate: degrees a second the keys turn the heading and climb",
                 $"hold = {(HeadingHold.Heading ? "heading" : "rate")}",
                 string.Create(CultureInfo.InvariantCulture, $"key_rate = {HeadingHold.KeyRate:0.#}"),
-                "# assist: RATE's strength in percent. 100 the strictest pitch rate and stall limit, 50 the default, 0 the keys direct as MANUAL",
-                string.Create(CultureInfo.InvariantCulture, $"assist = {RateLaw.Assist * 100.0:0.#}"),
-                "# hold_assist: HEADING's stall protection in percent. 100 the climb flown in full only from 35 % over the stall, 50 the default, 0 none",
-                string.Create(CultureInfo.InvariantCulture, $"hold_assist = {HeadingHold.Assist * 100.0:0.#}"),
+                "# rate_deg: the pitch rate a full pitch key asks for in RATE, 3 to 100 degrees a second",
+                string.Create(CultureInfo.InvariantCulture, $"rate_deg = {ProcAeroParts.Physics.AssistLevel.RateDeg:0.#}"),
+                "# stall_protection: percent, RATE's and HEADING's. 100 strict, 50 the default (the limiter at the stall angle), 0 none",
+                string.Create(CultureInfo.InvariantCulture, $"stall_protection = {ProcAeroParts.Physics.AssistLevel.Protection * 100.0:0.#}"),
                 string.Create(CultureInfo.InvariantCulture, $"max_bank = {HeadingHold.MaxBankDeg:0.#}"),
                 string.Create(CultureInfo.InvariantCulture, $"turn_rate = {HeadingHold.TurnRateDeg:0.#}"),
                 "# glide: the autolander's approach angle, degrees (it went back to 3 with every start of the game until 2026-12-04)",
