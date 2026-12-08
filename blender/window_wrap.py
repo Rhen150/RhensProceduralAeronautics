@@ -55,7 +55,7 @@ from mathutils.geometry import delaunay_2d_cdt
 
 HERE = os.path.dirname(os.path.abspath(sys._getframe().f_code.co_filename)) if "__file__" not in globals() else os.path.dirname(os.path.abspath(__file__))
 if not os.path.isdir(HERE) or not os.path.exists(os.path.join(HERE, "window_patterns.py")):
-    HERE = os.path.join(os.environ.get("PROCAERO_REPO", os.getcwd()), "blender")
+    HERE = os.path.join(os.getcwd(), "blender")  # run from the repository root
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import cockpit_geo as G                                   # noqa: E402
@@ -256,10 +256,10 @@ def game_trees(X):
 
 def sight(trial, spec, new):
     """
-    What the first pilot sees through the new panes on their own side: from the kitten's eyes (0.125 above
+    What the first pilot sees through the new panes on his own side: from the kitten's eyes (0.125 above
     the seat point), a line to each of a spread of points on each pane, stopped by anything of the built
     cabin that stands in it (the wall within 0.3 m of the pane does not count: that is where the hole
-    goes). Angles in degrees: down from level, and round from straight ahead toward their side.
+    goes). Angles in degrees: down from level, and round from straight ahead toward his side.
     """
     seat = spec["seats"][0]["eye"]
     eye = Vector(seat) + Vector((0.0, 0.0, 0.125))

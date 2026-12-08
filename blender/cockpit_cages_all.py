@@ -4,14 +4,14 @@ open blender with all of these in one file?").
 
     blender -b --factory-startup <the Kestrel's file> --python blender/cockpit_cages_all.py -- [--out <file>] [--force]
 
-Run ON the Kestrel's cage file, which is Rhen's hand work: the scene is Rhen's as Rhen left it (Rhen's cage, Rhen's copy of
-it, where Rhen put the kitten, Rhen's view), and the other eight cockpits' cage files (blender/<Name>_cage_v1.blend, from
-cockpit_cage.py) are brought in beside it, each in a collection of its own, 0 to 30 m along +Y. Rhen's Kestrel stays at
-the origin and Rhen's copy of it on its -Y side.
+Run ON the Kestrel's cage file, which is Rhen's hand work: the scene is his as he left it (his cage, his copy of
+it, where he put the kitten, his view), and the other eight cockpits' cage files (blender/<Name>_cage_v1.blend, from
+cockpit_cage.py) are brought in beside it, each in a collection of its own, 0 to 30 m along +Y. His Kestrel stays at
+the origin and his copy of it on its -Y side.
 
 A cage's MESH is not moved: only its object is, so a point's own coordinates are still the part's (x forward from the
 joining face, z up), which is what reading a cage back into the builder will go by. The kittens share two meshes.
-An existing file is not written over without --force: it holds Rhen's work.
+An existing file is not written over without --force: it holds his work.
 """
 import os
 import sys

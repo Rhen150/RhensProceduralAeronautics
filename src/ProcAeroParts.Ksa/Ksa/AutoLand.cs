@@ -113,7 +113,7 @@ namespace ProcAeroParts.Ksa;
 /// A steady few metres to one side of the line (7 m all the way down, that landing) is taken out slowly by
 /// turning the track wanted a little (the line trim).
 ///
-/// The rudder, and going round again. The spaceplane's fourth landing ended in the ground (Rhen: "the
+/// The rudder, and going round again. The spaceplane's fourth landing ended in the ground (owner: "the
 /// autopilot took the craft into a nose dive when it didnt see a landing solution. the 'no landing solution'
 /// alternative route needs more work too so it doesnt crash the vehicle"). What the flight's record showed: on
 /// its run-in at 95 m/s, gear down, the craft began to slide sideways; the steering asked for bank to the
@@ -422,6 +422,13 @@ internal static class AutoLand
     public static void Draw()
     {
         if (!Flying || Target is not { } strip || Now == Stage.Rollout || Program.Editor is not null) return;
+        // Nothing to draw until the landing has been laid out. The autolander is engaged from a window, in the same
+        // frame's drawing, and its points (Lay, on the next physics step) are still all nought when this runs. The
+        // game's Normalized() throws DivideByZeroException for a nought vector, and that was the "autoland path:
+        // System.DivideByZeroException ... at AutoLand.Draw()" logged a millisecond after every "autoland: engaged"
+        // (2026-12-06 15:15, 2026-12-07 12:50). The first reading of it, below, was wrong: screen points near the
+        // camera's plane are worth leaving out, but they never threw. It cost one frame of the drawing each time.
+        if (_fixAt.LengthSquared() == 0.0 || _nearAt.LengthSquared() == 0.0) return;
         Camera camera = Program.GetMainCamera();
         float2 origin = ImGui.GetMainViewport().Pos;
         ImDrawListPtr list = ImGuiHelper.GetMainOverlayDrawList();
@@ -430,8 +437,8 @@ internal static class AutoLand
         float2 Screen(double3 ccf) => origin + camera.EgoToScreen(camera.EclToEgo(body.GetPositionEclFromCce(ccf.Transform(ccf2Cce))));
         // A point behind the camera comes back NaN; one almost level with the camera's plane comes back infinite or
         // huge (the projection divides by a depth near zero). Both are left out. Only NaN was, and the infinite ones
-        // went to ImGui: "autoland path: System.DivideByZeroException ... at AutoLand.Draw()" the moment the
-        // autolander engaged with its path starting under the camera (log of 2026-11-29 16:08).
+        // went to ImGui. (Taken on 2026-11-29 for the cause of "autoland path: System.DivideByZeroException"; it
+        // was not, see the top of this function.)
         static bool Ok(float2 p) => float.IsFinite(p.X) && float.IsFinite(p.Y) && Math.Abs(p.X) < 1e5f && Math.Abs(p.Y) < 1e5f;
         void Line(double3 a, double3 b, uint color, float width)
         {
@@ -680,7 +687,7 @@ internal static class AutoLand
                 {
                     Now = Stage.Rollout;
                     TouchX = x; TouchY = y; TouchSink = closing;
-                    Log.Info($"autoland: touched down {x:F0} m along the strip, {y:+0.0;-0.0} m off its line, at {ground:F0} m/s, sinking {closing:F1} m/s, {over:F1} m over the surface as it was taken to be");
+                    Log.Info($"autoland: touched down {x:F0} m along the runway, {y:+0.0;-0.0} m off centerline, at {ground:F0} m/s, sinking {closing:F1} m/s, {over:F1} m over the surface as it was taken to be");
                 }
                 else if (over > 60.0) Now = Stage.Final;
                 else if (!touching && (Math.Abs(y) > HalfWidth || over < -3.0))
@@ -785,16 +792,16 @@ internal static class AutoLand
                 StopX = x; StopY = y;
                 GearPanel.BrakesOn = true;
                 fl.Airbrake = 0.0; fl.Flap = 0.0;
-                Log.Info($"autoland: stopped {x:F0} m along the strip, {y:+0.0;-0.0} m off its line, {x - TouchX:F0} m after the touch-down");
+                Log.Info($"autoland: stopped {x:F0} m along the runway, {y:+0.0;-0.0} m off centerline, {x - TouchX:F0} m after the touch-down");
                 Now = Stage.Stopped;
                 _trace?.Dispose(); _trace = null; _rollTrace?.Dispose(); _rollTrace = null;
                 if (_stabilised && v.FlightComputer.AttitudeMode == FlightComputerAttitudeMode.Manual) Stabilisation(v);
                 _craft = null;
-                Status = $"Landed: stopped {x:F0} m along the strip, {Math.Abs(y):F1} m {(y >= 0 ? "left" : "right")} of its line, after a roll of {x - TouchX:F0} m. Parking brake on.";
+                Status = $"Landed: stopped {x:F0} m along the runway, {Math.Abs(y):F1} m {(y >= 0 ? "left" : "right")} of centerline, after a roll of {x - TouchX:F0} m. Parking brake on.";
                 return;
             }
             WingFlight.Engines(v, false, 0f);
-            Status = $"Rolling out: {ground:F0} m/s (slowing {-_accel:F1} m/s2), {x:F0} m along the strip, {y:+0.0;-0.0} m off its line, track {chi * 180 / Math.PI:+0.0;-0.0} deg (wanted {chiLine * 180 / Math.PI:+0.0;-0.0}), " +
+            Status = $"Rolling out: {ground:F0} m/s (slowing {-_accel:F1} m/s2), {x:F0} m along the runway, {y:+0.0;-0.0} m off centerline, track {chi * 180 / Math.PI:+0.0;-0.0} deg (wanted {chiLine * 180 / Math.PI:+0.0;-0.0}), " +
                      $"wheel {_steerDeg:+0.0;-0.0} deg, the wheels carry {100 * carried:F0} % of the weight on {gear.Count(g => g.Unit.Touching)} of {gear.Count} gear, {fl.GNow:F1} g on the wings, stick {_stick:+0.00;-0.00}";
             return;
         }
@@ -889,7 +896,7 @@ internal static class AutoLand
             Trace(string.Create(System.Globalization.CultureInfo.InvariantCulture,
                 $"{_clock:F3},{Now},{x:F0},{y:F0},{h:F1},{speed:F2},{vz:F2},{gamma * 180 / Math.PI:F2},{gammaWanted * 180 / Math.PI:F2},{WingFlight.LastAlphaDeg:F2},{fl.Rates.X * 180 / Math.PI:F2},{fl.GNow:F3},{more:F3},{perStick:F3},{fl.GPerStick:F3},{fl.Trim:F3},{_trim:F3},{stickWanted:F3},{_stick:F3}," +
                 $"{phi * 180 / Math.PI:F1},{bankWanted * 180 / Math.PI:F1},{fl.Rates.Y * 180 / Math.PI:F2},{rollStick:F3},{fl.RollFull:F3},{(_engine ? _throttle : -1f):F2},{JetParts.Jets(v).Sum(j => j.Unit.Applied) / 1000:F1},{WingFlight.LastLift / 1000:F1},{WingFlight.LastDrag / 1000:F1},{v.TotalMass / 1000:F2},{fl.Q / 1000:F2},{fl.Mach:F3},{alphaNow * 180 / Math.PI:F2},{beta * 180 / Math.PI:F2},{fl.Rates.Z * 180 / Math.PI:F2},{yawStick:F3},{chi * 180 / Math.PI:F1},{chiWanted * 180 / Math.PI:F1},{WingFlight.LastSurfaces}"));
-        Status = $"{(Now == Stage.ToFix ? (_goAround ? "Going round" : "To the run-in") : Now == Stage.Final ? "On the run-in" : "Flare")}: {-x / 1000.0:F1} km out, {y:+0;-0} m off the line, {(Now == Stage.Flare ? over : h):F0} m up, {speed:F0} m/s (approach {approach:F0}, stall {stall:F0}), " +
+        Status = $"{(Now == Stage.ToFix ? (_goAround ? "Go-around" : "To final") : Now == Stage.Final ? "Final" : "Flare")}: {-x / 1000.0:F1} km out, {y:+0;-0} m off centerline, {(Now == Stage.Flare ? over : h):F0} m up, {speed:F0} m/s (approach {approach:F0}, stall {stall:F0}), " +
                  $"sink {-vz:F1} m/s (wanted {-sinkWanted:F1}), bank {phi * 180 / Math.PI:+0;-0} (wanted {bankWanted * 180 / Math.PI:+0;-0}), track {chi * 180 / Math.PI:+0;-0} (wanted {chiWanted * 180 / Math.PI:+0;-0}), " +
                  $"stick {_stick:+0.00;-0.00}, {(_engine ? $"throttle {100 * _throttle:F0} %" : "engines off")}, {fl.GNow:F1} g, {_groundUnder:F0} m over the ground, path {Math.Atan(tanSlope) * 180 / Math.PI:F1} deg" +
                  $"{(ground_ ? ", CLIMBING FOR GROUND AHEAD" : "")}{(fl.Airbrake > 0 ? ", airbrake" : "")}{(gearDown ? ", gear down" : "")}";

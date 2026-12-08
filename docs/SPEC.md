@@ -24,7 +24,7 @@ Space Agency from parts whose shape they set in the editor:
   - a surface built into a wing panel, set by where it runs along the span and how deep it is.
 - **Procedural wheeled landing gear**: retractable or fixed, nose-wheel steering, differential
   brakes, sprung legs.
-- **Procedural pogo legs** that fold for stowage (Rhen: "pogo legs need to fold yes").
+- **Procedural pogo legs** that fold for stowage (owner: "pogo legs need to fold yes").
 
 All geometry is generated from sliders. Art is plain and generated; Rhen's art can replace a
 piece later without changing the physics.

@@ -54,6 +54,8 @@ public class DuctTests
         {
             yield return new DuctShape(Length: 3.0, Side: 0.0, Up: 0.4, Intake: intake);
             yield return new DuctShape(Length: 3.5, Side: 0.9, Up: 0.2, RollDeg: 20, Intake: intake, Twin: true, Joined: 0.3);
+            yield return new DuctShape(Length: 4.0, Up: 0.3, Size: 1, Intake: intake, IntakeSize: 3);          // a 2 m intake on a 1 m engine
+            yield return new DuctShape(Length: 5.0, Side: 1.2, Size: 3, Intake: intake, Twin: true, IntakeSize: 2);   // 1 m intakes on a 3 m engine
             yield return new DuctShape(Length: 3.5, Side: 0.2, Up: 0.9, RollDeg: 20, Intake: intake, Joined: 0.3, Symmetry: DuctShape.MirrorTopBottom);
             yield return new DuctShape(Length: 3.5, Side: 0.2, Up: -0.9, Intake: intake, Symmetry: DuctShape.MirrorTopBottom);
             for (int n = 2; n <= DuctShape.MaxRadial; n++)
@@ -72,9 +74,38 @@ public class DuctTests
             Assert.Equal(s.Symmetry, back.Symmetry);
             Assert.Equal(s.Twin, back.Twin);
             Assert.Equal(s.Count, back.Count);
+            Assert.Equal(s.IntakeSize, back.IntakeSize);
             Assert.Equal(DuctCodec.Snap(s), back);
             foreach (double v in new[] { x, y, z }) Assert.InRange(v, 0.99, 1.01);
         }
+    }
+
+    /// <summary>
+    /// An intake of its own size (Rhen, 2026-12-04): a 2 m intake on a 1 m engine. The duct starts at the engine's
+    /// face and widens over its length to the intake's outlet, four times the area. Matched, the default and what
+    /// every craft from before has, is unchanged: one intake the engine's size.
+    /// </summary>
+    [Fact]
+    public void A_bigger_intake_widens_the_duct_from_the_engine_to_it()
+    {
+        var matched = new DuctShape(Length: 4.0, Size: 1, Intake: 0);
+        Assert.Equal(1.0, matched.IntakeDiameter, 9);
+        Assert.Equal(Math.PI * 0.25, matched.IntakeArea, 9);
+        Assert.Equal(1.0 / Math.Sqrt(2.0), (matched with { Twin = true }).IntakeDiameter, 9);
+
+        var big = matched with { IntakeSize = 3 };
+        Assert.Equal(2.0, big.IntakeDiameter, 9);
+        Assert.Equal(Math.PI, big.IntakeArea, 9);
+        DuctMesh mesh = Build(big, withIntake: false);
+        Assert.InRange(mesh.AreaMin, 0.99, 1.01);                                // at the engine: its face
+        Assert.InRange(mesh.AreaMax, 3.6, 4.4);                                  // at the intake: twice across, about four times the area
+        // the duct's end, at the intake: about 1 m out from the axis either way
+        Assert.InRange(mesh.Max.Y, 0.85, 1.15);
+        Assert.InRange(-mesh.Min.Y, 0.85, 1.15);
+        // the engine end stays the engine's: no point at the face is outside its 0.5 m casing
+        foreach (Vector3 p in mesh.Positions) if (p.X < 0.01f) Assert.True(MathF.Sqrt(p.Y * p.Y + p.Z * p.Z) <= 0.501f);
+        // smaller than the engine narrows it instead
+        Assert.InRange(Build(matched with { IntakeSize = 1 }, withIntake: false).AreaMin, 0.2, 0.3);
     }
 
     [Fact]
@@ -104,7 +135,10 @@ public class DuctTests
             Assert.All(m.Positions, p => Assert.True(float.IsFinite(p.X) && float.IsFinite(p.Y) && float.IsFinite(p.Z)));
             Assert.All(m.Normals, n => Assert.InRange(n.Length(), 0.99f, 1.01f));
             Assert.Equal(0, Build(s, false).Positions.Count % s.Count);
-            Assert.InRange(m.AreaMin, 0.3, 1.0001);
+            // matched, the section never grows past the engine's face; an intake of its own size takes it to that size's share
+            double end = s.IntakeArea / (Math.PI * s.EngineRadius * s.EngineRadius);
+            Assert.InRange(m.AreaMin, 0.3 * Math.Min(1.0, end), 1.0001);
+            if (end > 1.0) Assert.InRange(m.AreaMax, 0.8 * end, 1.3 * end);     // the intakes' outlines are not all round: the chin's is 1.15 of its circle
         }
     }
 
@@ -129,6 +163,31 @@ public class DuctTests
     {
         foreach (int intake in new[] { 0, 1, 2, 3 })
             AssertSameUnder(Build(new DuctShape(Length: 3.5, Side: 0.9, Up: 0.3, RollDeg: 25, Intake: intake, Twin: true, Joined: 0.2)), p => new Vector3(p.X, -p.Y, p.Z), "left and right");
+    }
+
+    /// <summary>
+    /// A mirror twin's shape (Rhen, 2026-12-06: "air intakes don't respect symetry when using the left to right
+    /// offset"): its duct is the leader's, left for right, in every arrangement, and it survives a craft file.
+    /// Ducts alone: the stand-in intake is lopsided on purpose, and a real one is the same left and right.
+    /// </summary>
+    [Fact]
+    public void A_mirror_twins_shape_is_the_leaders_duct_left_for_right()
+    {
+        foreach (DuctShape s in Shapes().Append(new DuctShape(Length: 3.0, Side: 1.1, Up: -0.4, RollDeg: 35, Intake: 3)))
+        {
+            DuctShape twin = DuctCodec.Snap(s.MirrorImage());
+            Assert.Equal(DuctCodec.Snap(s), DuctCodec.Snap(twin.MirrorImage()));
+            DuctMesh mine = Build(DuctCodec.Snap(s), withIntake: false), theirs = Build(twin, withIntake: false);
+            var cells = new HashSet<(int, int, int)>();
+            foreach (Vector3 p in theirs.Positions)
+                for (int dx = -1; dx <= 1; dx++)
+                    for (int dy = -1; dy <= 1; dy++)
+                        for (int dz = -1; dz <= 1; dz++)
+                            cells.Add(((int)MathF.Round(p.X * 1000f) + dx, (int)MathF.Round(p.Y * 1000f) + dy, (int)MathF.Round(p.Z * 1000f) + dz));
+            Assert.Equal(mine.Positions.Count, theirs.Positions.Count);
+            foreach (Vector3 p in mine.Positions)
+                Assert.True(cells.Contains(((int)MathF.Round(p.X * 1000f), (int)MathF.Round(-p.Y * 1000f), (int)MathF.Round(p.Z * 1000f))), $"{s}: {p} has no partner in the twin");
+        }
     }
 
     [Fact]
@@ -251,6 +310,8 @@ public class DuctTests
             ("three_round", new DuctShape(Length: 4.0, Side: 0.9, Up: 0.3, Intake: 1, Joined: 0.2, Symmetry: 3)),
             ("four_round", new DuctShape(Length: 4.0, Side: 1.0, Intake: 3, Symmetry: 4)),
             ("two_round", new DuctShape(Length: 3.5, Side: 0.8, Up: 0.4, RollDeg: 30, Intake: 0, Joined: 0.2, Symmetry: 2)),
+            ("intake_2m_on_1m_engine", new DuctShape(Length: 4.0, Up: 0.3, Size: 1, Intake: 0, IntakeSize: 3)),
+            ("intakes_1m_pair_on_3m_engine", new DuctShape(Length: 6.0, Side: 1.4, Size: 3, Intake: 1, Twin: true, IntakeSize: 2)),
         };
         foreach (var (name, s) in shapes)
         {

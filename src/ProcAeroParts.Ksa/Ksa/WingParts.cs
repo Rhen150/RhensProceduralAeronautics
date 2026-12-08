@@ -32,7 +32,12 @@ internal static class WingParts
     {
         public required string Name;
         public required MeshReference Mesh;
-        public PartModel? Model;
+        /// <summary>
+        /// The slot's mesh in each paint it has been drawn in, by the material's name. One a slot was enough while
+        /// every wing wore the one sheet; with the paint schemes (2026-12-06) a slot handed on to a wing in another
+        /// scheme would have kept the first wing's paint.
+        /// </summary>
+        public readonly Dictionary<string, PartModel> Models = new();
         public WeakReference<Part>? Owner;
         public WingPanelShape? Uploaded;
         public double3 UploadedScale;
@@ -57,9 +62,17 @@ internal static class WingParts
     public const string MovingId = "ProcAeroParts_WingMoving";
     public const double MovingTravel = 1.6;
 
-    public static bool Is(Part? part) => part is { IsSubPart: false } && (part.Template.Id == PartId || part.Template.Id == MovingId);
+    /// <summary>
+    /// Whether a part template's name is a wing's: the wing itself or one of its paint schemes, which the game has
+    /// as parts of their own named after it (ProcAeroParts_Wing_kestrel; tools/gen_wing_assets.py, "Variants").
+    /// </summary>
+    private static bool Named(string id, string head) =>
+        id == head || (id.Length > head.Length + 1 && id[head.Length] == '_' && id.StartsWith(head, StringComparison.Ordinal));
+    public static bool IsWingId(string id) => Named(id, PartId) || Named(id, MovingId);
 
-    public static bool IsMoving(Part? part) => part is { IsSubPart: false } && part.Template.Id == MovingId;
+    public static bool Is(Part? part) => part is { IsSubPart: false } && IsWingId(part.Template.Id);
+
+    public static bool IsMoving(Part? part) => part is { IsSubPart: false } && Named(part.Template.Id, MovingId);
 
     /// <summary>How far an all-moving wing of this shape turns each way, degrees.</summary>
     public static double MovingTravelDeg(WingPanelShape shape) => shape.SurfaceMaxDeflectionDeg * MovingTravel;
@@ -134,10 +147,27 @@ internal static class WingParts
     /// </summary>
     internal static void BeforeDraw(PartModelModule module)
     {
+        // This runs for every part model of every craft, every frame, and nearly all of them are not wings. So the
+        // test for "a wing's piece" stands outside Draw: Draw has a local that a search holds on to, and C# makes
+        // the object for such a local on the way into its block, before any early return. Standing in here that
+        // was two small objects for every part model in the game each frame (measured 2026-12-07 with the game's
+        // recorder: 91 kB a frame in "UpdateRenderData.Parts" with a stock rocket and no wing in the world).
+        Part sub = module.Parent;
+        if (sub.PartParent is not { } wing || !Is(wing)) return;
+        Draw(module, sub, wing);
+    }
+
+    private static bool Queued(Slot slot)
+    {
+        foreach (var p in Pending) if (p.Slot == slot) return true;
+        return false;
+    }
+
+    private static void Draw(PartModelModule module, Part sub, Part wing)
+    {
         try
         {
-            Part sub = module.Parent;
-            if (sub.PartParent is not { } wing || !Is(wing) || PieceOf(sub) is not { } piece || !Load()) return;
+            if (PieceOf(sub) is not { } piece || !Load()) return;
             WingPanelShape shape = Shape(wing);
             // A wing with no built-in surface keeps the surface's stock mesh, which is next to nothing.
             if (piece == "Surface" && !shape.HasSurface) { ShowStock(module, sub, wing); return; }
@@ -148,22 +178,28 @@ internal static class WingParts
             double3 scale = wing.Scale;
             if (!(slot.Ready && slot.Uploaded == shape && slot.UploadedScale.Equals(scale)))
             {
-                if (!Pending.Any(p => p.Slot == slot)) Pending.Enqueue((slot, piece, shape, scale));
+                if (!Queued(slot)) Pending.Enqueue((slot, piece, shape, scale));
                 // Until its own mesh is in, the stock one, not whatever the slot held.
                 ShowStock(module, sub, wing);
                 return;
             }
-            if (!Stock.TryGetValue(module, out _)) Stock.Add(module, module.PartModel);
-            slot.Model ??= PartModel.Get(new PartModelModule.Template
+            if (!Stock.TryGetValue(module, out PartModel? stock)) { stock = module.PartModel; Stock.Add(module, stock); }
+            // The paint is the sub-part's own, as the part files give it: the wing's scheme.
+            string paint = stock.Template.Material?.Ref ?? "";
+            if (!slot.Models.TryGetValue(paint, out PartModel? model))
             {
-                Key = slot.Name + "_Model",
-                Mesh = new DataReference<MeshReference> { Ref = slot.Mesh.Id, Value = slot.Mesh },
-                Material = module.PartModel.Template.Material,
-                ShadowCaster = true,
-            });
-            if (module.PartModel != slot.Model)
+                model = PartModel.Get(new PartModelModule.Template
+                {
+                    Key = $"{slot.Name}_Model_{paint}",
+                    Mesh = new DataReference<MeshReference> { Ref = slot.Mesh.Id, Value = slot.Mesh },
+                    Material = stock.Template.Material,
+                    ShadowCaster = true,
+                });
+                slot.Models.Add(paint, model);
+            }
+            if (module.PartModel != model)
             {
-                module.PartModel = slot.Model;
+                module.PartModel = model;
                 Span<MeshViewModule> views = sub.Modules.Get<MeshViewModule>();
                 for (int i = 0; i < views.Length; i++) views[i].MeshView = slot.Mesh;
                 wing.UpdateBounds();
@@ -306,6 +342,7 @@ internal static class WingDrawHook
     [HarmonyPrefix]
     private static void Prefix(PartTree __instance)
     {
+        using var perfZone = Perf.Zone(Perf.DrawHook);
         Span<PartModelModule> models = __instance.Modules.Get<PartModelModule>();
         for (int i = 0; i < models.Length; i++)
             if (models[i].Parent is not null) { WingParts.BeforeDraw(models[i]); DuctParts.BeforeDraw(models[i]); }

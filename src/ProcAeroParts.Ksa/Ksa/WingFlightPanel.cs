@@ -47,6 +47,13 @@ internal static class WingFlightPanel
             ImGui.Text($"Side load now {fl.Yaw.Now:F1} g; a full rudder here would pull about {fl.Yaw.Full:F1} g");
             ImGui.Text($"Pitch: {(on ? $"held to {100.0 * fl.Authority:F0} % of the surfaces' travel now" : "not limited")}");
             ImGui.Text($"Yaw: {(onYaw ? $"held to {100.0 * fl.Yaw.Authority:F0} % of the surfaces' travel now" : "not limited")}");
+            bool alpha = set.LimitAlpha;
+            if (ImGui.Checkbox("Limit angle of attack", ref alpha)) { set.LimitAlpha = alpha; FlightStore.Touch(); }
+            double worst = Math.Max(fl.Alpha.Up, -fl.Alpha.Down);
+            ImGui.Text($"Angle of attack: {100.0 * worst:F0} % of the stall angle{(alpha ? $", held to {100.0 * ProcAeroParts.Physics.AlphaGuard.Most:F0} %{(fl.Alpha.Limiting != 0 ? " (limiting now)" : "")}" : ", not limited")}");
+            bool slip = set.LimitSlip;
+            if (ImGui.Checkbox("Limit sideslip", ref slip)) { set.LimitSlip = slip; FlightStore.Touch(); }
+            ImGui.Text($"Sideslip: {Math.Abs(fl.Slip.Up) * WingFlight.SlipLimitDeg:F1} deg{(slip ? $", held to {WingFlight.SlipHold * WingFlight.SlipLimitDeg:F0} deg{(fl.Slip.Limiting != 0 ? " (limiting now)" : "")}{(fl.RollForSlip < 0.99 ? $", roll cut to {100.0 * fl.RollForSlip:F0} %" : "")}" : ", not limited")}");
             ImGui.Separator();
             bool roll = set.LimitRoll;
             if (ImGui.Checkbox("Limit roll", ref roll)) { set.LimitRoll = roll; FlightStore.Touch(); }
@@ -126,7 +133,7 @@ internal static class WingFlightPanel
                 ImGui.PopID();
             }
         }
-        ImGui.End();
+        Panel.End();
         FlightStore.Flush();
     }
 

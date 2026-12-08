@@ -33,7 +33,7 @@ stock range outside and far under it inside, which is what "a basic interior" as
 Overview picture: `blender/Cockpits_overview_v8.png` (2026-11-27: six cockpits, the landing windows in
 D and E, the thinner window frames, a column with every canopy, hatch and door turned open, and
 seams that end on what they stop at; v7 is the same before the seam ends were fixed; v6
-is five cockpits before all that, v5 before the seam fix, v4 the trapezoid rows Rhen turned down),
+is five cockpits before all that, v5 before the seam fix, v4 the trapezoid rows he turned down),
 drawn from the exported files, not from the design file. `blender/Cockpits_review.blend` is Rhen's open Blender session with the five baked
 cockpits appended (collection "Cockpits (baked game meshes, 2026-11-26)", the bake sources there but
 left out of the view layer). The pipeline never writes that file.
@@ -114,16 +114,16 @@ the scene at y = 26, x = 18, 26, 34.
 | F2 | 3 m, top half only | 3.3 m with its frame | 1.00, 1.15 | 0.48 m | yes, 0.68 m to spare |
 | F3 | 1 m, a whole body, new | 3.06 m | 0.90, 0.90 | 0.38 m | yes, 0.02 m to spare |
 
-Assumed, since Rhen did not say:
+Assumed, since he did not say:
 
 - **The frame is the crew cabins' frame** (`crew_cabins.frame`: a ring at each end, a beam each
   side, split level), which is the only modular bay this session knows of. So a top half is as long
   as that frame's halves (the 2 m cabin 2.5 m, the 3 m one 3.3 m), stops at the beam, and has no
-  joining faces: the frame has them. If Rhen's bays are another length, it is one number (`HALVES`).
+  joining faces: the frame has them. If his bays are another length, it is one number (`HALVES`).
 - **The canopy is shortened to fit between the rings** (to 0.73 of its length on the 2 m), and
   made no bigger across than 1.15 times that. The 2 m one is therefore smaller than the full
   cylinder's was.
-- **The 1 m one is a whole cylinder**, as Rhen asked nothing else of it and Rhen's bays are 2 m and 3 m.
+- **The 1 m one is a whole cylinder**, as he asked nothing else of it and his bays are 2 m and 3 m.
   Its canopy is at 0.9: the largest whose hump is not wider than the body.
 
 Whether a pilot sits up is `inline_cockpit.pilot_fit`: the seat on the half's own deck (floor
@@ -162,7 +162,7 @@ their ends were up to 2 cm short). Now 0 on all six; the line is in `blender/bak
 **Crew cabins: Rhen's picks.** "h2 h1 and h4 look good as concepts to me. the landing gear
 should be larger though taking as much space as possible while being physically realistic (no
 coliding or anything)." So: 1 m in one piece, 2 m and 3 m split level (upper and lower half). H3 and
-H5 (split upright) are dropped from `crew_cabins.py`. Rhen picked H2 knowing a kitten cannot sit up in
+H5 (split upright) are dropped from `crew_cabins.py`. He picked H2 knowing a kitten cannot sit up in
 its crew half (one, lying down); that was on the sheet.
 
 **The gear half** is now a real hollow bay, not a solid with doors drawn on: a wall, a deck, end
@@ -181,7 +181,7 @@ fail, and does (132 and 184 touches).
 | H4, 3 m | two, 1.24 m across (were 0.72) | 0.37 m wide | 1.64 m | 1.5 m | two, 2.45 x 0.56 m | 46 positions, 0 touches |
 
 What limits the wheels is the bay's height between deck and doors (0.86 m and 1.36 m at the
-middle); the bay's length would let the legs be 0.4 m and 0.2 m longer. Chosen without Rhen: one leg
+middle); the bay's length would let the legs be 0.4 m and 0.2 m longer. Chosen without him: one leg
 with two wheels (not a bogie, not a leg each side), folding forward, the belly half a diameter over
 the ground, no drag brace or door links drawn. These are still trials: nothing unwrapped or baked,
 and the mod's own procedural gear (`docs/parts/14_gear_assemblies.md`) is not used in them.
@@ -202,12 +202,12 @@ two, one door an opening hinged along its outer edge. Both legs fold forward. Pi
 
 The wheels are smaller than the one leg's (0.77 and 1.24 m) because the bay is lower away from the
 middle: a wider stance costs wheel size, and half a diameter apart is the number chosen without
-Rhen. H4's came out 10 mm smaller in radius than the fit said, because the turning test found a
+him. H4's came out 10 mm smaller in radius than the fit said, because the turning test found a
 touch at the first size. The control fails as it must (92 and 56 touches with wheels 120 mm bigger).
 
 **Then the mod's own twist gear.** With the gear review file open
-(`blender/parts/asm2_recovered_2026-11-21.blend`, opened for Rhen in a second Blender window), the
-Rhen: "can you use asm_twist bake: fixed (outside) style landing gear for the 2x landing gear on
+(`blender/parts/asm2_recovered_2026-11-21.blend`, opened for him in a second Blender window), the
+owner: "can you use asm_twist bake: fixed (outside) style landing gear for the 2x landing gear on
 the 2m and 3m landing gear?" That object is the baked fixed shell of the pod the twist gear lives
 in. Read as: use that gear for the two legs (the reading is mine). The pod itself cannot go into a
 cylinder: its doors hinge 13 cm under its top and swing out sideways, so it has to hang clear under
@@ -297,10 +297,10 @@ a longer leg comes out the same). 3.3 m gives the 0.4 of a diameter wished for. 
 session's choice in the first place; the crew half still seats six.
 
 **Rhen on this result (2026-11-27, after `CrewCabins_v5.png`): "looks good to me".** So the stance, the
-clearance and the 3.3 m length stand as shown. Still Rhen's to say: whether the generator gets a leg length and
+clearance and the 3.3 m length stand as shown. Still his to say: whether the generator gets a leg length and
 an axle angle so this gear can be built as a real part (the generator was read for this, not changed).
 
-What "optimized" was taken to mean, since Rhen gave no numbers: stance equal to the body's width,
+What "optimized" was taken to mean, since he gave no numbers: stance equal to the body's width,
 belly 0.4 of it over the ground, and inside those the largest gear that folds away. Both are one
 constant each (`TRACK_WISH`, `CLEAR_WISH`). The control fails as it must (a gear 8 % bigger: 5,607
 and 6,773 touches).
@@ -351,9 +351,9 @@ that is baked on the pods (rivets, seals).
 **Then the gear as it was made.** Rhen, on the doors above: "are you not using the ASM_Twist
 landing gear that we already made?" The straight answer was: in part. H2 and H4 carry the twist
 gear's moving pieces with its own animation, but scaled, leaning, with a longer leg and a turned
-axle, in plain grey, and without its pod (the "fixed (outside)" shell Rhen had named) and without the
+axle, in plain grey, and without its pod (the "fixed (outside)" shell he had named) and without the
 pod's two doors; the bay and its doors were new. That was this session's reading of "use asm_twist
-bake: fixed (outside) style landing gear", twice, and Rhen meant the thing itself.
+bake: fixed (outside) style landing gear", twice, and he meant the thing itself.
 
 So there are now two more trials, **H2P and H4P**, beside H2 and H4 (picture
 `blender/CrewCabins_v7.png`; scene x = 48 and 58), with the gear **exactly as made**: the baked
@@ -381,25 +381,25 @@ What the pods' own shape decides (`pod_fit`):
 | H4, for comparison | changed gear, 1.31 | 1.01 m | 3.02 m (1.0) | 1.20 m (0.4) | none |
 
 So as made, the gear stands taller and narrower than the changed one, hangs outside the body, and
-leaves the gear half itself empty. Which of the two Rhen wants is Rhen's pick; nothing was dropped.
+leaves the gear half itself empty. Which of the two he wants is his pick; nothing was dropped.
 
-**The pods were not what Rhen meant.** Rhen, on H2P and H4P: "i think you misunderstood, i just
+**The pods were not what he meant.** Rhen, on H2P and H4P: "i think you misunderstood, i just
 wanted the gear not the fairings too, they still need to fit inside the half cylinder completly like
 they did before." So the two pod trials are gone from `crew_cabins.py`'s list and from the scene
 (`pod_fit`, `pod_half` and the pod in the extract are kept, unused, as the record of what was tried),
 and the gear folds inside the half on every trial, as it did.
 
 What that leaves open is the earlier question, "are you not using the ASM_Twist landing gear that we
-already made?": H2 and H4 carry Rhen's gear's own pieces, but with three changes (leaning legs, a longer
-lower leg, a turned axle), which the stance and clearance Rhen asked for and approved depend on. So
+already made?": H2 and H4 carry his gear's own pieces, but with three changes (leaning legs, a longer
+lower leg, a turned axle), which the stance and clearance he asked for and approved depend on. So
 both now stand side by side (picture `blender/CrewCabins_v8.png`; the gear wears its own palette in
 all four):
 
 | | Gear | Size | Wheels | Apart | Belly over the ground | Door leaves a gear | Test |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| H2, 2 m | Rhen's, with the three changes | 0.80 | 0.62 m | 2.01 m | 0.80 m | 3, 12-edge cut | 51 steps, 0 touches |
+| H2, 2 m | his, with the three changes | 0.80 | 0.62 m | 2.01 m | 0.80 m | 3, 12-edge cut | 51 steps, 0 touches |
 | H4, 3 m | the same | 1.31 | 1.01 m | 3.02 m | 1.20 m | 3, 12-edge cut | 0 touches |
-| **H2A**, 2 m | **Rhen's, unchanged**, only scaled | 0.93 | 0.72 m | 1.27 m | 0.55 m | 2, 10-edge cut | 0 touches |
+| **H2A**, 2 m | **his, unchanged**, only scaled | 0.93 | 0.72 m | 1.27 m | 0.55 m | 2, 10-edge cut | 0 touches |
 | **H4A**, 3 m | the same | 1.51 | 1.17 m | 1.99 m | 0.94 m | 2, 10-edge cut | 0 touches |
 
 The unchanged gear comes straight down under its bay, so its track through the skin has no separate
@@ -418,7 +418,7 @@ All of it is in the export (`blender/out/cockpits/`, all checks passed), in the 
 "ProcAeroPartsCockpits", in the overview v7, and in Rhen's open Blender scene (collection
 "Cockpits (baked game meshes, 2026-11-27)", G at y = 25). Not looked at in the game.
 
-**Landing windows D4 and E4 are cut in.** Rhen's pick was "d4 e4" (relayed), and Rhen's own rule
+**Landing windows D4 and E4 are cut in.** Rhen's pick was "d4 e4" (relayed), and his own rule
 for trials is that nothing is cut until a pick; so the pick was taken as the word. D's windscreen is
 now pattern `12_Mi8_feet`, E's `01_B737_low1`. Checked in the built cockpits with rays from the
 first pilot's eyes to the new glass: D's panes are seen 26 to 39 degrees down and -7 to 21 round
@@ -440,15 +440,15 @@ lie side by side with a groove between:
 | G canopy and windscreen | 66 mm | 68 mm | 25 mm | 9 mm |
 | G ground window | 92 mm | 93 mm | 37 mm | 9 mm |
 
-A and B are unchanged (their panes are 100 mm apart: 38 mm strips fit). Rhen named only the Heron;
+A and B are unchanged (their panes are 100 mm apart: 38 mm strips fit). He named only the Heron;
 C and E had the same fault and got the same rule. Sized from the narrowest post the strips came
 out 10 to 13 mm with fasteners under two texels, which would not have baked: where the wrap
 squeezes a post the two strips now run together into one member, and the strip is only narrowed
 further to keep the two fastener rows apart. The posts themselves are the pattern's and were not
-widened: Rhen asked for thinner details, not for another pattern.
+widened: he asked for thinner details, not for another pattern.
 
-**The jump jet cockpit is built: G, "CV-1 Kite".** Rhen's pick: "for the jump jet g1 works best".
-`cockpit_specs.spec_g` (its header has the detail): 1 m, 3.6 m long, one pilot, which Rhen was shown
+**The jump jet cockpit is built: G, "CV-1 Kite".** His pick: "for the jump jet g1 works best".
+`cockpit_specs.spec_g` (its header has the detail): 1 m, 3.6 m long, one pilot, which he was shown
 and did not object to but never confirmed in words. Every edge of trial G1's panes is a plane seen
 edge-on from the side, so they went in as ordinary side-view windows with the trial's corner points.
 Two things differ from the trial. The ground windows sit 90 mm under the canopy rail, not 65, so the
@@ -458,7 +458,7 @@ Rays from the pilot's eyes to the ground window's glass in the built cockpit: 82
 29 to 59 degrees down, 22 to 68 round from straight ahead. The canopy opens sideways about its
 right rail. 6,185 triangles, 760 kg.
 
-**Doors that open.** Rhen's words: "lastly can you add doors that open to all of these?" Two readings,
+**Doors that open.** His words: "lastly can you add doors that open to all of these?" Two readings,
 both acted on as far as the model goes:
 
 - *The cockpits.* Each already had its canopy, hatch or door as its own pieces with a hinge line and
@@ -477,7 +477,7 @@ both acted on as far as the model goes:
   the gear), and the code lives in the main mod's `src/`, which this work has left alone since the
   autolander session asked for that. It waits for Rhen's word.
 
-**Crew cabins: trials, waiting for a pick.** Rhen's words: "we will also need a 1m, 2m and 3m crew
+**Crew cabins: trials, waiting for a pick.** His words: "we will also need a 1m, 2m and 3m crew
 cabines which are cylindrical. i'm thinking for the 2m and 3m they can be split in half, so the
 halves can be crew, landing gear or fuel. the halves will be modules that get slotted into an empty
 cylinder frame". `blender/crew_cabins.py` (its header has the design), picture
@@ -486,7 +486,7 @@ cabin trials (plain body)": a row shut at y = 38, the same ones open at y = 47. 
 cut. The frame is a ring at each end, two beams along the split and a spreader across each ring; a
 half is a D-shaped solid flush with the rings.
 
-What Rhen did not say is which way the cylinder is split, so both are shown, and whether kittens fit
+What he did not say is which way the cylinder is split, so both are shown, and whether kittens fit
 decides more than the look does (a kitten in the stock chair needs 0.67 m across and 1.09 m up; on
 its back 0.67 across, 0.60 up, 1.09 along):
 
@@ -501,10 +501,10 @@ its back 0.67 across, 0.60 up, 1.09 along):
 So at 3 m the level split is the good one (six sitting kittens over a gear or fuel half). At 2 m no
 half lets a kitten sit up under a level split; the upright split does, two to a half, but puts a
 gear half on one side of the body. A 2 m cabin in one piece (the floor under the middle, as cockpit
-D has it) would seat four sitting up; that was not drawn. Chosen without Rhen: the lengths, the
+D has it) would seat four sitting up; that was not drawn. Chosen without him: the lengths, the
 doors' places and sizes, one door a crew half, the frame's members (0.10 m), the trial colours.
 
-Rhen also said, for context: "all of our proc-aero parts will need different versions like the ones
+He also said, for context: "all of our proc-aero parts will need different versions like the ones
 you made for the cockpits." Read as: every part family comes as a set of distinct variants, as the
 cockpits do. Nothing was started on that.
 
@@ -513,10 +513,10 @@ main mod, and the cockpits have still not been looked at in the game.
 
 ## Open with Rhen (2026-11-26, after the overview v5)
 
-Rhen's words: "i think we will need a jump jet cockpit with a window like you described, as well as
+His words: "i think we will need a jump jet cockpit with a window like you described, as well as
 landing window for the one you suggested. also some hatches and panels have riveted seems that
 cross over still." And on D: "jump window on D would be cool but nothing extreme". ("Described" and
-"suggested" refer to another session's answer to Rhen: a ground-view requirement is a sightline, from
+"suggested" refer to another session's answer to him: a ground-view requirement is a sightline, from
 the pilot's eye past the floor and the panel; D and E should have one, E most.)
 
 **Seams crossing hatches and panels: found and fixed, re-baked.** Three things, all in
@@ -531,14 +531,14 @@ the pilot's eye past the floor and the panel; D and E should have one, E most.)
 - C's forward panel sat on the ring at 3.20 and, since the anti-glare panel moved, on its edge at
   3.42. It is now at x 2.60 to 3.05.
 
-**Landing windows: Rhen picked D4 and E4 (2026-11-26). Cut in on 2026-11-27, see the section above.** Rhen's words, after
+**Landing windows: Rhen picked D4 and E4 (2026-11-26). Cut in on 2026-11-27, see the section above.** His words, after
 seeing the trial picture with the figures below and the session's own suggestion (D5, E5): "d4 e4".
 That is a pick of codes only. (Written before the cut-in:) the word to cut them into the finished D
 and E has not come, so D and E are unchanged and nothing was rebuilt. What the cut-in will take when it comes: `"pattern":
 "12_Mi8_feet"` in D's windscreen and `"pattern": "01_B737_low1"` in E's (`build_cockpits.pattern`
 already looks patterns up with `window_patterns.find`, which covers the landing variants), then the
 usual check that the new panes clear the frames, the floor and the interior, then the full rebuild
-and bake. D4's pane is the stretched one (1.6 times across, on the nose front): Rhen chose it knowing
+and bake. D4's pane is the stretched one (1.6 times across, on the nose front): he chose it knowing
 that, so it is not a reason to reopen the pick. No pick yet among G1, G2, G3, and no word on F1, F2.
 
 **Landing windows: the trials.** `blender/LandingWindows_v1.png`, five trials on the
@@ -880,7 +880,7 @@ Both came with the modules' work order and are written up in `23_modules.md`; wh
 the six cockpits:
 
 - **Can a kitten get out** (`blender/egress_test.py`, `blender/out/cockpits/egress.json`). The
-  Rhen: "also make sure the doors are big enough for the kittens to get out". A kitten's helmet,
+  owner: "also make sure the doors are big enough for the kittens to get out". A kitten's helmet,
   measured from the game's own model, needs 0.76 m. B Harrier (0.81 m) and G Kite (1.07 m) pass.
   D Heron is tight (0.74 m: its side door is 0.80 m wide). **A Kestrel (0.59 m), C Albatross
   (0.60 m) and E Pelican (0.48 m) fail.** None was changed: a finished cockpit that fails is put to
@@ -1044,16 +1044,16 @@ top, bottom) in other places too (the cabin's inset, the windows' cuts). To be d
 
 ### Later the same day: Rhen's Kestrel, and the other eight
 
-Rhen reshaped the Kestrel's cage and asked: "can you check what i have and then set up the rest of the cockpits in this
+He reshaped the Kestrel's cage and asked: "can you check what i have and then set up the rest of the cockpits in this
 way for me to adjust?", adding that "it won't work without the windows being cut much lower to allow kittens a decent
 view" and "the windows being lower probably goes for most of them, we'll need to check new patterns for that".
 
-What Rhen's Kestrel holds (read from Rhen's open window, unsaved at the time; nothing in it was changed):
+What his Kestrel holds (read from his open window, unsaved at the time; nothing in it was changed):
 
 - The canopy's bump made as wide as the body and a little lower: between x = 0.78 and 3.02 the subdivided surface
   stands up to 179 mm outside the skin as built at the sides and up to 72 mm inside it on the crown (top of the body
   0.78 m, was 0.87). Nothing else moved more than 6 mm.
-- Rhen raised the kitten to a seat 19 cm down (it was put at 26). There the ear tips just touch Rhen's outer skin (0.1 %
+- He raised the kitten to a seat 19 cm down (it was put at 26). There the ear tips just touch his outer skin (0.1 %
   of the kitten, 1.1 cm through). At 26 cm down nothing is through and the head has 4.4 cm of air to the OUTER skin,
   which the canopy's own thickness then eats into.
 - One pair of points is not mirrored: at x = 2.213, z = 0.514 the left one is at y = 0.400 and the right at -0.457.
@@ -1064,11 +1064,11 @@ What Rhen's Kestrel holds (read from Rhen's open window, unsaved at the time; no
 
 The other eight, each `blender/<Name>_cage_v1.blend`, made by `blender/cockpit_cage.py -- <letter>` (one letter a run:
 the kitten script's materials do not survive a second file in one session). The script never writes over a file that
-exists, since an opened one holds Rhen's work.
+exists, since an opened one holds his work.
 
 | Cockpit | Cage | Mean off the skin | Worst |
 | --- | --- | --- | --- |
-| A Kestrel (Rhen's) | 256 quads, 16 round | 0.8 mm | 5.2 mm |
+| A Kestrel (his) | 256 quads, 16 round | 0.8 mm | 5.2 mm |
 | B Harrier | 336, 16 round | 1.4 | 8.4 |
 | C Albatross | 300, 24 round | 1.2 | 8.3 |
 | D Heron | 396, 24 round | 1.1 | 7.2 |
@@ -1083,21 +1083,21 @@ on both of its eases (0.75 to 1.08 and 3.885 to 4.05), or the surface stood 50 m
 cage but the Kestrel's has a point exactly on each side, where the Harrier has its chine.
 
 **All nine in one file** (Rhen: "can you open blender with all of these in one file?"):
-`blender/Cockpits_cages_v1.blend`, made by `blender/cockpit_cages_all.py` run on the Kestrel's file. Rhen's Kestrel is at
-the origin as Rhen left it (and Rhen's linked copy of it 2.63 m to its -Y side); the others stand along +Y at 2.6 (Harrier),
+`blender/Cockpits_cages_v1.blend`, made by `blender/cockpit_cages_all.py` run on the Kestrel's file. His Kestrel is at
+the origin as he left it (and his linked copy of it 2.63 m to its -Y side); the others stand along +Y at 2.6 (Harrier),
 5.2 (Kite), 7.8 (Inline 1 m), 10.9 (Inline 2 m), 14.5 (Albatross), 18.1 (Heron), 22.2 (Inline 3 m) and 26.8 m (Pelican),
 each in a collection of its own. Only the objects are moved: a cage's own coordinates are still the part's, which is
-what reading it back will go by. The single files stay as they were made and are now out of date for any cage Rhen
+what reading it back will go by. The single files stay as they were made and are now out of date for any cage he
 reshapes in the combined file: **the combined file is the one to read back from.**
 
-Rhen's Kestrel had never been saved: Blender was closed with the file on disk still as made. It was recovered from
+His Kestrel had never been saved: Blender was closed with the file on disk still as made. It was recovered from
 Blender's autosave (`%TEMP%\Kestrel_cage_v1_<pid>_autosave.blend`, 20:41), kept as `blender/Kestrel_cage_v2.blend`,
-and matches what was read from Rhen's window at 20:20. Look there first if a cage file ever seems to have lost Rhen's work.
+and matches what was read from his window at 20:20. Look there first if a cage file ever seems to have lost his work.
 
-### The check of Rhen's reshaped cages (2026-11-28, 21:30)
+### The check of his reshaped cages (2026-11-28, 21:30)
 
 "ok i think i fixed all of them, can you double check? easiest check is to make all of the fuselages only include the
-ones i modified opaque and make the kittens red." Done in Rhen's open file (the seven reshaped cages given one opaque
+ones i modified opaque and make the kittens red." Done in his open file (the seven reshaped cages given one opaque
 material, both kitten materials made red; nothing saved by me), and measured by `blender/cockpit_cage_check.py`:
 
 1. In the open Blender, over the MCP and read only, dump to `%TEMP%/cages_live.json`: for every mesh object that is
@@ -1107,7 +1107,7 @@ material, both kitten materials made red; nothing saved by me), and measured by 
    (any file holding the frozen kitten mesh). Result in `blender/renders/cockpits_kittens/cage_check.json`.
 
 The glass is 16 mm thick as built (measured through five glass pieces), a wall 35, 50 or 60 mm. Air from the head to
-the OUTER skin Rhen shaped, kittens where Rhen has them:
+the OUTER skin he shaped, kittens where he has them:
 
 | Cockpit | Reshaped | Air to the outer skin |
 | --- | --- | --- |
@@ -1125,14 +1125,14 @@ the OUTER skin Rhen shaped, kittens where Rhen has them:
 So by eye nothing shows red, and by measure six heads are within the glass's own thickness of the outside. The
 Kestrel still has its one unmirrored pair of points. The file had not been saved since it was made at 21:10.
 
-### New window patterns on Rhen's reshaped cockpits, as patterns only (2026-11-28, 21:50)
+### New window patterns on his reshaped cockpits, as patterns only (2026-11-28, 21:50)
 
 "i fixed those 2, can you make a new window pattern for all of them?" As on 2026-11-26, the look first and nothing
-cut: `blender/cockpit_windows.py` reads the dump of Rhen's cages (see the check above), subdivides each four levels, and
+cut: `blender/cockpit_windows.py` reads the dump of his cages (see the check above), subdivides each four levels, and
 lays dark panes 3 mm off HIS surfaces. Its header has the method: a pane is a rounded polygon on a flat chart of the
 body ("side": seen from the side, cut through both sides and over the top; "visor": bearing round an upright axis by
-height), so sills and frames run straight and level as Rhen's rule of 2026-11-26 asks; the skin's triangles are clipped
-where the polygon's distance function changes sign. Sized from each kitten's eyes where Rhen has it, then measured by
+height), so sills and frames run straight and level as his rule of 2026-11-26 asks; the skin's triangles are clipped
+where the polygon's distance function changes sign. Sized from each kitten's eyes where he has it, then measured by
 rays from the eyes (a direction sees out if the first skin met is under a pane).
 
 - `canopy()` for the Kestrel, Harrier, Kite and the three inline cockpits: a pane a seat and a windscreen. The sill is
@@ -1162,7 +1162,7 @@ Three limits no window cures: the Inline 2 m pilot's eyes (z 0.95) are under the
 the Inline 1 m pilot's are 8 mm over the 1 m body's, and the Albatross's pilots look along a nose that stands higher
 than their eyes for 1.3 m.
 
-Out: `blender/Cockpits_windows_v1.blend` (an object a cockpit, in the part's coordinates), brought into Rhen's open file
+Out: `blender/Cockpits_windows_v1.blend` (an object a cockpit, in the part's coordinates), brought into his open file
 as the collection "Window patterns v1 (proposal)" (each object given its cage's matrix); small check pictures on
 `blender/Cockpits_windows_v1.png` (`-- --pictures`: the processor only, four threads, below-normal priority).
 The Kite's two ground windows are not part of this: they are as built.
@@ -1171,15 +1171,15 @@ The Kite's two ground windows are not part of this: they are as built.
 ## 2026-11-28, night: the cockpits rebuilt from Rhen's shapes (goal: baked, textured, in the game)
 
 Rhen's goal: "set up the cockpits until they're baked and textured like the previous set, then set them up in KSA
-to replace the old ones." What Rhen's file holds became the cockpits as follows (`blender/owner_reshape.py` has the
+to replace the old ones." What his file holds became the cockpits as follows (`blender/owner_reshape.py` has the
 reasoning in full; it is applied to every spec at the end of `cockpit_specs.py`, so every pipeline step sees it):
 
-- **Rhen's file, kept.** `blender/cages/owner_cages_v1.json` (Rhen's nine cages and every kitten, read from Rhen's open window)
-  and `blender/cages/Cockpits_cages_owner_snapshot.blend` (a copy of the whole file; Rhen's own was never saved).
-- **Shape.** A, B, C, G, F, I, J take their outside from Rhen's cage, subdivided three levels: `CageShape` cuts it at each
+- **His file, kept.** `blender/cages/owner_cages_v1.json` (his nine cages and every kitten, read from his open window)
+  and `blender/cages/Cockpits_cages_owner_snapshot.blend` (a copy of the whole file; his own was never saved).
+- **Shape.** A, B, C, G, F, I, J take their outside from his cage, subdivided three levels: `CageShape` cuts it at each
   station and casts the builder's rays from the centre line; `cockpit_geo.section()` defers to it. Joining faces keep
   the formula's exact circle. D and E were not reshaped and keep their formulas.
-- **Seats.** Each seat point is where Rhen's kitten stands (origin + 0.63 m along its up); mirrored pairs take the lower.
+- **Seats.** Each seat point is where his kitten stands (origin + 0.63 m along its up); mirrored pairs take the lower.
   The floor comes down to 0.71 m under the lowest seat. `cockpit_kit` now stops a seat at the floor (it had a 0.75 m
   deep frame), narrows it where the round cabin bottom is narrower than the seat, leaves out a cushion with no room
   under the kitten (the Kite, the Harrier), and keeps its floor out of the pencil-thin very bottom of a round cabin.
@@ -1233,7 +1233,7 @@ do not line up with the glass show. Trials are named and kept: `blender/renders/
 | I Inline 2 m | the same (0.12 m short: the part is 2.2 m long); seat 1 cm down | +8 to 80 | -7 | -15 |
 | J Inline 3 m | the same; seat 2 cm down | +7 to 80 | -13 | -15 |
 | C Albatross | `albatross_band`: three panes a side on one sill and one head line; front seats 5 cm down | -8 to 12 | -20 to 37 | -22 to 42 |
-| D Heron | Rhen's Mi-8 pattern 33 cm lower (26 for the eyes, 7 more: trial e) | -30 to 57 | -27 to 57 | -10 to 44 |
+| D Heron | his Mi-8 pattern 33 cm lower (26 for the eyes, 7 more: trial e) | -30 to 57 | -27 to 57 | -10 to 44 |
 | E Pelican | unchanged | -20 to 26 | -35 to 23 | -38 to 60 |
 
 Trials that failed, so they are not tried again: the Albatross with its picked B-1B pattern 35 cm lower (v2a: panes a
@@ -1248,25 +1248,25 @@ ahead, whatever the glass.
 **Kit.** `cockpit_kit.Kit.box` cuts an upright box off where the cabin is wide enough for its foot: with the floor
 0.72 m down in the Albatross's round belly, consoles and desks stood 0.19 m through the hull.
 
-### The same day: two of Rhen's meshes made again (the Kite, the 2 m inline cockpit)
+### The same day: two of his meshes made again (the Kite, the 2 m inline cockpit)
 
 Shown the baked set in Blender (`blender/Cockpits_windows_v2_look_a.blend`, from `cockpit_kittens.py -- --blend`), the
-Rhen: "the jump jet (i think Kite Shell) and Inline2 Shell need some work on the meshes. the jump jet cockpit has ears
-sticking out and i did a bad job on the mesh for the 2m." Taken as a request (Rhen was not asked): under a glossy light
-Rhen's Kite cage has a crease behind the canopy, Rhen's 2 m cage a lumpy hump with a dip behind it, and the Kite's kitten
+owner: "the jump jet (i think Kite Shell) and Inline2 Shell need some work on the meshes. the jump jet cockpit has ears
+sticking out and i did a bad job on the mesh for the 2m." Taken as a request (he was not asked): under a glossy light
+his Kite cage has a crease behind the canopy, his 2 m cage a lumpy hump with a dip behind it, and the Kite's kitten
 cannot sit lower.
 
 `blender/cockpit_cage_smooth.py -- G I` (its header has the method) designs each canopy again as one smooth shape sized
-from Rhen's, checks the kitten's head against it, fits a new regular cage, and writes `blender/cages/owner_cages_v2.json`
+from his, checks the kitten's head against it, fits a new regular cage, and writes `blender/cages/owner_cages_v2.json`
 (v1 with those two cages replaced; `owner_reshape.SOURCE` takes the newest) and `blender/cages/Cages_v2_smoothed.blend`
-(new cage, Rhen's own hidden beside it, kitten).
+(new cage, his own hidden beside it, kitten).
 
-| | Shape | From Rhen's surface | Head inside the skin |
+| | Shape | From his surface | Head inside the skin |
 | --- | --- | --- | --- |
-| Kite | the body's top half one superellipse to Rhen's top line, shoulders squared to n = 3.75 | 48 mm rms, +108 at the shoulders | 44 mm (wanted 34; was 5) |
-| Inline 2 m | a dome on the cylinder as wide as Rhen's hump, flat-topped (p = 6) | 16 mm rms, +41 / -47 | 56 mm |
+| Kite | the body's top half one superellipse to his top line, shoulders squared to n = 3.75 | 48 mm rms, +108 at the shoulders | 44 mm (wanted 34; was 5) |
+| Inline 2 m | a dome on the cylinder as wide as his hump, flat-topped (p = 6) | 16 mm rms, +41 / -47 | 56 mm |
 
-Two ways that did NOT work, so they are not tried again: smoothing the difference between Rhen's surface and the formula
+Two ways that did NOT work, so they are not tried again: smoothing the difference between his surface and the formula
 (the 2 m's hump stayed wavy), and adding a local swelling where the head wanted room (two bumps over the Kite's ears,
 and with a square-edged need field the loop never met it and pushed the skin 9 cm out).
 
@@ -1278,13 +1278,13 @@ an open Blender). A bake run stopped half way is restarted with `--from uv`; one
 **State, 2026-11-29 afternoon.** All nine rebuilt, unwrapped, baked and staged with windows v2 and the two smoothed
 meshes; `tools/check_cockpits.py` passes for both sets and the door test passes for all nine (A 0.91, B 1.10, C 0.80,
 D 0.83, E 0.84, G 0.89, F 0.78, I 1.07, J 1.01 m). Review pictures: `blender/renders/window_review_v3_baked/`. The
-Rhen's look: `blender/Cockpits_windows_v2_look_b.blend`, loaded into Rhen's open Blender. **Not installed in the game**:
-the game still has the first set (v1), until Rhen has judged this one. `bash tools/deploy_cockpits_ksa.sh` installs it.
+Rhen's look: `blender/Cockpits_windows_v2_look_b.blend`, loaded into his open Blender. **Not installed in the game**:
+the game still has the first set (v1), until he has judged this one. `bash tools/deploy_cockpits_ksa.sh` installs it.
 
 **Later the same afternoon: checked against the built parts, the Albatross's ears, installed.**
 `cockpit_kittens.py -- --study --out blender/renders/cockpits_kittens_v4` measures every head against the STAGED
 parts' own inner faces (glass and liner), which is the check that counts: `head_room` works from the outer skin
-alone. It found the Albatross's left pilot with an ear tip 5 mm into the wall's liner: their ears are beside the 50 mm
+alone. It found the Albatross's left pilot with an ear tip 5 mm into the wall's liner: his ears are beside the 50 mm
 WALL over the band of panes, not under 24 mm of glass. `HEAD_CLEAR_AT = {"C": 0.046}` and `HEAD_DROP_MAX = {"C":
 0.08}`: the front pair is 7 cm down (was 5), nothing is through anywhere, and the pilots still see 8 degrees under
 level ahead and 22 abeam. Clearances to the built inner faces now: A 13 mm, B 7 and 36, C 0 and 6 (front), 48 and 55
@@ -1292,6 +1292,6 @@ level ahead and 22 abeam. Clearances to the built inner faces now: A 13 mm, B 7 
 
 The six nose cockpits were rebuilt and rebaked for it; both sets pass `tools/check_cockpits.py`, the door test passes
 for all nine. **Installed in the game** by `tools/deploy_cockpits_ksa.sh` (in `heron`), replacing the first set. The
-Rhen's look is now `blender/Cockpits_windows_v2_look_c.blend`, loaded into Rhen's open Blender.
+Rhen's look is now `blender/Cockpits_windows_v2_look_c.blend`, loaded into his open Blender.
 
 **Accepted.** Rhen, 2026-11-29, having looked at the set in Blender: "looks good".

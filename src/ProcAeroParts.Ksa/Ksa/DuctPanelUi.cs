@@ -41,8 +41,9 @@ internal static class DuctPanelUi
     public static string? LastError;
 
     /// <summary>For the in-game test: makes a duct the one the window is for, as picking it up in the editor does.</summary>
-    public static void Select(Part duct) => _current = new WeakReference<Part>(duct);
+    public static void Select(Part duct) { _current = new WeakReference<Part>(duct); WingPanelUi.Focus = duct; }
     private static readonly string[] SizeNames = { "0.5 m engine", "1 m engine", "2 m engine", "3 m engine" };
+    private static readonly string[] IntakeSizeNames = { "Matched", "0.5 m", "1 m", "2 m", "3 m" };
     private static readonly string[] IntakeNames = { "Pitot (subsonic)", "Shock cone (supersonic)", "Ramp (supersonic)", "Chin (bean mouth)" };
 
     private static Part? Current(VehicleEditor editor)
@@ -59,15 +60,17 @@ internal static class DuctPanelUi
     {
         if (Program.Editor is not { } editor) { _current = null; _hovered = false; return; }
         if (Current(editor) is not { } duct) { _hovered = false; return; }
+        // its settings show under the outliner while its row is the one picked (WingPanelUi.Outline)
+        if (!WingPanelUi.ShowsParts || !WingPanelUi.IsFocus(duct)) return;
         if (Panel.Begin() && Panel.Section("Air intake and duct"))
         {
             ImGui.PushID(1002);
             Body(duct);
             Drawn++;
-            if (ImGui.Button("Close")) _current = null;
+            if (ImGui.Button("Close")) { _current = null; WingPanelUi.Focus = null; }
             ImGui.PopID();
         }
-        ImGui.End();
+        Panel.End();
     }
 
     private static void Body(Part duct)
@@ -89,6 +92,14 @@ internal static class DuctPanelUi
         {
             if (i % 2 == 1) ImGui.SameLine();
             if (ImGui.RadioButton(IntakeNames[i], intake == i)) { intake = i; changed = true; }
+        }
+        // Each intake's size (Rhen, 2026-12-04): matched to the engine, or a size of its own, the duct widening or narrowing to it.
+        ImGui.Text("Intake size, each");
+        int intakeSize = s.IntakeSize;
+        for (int i = 0; i < IntakeSizeNames.Length; i++)
+        {
+            if (i > 0) ImGui.SameLine();
+            if (ImGui.RadioButton(IntakeSizeNames[i] + "##isz", intakeSize == i)) { intakeSize = i; changed = true; }
         }
         ImGui.Separator();
         float length = (float)s.Length, side = (float)s.Side, up = (float)s.Up, roll = (float)s.RollDeg, joined = (float)(s.Joined * 100.0);
@@ -114,15 +125,17 @@ internal static class DuctPanelUi
 
         if (changed)
         {
-            DuctShape next = DuctCodec.Snap(new DuctShape(length, side, up, roll, size, intake, twin, joined / 100.0, symmetry));
+            DuctShape next = DuctCodec.Snap(new DuctShape(length, side, up, roll, size, intake, twin, joined / 100.0, symmetry, intakeSize));
             if (next != shape || !shaped)
             {
                 DuctParts.SetShape(duct, next);
-                // The same shape onto its symmetry copies, the way KSA's own scale tool reaches them.
+                // Onto its symmetry copies, the way KSA's own scale tool reaches them: the same shape, or its mirror
+                // image for a twin that stands as a mirror pair (DuctParts.TwinShape).
                 if (duct.SymmetryLink is { } link)
                     foreach (Part.SymmetryData sym in link.Symmetries)
                         foreach (Part other in sym.Parts)
-                            if (!ReferenceEquals(other, duct) && DuctParts.Is(other)) DuctParts.SetShape(other, next);
+                            if (!ReferenceEquals(other, duct) && DuctParts.Is(other))
+                                DuctParts.SetShape(other, sym.Order == 2 ? DuctParts.TwinShape(duct, other, next) : next);
                 duct.Tree?.RefreshStaticMass();
             }
         }
@@ -130,6 +143,7 @@ internal static class DuctPanelUi
         if (DuctParts.MeshOf(duct) is { } mesh)
         {
             ImGui.Text($"Duct section: {100 * mesh.AreaMin:F0} to {100 * mesh.AreaMax:F0} % of the engine's face");
+            ImGui.Text($"Intake: {s.IntakeDiameter:0.##} m across{(s.Count > 1 ? " each" : "")}, {s.IntakeArea:F2} m2 for the engine's {Math.PI * s.EngineRadius * s.EngineRadius:F2} m2");
             if (mesh.AreaMin < 0.6) ImGui.Text("It necks in: a real engine would be starved of air here.");
             ImGui.Text($"{mesh.Indices.Count / 3} triangles");
         }

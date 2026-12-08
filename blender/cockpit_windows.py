@@ -3,12 +3,12 @@ New window patterns for the cockpits Rhen reshaped by hand, laid on HIS surfaces
 only, nothing cut (2026-11-28: with the seats down the kittens look at the sill; "it won't work without the windows
 being cut much lower to allow kittens a decent view"; "can you make a new window pattern for all of them?").
 
-    1. in Rhen's open Blender, over the MCP and read only: dump the cages and kittens to %TEMP%/cages_live.json
-       (the snippet is in docs/parts/22_cockpits.md, "The check of Rhen's reshaped cages")
+    1. in his open Blender, over the MCP and read only: dump the cages and kittens to %TEMP%/cages_live.json
+       (the snippet is in docs/parts/22_cockpits.md, "The check of his reshaped cages")
     2. blender -b --factory-startup --python blender/cockpit_windows.py -- [--facts] [letters]
        -> blender/Cockpits_windows_v1.blend (one object a cockpit, in the part's own coordinates),
           blender/renders/cockpits_kittens/windows_view.json (what each pilot sees)
-    3. bring the objects into Rhen's file beside their cages (the snippet at the foot of this file)
+    3. bring the objects into his file beside their cages (the snippet at the foot of this file)
 
 HOW A PANE IS DRAWN. As the inline canopies' panes were: a pane is bounded by planes, so its edges run straight and
 level seen from the side or from above (Rhen's rule for windows, 2026-11-26: "mostly horizontal with the ground

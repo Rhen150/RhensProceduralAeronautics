@@ -153,8 +153,8 @@ internal static class JetParts
 
     /// <summary>
     /// The air intake a part is, as face area in m2, or 0 for a part that is none. The simple intake parts
-    /// go by their outlet (its size is in the part's id: "..._1p0m"), a procedural duct by the engine size
-    /// it is set to, however many intakes it has (they share one engine face between them). A duct that
+    /// go by their outlet (its size is in the part's id: "..._1p0m"), a procedural duct by its intakes'
+    /// outlets together (DuctShape.IntakeArea: the engine's face, unless a size was chosen for them). A duct that
     /// is not on a jet engine's front is a pipe to nowhere, and none (DuctParts.EngineOf).
     /// </summary>
     public static double IntakeArea(Part? p)
@@ -163,11 +163,10 @@ internal static class JetParts
         if (DuctParts.Is(p))
         {
             if (DuctParts.EngineOf(p) is null) return 0.0;
-            double r = DuctParts.Read(p).Shape.EngineRadius;
-            return Math.PI * r * r;
+            return DuctParts.Read(p).Shape.IntakeArea;
         }
         if (!p.Id.StartsWith(IntakePrefix, StringComparison.Ordinal)) return 0.0;
-        var m = IntakeSize.Match(p.Id);
+        var m = IntakeSize.Match(PaintSchemes.Head(p.Id));
         if (!m.Success) return 0.0;
         double d = double.Parse(m.Groups[1].Value + "." + m.Groups[2].Value, System.Globalization.CultureInfo.InvariantCulture);
         return Math.PI * d * d / 4.0;
@@ -180,8 +179,8 @@ internal static class JetParts
     public static bool Is(Part? p) => p is { IsSubPart: false } && p.Id.StartsWith(Prefix, StringComparison.Ordinal);
 
     /// <summary>A jet engine's face area by its part's name, m2, or null for a part that is no jet engine of this mod.</summary>
-    public static double? FaceOf(string partId) => Types.TryGetValue(partId, out var t) ? t.Face : null;
-    public static Type? TypeOf(Part p) => Is(p) && Types.TryGetValue(p.Id, out var t) ? t : null;
+    public static double? FaceOf(string partId) => Types.TryGetValue(PaintSchemes.Head(partId), out var t) ? t.Face : null;
+    public static Type? TypeOf(Part p) => Is(p) && Types.TryGetValue(PaintSchemes.Head(p.Id), out var t) ? t : null;
     public static Unit UnitOf(Part p) => Units.GetValue(p, _ => new Unit());
 
     public static void Load()
@@ -701,7 +700,7 @@ internal static class JetParts
                                + (unit.Boost ? ", boosting" : "") + (unit.Push > 1.0 ? $", motor alone {unit.Push / 1000.0:F1} kN" : ""));
             }
         }
-        ImGui.End();
+        Panel.End();
     }
 
     /// <summary>For the in-game test's log.</summary>

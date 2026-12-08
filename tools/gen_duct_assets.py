@@ -236,3 +236,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    print("NOW RUN tools/part_schemes.py: this file was written afresh, without its paint schemes (a craft saved in a scheme will not load until it is run)")

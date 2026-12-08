@@ -107,125 +107,299 @@ internal static class WingPanelUi
         catch (Exception e) { Log.Error($"wing attach: {e.Message}"); }
         try { MirrorPair(wing); }
         catch (Exception e) { Log.Error($"wing mirror: {e.Message}"); }
+        // its settings show under the outliner while its row is the one picked (WingPanelUi.Outline)
+        if (_filter == Filter.Craft || !IsFocus(wing)) return;
         if (Panel.Begin() && Panel.Section("Wing"))
         {
             ImGui.PushID(1001);
             Body(wing);
-            if (ImGui.Button("Close")) _current = null;
+            if (ImGui.Button("Close")) { _current = null; Focus = null; }
             ImGui.PopID();
         }
-        ImGui.End();
+        Panel.End();
     }
 
+    private enum Filter { All, Wings, Gear, Jets, Craft }
+    private static Filter _filter = Filter.All;
+    /// <summary>The parts the outliner has lit in the editor's view, because the pointer is on their row.</summary>
+    private static readonly List<Part> Lit = new();
+    /// <summary>The part whose settings show under the list: the last one picked in the list or in the editor.</summary>
+    internal static Part? Focus;
+    private static Part? _editorSelWas;
+
+    /// <summary>Whether this part is the one picked, or the mirror twin of it (a pair is one row).</summary>
+    internal static bool IsFocus(Part p) => Focus is { } f && f.Tree is not null && (ReferenceEquals(f, p) || ReferenceEquals(Twin(f), p));
+
+    /// <summary>The other part of a two-fold symmetry pair, of the same kind.</summary>
+    private static Part? Twin(Part p)
+    {
+        if (p.SymmetryLink is not { } link) return null;
+        foreach (Part.SymmetryData sym in link.Symmetries)
+        {
+            if (sym.Order != 2) continue;
+            foreach (Part other in sym.Parts)
+                if (!ReferenceEquals(other, p) && !other.IsSubPart && other.Template.Id == p.Template.Id) return other;
+        }
+        return null;
+    }
+
+    private static bool Ours(Part p) => WingParts.Is(p) || GearParts.Is(p) || DuctParts.Is(p) || JetParts.Is(p) || JetParts.IntakeArea(p) > 0.0;
+
     /// <summary>
-    /// The outline of this mod's parts on the craft in the editor (Rhen, 2026-11-23: "it should show
-    /// all parts from this mod, and allow the user to switch to them to modify them"). One row per
-    /// wing and per gear pod; a click makes that part the one being worked on: a wing gets its
-    /// window, a gear pod its settings below the list (start retracted, and the mirror plane of its
-    /// pair, which only the wing window had).
-    ///
-    /// The intake-and-duct parts and the jet engines are rows too (Rhen, 2026-11-25, of the duct: "make
-    /// it part of the proc-aero parts outliner"). A duct's row opens its section; a jet engine has
-    /// nothing to set in the editor, so its row only says it is there.
+    /// The part the editor has picked: what it selects with its move and turn tools, or the part picked up or clicked in
+    /// the view (KSA's own "selected" is cleared in PLACE mode, so a click counts too). It becomes the outliner's Focus.
+    /// </summary>
+    private static void FollowEditor(VehicleEditor editor)
+    {
+        Part? sel = editor.Selected;
+        if (sel is { IsSubPart: true }) sel = sel.PartParent;
+        if (!ReferenceEquals(sel, _editorSelWas))
+        {
+            _editorSelWas = sel;
+            if (sel is not null && Ours(sel)) Focus = sel;
+        }
+        Part? under = editor.Highlighted;
+        if (under is { IsSubPart: true }) under = under.PartParent;
+        if (under is not null && !_hovered && Ours(under) && (under.Grabbed || ImGui.IsMouseClicked(ImGuiMouseButton.Left))) Focus = under;
+    }
+
+    /// <summary>The editor's private "a move, turn or scale tool is on": only then does it keep a selected part.</summary>
+    private static readonly System.Reflection.PropertyInfo? GizmoOn = typeof(VehicleEditor).GetProperty("AnyGizmoEnabled",
+        System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
+
+    /// <summary>A row clicked: that part is picked, here and, while one of its tools is on, in the editor too.</summary>
+    private static void Pick(VehicleEditor editor, Part p)
+    {
+        Focus = p;
+        if (WingParts.Is(p)) _current = new WeakReference<Part>(p);
+        else if (GearParts.Is(p)) _gear = new WeakReference<Part>(p);
+        else if (DuctParts.Is(p)) DuctPanelUi.Select(p);
+        else if (JetParts.Is(p)) _engine = new WeakReference<Part>(p);
+        try { if (GizmoOn?.GetValue(editor) is true) editor.Selected = p; }
+        catch (Exception e) { Log.Error($"outliner select: {e.Message}"); }
+        _editorSelWas = editor.Selected;
+    }
+
+    /// <summary>The parts lit in the view are these now: the others go dark.</summary>
+    private static void Light(List<Part> want)
+    {
+        foreach (Part p in Lit) if (p.Tree is not null && !want.Contains(p)) p.Highlighted = false;
+        foreach (Part p in want) if (!p.Highlighted) p.Highlighted = true;
+        Lit.Clear();
+        Lit.AddRange(want);
+    }
+
+    private sealed record Row(Part Part, Filter Kind, string Name, string Detail, bool Warn);
+
+    /// <summary>
+    /// The outliner (Rhen, 2026-12-04: "have the outline display a list of all aero parts so you can click on different
+    /// parts. it should also automatically select the active part in the editor as well as highlight the part when
+    /// hovered over"). A row for every wing, gear leg, jet engine, intake and duct on the craft, a mirror pair as one
+    /// row; tabs over it filter the list by kind, and CRAFT shows the whole craft's figures instead. The picked row has
+    /// an arrow and a box of its own; the others a dot. The pointer on a row lights that part in the editor's view.
+    /// Under the list, the picked part's settings.
     /// </summary>
     private static void Outline(VehicleEditor editor)
     {
-        if (editor.EditingSpace.Parts is not { } tree) return;
-        var rows = new List<Part>();
-        ReadOnlySpan<Part> parts = tree.Parts;
-        for (int i = 0; i < parts.Length; i++)
-            if (WingParts.Is(parts[i]) || GearParts.Is(parts[i]) || DuctParts.Is(parts[i]) || JetParts.Is(parts[i]) || JetParts.IntakeArea(parts[i]) > 0.0) rows.Add(parts[i]);
-        if (rows.Count == 0) return;
-        Part? curWing = null, curGear = null, curEngine = null;
-        _current?.TryGetTarget(out curWing);
-        _gear?.TryGetTarget(out curGear);
-        // a jet engine picked up or clicked in the view is the one its section is for, as a wing is
+        // the craft, and any loose parts set down beside it in the editor (a craft loaded while one is open lands there too)
+        var trees = new List<PartTree>();
+        if (editor.EditingSpace.Parts is { } main) trees.Add(main);
+        foreach (PartTree loose in editor.UnattachedPartTrees) if (loose is not null) trees.Add(loose);
+        if (trees.Count == 0) { Light(new List<Part>()); return; }
+        PartTree tree = trees[0];
+        FollowEditor(editor);
+        if (Focus is { } f && (f.Tree is null || !trees.Any(tr => ReferenceEquals(tr, f.Tree)))) Focus = null;
+
+        var rows = new List<Row>();
+        int wingN = 0, gearN = 0, jetN = 0, ductN = 0, intakeN = 0;
+        double intakes = 0.0, faces = 0.0;          // m2: the craft's air intakes, and what its jets want at full thrust
+        var listed = new HashSet<Part>(ReferenceEqualityComparer.Instance);
+        foreach (PartTree tr in trees)
+        for (int i = 0; i < tr.Parts.Length; i++)
         {
-            Part? under = editor.Highlighted;
-            if (under is { IsSubPart: true }) under = under.PartParent;
-            if (!Panel.Over && under is not null && JetParts.TypeOf(under) is not null && (under.Grabbed || ImGui.IsMouseClicked(ImGuiMouseButton.Left)))
-                _engine = new WeakReference<Part>(under);
-        }
-        if (_engine is not null && (!_engine.TryGetTarget(out curEngine) || curEngine.Tree is null)) { _engine = null; curEngine = null; }
-        if (Panel.Begin() && Panel.Section("Parts on this craft"))
-        {
-            var start = GearParts.EditorStartUp;
-            int wingN = 0, gearN = 0, ductN = 0, jetN = 0, intakeN = 0, gearAt = -1;
-            double intakes = 0.0, faces = 0.0;          // m2: the craft's air intakes, and what its jets want at full thrust
-            // the list has its own height, for the player to drag (Panel.BeginList); the sums below are made whether it is shown or not
-            // A mirrored pair of wings is one row (Rhen, 2026-11-25: "there seems to be an issue where there are
-            // duplicate wings in the procaero menu in the editor": each twin had a row of its own, with the same
-            // name). The wings keep their numbers, which are the flight menu's too: a pair is "Wings 1+2".
-            var wingNumber = new Dictionary<Part, int>(ReferenceEqualityComparer.Instance);
-            foreach (Part r in rows) if (WingParts.Is(r)) wingNumber[r] = wingNumber.Count + 1;
-            int shown = rows.Count;
-            foreach (Part r in rows) if (WingParts.Is(r) && WingTwin(r) is { } tw && wingNumber.TryGetValue(tw, out int tn) && tn < wingNumber[r]) shown--;
-            bool listed = Panel.BeginList("parts", shown);
-            for (int i = 0; i < rows.Count; i++)
+            Part p = tr.Parts[i];
+            if (p.IsSubPart || !Ours(p)) continue;
+            intakes += JetParts.IntakeArea(p);
+            if (JetParts.TypeOf(p) is { } jt) faces += jt.Face;
+            if (listed.Contains(p)) continue;
+            Part? twin = Twin(p);
+            listed.Add(p);
+            if (twin is not null) listed.Add(twin);
+            string Num(ref int n) { int a = ++n; if (twin is null) return $"{a}"; int b = ++n; return $"{a}+{b}"; }
+            if (WingParts.Is(p))
             {
-                Part p = rows[i];
-                bool wing = WingParts.Is(p), pod = GearParts.Is(p), duct = DuctParts.Is(p);
-                string name;
-                Part? twin = wing ? WingTwin(p) : null;
-                int twinNumber = twin is not null && wingNumber.TryGetValue(twin, out int n2) ? n2 : 0;
-                if (wing && twinNumber > 0 && twinNumber < wingNumber[p]) { wingN++; continue; }      // its twin's row, above, is this wing's too
-                if (wing)
+                WingPanelShape ws = WingParts.Shape(p);
+                string num = Num(ref wingN);
+                rows.Add(new Row(p, Filter.Wings, twin is null ? $"Wing {num}" : $"Wings {num}",
+                    WingParts.IsMoving(p) ? $"all-moving, {ws.Span:F1} m" : $"NACA {ws.Naca}, {ws.Span:F1} m", false));
+            }
+            else if (GearParts.Is(p))
+            {
+                string num = Num(ref gearN);
+                rows.Add(new Row(p, Filter.Gear, $"Gear {num}", GearParts.TypeOf(p)?.Short ?? p.Template.Id, false));
+            }
+            else if (JetParts.TypeOf(p) is { } jet)
+            {
+                string num = Num(ref jetN);
+                rows.Add(new Row(p, Filter.Jets, twin is null ? $"Jet engine {num}" : $"Jet engines {num}", JetModel.Title(jet.Kind), false));
+            }
+            else if (DuctParts.Is(p))
+            {
+                string num = Num(ref ductN);
+                bool dry = DuctParts.EngineOf(p) is null;
+                rows.Add(new Row(p, Filter.Jets, twin is null ? $"Duct {num}" : $"Ducts {num}", dry ? "not on an engine: no air" : DuctPanelUi.Describe(p), dry));
+            }
+            else
+            {
+                string num = Num(ref intakeN);
+                rows.Add(new Row(p, Filter.Jets, twin is null ? $"Air intake {num}" : $"Air intakes {num}", $"{JetParts.IntakeArea(p):F2} m2 each", false));
+            }
+        }
+        if (rows.Count == 0) { Light(new List<Part>()); return; }
+        bool airShort = faces > 0.0 && intakes < 0.995 * faces;
+
+        var want = new List<Part>();
+        if (Panel.Begin() && Panel.Section("Aero design"))
+        {
+            // the tabs: one per kind of part aboard, each with its count; CRAFT last
+            int Count(Filter k) => rows.Count(r => r.Kind == k);
+            void Tab(Filter k, string label)
+            {
+                if (Panel.Choice(label, _filter == k, "##tab" + k)) _filter = k;
+                ImGui.SameLine(0f, 14f);
+            }
+            Tab(Filter.All, $"ALL {rows.Count}");
+            if (Count(Filter.Wings) > 0) Tab(Filter.Wings, $"WINGS {Count(Filter.Wings)}");
+            if (Count(Filter.Gear) > 0) Tab(Filter.Gear, $"GEAR {Count(Filter.Gear)}");
+            if (Count(Filter.Jets) > 0) Tab(Filter.Jets, $"JETS {Count(Filter.Jets)}{(airShort || rows.Any(r => r.Kind == Filter.Jets && r.Warn) ? " !" : "")}");
+            if (Panel.Choice("CRAFT", _filter == Filter.Craft, "##tabCraft")) _filter = Filter.Craft;
+            if (_filter != Filter.All && _filter != Filter.Craft && Count(_filter) == 0) _filter = Filter.All;
+            ImGui.Spacing();
+
+            if (_filter == Filter.Craft) Craft(tree, intakes, faces);
+            else
+            {
+                var shown = rows.Where(r => _filter == Filter.All || r.Kind == _filter).ToList();
+                if (Panel.BeginList("parts", shown.Count))
                 {
-                    WingPanelShape ws = WingParts.Shape(p);
-                    name = twinNumber > 0 ? $"Wings {++wingN}+{twinNumber} (pair): NACA {ws.Naca}, {ws.Span:F1} m" : $"Wing {++wingN}: NACA {ws.Naca}, {ws.Span:F1} m";
-                    if (WingParts.IsMoving(p)) name += ", all-moving";
-                }
-                else if (pod) name = $"Gear {++gearN}: {GearParts.TypeOf(p)?.Short ?? p.Template.Id}";
-                else if (duct) name = $"Duct {++ductN}: {DuctPanelUi.Describe(p)}" + (DuctParts.EngineOf(p) is null ? "  (not on an engine: no air)" : "");
-                else if (JetParts.TypeOf(p) is { } jet) { name = $"Jet engine {++jetN}: {JetModel.Title(jet.Kind)}"; faces += jet.Face; }
-                else name = $"Air intake {++intakeN}: {JetParts.IntakeArea(p):F2} m2";
-                intakes += JetParts.IntakeArea(p);
-                if (!wing && p.SymmetryLink is not null) name += "  (pair)";
-                bool engine = JetParts.TypeOf(p) is not null;
-                bool selected = wing ? ReferenceEquals(p, curWing) || (twin is not null && ReferenceEquals(twin, curWing)) : pod ? ReferenceEquals(p, curGear) : duct ? ReferenceEquals(p, DuctPanelUi.CurrentPart) : engine && ReferenceEquals(p, curEngine);
-                if (pod && selected) gearAt = gearN - 1;
-                if (!listed) continue;
-                ImGui.PushID(i);
-                if (ImGui.RadioButton(name, selected))
-                {
-                    if (wing) _current = new WeakReference<Part>(p);
-                    else if (pod) { _gear = new WeakReference<Part>(p); curGear = p; gearAt = gearN - 1; }
-                    else if (duct) DuctPanelUi.Select(p);
-                    else if (engine)
+                    ImDrawListPtr dl = ImGui.GetWindowDrawList();
+                    float line = ImGui.GetTextLineHeight();
+                    for (int i = 0; i < shown.Count; i++)
                     {
-                        // an engine's row opens its own section, and its intake and duct's with it if it has one on
-                        _engine = new WeakReference<Part>(p);
-                        curEngine = p;
-                        if (DuctOn(p) is { } its) DuctPanelUi.Select(its);
+                        Row r = shown[i];
+                        bool sel = IsFocus(r.Part);
+                        ImGui.PushID(i);
+                        float2 at = ImGui.GetCursorScreenPos();
+                        float width = ImGui.GetContentRegionAvail().X;
+                        if (ImGui.InvisibleButton("row", new float2(width, line + 6f))) Pick(editor, r.Part);
+                        bool hot = ImGui.IsItemHovered();
+                        if (hot)
+                        {
+                            dl.AddRectFilled(at, new float2(at.X + width, at.Y + line + 6f), new ImColor8(255, 255, 255, 30));
+                            want.Add(r.Part);
+                            if (Twin(r.Part) is { } tw) want.Add(tw);
+                        }
+                        if (sel) dl.AddRect(at, new float2(at.X + width, at.Y + line + 6f), new ImColor8(255, 255, 255, 80));
+                        float mid = at.Y + 3f + 0.5f * line;
+                        if (sel)
+                            dl.AddTriangleFilled(new float2(at.X + 6f, mid - 4f), new float2(at.X + 12f, mid), new float2(at.X + 6f, mid + 4f), Panel.White);
+                        else dl.AddCircleFilled(new float2(at.X + 9f, mid), 2f, Panel.Dim);
+                        dl.AddText(new float2(at.X + 20f, at.Y + 3f), sel ? Panel.White : Panel.Dim, r.Name);
+                        float dw = ImGui.CalcTextSize(r.Detail).X;
+                        dl.AddText(new float2(at.X + width - dw - 6f, at.Y + 3f), r.Warn ? Panel.Amber : Panel.Dim, r.Detail);
+                        ImGui.PopID();
                     }
                 }
-                ImGui.PopID();
-            }
-            ImGui.EndChild();
-            // the air intakes against the jets (JetModel.AirSupply): said here, where the craft is built
-            if (faces > 0.0)
-            {
-                ImGui.Separator();
-                if (intakes <= 0.0) ImGui.Text("No air intake: the jets will give no thrust on fuel.\nAdd an air intake part or an intake and duct, anywhere.");
-                else if (intakes < 0.995 * faces) ImGui.Text($"Air intakes {intakes:F2} m2 for {faces:F2} m2 of jet engines:\nat full throttle together they get {100 * intakes / faces:F0} % of their thrust.");
-                else ImGui.Text($"Air intakes {intakes:F2} m2 for {faces:F2} m2 of jet engines: enough.");
-            }
-            ImGui.Separator();
-            if (curGear is not null && gearAt >= 0 && curGear.Tree is not null)
-            {
-                ImGui.Text($"Gear {gearAt + 1}: {GearParts.TypeOf(curGear)?.Short}");
-                if (gearAt < start.Count)
+                ImGui.EndChild();
+                if (_filter == Filter.Jets && faces > 0.0)
+                    Panel.Note(intakes <= 0.0 ? "No air intake: the jets will give no thrust on fuel. Add an air intake part or an intake and duct, anywhere."
+                        : airShort ? $"Air intakes {intakes:F2} m2 for {faces:F2} m2 of jet engines: at full throttle together they get {100 * intakes / faces:F0} % of their thrust."
+                        : $"Air intakes {intakes:F2} m2 for {faces:F2} m2 of jet engines: enough.", airShort ? Panel.Amber : null);
+                if (Focus is null) Panel.Note("Pick a part in the list or in the editor: its settings open here.");
+                else if (GearParts.Is(Focus)) GearSection(Focus, tree);
+                else if (JetParts.IntakeArea(Focus) > 0.0 && !JetParts.Is(Focus) && !DuctParts.Is(Focus))
                 {
-                    bool up = start[gearAt];
-                    if (ImGui.Checkbox("Start retracted", ref up)) start[gearAt] = up;
+                    Panel.Section("Air intake");
+                    ImGui.Text($"{Focus.Template.DisplayName}: {JetParts.IntakeArea(Focus):F2} m2 of intake. Any jet engine on the craft draws on it.");
+                    MirrorRow(Focus);
                 }
-                if (curGear.SymmetryLink is null) ImGui.Text("No mirror twin. Set symmetry to 2, pick it up and place it again.");
-                else MirrorRow(curGear);
             }
-            else ImGui.Text("Pick a part above: a wing, a duct or a jet engine opens its section below.");
         }
-        ImGui.End();
-        if (curEngine is not null) EngineSection(editor, curEngine);
+        Panel.End();
+        Light(want);
+        if (_engine is not null && (!_engine.TryGetTarget(out Part? eng) || eng.Tree is null)) _engine = null;
+        if (Focus is { } fe && JetParts.Is(fe) && _filter != Filter.Craft) EngineSection(editor, fe);
+    }
+
+    /// <summary>A gear leg's settings, under the list: start retracted and its mirror plane.</summary>
+    private static void GearSection(Part gear, PartTree tree)
+    {
+        Panel.Section($"Gear: {GearParts.TypeOf(gear)?.Short}");
+        // EditorStartUp has one entry per gear unit on the craft, in part order (GearPanel.DrawEditor, GearParts)
+        var start = GearParts.EditorStartUp;
+        if (!ReferenceEquals(gear.Tree, tree)) { Panel.Note("Loose, not on the craft: put it on the craft to set how it starts."); return; }
+        int at = 0;
+        ReadOnlySpan<Part> parts = tree.Parts;
+        for (int i = 0; i < parts.Length && !ReferenceEquals(parts[i], gear); i++) at += GearParts.GearOn(parts[i]).Count();
+        int units = GearParts.GearOn(gear).Count();
+        for (int k = 0; k < units && at + k < start.Count; k++)
+        {
+            bool up = start[at + k];
+            ImGui.PushID(k);
+            if (ImGui.Checkbox(units > 1 ? $"Start retracted ({k + 1})" : "Start retracted", ref up)) start[at + k] = up;
+            ImGui.PopID();
+        }
+        if (gear.SymmetryLink is null) Panel.Note("No mirror twin. For a pair, set symmetry to 2, pick it up and place it again.");
+        else MirrorRow(gear);
+    }
+
+    /// <summary>
+    /// The CRAFT tab: will it fly? Its mass, wing area, stall and lift-off speeds, balance, and a line each for the air
+    /// and the control surfaces (WingFlight.Check).
+    /// </summary>
+    private static void Craft(PartTree tree, double intakes, double faces)
+    {
+        WingFlight.Figures? f = null;
+        try { f = WingFlight.Check(tree); }
+        catch (Exception e) { Log.Error($"craft check: {e.Message}"); }
+        if (f is null) { Panel.Note("No wing aboard: nothing here to fly on."); return; }
+        // the air at sea level, and at the Kilimanjaro airfield's height (as measured there on 2026-12-02)
+        double sea = f.Stall(1.225), high = f.Stall(0.82);
+        if (ImGui.BeginTable("figures", 4))
+        {
+            void Fig(string number, string unit, string label)
+            {
+                ImGui.TableNextColumn();
+                ImGui.Text(number);
+                ImGui.SameLine(0f, 4f);
+                ImGui.PushStyleColor(ImGuiCol.Text, Panel.Dim); ImGui.Text(unit); ImGui.Text(label); ImGui.PopStyleColor();
+            }
+            Fig($"{f.MassKg / 1000.0:F1}", "t", "MASS");
+            Fig($"{f.WingArea:F0}", "m2", "WING AREA");
+            Fig($"{sea:F0}", "m/s", "STALL");
+            Fig($"{1.15 * sea:F0}", "m/s", "LIFT-OFF");
+            ImGui.EndTable();
+        }
+        Panel.Note($"Stall and lift-off at sea level. At the Kilimanjaro airfield, where the air is thinner, they are {high:F0} and {1.15 * high:F0} m/s. The heading hold lifts the nose at 1.15 times the stall.");
+        ImGui.Spacing();
+        void Check(bool ok, string text)
+        {
+            ImGui.PushStyleColor(ImGuiCol.Text, ok ? Panel.White : Panel.Amber);
+            ImGui.Text(ok ? "OK   " : "CHECK");
+            ImGui.PopStyleColor();
+            ImGui.SameLine(0f, 10f);
+            ImGui.TextWrapped(text);
+        }
+        double share = f.MeanChord > 0.0 ? f.MarginM / f.MeanChord : 0.0;
+        Check(f.MarginM > 0.0, f.MarginM > 0.0
+            ? $"The mass sits {f.MarginM:F1} m ahead of the lift ({100 * share:F0}% of the main wing's chord). Stable in pitch."
+            : $"The mass sits {-f.MarginM:F1} m behind the lift. It will pitch up and away: move weight forward or the wings back.");
+        Check(f.Pitch && f.Roll && f.Yaw, f.Pitch && f.Roll && f.Yaw ? "Pitch, roll and yaw each have a surface."
+            : $"No surface answers {string.Join(" or ", new[] { f.Pitch ? null : "pitch", f.Roll ? null : "roll", f.Yaw ? null : "yaw" }.Where(t => t is not null))}.");
+        if (faces > 0.0)
+            Check(intakes >= 0.995 * faces, intakes >= 0.995 * faces ? $"Air intakes {intakes:F2} m2 for {faces:F2} m2 of jet engines."
+                : intakes <= 0.0 ? "No air intake: the jets will give no thrust on fuel." : $"Air intakes {intakes:F2} m2 for {faces:F2} m2 of jet engines: {100 * intakes / faces:F0}% of their thrust.");
+        Panel.Note("A first look: the balance leaves out the body's own lift and the main wing's downwash on the tail.");
     }
 
     /// <summary>The other wing of a mirrored pair, if this wing is one of a pair.</summary>
@@ -267,8 +441,85 @@ internal static class WingPanelUi
         return (worst, pairs);
     }
 
+    /// <summary>
+    /// For the in-game test of the stacked fins (docs/OPEN_ISSUES.md item 0): a new wing attached, with symmetry 2,
+    /// to the tip of a wing that is itself one of a mirrored pair on the craft's centre, through the editor's own
+    /// Attach (as a player's click makes it), so the game makes its four parts in two layers. Then MirrorPair is run
+    /// on each of the four, twice round, as selecting them would. No two of the four may end up in one place, and
+    /// the new wing's twin on the other parent must be its mirror image.
+    /// </summary>
+    public static (bool Ok, string Text) TestNestedMirror(VehicleEditor ed, PartTree craft)
+    {
+        // the parent: a wing of a mirrored pair hung on a part that is not itself a copy (a tailplane on the fuselage)
+        Part? parent = null;
+        ReadOnlySpan<Part> all = craft.Parts;
+        for (int i = 0; i < all.Length; i++)
+            if (WingParts.Is(all[i]) && !all[i].IsSubPart && all[i].SymmetryLink is { } l && l.Symmetries.Count == 1 && l.Symmetries[0].Order == 2
+                && all[i].TreeParent is { SymmetryLink: null }) { parent = all[i]; break; }
+        IGameViewport view = Program.MainViewport;
+        var toEgo = ed.EditingSpace.GetMatrixAsmb2Ego(view.GetCamera());
+        // VehicleEditor.Attach(in SnapTarget), private, with the target a surface click makes
+        Type? targetType = typeof(VehicleEditor).GetNestedType("SnapTarget", System.Reflection.BindingFlags.NonPublic);
+        Type? kindType = typeof(VehicleEditor).GetNestedType("SnapKind", System.Reflection.BindingFlags.NonPublic);
+        var attach = HarmonyLib.AccessTools.Method(typeof(VehicleEditor), "Attach");
+        var drop = HarmonyLib.AccessTools.Method(typeof(VehicleEditor), "DropGrabbedPart");
+        if (targetType is null || kindType is null || attach is null || drop is null) return (false, "nested mirror: the editor's Attach was not found");
+        var seatType = targetType.GetProperty("Seat")!.PropertyType;
+        // A new wing, put down loose, then attached to `to` at `at` turned by `turn`, with the editor's symmetry 2.
+        Part? Hang(Part to, double3 at, doubleQuat turn)
+        {
+            ed.SpawnPart(ModLibrary.Get<PartTemplate>("ProcAeroParts_Wing"), in toEgo, view);
+            if (ed.Highlighted is not { Grabbed: true } made) return null;
+            drop.Invoke(ed, null);
+            made.PositionParentAsmb = at;
+            made.Asmb2ParentAsmb = turn;
+            object target = Activator.CreateInstance(targetType, Enum.Parse(kindType, "ToSurface"), made, to, to, -1, -1, 2, true, Activator.CreateInstance(seatType))!;
+            return attach.Invoke(ed, new[] { target }) is true ? made : null;
+        }
+        // A craft loaded by the test has no symmetry links (2026-12-07: none on any craft), so the mirrored pair is made
+        // first, as a player makes a tailplane: a wing put with symmetry 2 on a part on the centre line.
+        if (parent is null)
+        {
+            Part? centre = null;
+            for (int i = 0; i < all.Length && centre is null; i++) if (!all[i].IsSubPart && !WingParts.Is(all[i]) && all[i].SymmetryLink is null && all[i].TreeParent is not null) centre = all[i];
+            centre ??= craft.Root;
+            if (centre is null) return (false, "nested mirror: no part to hang a tailplane on");
+            double3 side = double3.UnitY.Transform(centre.Asmb2ParentAsmb);
+            parent = Hang(centre, centre.PositionParentAsmb + side * 0.5, centre.Asmb2ParentAsmb);
+            if (parent is null) return (false, "nested mirror: the tailplane pair could not be made");
+            MirrorPair(parent);
+        }
+        // out at the parent's tip, standing across it (turned a quarter about the parent's chord)
+        WingPanelShape ps = WingParts.Shape(parent).Clamped();
+        double3 tip = new double3(0.0, ps.Span * 0.9, 0.0).Transform(parent.Asmb2ParentAsmb) + parent.PositionParentAsmb;
+        Part? fin = Hang(parent, tip, doubleQuat.CreateFromAxisAngle(double3.UnitX.Transform(parent.Asmb2ParentAsmb), Math.PI / 2.0) * parent.Asmb2ParentAsmb);
+        if (fin is null) return (false, "nested mirror: the editor refused the attach");
+        if (fin.SymmetryLink is not { } link) return (false, "nested mirror: the attached wing has no symmetry");
+        var four = new List<Part>();
+        foreach (Part.SymmetryData sd in link.Symmetries) foreach (Part p in sd.Parts) if (!four.Contains(p)) four.Add(p);
+        string layers = string.Join(", ", link.Symmetries.Select(sd => $"order {sd.Order} of {sd.Parts.Count}"));
+        for (int round = 0; round < 2; round++) foreach (Part p in four) MirrorPair(p);
+        MirrorPair(parent);
+        double closest = double.MaxValue;
+        for (int i = 0; i < four.Count; i++)
+            for (int j = i + 1; j < four.Count; j++) closest = Math.Min(closest, (four[i].PositionParentAsmb - four[j].PositionParentAsmb).Length());
+        // the new wing's twin across the centre: the part on the other parent nearest the mirror image of the wing
+        Part twinParent = parent.SymmetryLink!.Value.Symmetries[0].Parts.First(p => !ReferenceEquals(p, parent));
+        double3 anchor = parent.TreeParent!.PositionParentAsmb;
+        double best = double.MaxValue;
+        foreach (Part p in four)
+            if (ReferenceEquals(p.TreeParent, twinParent))
+                for (int axis = 0; axis < 3; axis++) best = Math.Min(best, MirrorError(fin, p, anchor, BuildingAxes[axis]));
+        bool ok = four.Count == 4 && closest > 0.05 && best < 0.01;
+        return (ok, $"nested mirror: a wing put with symmetry 2 on {parent.Template.Id} '{parent.Id}' made {four.Count} parts ({layers}); " +
+                    $"after mirroring, the closest two stand {closest:F2} m apart, the new wing's twin is {best * 100:F1} cm from its mirror image");
+    }
+
     /// <summary>For the in-game test: the engine whose section is shown, as if its row in the list had been clicked.</summary>
-    public static void SelectEngine(Part engine) => _engine = new WeakReference<Part>(engine);
+    public static void SelectEngine(Part engine) { _engine = new WeakReference<Part>(engine); Focus = engine; }
+
+    /// <summary>Whether the outliner shows a part's settings now: not while its CRAFT tab is up.</summary>
+    internal static bool ShowsParts => _filter != Filter.Craft;
 
     /// <summary>For the in-game test: how many frames a jet engine's section has been drawn.</summary>
     public static int EngineDrawn;
@@ -301,7 +552,7 @@ internal static class WingPanelUi
         bool free = front.Connection is null;
         IGameViewport view = Program.MainViewport;
         var toEgo = editor.EditingSpace.GetMatrixAsmb2Ego(view.GetCamera());
-        editor.SpawnPart(ModLibrary.Get<PartTemplate>(DuctParts.PartId), in toEgo, view);
+        editor.SpawnPart(DuctParts.TemplateFor(engine), in toEgo, view);
         if (editor.Highlighted is not { Grabbed: true } duct || !DuctParts.Is(duct))
         { _attachWhy = $"no duct came to hand: the editor holds {editor.Highlighted?.Template.Id ?? "nothing"}"; return null; }
         double across = DuctShape.EngineDiameters[Math.Clamp(size, 0, DuctShape.EngineDiameters.Length - 1)];
@@ -330,11 +581,12 @@ internal static class WingPanelUi
                          $"its parent is {duct.TreeParent?.Template.Id ?? "nothing"}, its engine end is {(outlet.Connection is null ? "free" : "joined to " + outlet.Connection.OtherPart(duct).Template.Id)}";
             return null;
         }
-        // its mirror twins, made by the editor, take the same shape
+        // its twins, made by the editor, take the same shape, or its mirror image where they stand as a mirror pair
         if (duct.SymmetryLink is { } link)
             foreach (Part.SymmetryData sym in link.Symmetries)
                 foreach (Part other in sym.Parts)
-                    if (!ReferenceEquals(other, duct) && DuctParts.Is(other)) DuctParts.SetShape(other, DuctParts.Read(duct).Shape);
+                    if (!ReferenceEquals(other, duct) && DuctParts.Is(other))
+                        DuctParts.SetShape(other, sym.Order == 2 ? DuctParts.TwinShape(duct, other, DuctParts.Read(duct).Shape) : DuctParts.Read(duct).Shape);
         duct.Tree?.RefreshStaticMass();
         return duct;
     }
@@ -412,11 +664,11 @@ internal static class WingPanelUi
                 if (_attachNote is not null) ImGui.Text(_attachNote);
             }
             MirrorRow(engine);
-            if (ImGui.Button("Close")) _engine = null;
+            if (ImGui.Button("Close")) { _engine = null; Focus = null; }
             EngineDrawn++;
             ImGui.PopID();
         }
-        ImGui.End();
+        Panel.End();
     }
 
     private static void Body(Part wing)
@@ -534,7 +786,7 @@ internal static class WingPanelUi
     /// </summary>
     private static void PointOutward(Part wing)
     {
-        // TreeParent: what a full part is attached to. (PartParent is a sub-part's Rhen, null here.)
+        // TreeParent: what a full part is attached to. (PartParent is a sub-part's owner, null here.)
         if (wing.TreeParent is not { } parent || wing.Grabbed || wing.Tree?.Root is not { } root) return;
         double3 nose = double3.UnitX.Transform(root.Asmb2ParentAsmb).NormalizeOrZero();
         double3 out3 = wing.PositionParentAsmb - parent.PositionParentAsmb;
@@ -600,12 +852,31 @@ internal static class WingPanelUi
     private static void MirrorPair(Part wing)
     {
         if (wing.SymmetryLink is not { } link || wing.TreeParent is null || wing.Grabbed || wing.Tree?.Root is not { } root) return;
-        foreach (Part.SymmetryData sym in link.Symmetries)
+        // Which of its symmetry layers the wing is in, and where in it: the partner in another layer is the one at the
+        // same place in its own (the game clones a layer's parts in order: KSA VehicleEditor.HandleInheritMirror).
+        int ownLayer = -1, ownIndex = -1;
+        for (int l = 0; l < link.Symmetries.Count && ownLayer < 0; l++)
         {
+            int at = link.Symmetries[l].Parts.IndexOf(wing);
+            if (at >= 0) { ownLayer = l; ownIndex = at; }
+        }
+        for (int l = 0; l < link.Symmetries.Count; l++)
+        {
+            Part.SymmetryData sym = link.Symmetries[l];
             if (sym.Order != 2) continue;
             foreach (Part other in sym.Parts)
             {
                 if (ReferenceEquals(other, wing) || other.IsSubPart || other.Template.Id != wing.Template.Id) continue;
+                // Nested symmetry: a part attached with symmetry on to a part that is itself one of a mirrored pair (a fin
+                // on one of two tailplanes) comes as four, in two layers: a pair on that parent, turned half a turn about
+                // it, and their copies on the parent's twin. Only the copy at the same place in the twin's layer is this
+                // wing's mirror image. Every part of every layer used to be put there, so three of the four stood in one
+                // spot, flying as three fins on one side and one on the other (2026-12-07: 12 of Rhen's craft, and
+                // 17 of 26 uncommanded rolls the flight recorder had caught). The pair on the one parent is left where
+                // the game put it: what the editor shows is then what the craft has.
+                bool sameParent = ReferenceEquals(other.TreeParent, wing.TreeParent);
+                if (sameParent && wing.TreeParent.SymmetryLink is not null) continue;
+                if (!sameParent && l != ownLayer && ownLayer >= 0 && sym.Parts.Count == link.Symmetries[ownLayer].Parts.Count && sym.Parts.IndexOf(other) != ownIndex) continue;
                 // The plane's anchor: the first ancestor that is not a symmetry copy.
                 Part anchorPart = wing.TreeParent;
                 while (anchorPart.SymmetryLink is not null && anchorPart.TreeParent is { } up) anchorPart = up;
@@ -629,7 +900,7 @@ internal static class WingPanelUi
                     // would put it, that is the plane. Without this the guess above was made afresh on
                     // every load, and where the player had picked another plane with the button the
                     // copy was thrown across to the wrong side (Rhen, 2026-11-25: "symetry on the
-                    // wings don't tend to save"; Rhen's tail planes, mounted further up the engine than
+                    // wings don't tend to save"; his tail planes, mounted further up the engine than
                     // out from it, were mirrored top to bottom on loading).
                     int kept = -1;
                     double least = 0.05;
@@ -699,6 +970,13 @@ internal static class WingPanelUi
                 WingParts.SetShape(dst, mine with { Mirrored = !mine.Mirrored }, roles);
                 WingParts.Refresh(dst);
             }
+        }
+        if (DuctParts.Is(src) && DuctParts.Is(dst))
+        {
+            // An intake's twin wears the mirror image of the leader's shape (DuctParts.Mirrored): turned as it now
+            // is, the same shape would put both intakes on the same side of the craft.
+            DuctShape want = DuctParts.Mirrored(DuctParts.Read(src).Shape);
+            if (DuctParts.Read(dst).Shape != want) DuctParts.SetShape(dst, want);
         }
         // Children, matched in order: KSA copies a part's whole subtree for its symmetry copy.
         var mine2 = src.TreeChildren.Where(c => !c.IsSubPart).ToList();

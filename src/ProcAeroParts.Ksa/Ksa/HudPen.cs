@@ -23,6 +23,8 @@ internal sealed class HudPen
     public ImDrawListPtr Dl;
     public ImFontPtr Font;
     public float FontBase = 13f, Hair = 1f, TextScale = 1.25f;
+    /// <summary>Lines get the dark stroke under them. Off for what is drawn on a panel's black (the bar's controls and icons, Chrome.cs), where the stroke only thickens a small drawing.</summary>
+    public bool Under = true;
 
     private static float2 F(Vector2 v) => new(v.X, v.Y);
     private static bool Ok(Vector2 v) => float.IsFinite(v.X) && float.IsFinite(v.Y);
@@ -44,6 +46,12 @@ internal sealed class HudPen
         BoundsMax = Vector2.Max(BoundsMax, p + new Vector2(pad));
     }
 
+    /// <summary>
+    /// While not null, every text drawn is noted here with its box: the flight panel's own check for words drawn over
+    /// one another (FlightHud.Faults; Rhen, 2026-12-04: "there's overlapping text").
+    /// </summary>
+    public List<(Vector2 Min, Vector2 Max, string Text)>? Seen;
+
     public void Begin(ImDrawListPtr dl)
     {
         ResetBounds();
@@ -57,8 +65,31 @@ internal sealed class HudPen
         if (alpha <= 0.01f || !Ok(a) || !Ok(b)) return;
         float w = width > 0f ? width : Hair;
         Grow(a, w + 1f); Grow(b, w + 1f);
-        Dl.AddLine(F(a), F(b), Shadow.A(alpha * 0.55f), w + 2f);
+        if (Under) Dl.AddLine(F(a), F(b), Shadow.A(alpha * 0.55f), w + 2f);
         Dl.AddLine(F(a), F(b), col.A(alpha), w);
+    }
+
+    public void Circle(Vector2 c, float radius, Rgb col, float alpha, float width = 0f, int segments = 0)
+    {
+        if (alpha <= 0.01f || !Ok(c)) return;
+        float w = width > 0f ? width : Hair;
+        Grow(c, radius + w + 1f);
+        if (Under) Dl.AddCircle(F(c), radius, Shadow.A(alpha * 0.55f), segments, w + 2f);
+        Dl.AddCircle(F(c), radius, col.A(alpha), segments, w);
+    }
+
+    /// <summary>A filled shape through the given points, which need not be convex.</summary>
+    public void Fill(ReadOnlySpan<Vector2> pts, Rgb col, float alpha)
+    {
+        if (alpha <= 0.01f || pts.Length < 3) return;
+        Span<float2> f = stackalloc float2[pts.Length];
+        for (int i = 0; i < pts.Length; i++)
+        {
+            if (!Ok(pts[i])) return;
+            f[i] = F(pts[i]);
+        }
+        foreach (Vector2 q in pts) Grow(q);
+        Dl.AddConcavePolyFilled(f, col.A(alpha));
     }
 
     public void Rect(Vector2 min, Vector2 max, Rgb col, float alpha, float width = 0f)
@@ -93,6 +124,7 @@ internal sealed class HudPen
         size *= TextScale;
         Vector2 p = new(MathF.Round(at.X - w * align), MathF.Round(at.Y - size * 0.5f));
         Grow(p - Vector2.One); Grow(p + new Vector2(w, size) + Vector2.One);
+        Seen?.Add((p, p + new Vector2(w, size), s));
         ImColor8 edge = Shadow.A(alpha * 0.85f);
         Dl.AddText(Font, size, F(p + new Vector2(1, 1)), edge, s);
         Dl.AddText(Font, size, F(p + new Vector2(-1, 1)), edge, s);

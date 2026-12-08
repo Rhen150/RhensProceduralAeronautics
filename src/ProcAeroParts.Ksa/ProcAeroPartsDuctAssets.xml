@@ -21,10 +21,117 @@
     <SubParts>
       <SubPart Key="ProcAeroParts_Duct_Skin_1" Ref="ProcAeroParts_Duct_Skin" />
     </SubParts>
+    <Variants>
+      <Part Ref="ProcAeroParts_Duct" />
+      <Part Ref="ProcAeroParts_Duct_kestrel" />
+      <Part Ref="ProcAeroParts_Duct_harrier" />
+      <Part Ref="ProcAeroParts_Duct_albatross" />
+      <Part Ref="ProcAeroParts_Duct_heron" />
+      <Part Ref="ProcAeroParts_Duct_pelican" />
+      <Part Ref="ProcAeroParts_Duct_kite" />
+    </Variants>
     <Connectors>
       <Connector Key="_engine">
         <Transform><Rotation Y="3.14159" /></Transform>
       </Connector>
     </Connectors>
   </Part>
+  <!-- paint schemes: tools/part_schemes.py -->
+  <SubPart Id="ProcAeroParts_Duct_Skin_kestrel">
+    <Components>
+      <PartModel Key="ProcAeroParts_Duct_Skin_Model_kestrel">
+        <Mesh Ref="ProcAeroParts_Duct_SkinStock" />
+        <Material Ref="ProcAeroParts_Jet_intakes_kestrel_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="ProcAeroParts_Duct_SkinStock" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <Part Id="ProcAeroParts_Duct_kestrel" Parent="ProcAeroParts_Duct">
+    <SubParts>
+      <SubPart Key="ProcAeroParts_Duct_Skin_1" Ref="ProcAeroParts_Duct_Skin_kestrel" />
+    </SubParts>
+  </Part>
+  <SubPart Id="ProcAeroParts_Duct_Skin_harrier">
+    <Components>
+      <PartModel Key="ProcAeroParts_Duct_Skin_Model_harrier">
+        <Mesh Ref="ProcAeroParts_Duct_SkinStock" />
+        <Material Ref="ProcAeroParts_Jet_intakes_harrier_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="ProcAeroParts_Duct_SkinStock" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <Part Id="ProcAeroParts_Duct_harrier" Parent="ProcAeroParts_Duct">
+    <SubParts>
+      <SubPart Key="ProcAeroParts_Duct_Skin_1" Ref="ProcAeroParts_Duct_Skin_harrier" />
+    </SubParts>
+  </Part>
+  <SubPart Id="ProcAeroParts_Duct_Skin_albatross">
+    <Components>
+      <PartModel Key="ProcAeroParts_Duct_Skin_Model_albatross">
+        <Mesh Ref="ProcAeroParts_Duct_SkinStock" />
+        <Material Ref="ProcAeroParts_Jet_intakes_albatross_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="ProcAeroParts_Duct_SkinStock" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <Part Id="ProcAeroParts_Duct_albatross" Parent="ProcAeroParts_Duct">
+    <SubParts>
+      <SubPart Key="ProcAeroParts_Duct_Skin_1" Ref="ProcAeroParts_Duct_Skin_albatross" />
+    </SubParts>
+  </Part>
+  <SubPart Id="ProcAeroParts_Duct_Skin_heron">
+    <Components>
+      <PartModel Key="ProcAeroParts_Duct_Skin_Model_heron">
+        <Mesh Ref="ProcAeroParts_Duct_SkinStock" />
+        <Material Ref="ProcAeroParts_Jet_intakes_heron_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="ProcAeroParts_Duct_SkinStock" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <Part Id="ProcAeroParts_Duct_heron" Parent="ProcAeroParts_Duct">
+    <SubParts>
+      <SubPart Key="ProcAeroParts_Duct_Skin_1" Ref="ProcAeroParts_Duct_Skin_heron" />
+    </SubParts>
+  </Part>
+  <SubPart Id="ProcAeroParts_Duct_Skin_pelican">
+    <Components>
+      <PartModel Key="ProcAeroParts_Duct_Skin_Model_pelican">
+        <Mesh Ref="ProcAeroParts_Duct_SkinStock" />
+        <Material Ref="ProcAeroParts_Jet_intakes_pelican_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="ProcAeroParts_Duct_SkinStock" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <Part Id="ProcAeroParts_Duct_pelican" Parent="ProcAeroParts_Duct">
+    <SubParts>
+      <SubPart Key="ProcAeroParts_Duct_Skin_1" Ref="ProcAeroParts_Duct_Skin_pelican" />
+    </SubParts>
+  </Part>
+  <SubPart Id="ProcAeroParts_Duct_Skin_kite">
+    <Components>
+      <PartModel Key="ProcAeroParts_Duct_Skin_Model_kite">
+        <Mesh Ref="ProcAeroParts_Duct_SkinStock" />
+        <Material Ref="ProcAeroParts_Jet_intakes_kite_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="ProcAeroParts_Duct_SkinStock" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <Part Id="ProcAeroParts_Duct_kite" Parent="ProcAeroParts_Duct">
+    <SubParts>
+      <SubPart Key="ProcAeroParts_Duct_Skin_1" Ref="ProcAeroParts_Duct_Skin_kite" />
+    </SubParts>
+  </Part>
+  <!-- end of paint schemes -->
 </Assets>

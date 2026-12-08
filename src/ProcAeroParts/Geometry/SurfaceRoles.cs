@@ -36,7 +36,7 @@ public static class SurfaceRoles
 
     /// <summary>
     /// Flap and airbrake (Rhen, 2026-11-25, asking for an automatic landing: "we may also need some
-    /// aerobrake (using a flat plane that lifts for a placeholder is fine)", and of Rhen's spaceplane, "will
+    /// aerobrake (using a flat plane that lifts for a placeholder is fine)", and of his spaceplane, "will
     /// need some work for low speed manueverabiltiy"). Nothing is guessed for these two: a surface is a
     /// flap or an airbrake only where it is told to be. +1 it goes out with the flaps or the airbrake,
     /// -1 it goes the other way (the lower half of a split brake, or one of a pair set against each

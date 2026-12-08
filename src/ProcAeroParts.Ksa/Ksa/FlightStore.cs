@@ -28,6 +28,14 @@ internal static class FlightStore
         public bool LimitYaw { get; set; }
         /// <summary>The load the limiter holds the wings to, in g.</summary>
         public float MaxG { get; set; } = 6f;
+        /// <summary>
+        /// The angle-of-attack limiter (AlphaGuard, WingFlight.Prepare): the pitch stick is held so the main wing stays
+        /// under its stall. On unless switched off (Rhen, 2026-12-05, of the roll at the stall: "make fixes and test
+        /// until the problem is gone").
+        /// </summary>
+        public bool LimitAlpha { get; set; } = true;
+        /// <summary>The sideslip limiter (WingFlight.Prepare): the rudder is held so the sideslip stays under about 8 degrees. On unless switched off; it came with the angle-of-attack limiter, 2026-12-05.</summary>
+        public bool LimitSlip { get; set; } = true;
         /// <summary>The roll limiter is on (WingFlight.Prepare), and the roll rate a full stick is held to, degrees a second.</summary>
         public bool LimitRoll { get; set; } = true;
         public float MaxRoll { get; set; } = 200f;
@@ -79,10 +87,31 @@ internal static class FlightStore
         }
     }
 
-    /// <summary>A craft's settings. One that has none yet gets the defaults, kept only once something is changed (Touch).</summary>
+    /// <summary>
+    /// A craft's settings. A design with none yet starts from those of the last design kept with the same number of wings,
+    /// or else from the defaults. The key changes with any change to any wing's shape, so every small change in the editor
+    /// had the limits, the smooth assist and the surfaces' travel back at their defaults (Rhen, 2026-12-04: "some of the
+    /// UI resets randomly"; his file then held four different designs of five wings). A wing's travel is kept by its
+    /// place among the wings, which a design with as many wings still has.
+    /// </summary>
     public static Craft For(string vehicleId)
     {
-        if (!Values.TryGetValue(vehicleId, out Craft? c)) Values[vehicleId] = c = new Craft();
+        if (Values.TryGetValue(vehicleId, out Craft? c)) return c;
+        Craft? from = null;
+        int at = vehicleId.IndexOf(" wings ", StringComparison.Ordinal);
+        // Not during a test (GearScenario): a test craft flies on the defaults, never on the limits the player set for a craft of their own.
+        if (at > 0 && !GearScenario.Running)
+        {
+            string count = vehicleId[..(at + 7)];
+            foreach (var kv in Values)
+                if (kv.Key.StartsWith(count, StringComparison.Ordinal)) from = kv.Value;      // the last one in the file's order
+        }
+        c = from is null ? new Craft() : new Craft
+        {
+            LimitG = from.LimitG, LimitYaw = from.LimitYaw, MaxG = from.MaxG, LimitAlpha = from.LimitAlpha, LimitSlip = from.LimitSlip, LimitRoll = from.LimitRoll, MaxRoll = from.MaxRoll, Smooth = from.Smooth,
+            Wings = from.Wings.Where(kv => kv.Value is not null).ToDictionary(kv => kv.Key, kv => (float[])kv.Value.Clone()),
+        };
+        Values[vehicleId] = c;
         return c;
     }
 
@@ -109,7 +138,7 @@ internal static class FlightStore
         try
         {
             // only craft with something set: a craft merely flown leaves no entry
-            var keep = Values.Where(kv => kv.Value.LimitG || kv.Value.LimitYaw || kv.Value.MaxG != 6f || !kv.Value.Smooth || !kv.Value.LimitRoll || kv.Value.MaxRoll != 200f || kv.Value.Wings.Count > 0).ToDictionary(kv => kv.Key, kv => kv.Value);
+            var keep = Values.Where(kv => kv.Value.LimitG || kv.Value.LimitYaw || kv.Value.MaxG != 6f || !kv.Value.LimitAlpha || !kv.Value.LimitSlip || !kv.Value.Smooth || !kv.Value.LimitRoll || kv.Value.MaxRoll != 200f || kv.Value.Wings.Count > 0).ToDictionary(kv => kv.Key, kv => kv.Value);
             File.WriteAllText(FilePath, JsonSerializer.Serialize(keep, new JsonSerializerOptions { WriteIndented = true }));
         }
         catch (Exception e)

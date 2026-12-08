@@ -170,7 +170,7 @@ moved 30 mm to -X and 2 mm to +Y and the structure rebuilt: every gear point is 
 inside the surface. The tyres stood in the fixed skin's 8 mm thickness from inside before and still
 do (not seen from outside).
 
-The hinge scrapes on the five other gears stay as they are (Rhen: "all the scrapes are fine").
+The hinge scrapes on the five other gears stay as they are (owner: "all the scrapes are fine").
 `tools/scrape_markers.py` marks them with see-through red spheres (collection "Scrape markers").
 
 ## Bake detail
@@ -256,7 +256,7 @@ exist only in the maps.
   normal). Without one Blender starts a ray along the smoothed normal and sends it along the face's.
 - The frames' sections lean (`channel`, `angle` in `tools/shell_structure.py`): the web over its foot
   flange, the top flange half the foot's width. Upright, a channel bakes as one flat strip (the tyre
-  grooves' lesson: Rhen, "the highpoly will need some taper so the groove walls don't get hidden").
+  grooves' lesson: owner, "the highpoly will need some taper so the groove walls don't get hidden").
 
 Trap: a new UV map starts with every face laid over the whole square. A target with no "Strip" map
 (the skin alone) must be zeroed before "unwrap what is not unwrapped yet", or nothing is unwrapped

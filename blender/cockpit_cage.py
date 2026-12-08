@@ -1,7 +1,7 @@
 """
 A low-poly, all-quad cage of a cockpit's outside shape that, subdivided, comes close to the real skin: for Rhen to
 reshape by hand (2026-11-28: "can you make lowpoly versions that get a close approximation when subdivided?", so that
-Rhen can widen the canopies round the kittens' ears himself; "start with just 1 so we can see if that's practical"; then,
+he can widen the canopies round the kittens' ears himself; "start with just 1 so we can see if that's practical"; then,
 having reshaped the Kestrel's: "set up the rest of the cockpits in this way for me to adjust").
 
     blender -b --factory-startup --python blender/cockpit_cage.py -- B C D E G F I J [--try] [--around 16] [--stations 12] [--force]
@@ -25,8 +25,8 @@ With it, for reference and not selectable: the part as built (its game pieces as
 kittens, seated as built (hidden, red) and lowered by the seat study's drop (shown, orange). The file holds the game's
 kitten mesh: it stays out of git (.gitignore has blender/*.blend).
 
-AN EXISTING FILE IS NEVER WRITTEN OVER (without --force): once Rhen has opened one it holds Rhen's work.
-The Kestrel's (A) is Rhen's since 2026-11-28; it was made by this script's first form (`side=False` below keeps A as it was).
+AN EXISTING FILE IS NEVER WRITTEN OVER (without --force): once Rhen has opened one it holds his work.
+The Kestrel's (A) is his since 2026-11-28; it was made by this script's first form (`side=False` below keeps A as it was).
 
 --try: several densities, the figures only, nothing saved.
 

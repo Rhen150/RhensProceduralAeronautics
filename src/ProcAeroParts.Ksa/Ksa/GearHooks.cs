@@ -23,16 +23,28 @@ internal static class GearPrepareHook
     private static readonly Dictionary<Vehicle, int> Keys = new();
     private static bool _complained;
 
+    /// <summary>Whether another craft already goes by this key. A loop, not a lambda: this runs every step for every mod craft.</summary>
+    private static bool KeyTaken(int key, Vehicle vehicle)
+    {
+        foreach (var kv in Keys)
+            if (kv.Value == key && !ReferenceEquals(kv.Key, vehicle)) return true;
+        return false;
+    }
+
     [HarmonyPrefix, HarmonyPriority(Priority.Last)]
     private static void Before(Vehicle __instance, SimStep simStep)
     {
+        // A craft with no part of the mod's: nothing to step, nothing kept for it (ModCraft).
+        if (!ModCraft.Carries(__instance)) return;
+        using var perfZone = Perf.Zone(Perf.GearPrepare);
         try
         {
             var vehicle = __instance;
             bool controlled = ReferenceEquals(Program.ControlledVehicle, vehicle);
             bool brake = GearScenario.BrakeOverride ?? AutoLand.BrakeFor(vehicle) ?? (controlled && GearKeys.Brake);
             float steer = GearScenario.SteerOverride ?? AutoLand.SteerFor(vehicle) ?? HeadingHold.SteerFor(vehicle) ?? (controlled ? GearKeys.SteerDeg : 0f);
-            var contacts = GearParts.Step(vehicle, simStep.DeltaTime, brake, steer);
+            float drive = controlled && !brake ? GearKeys.Drive : 0f;
+            var contacts = GearParts.Step(vehicle, simStep.DeltaTime, brake, steer, drive);
             // The in-game test's tow (a push at the centre of mass, body axes, N), for its braking check.
             if (GearScenario.TowFor(vehicle) is { } tow) contacts.Add((vehicle.CenterOfMassAsmb, tow));
             // What an electric jet engine's motor pushes with by itself (JetParts.Electricity): a force of the
@@ -48,18 +60,21 @@ internal static class GearPrepareHook
             // motionless clock goes back to zero too, or KSA puts it straight back on rails.
             double push = 0.0;
             foreach (var (_, f) in contacts) push += f.Length();
-            bool moving = GearParts.Gear(vehicle).Any(g => g.Unit.Runtime.Sequencer.Gear is > 0f and < 1f || g.Unit.Runtime.Sequencer.Doors is > 0f and < 1f);
+            bool moving = false;
+            foreach (var g in GearParts.Gear(vehicle))
+                moving |= g.Unit.Runtime.Sequencer.Gear is > 0f and < 1f || g.Unit.Runtime.Sequencer.Doors is > 0f and < 1f;
             bool lifting = push > 1.2 * vehicle.TotalMass * 9.81;
             // The in-game test's tow stands in for thrust, which KSA wakes a craft for itself.
             bool towed = GearScenario.TowFor(vehicle) is not null;
-            if (moving || lifting || towed || motors.Count > 0)
+            // The taxi motors, asked to drive, wake a parked craft as thrust does.
+            if (moving || lifting || towed || motors.Count > 0 || drive != 0f)
             {
                 if (ps.Props.Situation.IsOnRails()) ps.Props.SetOnRails(false);
                 ps.Props.MotionlessTime = 0f;
             }
             int key = BitConverter.SingleToInt32Bits(ps.Props.TotalVolume);
             // Another craft with gear holds this pattern: nudge ours.
-            while (Keys.Any(kv => kv.Value == key && !ReferenceEquals(kv.Key, vehicle)))
+            while (KeyTaken(key, vehicle))
             {
                 key++;
                 ps.Props.TotalVolume = BitConverter.Int32BitsToSingle(key);

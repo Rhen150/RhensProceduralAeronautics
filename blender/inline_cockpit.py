@@ -73,7 +73,7 @@ from mathutils import Vector
 
 HERE = os.path.dirname(os.path.abspath(sys._getframe().f_code.co_filename)) if "__file__" not in globals() else os.path.dirname(os.path.abspath(__file__))
 if not os.path.isdir(HERE) or not os.path.exists(os.path.join(HERE, "window_wrap.py")):
-    HERE = os.path.join(os.environ.get("PROCAERO_REPO", os.getcwd()), "blender")
+    HERE = os.path.join(os.getcwd(), "blender")  # run from the repository root
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import cockpit_geo as G                                   # noqa: E402

@@ -5,31 +5,31 @@ A hand-reshaped cage made smooth again, and made to clear its kittens' heads (20
 
 Rhen, looking at the rebuilt cockpits in Blender: "the jump jet (i think Kite Shell) and Inline2 Shell need some
 work on the meshes. the jump jet cockpit has ears sticking out and i did a bad job on the mesh for the 2m." Seen under
-a glossy light Rhen's two cages have a crease behind the Kite's canopy and, on the 2 m inline cockpit, a lumpy hump with
+a glossy light his two cages have a crease behind the Kite's canopy and, on the 2 m inline cockpit, a lumpy hump with
 a dip behind it; and the Kite's kitten, which sits on the cabin's liner and can go no lower, has its ear tips in the
 glass.
 
-WHAT THIS DOES, for each letter given. It keeps what Rhen was doing (a hump as big and as wide as Rhen made it) and takes
-out what Rhen was not:
+WHAT THIS DOES, for each letter given. It keeps what he was doing (a hump as big and as wide as he made it) and takes
+out what he was not:
 
-  1. Rhen's surface and the spec's own formula are both read as a radius round the body's centre line, at every 2 cm of
+  1. His surface and the spec's own formula are both read as a radius round the body's centre line, at every 2 cm of
      station and every degree round: r(x, angle).
-  2. The canopy is DESIGNED again as one smooth shape of a simple kind, sized from Rhen's: its top line is Rhen's top line,
+  2. The canopy is DESIGNED again as one smooth shape of a simple kind, sized from his: its top line is his top line,
      smoothed along the body (0.14 m) and faded to nothing at a joining face, so the part still meets its neighbours
      exactly. The Kite's is the body's whole top half drawn as one superellipse up to that line (no bump standing on
      the body, so no crease where a bump begins and ends). The 2 m inline cockpit's is a dome on the cylinder, as wide
-     as Rhen's hump. (Tried first and dropped: smoothing the difference between Rhen's surface and the formula, and adding
+     as his hump. (Tried first and dropped: smoothing the difference between his surface and the formula, and adding
      a swelling where the head wanted room. It left the 2 m's hump wavy and gave the Kite two bumps over the ears.)
-  3. Head room: every point of the game kitten's head, where Rhen seated it, must be CLEAR (46 mm: the glass's 24 and
+  3. Head room: every point of the game kitten's head, where he seated it, must be CLEAR (46 mm: the glass's 24 and
      a centimetre and more to spare) inside the skin. One number says how square the canopy's shoulders are (the
-     Kite) or how flat the dome's top is (the 2 m): it is fitted to Rhen's shape, and raised, and after that the top
+     Kite) or how flat the dome's top is (the 2 m): it is fitted to his shape, and raised, and after that the top
      line lifted by centimetres, until the head is clear.
   4. A new, regular cage is made as cockpit_cage.py makes one (rings of points, the nose a square of quads) and pushed
      out until its SUBDIVIDED surface passes through that smooth target.
 
-Written: blender/cages/owner_cages_v2.json (Rhen's file with these cages replaced; owner_reshape.py reads the newest),
-and blender/cages/Cages_v2_smoothed.blend: each new cage, Rhen's own beside it (hidden), and the kittens, for Rhen to
-look at and go on from. The figures printed: how far the new surface is from the target, from Rhen's, and the head's
+Written: blender/cages/owner_cages_v2.json (his file with these cages replaced; owner_reshape.py reads the newest),
+and blender/cages/Cages_v2_smoothed.blend: each new cage, his own beside it (hidden), and the kittens, for him to
+look at and go on from. The figures printed: how far the new surface is from the target, from his, and the head's
 clearance.
 """
 import json
@@ -103,7 +103,7 @@ def smooth_once(X, CLEAR):
     L = spec["L"]
     half = bool(spec.get("trim"))
     both = bool(spec.get("both_ends"))
-    O.SOURCE = SRC                                          # Rhen's own cage, whatever has been written since
+    O.SOURCE = SRC                                          # his own cage, whatever has been written since
     O._DATA = None
     cs = O.CageShape(stem, spec).even
     plain = lambda q: {k: v for k, v in spec["shape"](q).items() if k != "top_boost"}
@@ -127,7 +127,7 @@ def smooth_once(X, CLEAR):
         r_for[i] = np.interp(th, ang[o], rad[o], period=2.0 * math.pi)
     delta = r_own - r_for
     ramp = lambda v, a_, b_: np.clip((v - a_) / (b_ - a_), 0.0, 1.0) ** 2 * (3.0 - 2.0 * np.clip((v - a_) / (b_ - a_), 0.0, 1.0))
-    win = ramp(xs, 0.04, 0.26) * (ramp(L - xs, 0.04, 0.26) if both else 1.0)        # nothing of Rhen's at a joining face
+    win = ramp(xs, 0.04, 0.26) * (ramp(L - xs, 0.04, 0.26) if both else 1.0)        # nothing of his at a joining face
     g1 = lambda v, sig: gauss(v[:, None], sig / DX, 0)[:, 0]
     # the head, as (station index, half width, height) of every point
     head = np.load(O.HEAD_POINTS)
@@ -140,7 +140,7 @@ def smooth_once(X, CLEAR):
         heads.append(np.stack((p_[0] + ca * head[:, 0] - sa * head[:, 1], p_[1] + sa * head[:, 0] + ca * head[:, 1], p_[2] + head[:, 2]), axis=1))
     H_ = np.concatenate(heads)
     hi = np.clip(np.rint(H_[:, 0] / DX).astype(int), 0, len(xs) - 1)
-    crest = cz + r_own[:, 0]                                                # Rhen's top line
+    crest = cz + r_own[:, 0]                                                # his top line
     par = np.linspace(0.0, math.pi, 721)                                    # round the left half, top to bottom
 
     def polar(i, y, z):
@@ -154,7 +154,7 @@ def smooth_once(X, CLEAR):
     if KIND[X] == "top":
         # THE KITE: the body's top half, from its widest line up, is one superellipse to a raised top line. No bump
         # standing on the body, so no crease where a bump would begin and end. H(x): how far the top line is raised
-        # (Rhen's, smoothed); n: how square the top's shoulders are (2 is an ellipse), fitted to Rhen's width and then
+        # (his, smoothed); n: how square the top's shoulders are (2 is an ellipse), fitted to his width and then
         # raised until the head is clear.
         base = np.array([spec["shape"](float(x))["zt"] for x in xs])
         Hh = g1(np.maximum(crest - base, 0.0) * win, 0.14) * win
@@ -174,14 +174,14 @@ def smooth_once(X, CLEAR):
             return out
         knobs = [(n_c, 0.0) for n_c in (2.0, 2.25, 2.5, 2.75, 3.0, 3.25, 3.5, 3.75, 4.0)] + [(4.0, l_) for l_ in (0.01, 0.02, 0.03, 0.04, 0.06, 0.08)]
     else:
-        # THE 2 m INLINE COCKPIT: a dome on the cylinder, z = cylinder + h(x) * (1 - |y / b(x)|^p)^2. h(x) and b(x) are Rhen's
+        # THE 2 m INLINE COCKPIT: a dome on the cylinder, z = cylinder + h(x) * (1 - |y / b(x)|^p)^2. h(x) and b(x) are his
         # hump's height and half width, smoothed along the body; p is how flat the dome's top is (2 is the old bell,
-        # which is what was too narrow for a kitten's ears), fitted to Rhen's and then raised until the head is clear.
+        # which is what was too narrow for a kitten's ears), fitted to his and then raised until the head is clear.
         R = np.array([spec["shape"](float(x))["w"] for x in xs])
         hh = g1(np.maximum(crest - (cz + R), 0.0) * win, 0.14) * win
         wid = np.zeros(len(xs))
         for i in range(len(xs)):
-            up = r_own[i, :NA // 4] - R[i]                                   # Rhen's hump, from the top round to the side
+            up = r_own[i, :NA // 4] - R[i]                                   # his hump, from the top round to the side
             if up[0] > 0.03:
                 j = int(np.argmax(up < 0.12 * up[0])) or len(up) - 1
                 wid[i] = R[i] * math.sin(th[j])
@@ -206,7 +206,7 @@ def smooth_once(X, CLEAR):
         aa = np.mod(np.arctan2(H_[:, 1], H_[:, 2] - cz[hi]), 2.0 * math.pi)
         jj = np.rint(aa / (2.0 * math.pi) * NA).astype(int) % NA
         return float((rr[hi, jj] - rho).min())
-    region = (crest - (cz + r_for[:, 0]) > -9) & (np.abs(delta).max(axis=1) > 0.02)       # where Rhen worked
+    region = (crest - (cz + r_for[:, 0]) > -9) & (np.abs(delta).max(axis=1) > 0.02)       # where he worked
     fits = []
     for kb in knobs:
         rr = build(*kb)
@@ -216,8 +216,8 @@ def smooth_once(X, CLEAR):
     pick = min(ok, key=lambda f: f[1]) if ok else max(fits, key=lambda f: f[2])
     r = build(*pick[0])
     it = fits.index(pick)
-    print(f"[smooth] {X} {stem}: Rhen's work moved the skin by up to {1000 * np.abs(delta).max():.0f} mm; the designed shape {KIND[X]} {pick[0]} is "
-          f"{1000 * pick[1]:.0f} mm rms from Rhen's over the part Rhen worked, +{1000 * (r - r_own).max():.0f} / {1000 * (r - r_own).min():.0f} mm at most; "
+    print(f"[smooth] {X} {stem}: his work moved the skin by up to {1000 * np.abs(delta).max():.0f} mm; the designed shape {KIND[X]} {pick[0]} is "
+          f"{1000 * pick[1]:.0f} mm rms from his over the part he worked, +{1000 * (r - r_own).max():.0f} / {1000 * (r - r_own).min():.0f} mm at most; "
           f"head {1000 * pick[2]:.0f} mm inside the target (asked {1000 * CLEAR:.0f}). Tried: {[(k_, round(1000 * e_), round(1000 * c_)) for k_, e_, c_ in fits]}", flush=True)
 
     def T(x, a):

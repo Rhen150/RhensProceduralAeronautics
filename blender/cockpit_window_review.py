@@ -8,7 +8,7 @@ a kitten on every seat, from the side, from ahead of the left side, from ahead a
 then  python tools/cockpit_window_review_sheet.py <out dir> <sheet.png>
 
 Why it exists (2026-11-29): the first set of windows on Rhen's reshaped cockpits was baked and installed after
-being looked at only as dark patches on bare skins, small, from two angles. Rhen found them wanting in the game: "some of
+being looked at only as dark patches on bare skins, small, from two angles. He found them wanting in the game: "some of
 them look bad (panels not aligning, some windows too high etc.)". A window pattern is judged on the BUILT part, with its
 canopy cut, its frames, its other windows and its kittens in the picture, from the side square on (where a sill that
 steps or a pane that sits high shows at once) before anything is baked.

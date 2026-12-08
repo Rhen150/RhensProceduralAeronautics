@@ -9,7 +9,7 @@ we're showcasing the engines, intakes, wings and cockpits here." And as they fle
 - "for future tests use the runway for aircraft" (`GEAR_LOCATION="site:Kilimanjaro_Runway"`);
 - "make sure to match the colors of all the parts to one color";
 - "the engines on the osprey are floating and need to be the bigger size" (taken to mean the high-wing
-  transport; Rhen did not say otherwise).
+  transport; he did not say otherwise).
 
 ## State
 
@@ -21,7 +21,7 @@ we're showcasing the engines, intakes, wings and cockpits here." And as they fle
 | `Showcase_Blackbird` | SR-71 | chined Harrier nose; long slim body; delta wing; two PAJ-10 turbojets in the wing behind shock-cone intakes; a fin on each nacelle leaning inward | **not yet**: see "The Blackbird" |
 
 The first three (`CabinFlyer_1m_Kestrel`, `_2m_Heron`, `_3m_Pelican`, `tools/make_cabin_aircraft.py`: Rhen's
-canard flyer's proportions on a row of modules) all passed the 150 s flight at Kennedy and are what Rhen called lame.
+canard flyer's proportions on a row of modules) all passed the 150 s flight at Kennedy and are what he called lame.
 They are kept because they carry every module and prove a frame with its halves flies; they break the one-cockpit
 rule (each has an inline cockpit behind its nose) and are not to be shown.
 
@@ -107,7 +107,9 @@ shape should give: worth a question to whoever owns the wing code.
 
 - Canopies and doors do not open, the gear halves' gear does not move, schemes cannot be picked: all need
   code, to be written as an assembly of its own (the main mod's `src/` is another session's).
-- A frame's stack connectors carry no fluid, so a fuel half cannot feed an engine. A fix for the part files.
+- ~~A frame's stack connectors carry no fluid, so a fuel half cannot feed an engine.~~ Fixed in the part files on
+  2026-12-01 (`blender/module_specs.py`, "fluid"): frames and fuel halves carry `BulkFluid`. Checked again
+  2026-12-06, see `19_ksa_mod.md`, "The `fuel` bridge command".
 - The stock 1 m tanks in the fighters' bodies have dark bands. A plain 1 m body part of the mod's own would
   look better; none exists.
 - The engines' and intakes' fit against the bodies has been judged from the game's window by Rhen only.

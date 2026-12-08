@@ -35,7 +35,7 @@ internal static class GearParts
     /// <summary>
     /// Whether a gear can fail under a blow and then carry nothing. Off (Rhen, 2026-11-25: "lets not make
     /// the gear breakable for now, we don't have a visual way to indicate that, they either get destroyed
-    /// like any other part or they work just fine"). Rhen's craft's three gear had all failed in the instant it
+    /// like any other part or they work just fine"). His craft's three gear had all failed in the instant it
     /// was launched at the Kilimanjaro runway, and with nothing to show it the wheels simply sank through
     /// the floor. The failure itself is still in the physics (GearRuntime, and its tests); this turns it
     /// off for every gear in the game, mends any that a stored state says was broken, and takes its
@@ -80,6 +80,15 @@ internal static class GearParts
         public float SteerSign = 1f;
         public bool Touching;
         public float LastGear = -1f, LastDoors = -1f, LastStroke = -1f, LastSteer = 99f;
+        /// <summary>The same four as they were when the part's bounding box was last worked out (Pose).</summary>
+        public float BoundsGear = -1f, BoundsDoors = -1f, BoundsStroke = -1f, BoundsSteer = 99f;
+        /// <summary>
+        /// The part's moving pieces with what places each: a piece of the gear by its name in GearAssembly.Pose, or a
+        /// door leaf. Worked out once for a part (Pieces), not looked up by name for every piece on every step.
+        /// </summary>
+        public (Part Piece, string? Name, PodDoors.Leaf? Leaf)[]? Map;
+        public Part? MapPart;
+        public int MapCount;
         /// <summary>The last step's reading, for the test log: tyre bottom over the height map (m), the leg's up component, the squeeze (m).</summary>
         public double Clearance = double.NaN, LegUp = double.NaN, Squeeze = double.NaN;
     }
@@ -131,7 +140,7 @@ internal static class GearParts
         }
     }
 
-    public static Type? TypeOf(Part p) => Is(p) && Types.TryGetValue(p.Id[Prefix.Length..], out var t) ? t : null;
+    public static Type? TypeOf(Part p) => Is(p) && Types.TryGetValue(PaintSchemes.Head(p.Id)[Prefix.Length..], out var t) ? t : null;
 
     public static Unit UnitOf(Part p, Type t) => Units.GetValue(p, _ => new Unit { Runtime = new GearRuntime(t.Model ?? GearModel.For(t.Spec)) });
 
@@ -150,9 +159,29 @@ internal static class GearParts
         for (int k = 0; k < sides.Length; k++) yield return (sides[k], units[k]);
     }
 
+    /// <summary>
+    /// A craft's gear as last worked out, with the parts and the craft's name it was worked out from. Gear() is asked
+    /// about ten times in every physics step (the gear's own step, the wings, the holds, the drag, the panels), and
+    /// each time it walked every part of the craft, made a small object for each and a text key for each gear. A mod
+    /// aircraft in flight handed out 60 kB of memory a frame in this step (measured 2026-12-07 with the bridge's
+    /// "profile" command; Rhen: "i need to make sure nothing in my mods will cause problems for other people's
+    /// potato computers"). A gear's kind hangs on its part's id alone, so the answer holds for as long as the craft
+    /// has the same parts under the same name. The entry is never changed once made, only replaced, so a reader on
+    /// another thread sees a whole one.
+    /// </summary>
+    private sealed record Known(string VehicleId, Part[] Parts, List<(Part, Type, Unit)> Gear);
+    private static readonly ConditionalWeakTable<Vehicle, Known> KnownGear = new();
+
     public static IEnumerable<(Part Part, Type Type, Unit Unit)> Gear(Vehicle vehicle)
     {
         ReadOnlySpan<Part> parts = vehicle.Parts.Parts;
+        // Not while the editor's "start retracted" choice waits for its craft: that is settled below, on a full pass.
+        if (!EditorPending && KnownGear.TryGetValue(vehicle, out Known? known) && known.VehicleId == vehicle.Id && known.Parts.Length == parts.Length)
+        {
+            bool same = true;
+            for (int i = 0; i < parts.Length && same; i++) same = ReferenceEquals(known.Parts[i], parts[i]);
+            if (same) return known.Gear;
+        }
         var list = new List<(Part, Type, Unit)>();
         for (int i = 0; i < parts.Length; i++)
             foreach (var (t, unit) in GearOn(parts[i]))
@@ -182,6 +211,7 @@ internal static class GearParts
         // The editor's choice is spent once its craft has been through here: a craft loaded from a
         // save later in the session takes its stored state, not the editor's.
         if (EditorPending && ReferenceEquals(_editorCraft, vehicle)) EditorPending = false;
+        KnownGear.AddOrUpdate(vehicle, new Known(vehicle.Id, parts.ToArray(), list));
         return list;
     }
 
@@ -211,13 +241,17 @@ internal static class GearParts
     }
 
     /// <summary>One physics step for every gear part aboard: forces kept on each unit, pieces posed.</summary>
-    public static List<(double3 PointAsmb, double3 ForceAsmb)> Step(Vehicle vehicle, double dt, bool brake, float steerCmdDeg)
+    /// <param name="drive">The taxi motors' command, -1 (astern) to 1 (toward the craft's nose), for every gear down (GearRuntime.TaxiPull).</param>
+    public static List<(double3 PointAsmb, double3 ForceAsmb)> Step(Vehicle vehicle, double dt, bool brake, float steerCmdDeg, float drive = 0f)
     {
+        using var perfZone = Perf.Zone(Perf.GearStep);
         var contacts = new List<(double3, double3)>();
         bool springs = dt > 0.0 && dt <= MaxSpringStepS;
-        var gear = Gear(vehicle).ToList();
+        var gear = (List<(Part Part, Type Type, Unit Unit)>)Gear(vehicle);
         // Each gear down carries an even share of the craft (for the runtime's per-step limit and damping).
-        int down = Math.Max(1, gear.Count(g => g.Unit.Runtime.Sequencer.Gear <= 0f));
+        int down = 0;
+        foreach (var g in gear) if (g.Unit.Runtime.Sequencer.Gear <= 0f) down++;
+        down = Math.Max(1, down);
         float share = (float)(vehicle.TotalMass / down);
         // Steering by where a gear sits (Rhen, 2026-11-23: "the back gear should have inverted
         // steering"): a gear ahead of the centre of mass turns with the command, one behind it turns
@@ -227,7 +261,7 @@ internal static class GearParts
         //
         // KSP's own rule was tried first (ModuleWheelSteering.findTurnCenter: every wheel's axle aimed
         // at one turn centre). It gives the inner wheel of a pair a larger angle than the outer, 44
-        // against 25 degrees on Rhen's craft at a 30 degree command, and Rhen rejected it the same
+        // against 25 degrees on Rhen's craft at a 30 degree command, and he rejected it the same
         // day: "turning around the common center causes the wheels to splay apart where they can't
         // roll forward".
         double3 roll = NoseAndTop(vehicle).Nose;
@@ -241,11 +275,12 @@ internal static class GearParts
         // Which gear brake. Every gear can (BrakeModel). The one left out is a gear drawn without brakes that is the
         // craft's foremost of three or more and ahead of its centre of mass: its steering nose wheel. The same kind of
         // gear used further back, as a craft's main gear, brakes like any other.
-        double foremost = gear.Count > 0 ? gear.Max(g => g.Unit.Ahead) : 0.0;
+        double foremost = gear.Count > 0 ? double.MinValue : 0.0;
+        foreach (var g in gear) foremost = Math.Max(foremost, g.Unit.Ahead);
         // Gear behind the centre of mass that can steer turns the other way to the nose wheel, for a tight turn on the
         // apron. Only at a crawl: in full under 10 m/s, not at all over 25. The spaceplane's main gear is the steering
         // kind; at its first automatic landing (2026-11-26, 129 m/s) the main wheels steered against the nose wheel
-        // and the craft went round on the runway (Rhen: "something about the landing gear that caused it to veer").
+        // and the craft went round on the runway (owner: "something about the landing gear that caused it to veer").
         float rearSteer = (float)Math.Clamp((25.0 - vehicle.GetSurfaceSpeed()) / 15.0, 0.0, 1.0);
         foreach (var (part, type, unit) in gear)
         {
@@ -265,7 +300,12 @@ internal static class GearParts
             // the ground is held where it stands (Hold), not let go.
             if (!springs && dt > 0.0 && Hold(vehicle, part, type, unit, share, dt, brakeThis, contacts)) { Pose(part, type, unit, unit.LastOut); continue; }
             unit.Holding = false;
-            var o = unit.Runtime.Step((float)Math.Max(dt, 1e-4), c, unit.WantUp, brakeThis ? 1f : 0f, unit.SteerCmdDeg);
+            // The taxi motors drive toward the craft's nose, whichever way this part's own forward points (a gear
+            // fitted back to front must not pull against the others).
+            float driveThis = drive == 0f || !springs ? 0f : drive * (c.Forward.X * roll.X + c.Forward.Y * roll.Y + c.Forward.Z * roll.Z >= 0.0 ? 1f : -1f);
+            GearRuntime.Output o;
+            using (Perf.Zone(Perf.GearSpring))
+                o = unit.Runtime.Step((float)Math.Max(dt, 1e-4), c, unit.WantUp, brakeThis ? 1f : 0f, unit.SteerCmdDeg, driveThis);
             unit.LastOut = o;
             if (springs && o.Force != NVec.Zero)
             {
@@ -335,6 +375,7 @@ internal static class GearParts
 
     private static GearRuntime.Contact ContactOf(Vehicle vehicle, Part part, Type type, Unit unit)
     {
+        using var perfZone = Perf.Zone(Perf.GearContact);
         if (vehicle.Orbit.Parent is not Celestial body) return default;
         float r = unit.Runtime.Model.Tyre.Radius;
         // The tyre's bottom with the strut fully out, in the part's frame, then the vehicle's.
@@ -429,10 +470,23 @@ internal static class GearParts
     {
         // Only re-pose when something visible moved.
         float stroke = unit.Runtime.Compression;
+        // A wheel turning slower than a fiftieth of a radian a second (8 mm/s at the tread of a 0.4 m tyre) is not
+        // seen to turn. A craft standing still never reads exactly nought, and was posed again on every step.
         bool moved = Math.Abs(o.Gear - unit.LastGear) > 1e-4f || Math.Abs(o.Doors - unit.LastDoors) > 1e-4f ||
-                     Math.Abs(stroke - unit.LastStroke) > 1e-3f || Math.Abs(o.SteerAngleDeg - unit.LastSteer) > 0.05f || o.Spin != 0f;
+                     Math.Abs(stroke - unit.LastStroke) > 1e-3f || Math.Abs(o.SteerAngleDeg - unit.LastSteer) > 0.05f || Math.Abs(o.Spin) > 0.02f;
         if (!moved) return;
+        using var perfZone = Perf.Zone(Perf.GearPose);
         unit.LastGear = o.Gear; unit.LastDoors = o.Doors; unit.LastStroke = stroke; unit.LastSteer = o.SteerAngleDeg;
+        // The part's bounding box only when its outline changed: the gear or the doors moved at all, the strut by a
+        // twentieth of its stroke, the steering by two degrees. Not for a turning wheel. The game works the box out
+        // from every vertex of every piece (Part.ComputeSubPartBoundingBox), twice, and a gear has tens of thousands:
+        // 0.47 ms a gear. With that on every step, a jet standing or rolling on three gear cost 1.4 ms of every
+        // frame on a fast desktop (measured 2026-12-07; Rhen: "i need to make sure nothing in my mods will
+        // cause problems for other people's potato computers"). The box is used for the editor, the crew portraits
+        // and effects, none of which needs a rolling wheel's last centimetre.
+        bool reshaped = Math.Abs(o.Gear - unit.BoundsGear) > 1e-4f || Math.Abs(o.Doors - unit.BoundsDoors) > 1e-4f ||
+                        Math.Abs(stroke - unit.BoundsStroke) > 0.05f || Math.Abs(o.SteerAngleDeg - unit.BoundsSteer) > 2f;
+        if (reshaped) { unit.BoundsGear = o.Gear; unit.BoundsDoors = o.Doors; unit.BoundsStroke = stroke; unit.BoundsSteer = o.SteerAngleDeg; }
         if (type.Module is { } half)
         {
             // A gear half's gear (ModuleGear): its pieces from the builder's fold, its door leaves about their hinges.
@@ -446,28 +500,39 @@ internal static class GearParts
                 piece.PositionParentAsmb = new double3(hp.Position.X, hp.Position.Y, hp.Position.Z);
                 piece.Asmb2ParentAsmb = new doubleQuat(hp.Rotation.X, hp.Rotation.Y, hp.Rotation.Z, hp.Rotation.W);
             }
-            part.UpdateBounds();
+            if (reshaped) part.UpdateBounds();
             return;
         }
         var gear = GearAssembly.Pose(type.Spec, o.Gear, stroke, unit.SpinAngle, o.SteerAngleDeg);
-        var leaves = type.Leaves.ToDictionary(l => l.Name, l => l.Pose(o.Doors));
-        foreach (Part piece in part.SubParts)
+        foreach (var (piece, name, leaf) in Pieces(part, type, unit))
         {
-            var info = type.Pieces.FirstOrDefault(q => q.Key == piece.Id);
-            if (info.Key is null) continue;
             PiecePose pp;
-            if (info.Pod)
-            {
-                // A fairing baked into two sheets has two meshes a door: "PodDoor0" and "PodDoor0_in".
-                string leaf = info.Piece.EndsWith("_in", StringComparison.Ordinal) ? info.Piece[..^3] : info.Piece;
-                if (!leaves.TryGetValue(leaf, out pp)) continue;      // shell, frame, hinges: fixed
-            }
-            else if (!gear.TryGetValue(info.Piece, out pp)) continue;
+            if (leaf is not null) pp = leaf.Pose(o.Doors);
+            else if (!gear.TryGetValue(name!, out pp)) continue;
             piece.PositionParentAsmb = new double3(pp.Position.X, pp.Position.Y, pp.Position.Z);
             piece.Asmb2ParentAsmb = new doubleQuat(pp.Rotation.X, pp.Rotation.Y, pp.Rotation.Z, pp.Rotation.W);
             foreach (ColliderModule c in piece.Modules.Get<ColliderModule>()) c.NeedsColliderUpdate = true;
         }
-        part.UpdateBounds();
+        if (reshaped) part.UpdateBounds();
+    }
+
+    /// <summary>The part's pieces that move, each with what places it (Unit.Map). The fairing's shell, frame and hinges are fixed and left out.</summary>
+    private static (Part Piece, string? Name, PodDoors.Leaf? Leaf)[] Pieces(Part part, Type type, Unit unit)
+    {
+        ReadOnlySpan<Part> subs = part.SubParts;
+        if (unit.Map is { } known && ReferenceEquals(unit.MapPart, part) && unit.MapCount == subs.Length) return known;
+        var map = new List<(Part, string?, PodDoors.Leaf?)>();
+        foreach (Part piece in subs)
+        {
+            var info = type.Pieces.FirstOrDefault(q => q.Key == piece.Id);
+            if (info.Key is null) continue;
+            if (!info.Pod) { map.Add((piece, info.Piece, null)); continue; }
+            // A fairing baked into two sheets has two meshes a door: "PodDoor0" and "PodDoor0_in".
+            string leafName = info.Piece.EndsWith("_in", StringComparison.Ordinal) ? info.Piece[..^3] : info.Piece;
+            if (type.Leaves.FirstOrDefault(l => l.Name == leafName) is { } leaf) map.Add((piece, null, leaf));
+        }
+        unit.MapPart = part; unit.MapCount = subs.Length;
+        return unit.Map = map.ToArray();
     }
 
     /// <summary>Gear up or down for every gear part aboard.</summary>

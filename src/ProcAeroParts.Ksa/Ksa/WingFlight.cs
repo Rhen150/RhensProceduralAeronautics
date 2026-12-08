@@ -37,6 +37,8 @@ internal static class WingFlight
     {
         public required WingSection Section;
         public double3 Point, SurfacePoint, Normal, Chord;
+        /// <summary>The quarter-chord point at the root and at the tip, craft frame: how Loads finds the panels that make one wing.</summary>
+        public double3 Root, Tip;
         public float Deflection;                       // rad, positive trailing edge down: the built-in surface's. 0 for an all-moving wing, whose Normal and Chord are turned instead.
         /// <summary>Whether the wing steers (a built-in surface, or all-moving), and how far it stands turned, rad, for the log and the menu.</summary>
         public bool Steers;
@@ -67,8 +69,13 @@ internal static class WingFlight
     /// SimplePassenger_005 snapped over at 120 degrees a second the moment one side passed its stall (2026-12-01: "a very
     /// strong roll force spontaneously when i pull up"). With slices the stall spreads from wherever the wing meets the
     /// air steepest, twist counts, and a rolling wing damps the roll along its whole span, as a real one does.
+    ///
+    /// <para>24 since 2026-12-04, with the lift's fall toward the tip (Loads, WingLoad.Schrenk; Rhen: "make the schrenk's
+    /// rule with 24 strips"). It was 6. Timed for a craft of seven wings: every strip's force costs 1 microsecond in all
+    /// at 6 and 5 at 24, each time the game asks. The fall toward the tip is steep over the last tenth of the span, which
+    /// 6 strips gave one strip to.</para>
     /// </summary>
-    private const int Slices = 6;
+    private const int Slices = 24;
 
     /// <summary>What a craft's wings push with together, for the G limiter and the flight menu.</summary>
     public sealed class Sum
@@ -80,6 +87,9 @@ internal static class WingFlight
         /// <summary>The craft's own sideways direction (the axis it pitches about), and the wings' force along it, N: the side load.</summary>
         public double3 Side;
         public double Lateral;
+        /// <summary>The axis the craft rolls about (its nose), and the wings' moment about it at the last derivative, N m, roll right +: all of it, and the control surfaces' part (FlightRecorder).</summary>
+        public double3 Roll;
+        public double RollMoment, SurfaceRollMoment;
         /// <summary>
         /// The share of the wings' own damping kept this step (WarpEase): 1 at ordinary steps, less when a step is too long
         /// for the game's integrator to follow the craft's damping without overshooting (a time warp of 30x).
@@ -121,6 +131,24 @@ internal static class WingFlight
         /// <summary>How fast a full roll stick would roll the craft here, rad/s, worked out from its surfaces and its wings' resistance to rolling (Prepare), and the share of the stick the roll limiter lets through.</summary>
         /// <summary>The angle of attack, deg, at which the craft's biggest lifting wing stalls at its root (HeadingHold's take-off rotates to under it).</summary>
         public double StallAlphaDeg = 12.0;
+        /// <summary>
+        /// The angle-of-attack limiter (AlphaGuard has the reasoning; Rhen, 2026-12-05, of the roll at the stall).
+        /// Its Up and Down are how near its stall the main wing's worst strip stood at the last step, as a share of
+        /// that strip's stall angle (1 is the stall), toward the craft's top and toward its underside. ShareKnown: the
+        /// wings have flown a step, so those are real. StallRad: the least stall angle among those strips, from zero lift.
+        /// </summary>
+        public readonly AlphaGuard Alpha = new();
+        /// <summary>The sideslip limiter: the same working on the yaw stick, the share being the sideslip over SlipLimitDeg (Prepare).</summary>
+        public readonly AlphaGuard Slip = new() { Hold = SlipHold };
+        /// <summary>How much of the engine gimbals' swing the sideslip limiter leaves: 1, and down to 0 while it is cutting the rudder (GimbalCalmHook.SetHold).</summary>
+        public double GimbalFree = 1.0;
+        /// <summary>The sideslip limiter is at work at this step (Prepare), and how much of the roll command it leaves (1, down to 0: see there).</summary>
+        public bool SlipGuarding;
+        public double RollForSlip = 1.0;
+        public bool ShareKnown;
+        public double StallRad = 0.2;
+        /// <summary>The wings as Prepare built them at the last step, with the angle of attack each slice then met the air at (Apply).</summary>
+        public Wing[]? Flown;
         public double RollFull, RollAuthority = 1.0;
         /// <summary>How much faster than its wings say the craft has shown itself to roll (the roll limiter's own correction), and its spin about its pitch, roll and yaw axes at the last step, rad/s.</summary>
         public double RollTrim = 1.0;
@@ -147,6 +175,92 @@ internal static class WingFlight
 
     /// <summary>A craft's flight figures, if it has flown a step with wings aboard.</summary>
     public static Flight? FlightOf(Vehicle v) => Flights.TryGetValue(v, out Flight? f) ? f : null;
+
+    /// <summary>
+    /// What the editor's CRAFT tab says of a craft being built (WingPanelUi): its mass, its lifting wings' area, the
+    /// speed it stalls at in level flight in air of a given density, how far its centre of mass stands ahead of its
+    /// neutral point, and whether a surface answers each axis.
+    ///
+    /// <para>The stall speed is the flight panel's own figure worked out ahead of time: in flight the craft can carry
+    /// GAvailable = q x liftArea / weight, and it stalls in level flight where that is 1 (Prepare, HeadingHold). So
+    /// liftArea is summed the same way here, each wing's area times its greatest lift times how square it stands to
+    /// the craft's top.</para>
+    ///
+    /// <para>The craft's top is the main wing's upper side (the biggest wing) and its nose the way the wings' leading
+    /// edges point, both by area. The neutral point is the lift slope's centre: each wing's quarter chord weighted
+    /// by its area, its lift slope and how square it stands to the top. That leaves out the body's own lift and the
+    /// main wing's downwash on the tail, so it is a first look, not a stability analysis.</para>
+    /// </summary>
+    public sealed record Figures(double MassKg, double WingArea, double LiftArea, double MarginM, double MeanChord, bool Pitch, bool Roll, bool Yaw)
+    {
+        /// <summary>The level-flight stall speed in air of this density (kg/m3), m/s.</summary>
+        public double Stall(double density) => WingLift.StallSpeed(MassKg, density, LiftArea);
+    }
+
+    public static Figures? Check(PartTree tree)
+    {
+        static double3 Vec(Vector3 v) => new(v.X, v.Y, v.Z);
+        var wings = new List<(State St, int Roles, double3 Point, double3 Normal, double3 Forward)>();
+        ReadOnlySpan<Part> parts = tree.Parts;
+        for (int i = 0; i < parts.Length; i++)
+        {
+            Part p = parts[i];
+            if (!WingParts.Is(p)) continue;
+            State st = Read(p);
+            if (st.Section is null) continue;
+            doubleQuat q = p.Asmb2VehicleAsmb;
+            wings.Add((st, st.Roles, Vec(st.QuarterChord).Transform(q) + p.PositionVehicleAsmb, Vec(st.Up).Transform(q), Vec(st.Forward).Transform(q)));
+        }
+        if (wings.Count == 0) return null;
+        var main = wings.MaxBy(w => w.St.Section!.Area);
+        double3 top = double3.Zero, nose = double3.Zero;
+        foreach (var w in wings) top += w.St.Section!.Area * (double3.Dot(w.Normal, main.Normal) >= 0.0 ? w.Normal : -w.Normal);
+        top = top.Length() > 1e-9 ? top.Normalized() : main.Normal;
+        foreach (var w in wings) nose += w.St.Section!.Area * Math.Abs(double3.Dot(w.Normal, top)) * w.Forward;
+        nose -= double3.Dot(nose, top) * top;
+        nose = nose.Length() > 1e-9 ? nose.Normalized() : main.Forward;
+
+        double area = 0.0, liftArea = 0.0, slopeSum = 0.0;
+        double3 np = double3.Zero;
+        foreach (var w in wings)
+        {
+            WingSection sec = w.St.Section!;
+            double square = Math.Abs(double3.Dot(w.Normal, top));
+            liftArea += sec.Area * sec.MaxLift * square;
+            if (square > 0.5) area += sec.Area;
+            double k = sec.Area * WingLift.Slope(sec, 0f) * square;
+            slopeSum += k;
+            np += k * w.Point;
+        }
+        np = slopeSum > 0.0 ? np / slopeSum : main.Point;
+
+        OffsetMassProperties inert = tree.ComputeInertMassPropertiesAsmb(), fuel = tree.ComputePropellantMassPropertiesAsmb();
+        double m = inert.Props.Mass + fuel.Props.Mass;
+        double3 com = m > 0.0
+            ? (inert.Props.Mass * new double3(inert.Offset.X, inert.Offset.Y, inert.Offset.Z) + fuel.Props.Mass * new double3(fuel.Offset.X, fuel.Offset.Y, fuel.Offset.Z)) / m
+            : double3.Zero;
+
+        // Which axes a surface answers: as the editor's roles say, or, where they say Automatic, by where the surface
+        // stands (SurfaceRoles.AutoShare's rule in words: a level surface well ahead or behind pitches, one well out to
+        // the side rolls, one standing up yaws).
+        bool pitch = false, roll = false, yaw = false;
+        double3 side = double3.Cross(nose, top);
+        foreach (var w in wings)
+        {
+            if (!w.St.Shape!.HasSurface && !w.St.Moving) continue;
+            double3 arm = w.Point - com;
+            double square = Math.Abs(double3.Dot(w.Normal, top));
+            bool Answers(int axis, bool auto)
+            {
+                int r = SurfaceRoles.Of(w.Roles, axis);
+                return r is SurfaceRoles.Yes or SurfaceRoles.Reversed || (r == SurfaceRoles.Auto && auto);
+            }
+            pitch |= Answers(SurfaceRoles.Pitch, square > 0.5 && Math.Abs(double3.Dot(arm, nose)) > 0.25 * main.St.Section!.MeanChord);
+            roll |= Answers(SurfaceRoles.Roll, square > 0.5 && Math.Abs(double3.Dot(arm, side)) > 0.5);
+            yaw |= Answers(SurfaceRoles.Yaw, square < 0.5);
+        }
+        return new Figures(m, area, liftArea, double3.Dot(com - np, nose), main.St.Section!.MeanChord, pitch, roll, yaw);
+    }
 
     /// <summary>
     /// The G limiter (Rhen, 2026-11-25: "an option that allows me to adjust max G load for wings, so it
@@ -270,6 +384,14 @@ internal static class WingFlight
         public Vector3 QuarterChord, SurfaceAt, HingeOrigin, HingeAxis, Up, Forward;
         /// <summary>The slices in the part's frame (Slice's vectors as Vector3), worked out with the shape.</summary>
         public (WingSection Section, Vector3 Point, Vector3 SurfaceAt, Vector3 Up, Vector3 Forward)[]? Cut;
+        /// <summary>The quarter-chord point at the root and at the tip, part frame.</summary>
+        public Vector3 RootAt, TipAt;
+        /// <summary>
+        /// The slices' sections as they are flown: Cut's, each with its share of the load along the span and the aspect
+        /// ratio of the whole wing the panel is part of (Loads). Worked out for the craft's set of wings marked LoadKey.
+        /// </summary>
+        public WingSection[]? Flown;
+        public ulong LoadKey;
         public float Deflection, Posed = float.NaN;
         public bool MassChanged;
         /// <summary>An all-moving wing (WingParts.IsMoving): the whole panel turns about HingeAxis through HingeOrigin. And how far whatever steers on this wing travels each way, rad.</summary>
@@ -389,8 +511,49 @@ internal static class WingFlight
     public static double PitchTrimOf(Vehicle v) => Holds.TryGetValue(v, out Hold? h) ? h.Trim[0] : 0.0;
 
     /// <summary>For the test log: whether the stability assist had the surfaces at the last step, and what it asked of them.</summary>
+    /// <summary>For the in-game test: the angle-of-attack limiter forced on or off for the controlled craft, whatever its setting (the bridge's `alphalimit`).</summary>
+    public static bool? TestAlphaLimit;
+    /// <summary>
+    /// The sideslip limiter's measure: the sideslip that counts as a share of 1, in degrees, and the share held to
+    /// (so 8 degrees). Set by the bridge's `alphalimit` for tuning. See Prepare.
+    /// </summary>
+    public static double SlipLimitDeg = 10.0, SlipHold = 0.8;
+    public static bool? TestSlipLimit;
+
+    /// <summary>
+    /// Whether the two limiters have any business with this craft now: its wings could carry a third of its weight
+    /// here, and it is under Mach 2. A rocket lifting off with wings on it, or a spaceplane coming back in at 40
+    /// degrees to the air, is not an aeroplane about to drop a wing: the first is steered by its engines and the
+    /// second holds that angle on purpose, for the drag. (The Shuttle came down through about 15 degrees at Mach 2.5.)
+    /// </summary>
+    internal static bool WingBorne(Flight fl) => fl.GAvailable > 0.3 && fl.Mach < 2.0;
+
+    /// <summary>
+    /// How near its stall the craft's main wing is, for a display: the worst strip's angle of attack over its stall
+    /// angle (1 is the stall), whichever way the wing is loaded. Not a number when there is nothing to say: no wings
+    /// aboard, a wheel on the ground, under 10 m/s through the air, Mach 2 or more, or air so thin that every wing at
+    /// its stall could not carry a twentieth of the craft's weight (a rocket's fins high up).
+    ///
+    /// Asked for by Rhen, 2026-12-05, for SpatialHud's top strip: "ideally the speedometer would show an adaptive
+    /// readout for anything with horizontal wings whether or not it's about to stall (yellow for close, red for
+    /// stall)". SpatialHud finds this method by name (its HudGlance.cs), so neither mod needs the other: keep the
+    /// name, the one Vehicle argument and the double it gives back.
+    ///
+    /// The gate is wider than the limiters' own (WingBorne) on purpose. A craft hanging at 20 m/s with its wings
+    /// able to carry a tenth of its weight is past anything the limiter can do, and is exactly what the pilot
+    /// should be told has stalled.
+    /// </summary>
+    public static double StallShare(Vehicle v)
+    {
+        if (FlightOf(v) is not { } fl || !fl.ShareKnown || !(fl.Speed > 10.0) || !(fl.Mach < 2.0) || !(fl.GAvailable > 0.05)) return double.NaN;
+        if (GearParts.Gear(v).Any(g => g.Unit.Touching)) return double.NaN;
+        return Math.Max(fl.Alpha.Up, -fl.Alpha.Down);
+    }
     public static bool AssistOn;
     public static double3 AssistCommand;
+    /// <summary>For the flight recorder: which law had the surfaces at the last step (0 none, 1 the rate assist, 2 the heading hold), the assist's held error (rad) and learned trim per axis, and which axes it has taken the attitude of (bits 0 to 2).</summary>
+    public static int AssistMode, HoldCaptured;
+    public static double3 HoldError, HoldTrim;
 
     /// <summary>The first assist's law: full surface for this much spin, rad/s, and for this much drift off the held attitude, rad, at AssistSpeed.</summary>
     private const double AssistRate = 0.5, AssistAngle = 0.25, AssistSpeed = 70.0;
@@ -491,7 +654,7 @@ internal static class WingFlight
         {
             GimbalCalmHook.Set(v.FlightComputer, 1f);
             Holds.Remove(v);
-            if (mine) { AssistOn = false; AssistCommand = default; LastRates = rate; }
+            if (mine) { AssistOn = false; AssistCommand = default; LastRates = rate; AssistMode = 0; HoldCaptured = 0; HoldError = HoldTrim = default; }
             return pilot;
         }
         // The assist's HEADING mode (HeadingHold, the flight panel's HOLD switch): the craft is flown to a heading and
@@ -501,10 +664,25 @@ internal static class WingFlight
         {
             GimbalCalmHook.Set(v.FlightComputer, 0f);
             Holds.Remove(v);
-            if (mine) { AssistOn = true; AssistCommand = held; LastRates = rate; }
+            if (mine) { AssistOn = true; AssistCommand = held; LastRates = rate; AssistMode = 2; HoldCaptured = 0; HoldError = HoldTrim = default; }
             return held;
         }
         Hold hold = Holds.GetValue(v, _ => new Hold());
+        // RATE for a craft flying on its wings: the heading hold's loops with the keys in place of its targets (RateLaw
+        // has why: Rhen, 2026-12-06, "it feels like the aircraft doesn't listen to any of my inputs"). The law below
+        // still flies everything else: the take-off roll, a rocket, the edge of the air. Its hold is kept empty
+        // meanwhile and its pitch trim in step, so that the change back (a landing) and the heading hold's start
+        // (PitchTrimOf) find the elevator where it is.
+        if (RateLaw.Fly(v, fl, pilot, dt, mine, mine && AssistOn ? AssistCommand.X : hold.Trim[0]) is { } flown)
+        {
+            GimbalCalmHook.Set(v.FlightComputer, 0f);
+            hold.Error = default; hold.Time += Math.Clamp(dt, 0.0, 0.1);
+            Array.Clear(hold.Captured); Array.Clear(hold.Since); Array.Clear(hold.Quiet); Array.Clear(hold.Swings);
+            hold.Trim[0] = Math.Clamp(RateLaw.TrimOf(v) ?? 0.0, -TrimMost, TrimMost); hold.Trim[1] = hold.Trim[2] = 0.0;
+            hold.Last[0] = flown.X; hold.Last[1] = flown.Y; hold.Last[2] = flown.Z;
+            if (mine) { AssistOn = true; AssistCommand = flown; LastRates = rate; AssistMode = 1; HoldCaptured = RateLaw.Captured; HoldError = default; HoldTrim = new double3(RateLaw.TrimNow, 0.0, 0.0); }
+            return flown;
+        }
         double speed = v.GetSurfaceVelocityCci().Length();
         double step = Math.Clamp(dt, 0.0, 0.1);
         // Too slow for the surfaces to do anything: nothing is held, so nothing winds up on the ground.
@@ -527,13 +705,18 @@ internal static class WingFlight
             return (Math.Max(kd0, Math.Min(2.0 * PitchHoldZeta * PitchHoldW / c, 1.0 / AssistRate)),
                     Math.Max(kp0, Math.Min(PitchHoldW * PitchHoldW / c, 1.0 / AssistAngle)));
         }
+        // The held attitude gives way to the angle-of-attack limiter: while that is cutting the pitch command and the
+        // nose goes the way it lets it, the nose's going is not counted as an error to be won back. Otherwise the hold
+        // would wind up against the limiter as the craft slows, and haul the nose back up to the old attitude (and to
+        // the limit again) the moment there was speed for it. The craft is held where the limiter leaves it.
+        bool Yielding(int k, double r) => k == 0 && (fl.Alpha.Limiting > 0 && r < 0.0 || fl.Alpha.Limiting < 0 && r > 0.0);
         double Plain(int k, double stick, double r, ref double error, double gain)
         {
             if (stick != 0.0) { error = 0.0; return stick; }
-            if (speed >= 15.0) error = Math.Clamp(error + r * step, -0.5, 0.5);
+            if (speed >= 15.0 && !Yielding(k, r)) error = Math.Clamp(error + r * step, -0.5, 0.5);
             var (pd, pp) = PitchFloor(k, ease / AssistRate, ease / AssistAngle);
             double hold1 = error * pp * gain;
-            if (learn) hold.Trim[k] = Math.Clamp(hold.Trim[k] - TrimRate * hold1 * step, -TrimMost, TrimMost);
+            if (learn && !(k == 0 && fl.Alpha.Limiting != 0)) hold.Trim[k] = Math.Clamp(hold.Trim[k] - TrimRate * hold1 * step, -TrimMost, TrimMost);
             return Math.Clamp(-r * pd * gain - hold1 + hold.Trim[k], -1.0, 1.0);
         }
         double Smooth(int k, double stick, double r, ref double error)
@@ -559,10 +742,10 @@ internal static class WingFlight
                 hold.Quiet[k] = Math.Abs(r) < CaptureRate ? hold.Quiet[k] + step : 0.0;
                 if (hold.Quiet[k] > CaptureQuiet || hold.Since[k] > CaptureWait) hold.Captured[k] = true;
             }
-            else error = Math.Clamp(error + r * step, -0.5, 0.5);
+            else if (!Yielding(k, r)) error = Math.Clamp(error + r * step, -0.5, 0.5);
             if (!(mine && TestAssistGain is not null)) Watch(hold, fl, k, r, step);
             double g = Get(gains, k);
-            if (learn && hold.Captured[k]) hold.Trim[k] = Math.Clamp(hold.Trim[k] - TrimRate * kp * error * g * step, -TrimMost, TrimMost);
+            if (learn && hold.Captured[k] && !(k == 0 && fl.Alpha.Limiting != 0)) hold.Trim[k] = Math.Clamp(hold.Trim[k] - TrimRate * kp * error * g * step, -TrimMost, TrimMost);
             double asked = Math.Clamp(-(kd * r + kp * error) * g + hold.Trim[k], -1.0, 1.0);
             hold.Last[k] += (asked - hold.Last[k]) * Math.Min(1.0, step / 0.3);
             return asked;
@@ -576,7 +759,12 @@ internal static class WingFlight
         fl.GimbalGain = smooth ? Math.Min(fl.AssistGain.X, fl.AssistGain.Z) : 1.0;
         GimbalCalmHook.Set(v.FlightComputer, mine && TestGimbalGain is { } gg ? gg : (float)fl.GimbalGain);
         fl.Rates = rate;
-        if (mine) { AssistOn = true; AssistCommand = cmd; LastRates = rate; }
+        if (mine)
+        {
+            AssistOn = true; AssistCommand = cmd; LastRates = rate; AssistMode = 1;
+            HoldCaptured = (hold.Captured[0] ? 1 : 0) | (hold.Captured[1] ? 2 : 0) | (hold.Captured[2] ? 4 : 0);
+            HoldError = hold.Error; HoldTrim = new double3(hold.Trim[0], hold.Trim[1], hold.Trim[2]);
+        }
         return cmd;
     }
 
@@ -685,6 +873,10 @@ internal static class WingFlight
             if (flap?.HingeAxis is { } axis) { st.HingeOrigin = flap.Origin; st.HingeAxis = axis; }
         }
         st.Cut = Cut(s, st.Section, finish);
+        st.RootAt = Vector3.Transform(s.Place(0.0, 0.25, 0.0), finish);
+        st.TipAt = Vector3.Transform(s.Place(1.0, 0.25, 0.0), finish);
+        st.Flown = null;
+        st.LoadKey = 0;
         st.Moving = WingParts.IsMoving(wing);
         st.Travel = st.Moving ? (float)(WingParts.MovingTravelDeg(s) * Math.PI / 180.0) : st.Section.SurfaceMaxRad;
         if (st.Moving)
@@ -735,9 +927,68 @@ internal static class WingFlight
         return cut;
     }
 
+    /// <summary>
+    /// Gives every slice its share of the load along the span (WingLoad.Schrenk), so that a wing's lift falls off toward
+    /// its tip as a real one's does, by its planform (Rhen, 2026-12-04: "is there a way to make lift fall off towards the
+    /// wing tip? I assume that also depends on the taper of the wing").
+    ///
+    /// The fall belongs at a wing's true tip and nowhere else, and a wing may be built of several panels end to end. So
+    /// the panels are first joined into chains: a panel carries on from another when its root's quarter-chord point
+    /// lies at that one's tip (within 0.2 m and a third of its own root chord) and the two run the same way (within
+    /// about 35 degrees, so a bent wing is one wing and a winglet is not). A chain is then one wing from its first
+    /// panel's root to its last panel's tip, and every slice in it also takes the chain's aspect ratio: two 5 m panels
+    /// end to end are a 10 m wing, not two stubby ones. A panel by itself is a chain of one, with its own aspect ratio
+    /// as before.
+    ///
+    /// Kept on each wing's State under `key`, a mark of the craft's set of wings: it is worked out again when a wing is
+    /// reshaped, added or lost.
+    /// </summary>
+    private static void Loads(List<(Part Part, State St, Wing W, int Ordinal)> read, ulong key)
+    {
+        int n = read.Count;
+        int[] before = new int[n], after = new int[n];
+        Array.Fill(before, -1);
+        Array.Fill(after, -1);
+        for (int b = 0; b < n; b++)
+        {
+            double3 rootB = read[b].W.Root, runB = (read[b].W.Tip - rootB).NormalizeOrZero();
+            double best = 0.2 + 0.35 * read[b].St.Shape!.RootChord;
+            for (int a = 0; a < n; a++)
+            {
+                if (a == b || after[a] >= 0 || before[a] == b) continue;
+                if (double3.Dot((read[a].W.Tip - read[a].W.Root).NormalizeOrZero(), runB) < 0.8) continue;
+                double d = (read[a].W.Tip - rootB).Length();
+                if (d < best) { best = d; before[b] = a; }
+            }
+            if (before[b] >= 0) after[before[b]] = b;
+        }
+        var chain = new List<int>();
+        var shapes = new List<WingPanelShape>();
+        for (int first = 0; first < n; first++)
+        {
+            if (before[first] >= 0) continue;
+            chain.Clear(); shapes.Clear();
+            for (int i = first; i >= 0 && chain.Count < n; i = after[i]) { chain.Add(i); shapes.Add(read[i].St.Shape!); }
+            float[][] load = WingLoad.Schrenk(shapes, Slices, out float aspect);
+            for (int j = 0; j < chain.Count; j++)
+            {
+                State st = read[chain[j]].St;
+                st.LoadKey = key;
+                if (st.Cut is not { } cut) { st.Flown = null; continue; }
+                var flown = new WingSection[cut.Length];
+                for (int k = 0; k < cut.Length; k++)
+                    flown[k] = cut[k].Section with { Load = load[j][Math.Min(k, load[j].Length - 1)], AspectRatio = chain.Count > 1 ? aspect : cut[k].Section.AspectRatio };
+                st.Flown = flown;
+            }
+        }
+        // a ring of panels, each at the next one's tip, has no first panel: flown as they were
+        foreach (var (_, st, _, _) in read) if (st.LoadKey != key) { st.LoadKey = key; st.Flown = null; }
+    }
+
     /// <summary>Main thread, once a physics step: every wing aboard read, its surface moved toward the command and posed.</summary>
     public static Wing[] Prepare(Vehicle vehicle, double dt)
     {
+        using var perfZone = Perf.Zone(Perf.WingPrepare);
         ReadOnlySpan<Part> parts = vehicle.Parts.Parts;
         List<Wing>? list = null;
         List<(Part Part, State St, Wing W, int Ordinal)>? read = null;
@@ -766,7 +1017,8 @@ internal static class WingFlight
             double3 at = part.PositionVehicleAsmb;
             double3 P(Vector3 v) => new double3(v.X, v.Y, v.Z).Transform(q) + at;
             double3 D(Vector3 v) => new double3(v.X, v.Y, v.Z).Transform(q);
-            var w = new Wing { Section = st.Section, Point = P(st.QuarterChord), SurfacePoint = P(st.SurfaceAt), Normal = D(st.Up), Chord = D(st.Forward) };
+            var w = new Wing { Section = st.Section, Point = P(st.QuarterChord), SurfacePoint = P(st.SurfaceAt), Normal = D(st.Up), Chord = D(st.Forward),
+                               Root = P(st.RootAt), Tip = P(st.TipAt) };
             if (st.Cut is { } cut)
             {
                 w.Slices = new Slice[cut.Length];
@@ -782,8 +1034,18 @@ internal static class WingFlight
 
         Flight fl = Flights.GetValue(vehicle, _ => new Flight());
         fl.StoreKey = string.Create(System.Globalization.CultureInfo.InvariantCulture, $"{ordinal + 1} wings {mark:X16}");
+        // Each slice's share of the load along the span, worked out once for this set of wings (Loads).
+        {
+            ulong loadKey = (mark ^ (ulong)(ordinal + 1) * 0x9E3779B97F4A7C15UL) | 1UL;
+            bool stale = false;
+            foreach (var (_, st, _, _) in read) stale |= st.LoadKey != loadKey;
+            if (stale) Loads(read, loadKey);
+            foreach (var (_, st, w, _) in read)
+                if (st.Flown is { } flown && w.Slices is { } sl && sl.Length == flown.Length)
+                    for (int k = 0; k < sl.Length; k++) sl[k].Section = flown[k];
+        }
         FlightStore.Craft set = TestLimit is { } testLimit && ReferenceEquals(vehicle, Program.ControlledVehicle)
-            ? new FlightStore.Craft { LimitG = true, LimitYaw = true, MaxG = testLimit, LimitRoll = true, MaxRoll = 200f } : FlightStore.For(fl.StoreKey);
+            ? new FlightStore.Craft { LimitG = true, LimitYaw = true, MaxG = testLimit, LimitRoll = true, MaxRoll = 200f, LimitAlpha = false, LimitSlip = false } : FlightStore.For(fl.StoreKey);
         var (pitchAxis, rollAxis, yawAxis) = Axes(vehicle);
         double3 top = -yawAxis;
         // The air, and what the wings could lift in it with every one at its stall.
@@ -802,14 +1064,52 @@ internal static class WingFlight
                 double size = w.Section.Area * Math.Abs(double3.Dot(w.Normal, top));
                 if (size <= biggest) continue;
                 biggest = size;
-                fl.StallAlphaDeg = (w.Section.ZeroLiftRad + w.Section.MaxLift / WingLift.Slope(w.Section, (float)fl.Mach)) * 180.0 / Math.PI;
+                // the slice that stalls first: with the load's spread along the span (Loads) that is not every slice at once
+                double first = w.Section.ZeroLiftRad + w.Section.MaxLift / WingLift.Slope(w.Section, (float)fl.Mach);
+                if (w.Slices is { } sl)
+                    foreach (Slice one in sl) first = Math.Min(first, one.Section.ZeroLiftRad + one.Section.MaxLift / WingLift.Slope(one.Section, (float)fl.Mach));
+                fl.StallAlphaDeg = first * 180.0 / Math.PI;
             }
+        }
+        // How near its stall the main wing stood at the last step, for the angle-of-attack limiter and the panel's STALL:
+        // every slice's own angle of attack (twist, the craft's turning and the surface on it all counted, as Apply flew
+        // it) over the angle that slice stalls at. The main wing is every wing at least half the size of the biggest;
+        // a tailplane or a canard at its stop is not a wing drop.
+        {
+            // Up is the highest share among the strips and Down the lowest, wherever they stand: not cut off at nothing.
+            // (They were at first. With every strip loaded from below, Down stood at 0 and did not move, so a full push
+            // from a pull was seen coming only once the wing was already loaded the other way: the Viper went from 8
+            // degrees to 20 degrees the wrong way up and stalled inverted, 2026-12-05.)
+            double up = double.MinValue, down = double.MaxValue, stallRad = double.MaxValue;
+            bool known = false;
+            if (fl.Flown is { } flown)
+            {
+                double big = 0.0;
+                foreach (Wing w in flown) big = Math.Max(big, w.Section.Area * Math.Abs(double3.Dot(w.Normal, top)));
+                foreach (Wing w in flown)
+                {
+                    double along = double3.Dot(w.Normal, top);
+                    if (w.Slices is not { } sl || w.Section.Area * Math.Abs(along) < 0.5 * big) continue;
+                    double sense = along >= 0.0 ? 1.0 : -1.0;
+                    foreach (Slice one in sl)
+                    {
+                        double slope = WingLift.Slope(one.Section, (float)fl.Mach);
+                        if (slope <= 1e-3) continue;
+                        double surface = one.Section.SurfaceEffect * one.Section.SurfaceShare * w.Deflection;
+                        double stallAt = (one.Section.MaxLift + 0.5 * slope * Math.Abs(surface)) / slope;
+                        double share = sense * (one.AlphaDeg * Math.PI / 180.0 - one.Section.ZeroLiftRad + surface) / stallAt;
+                        up = Math.Max(up, share); down = Math.Min(down, share); stallRad = Math.Min(stallRad, stallAt); known = true;
+                    }
+                }
+            }
+            fl.Alpha.Up = known ? up : 0.0; fl.Alpha.Down = known ? down : 0.0; fl.ShareKnown = known; fl.StallRad = known ? stallRad : 0.2;
         }
         fl.Total.Up = top;
         fl.GNow = fl.Total.Normal / weight;
         fl.GAvailable = Math.Max(fl.GAvailable, 0.0);
         // The same sideways: the fin and anything else standing up. The craft's side is the axis it pitches about.
         fl.Total.Side = pitchAxis;
+        fl.Total.Roll = rollAxis;
         double sideArea = 0.0;
         foreach (var (_, _, w, _) in read) sideArea += w.Section.Area * w.Section.MaxLift * Math.Abs(double3.Dot(w.Normal, pitchAxis));
         fl.Yaw.Available = fl.Q * sideArea / weight;
@@ -886,6 +1186,30 @@ internal static class WingFlight
             fl.GPerStick = momentPerStick <= 0.0 ? 0.0
                 : momentPerRad < -1e-6 * Math.Max(liftPerRad, 1.0) ? Math.Clamp((liftPerStick - liftPerRad * momentPerStick / momentPerRad) / weightN, 0.0, Math.Max(fl.GAvailable, 0.0))
                 : fl.GAvailable;
+            // For the angle-of-attack limiter: the same balance as an angle. A full stick pitches the craft until its
+            // wings' restoring moment meets the surfaces'; that angle, over the angle the main wing stalls at, is the
+            // share of the stall a full stick adds. Wings that would not restore it: taken as four times the stall.
+            //
+            // What resists the stick in a pull is not the wings' restoring moment alone. A craft pulling up is turning
+            // (its path bends at the lift over mass times speed), and the turning itself is resisted by its pitch
+            // damping. The two together are the stiffness a pull meets (the manoeuvre margin, where the restoring
+            // moment alone is the static margin). SimplePassenger_016 has next to no restoring moment, so the limiter
+            // was told a full stick is worth eight stall angles (the cap), and it let through a tenth of the stick with
+            // the wing at half its stall and the craft at 0.7 g with the pull key held (Rhen, 2026-12-06: "it
+            // reads as if the limiter was stopping me from doing something that needed to be done which was to nose
+            // up"; logs, procaeroparts_flight_takeoff_7.csv from 23.3 s). The swing is the same stiffness over the
+            // inertia: the craft's short swing in pitch, which it has even with no restoring moment at all.
+            double stiffness = -momentPerRad + pitchDamping * liftPerRad / (Math.Max(mass, 1.0) * Math.Max(fl.Speed, 20.0));
+            fl.Alpha.PerStick = momentPerStick <= 0.0 ? 0.0
+                : stiffness > 1e-6 * Math.Max(liftPerRad, 1.0) ? Math.Min(momentPerStick / stiffness / Math.Max(fl.StallRad, 0.02), 8.0)
+                : 4.0;
+            // For the sideslip limiter: the sideslip at which the fin's restoring moment meets the rudder's at a full
+            // stick, in shares of SlipLimitDeg. A craft with nothing to straighten it: taken as four shares.
+            fl.Alpha.Swing = stiffness > 0.0 ? Math.Sqrt(stiffness / About(pitchAxis)) : 0.0;
+            fl.Slip.Swing = yawPerRad < 0.0 ? Math.Sqrt(-yawPerRad / About(yawAxis)) : 0.0;
+            fl.Slip.PerStick = yawPerStick <= 0.0 ? 0.0
+                : yawPerRad < -1e-6 * Math.Max(sidePerRad, 1.0) ? Math.Min(-yawPerStick / yawPerRad / (SlipLimitDeg * Math.PI / 180.0), 8.0)
+                : 4.0;
             fl.Yaw.PerStick = yawPerStick <= 0.0 ? 0.0
                 : yawPerRad < -1e-6 * Math.Max(sidePerRad, 1.0) ? Math.Clamp(Math.Abs(sidePerStick - sidePerRad * yawPerStick / yawPerRad) / weightN, 0.0, Math.Max(fl.Yaw.Available, 0.0))
                 : fl.Yaw.Available;
@@ -903,13 +1227,75 @@ internal static class WingFlight
             fl.Slew = new double3(torque.X > 0.0 ? weighted.X / torque.X : 0.0, torque.Y > 0.0 ? weighted.Y / torque.Y : 0.0, torque.Z > 0.0 ? weighted.Z / torque.Z : 0.0);
         }
         bool smooth = ReferenceEquals(vehicle, Program.ControlledVehicle) && TestSmooth is { } told ? told : set.Smooth;
-        double3 cmd = Assist(vehicle, fl, smooth, Command(vehicle), pitchAxis, rollAxis, yawAxis, dt);
+        double3 pilot = Command(vehicle);
+        double3 cmd = Assist(vehicle, fl, smooth, pilot, pitchAxis, rollAxis, yawAxis, dt);
         cmd.X = Limit(fl.Pitch, set.LimitG, set.MaxG, cmd.X, dt, upright: true);
+        // The angle-of-attack limiter (AlphaGuard): on unless Rhen switches it off for this craft. Not on the
+        // ground (a craft rotating for take-off or sitting on its tail wheel is not stalling), not too slow for the
+        // surfaces to matter, and not while the heading hold or the autolander flies: both keep their own margin from
+        // the stall (HeadingHold's stall protection, the take-off's rotation, the flare) and were tuned without this.
+        {
+            bool mineNow = ReferenceEquals(vehicle, Program.ControlledVehicle);
+            // How much of it, and where it holds the wing, is the assist's strength (AssistLevel; Rhen, 2026-12-06: "i
+            // think im going to want stall protection off by default, possibly even removed. it takes way too much
+            // control away from the aircraft", and then the one slider for it and the pitch rate). In MANUAL there is
+            // none: that is the mode with nothing between the keys and the surfaces. A test that forces it on
+            // (TestAlphaLimit) has all of it at AlphaGuard.Most, as before.
+            bool forcedFull = mineNow && TestAlphaLimit == true;
+            double assistLevel = vehicle.FlightComputer.AttitudeMode == FlightComputerAttitudeMode.Manual ? 0.0 : Math.Clamp(RateLaw.Assist, 0.0, 1.0);
+            double strength = forcedFull ? 1.0 : ProcAeroParts.Physics.AssistLevel.Limiter(assistLevel);
+            fl.Alpha.Hold = forcedFull ? null : ProcAeroParts.Physics.AssistLevel.Most(assistLevel, ProcAeroParts.Physics.AlphaGuard.Most);
+            bool guard = strength > 0.0 && (mineNow && TestAlphaLimit is { } forced ? forced : set.LimitAlpha) && fl.ShareKnown && fl.Speed > 20.0 && fl.Alpha.PerStick > 1e-3
+                         && WingBorne(fl)
+                         && !(mineNow && (HeadingHold.Flying || AutoLand.Flying)) && !GearParts.Gear(vehicle).Any(g => g.Unit.Touching);
+            bool wheels = GearParts.Gear(vehicle).Any(g => g.Unit.Touching);
+            // on the take-off roll a pull is cut by the measured share alone, so that the whole elevator does not rotate
+            // the craft through its stall before the wheels have left (AlphaGuard.Ground; Rhen's take-off of
+            // 2026-12-06 is at AlphaGuard.Power)
+            bool rolling = strength > 0.0 && wheels && fl.Speed > 20.0 && (mineNow && TestAlphaLimit is { } forcedOn ? forcedOn : set.LimitAlpha) && fl.ShareKnown
+                           && fl.Alpha.PerStick > 1e-3 && !(mineNow && (HeadingHold.Flying || AutoLand.Flying));
+            fl.Alpha.Power = fl.Control.X / Math.Max(fl.StallRad, 0.02);
+            if (guard) cmd.X += (fl.Alpha.Limit(cmd.X, dt) - cmd.X) * strength;
+            else if (rolling) cmd.X += (fl.Alpha.Ground(cmd.X, dt) - cmd.X) * strength;
+            // on its wheels or too slow to fly, the stick has not moved the wing's share (AlphaGuard.Rest has the flight)
+            else fl.Alpha.Rest(cmd.X, held: fl.Speed <= 20.0 || wheels);
+        }
         // The same limit sideways (Rhen, 2026-11-25: "can you have the max Gs apply to yaw as well?"): a kick of
         // rudder at speed swings the nose out and the fin and body then carry the craft sideways, as hard as its wings
         // carry it upward in a pull. Worked out the same way, from the fin's lift for a swing of the nose and the
         // rudder's for its travel.
         cmd.Z = Limit(fl.Yaw, set.LimitYaw, set.MaxG, cmd.Z, dt, upright: false);
+        // The sideslip limiter: the rudder is held so the sideslip stays under SlipHold of SlipLimitDeg (0.8 of 10 degrees),
+        // by the angle-of-attack limiter's own working (AlphaGuard) with the sideslip in place of the wing's share.
+        // Why (2026-12-05, the flights after the angle-of-attack limiter went in): with the wing held under its stall
+        // the one way left into the roll was the rudder. A yaw key is a full rudder; on the Viper at 222 m/s that
+        // swung the nose 37 degrees out, the swept wing rolled the craft at 130 degrees a second, and a craft rolling
+        // with its nose out to the side turns that sideslip into angle of attack (26 degrees within a tenth of a
+        // second, faster than any elevator), so the wing stalled and the roll fed itself at 330 degrees a second. It
+        // is how a snap roll is flown. Under about 10 degrees of sideslip there is not enough to turn into a stall.
+        // Off on the ground and under the heading hold and the autolander, as the other is.
+        {
+            bool mineNow = ReferenceEquals(vehicle, Program.ControlledVehicle);
+            bool guard = (mineNow && TestSlipLimit is { } forced ? forced : set.LimitSlip) && fl.Speed > 20.0 && fl.Slip.PerStick > 1e-3
+                         && WingBorne(fl)
+                         && !(mineNow && (HeadingHold.Flying || AutoLand.Flying)) && !GearParts.Gear(vehicle).Any(g => g.Unit.Touching);
+            // a yaw stick to the right swings the nose right of the way the craft is going, which Incidence counts as negative
+            double slip = -Incidence(vehicle).Beta / (SlipLimitDeg * Math.PI / 180.0);
+            fl.Slip.Hold = SlipHold; fl.Slip.Up = fl.Slip.Down = slip;
+            fl.SlipGuarding = guard;
+            if (guard) cmd.Z = fl.Slip.Limit(cmd.Z, dt);
+            // the same for the rudder: a yaw key held to steer the take-off roll has not swung the nose out
+            else fl.Slip.Rest(cmd.Z, held: fl.Speed <= 20.0 || GearParts.Gear(vehicle).Any(g => g.Unit.Touching));
+            // The engine gimbals with it. The game swings them from the same yaw key by a law of its own, which knows
+            // nothing of this limit, and at low speed a nozzle outweighs a fin: with the rudder held and the nozzle
+            // free the Viper at 65 m/s and a tenth of its thrust went on to 33 degrees of sideslip, and with its
+            // engine off it stopped at 9 (2026-12-05). Which way a gimbal's own axes lie on the craft is not known
+            // here, so they are not cut one way only: while the limiter is cutting, every gimbal is drawn in to its
+            // trim angle, quickly, and let out again slowly after.
+            double freeTo = guard && fl.Slip.Limiting != 0 ? 0.0 : 1.0, stepNow = Math.Clamp(dt, 0.0, 0.1);
+            fl.GimbalFree = freeTo < fl.GimbalFree ? Math.Max(freeTo, fl.GimbalFree - stepNow / 0.15) : Math.Min(freeTo, fl.GimbalFree + stepNow / 0.6);
+            GimbalCalmHook.SetHold(vehicle.FlightComputer, (float)fl.GimbalFree);
+        }
         fl.Yaw.Command = cmd.Z;
         // The roll limiter: a full stick asks for no more than the roll rate set. What a full stick WOULD give is
         // worked out above (Flight.RollFull): at speed, big ailerons on a light craft give far more than any craft
@@ -924,6 +1310,24 @@ internal static class WingFlight
             if (rolling > 1.05 * most) fl.RollTrim = Math.Min(4.0, fl.RollTrim + 2.0 * (rolling / most - 1.0) * Math.Clamp(dt, 0.0, 0.1));
             fl.RollAuthority = Math.Clamp(Math.Max(10.0, set.MaxRoll) * Math.PI / 180.0 / fl.RollFull, 0.02, 1.0);
             cmd.Y = Math.Clamp(cmd.Y, -fl.RollAuthority, fl.RollAuthority);
+        }
+        // Roll and sideslip. A craft rolls about its own nose, not about the way it is going. With the nose up or down
+        // from that way, a roll carries it out to the side: sideslip grows by the roll rate times the sine of the angle
+        // of attack. At 120 degrees a second and 9 degrees that is 18 degrees of sideslip a second, more than the Viper's
+        // whole rudder could hold at 97 m/s; it reached 35 degrees in two seconds, the roll then turned that sideslip
+        // back into 30 degrees of angle of attack, and the wing stalled (2026-12-05, a full push, roll and yaw together).
+        // So while the craft is rolling the way that swings the nose further out, and the sideslip is past what the
+        // limiter holds (or will be in a third of a second), the roll command that way is cut: to nothing by 4 degrees
+        // past. A roll the other way, and the stability assist's holding against a roll, are never cut.
+        fl.RollForSlip = 1.0;
+        if (fl.SlipGuarding)
+        {
+            double slip = fl.Slip.Up + fl.Slip.RateUp * 0.3, over = Math.Abs(slip) - SlipHold;
+            if (over > 0.0 && cmd.Y * fl.Rates.Y > 0.0 && -fl.Rates.Y * Math.Sin(Incidence(vehicle).Alpha) * slip > 0.0)
+            {
+                fl.RollForSlip = Math.Clamp(1.0 - over / 0.4, 0.0, 1.0);
+                cmd.Y *= fl.RollForSlip;
+            }
         }
         fl.PitchCommand = cmd.X;
         fl.WingCount = ordinal + 1;
@@ -985,8 +1389,13 @@ internal static class WingFlight
             (list ??= new List<Wing>()).Add(w);
         }
         if (list is not null && ReferenceEquals(vehicle, Program.ControlledVehicle))
+        {
             LastSurfaces = string.Join(" ", list.Where(w => w.Steers).Select(w => $"{w.Angle * 180f / MathF.PI:+0;-0}"));
-        return list?.ToArray() ?? Array.Empty<Wing>();
+            FlightRecorder.Step(vehicle, fl, pilot, cmd, dt, com, pitchAxis, rollAxis, top);
+        }
+        Wing[] built = list?.ToArray() ?? Array.Empty<Wing>();
+        fl.Flown = built;
+        return built;
     }
 
     /// <summary>
@@ -1015,8 +1424,9 @@ internal static class WingFlight
     /// <summary>Worker threads, every derivative: each wing's force from the air it meets.</summary>
     public static void Apply(Wing[] wings, ref Disturbances result, double3 com, double3 airBody, double3 turnBody, double density, double soundSpeed)
     {
-        double liftSum = 0.0, dragSum = 0.0;
+        double liftSum = 0.0, dragSum = 0.0, rollSum = 0.0, rollSurfaces = 0.0;
         double3 force = double3.Zero;
+        double3 rollAxis = wings.Length > 0 && wings[0].Total is { } axes ? axes.Roll : double3.Zero;
         bool first = true;
         foreach (Wing w in wings)
         {
@@ -1042,13 +1452,20 @@ internal static class WingFlight
                 // Drag against the flow, lift square to it toward the upper side, both in the section's plane.
                 double3 flow = (chord * along + normal * up) / speed;
                 double3 lift = normal * (along / speed) - chord * (up / speed);
-                result.AddForceBody(arm, q * (c.Lift * lift - c.Drag * flow));
+                double3 pushed = q * (c.Lift * lift - c.Drag * flow);
+                result.AddForceBody(arm, pushed);
+                rollSum += double3.Dot(double3.Cross(arm, pushed), rollAxis);
                 force += q * ((c.Lift + c.SurfaceLift) * lift - c.Drag * flow);
                 liftSum += q * (c.Lift + c.SurfaceLift);
                 dragSum += q * c.Drag;
                 if (report) LastAlphaDeg = alpha * 180.0 / Math.PI;
                 if (slices is not null) { slices[k].AlphaDeg = alpha * 180f / MathF.PI; slices[k].Lift = c.Lift + c.SurfaceLift; }
-                if (c.SurfaceLift != 0f) result.AddForceBody(surfacePoint - com, q * c.SurfaceLift * lift);
+                if (c.SurfaceLift != 0f)
+                {
+                    double3 surfaceForce = q * c.SurfaceLift * lift;
+                    result.AddForceBody(surfacePoint - com, surfaceForce);
+                    rollSurfaces += double3.Dot(double3.Cross(surfacePoint - com, surfaceForce), rollAxis);
+                }
                 // The camber's pitching moment: about the span, nose down when negative.
                 if (c.Moment != 0f) result.AddPureTorqueBody(double3.Cross(chord, normal) * (q * section.MeanChord * c.Moment));
             }
@@ -1056,6 +1473,10 @@ internal static class WingFlight
         }
         LastLift = liftSum;
         LastDrag = dragSum;
-        if (wings.Length > 0 && wings[0].Total is { } total) { total.Normal = double3.Dot(force, total.Up); total.Lateral = double3.Dot(force, total.Side); }
+        if (wings.Length > 0 && wings[0].Total is { } total)
+        {
+            total.Normal = double3.Dot(force, total.Up); total.Lateral = double3.Dot(force, total.Side);
+            total.RollMoment = rollSum + rollSurfaces; total.SurfaceRollMoment = rollSurfaces;
+        }
     }
 }

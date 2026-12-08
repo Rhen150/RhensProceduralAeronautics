@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.3.0 (2026-12-08)
+
+- **The Cape airfield**, a separate optional folder (`RhensCapeAirfield`): a military-style airfield with eight
+  hangars, an airship hangar and runways 09R, 09L and 06, every one a launch site where a craft starts on its wheels.
+- **Spontaneous rolls at the stall fixed.** Angle-of-attack and sideslip limiters (FLY tab, on by default) hold the
+  wing under its stall angle and the craft out of a sideslip spin; the engine gimbal is held while the sideslip
+  limiter works, and the roll stick is eased when it feeds sideslip.
+- **Mirrored fins stacked in one place fixed.** A fin attached with symmetry to one of a mirrored tailplane pair put
+  hidden extra fins on top of each other, all of them lifting. The editor now places them right, and
+  `tools/unstack_mirrored_fins.py` repairs craft saved with the fault.
+- Wings: the lift is spread along the span by Schrenk's method over 24 strips a wing (was 6), so each planform
+  stalls where a real one does; wing collision shapes are now built by the mod and fit the wing.
+- RATE: a new law flown on the heading hold's loops, and an **ASSIST** row that sets its strength (0 is direct).
+- HEADING: its own **ASSIST** row for the stall protection on the climb (0 is none); the climb can be set from
+  -90 to +90 degrees (was 30).
+- Jets: the game's G-load throttle cap no longer limits a craft whose engines are all the mod's jets.
+- Flight panel and editor window redrawn: a top bar with icons and a menu, and settings that are kept.
+- Landing gear: taxi motors (the TAXI button on the WHEELS tab) to move on the ground without engine thrust.
+- Paint schemes for the jet engines; intakes of their own size; mirrored intakes wear the mirror image of their shape.
+- Performance: textures ship as compressed KTX2 (about a quarter of the video memory of 0.2.0), the landing gear no
+  longer rebuilds its bounds every step, and the mod skips craft that carry none of its parts.
+- A flight recorder writes `procaeroparts_roll_*.csv` to the game's logs folder after an uncommanded roll.
+
 ## 0.2.0 (2026-12-01)
 
 - Wings are flown as six slices along the span: the stall spreads from where the wing meets the air steepest, twist

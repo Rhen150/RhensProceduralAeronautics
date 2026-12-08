@@ -34,6 +34,8 @@ public sealed class ProcAeroPartsMod
             foreach (var m in _harmony.GetPatchedMethods()) Log.Info($"patched {m.DeclaringType?.Name}.{m.Name}");
             if (failed > 0) Log.Error($"{failed} patch classes failed; the mod is only partly working");
             GearScenario.Load();
+            // the KsaBridge commands (hold, gear, stick, scenario), if KsaBridge is installed; found by name, no hard dependency
+            BridgeCommands.TryRegister();
         }
         catch (Exception e)
         {
@@ -46,6 +48,8 @@ public sealed class ProcAeroPartsMod
     [StarMapAfterGui]
     public void OnAfterGui(double dt)
     {
+        Perf.OnMainThread();
+        using var perfZone = Perf.Zone(Perf.Gui);
         ShapeGuard.Mark();
         Panel.NextFrame();
         try { FlightHud.Draw(); }
@@ -72,7 +76,10 @@ public sealed class ProcAeroPartsMod
     [StarMapAfterOnFrame]
     public void OnAfterFrame(double t, double dt)
     {
+        using var perfZone = Perf.Zone(Perf.AfterFrame);
         ShapeGuard.Mark();
+        try { BridgeCommands.TryRegister(); }
+        catch (Exception e) { Log.Error($"bridge: {e.Message}"); }
         try { GearKeys.Tick(); GearScenario.Tick(); }
         catch (Exception e) { Log.Error($"keys: {e.Message}"); }
         try { HelmHook.Tick(); }

@@ -43,7 +43,7 @@ internal static class JetThumbnailHook
     {
         try
         {
-            if (inTemplate.Id is "ProcAeroParts_Wing" or "ProcAeroParts_WingMoving") { FaceWing(inRoot, inTemplate); return; }
+            if (WingParts.IsWingId(inTemplate.Id)) { FaceWing(inRoot, inTemplate); return; }
             // The engines keep the game's own picture (2026-11-30). Every change tried here on that day, the camera
             // stood by the nozzle as on 2026-11-25, stood further back, or the engine drawn smaller, left the pictures
             // empty or specks in the in-game icon sheet (GearScenario "icons"); untouched they all show whole. The

@@ -55,7 +55,7 @@ internal static class PlumePreview
             foreach (VolumetricExhaustTemplate t in ours)
                 if (ImGui.RadioButton(t.Id[Prefix.Length..], _picked == t.Id)) Apply(v, t);
         }
-        ImGui.End();
+        Panel.End();
     }
 
     private static void Apply(Vehicle v, VolumetricExhaustTemplate? recipe)

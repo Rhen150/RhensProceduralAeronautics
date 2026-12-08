@@ -34,8 +34,8 @@ SCHEMES = {
     # THE SET IS THESE SIX AND NOTHING ELSE. Rhen, 2026-11-27: "the source color should be the original cockpit color
     # variations you made". Three more stood here for a day (stealth 0.098, 0.105, 0.112 with 0.150, 0.158, 0.165 under;
     # c130 0.178, 0.191, 0.208 all over; white 0.80, 0.80, 0.78 with 0.62, 0.63, 0.63 under): the cockpits' session's own
-    # inventions, made from a misreading of Rhen's words, removed 2026-11-28 with every sheet painted in them. Rhen's "stealth
-    # grey" is "harrier" (near black, 0.105, 0.115, 0.125). A new scheme comes from Rhen.
+    # inventions, made from a misreading of his words, removed 2026-11-28 with every sheet painted in them. His "stealth
+    # grey" is "harrier" (near black, 0.105, 0.115, 0.125). A new scheme comes from him.
 }
 
 # Which of a scheme's colours a family's paint takes. A gear fairing hangs under the craft: belly colour.
@@ -135,6 +135,8 @@ def main():
         stem = os.path.basename(alb)[len("ProcAeroParts_"):-len("_albedo.png")]
         fam = family_of(stem)
         if fam is None or stem.endswith("_inside") or (only and stem not in only):
+            continue
+        if stem.rsplit("_", 1)[-1] in SCHEMES:           # a scheme's own sheet, put there by tools/part_schemes.py
             continue
         orm = alb.replace("_albedo.png", "_orm.png")
         for scheme in ([a.scheme] if a.scheme else SCHEMES):

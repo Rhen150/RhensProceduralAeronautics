@@ -1,5 +1,5 @@
 """Refreshes the meshes of an open review file from blender/out/catalog.json, but only the ones the
-Rhen has not edited, so hand edits survive a generator change.
+owner has not edited, so hand edits survive a generator change.
 
 A mesh counts as edited when its vertex count differs from what it was built with (recorded on the
 mesh as "built_vertices"; older files fall back to: any modifier, or a vertex count no catalogue
@@ -16,7 +16,7 @@ import os
 
 import bpy
 
-REPO = os.environ.get("PROCAERO_REPO", os.getcwd())
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) if "__file__" in globals() else os.getcwd()
 
 
 def _builder():

@@ -118,7 +118,28 @@ public sealed class GearRuntime
     /// <summary>The steering angle now (degrees), for the caller to turn the wheel's forward direction by.</summary>
     public float SteerAngleDeg => Steering?.AngleDeg ?? 0f;
 
-    public Output Step(float dt, Contact c, bool gearUp, float brake = 0f, float steerCommandDeg = 0f)
+    /// <summary>
+    /// Taxi motors (Rhen, 2026-12-05: "can we make the gears driven with a taxi button"): a motor in every wheel,
+    /// as the electric taxi systems fitted to airliners' main wheels. Each wheel pulls with up to TaxiTraction of
+    /// the load it stands under, so a craft on level ground gains 1.5 m/s every second whatever it weighs and
+    /// climbs a 10 % ramp. Full pull to half of TaxiSpeed, then constant power, then faded out over the last fifth
+    /// so the craft settles just under TaxiSpeed. Asked to drive against the way the craft rolls, the motors slow it.
+    /// </summary>
+    public const float TaxiTraction = 0.15f, TaxiSpeed = 20f;
+
+    /// <summary>The pull along the wheel one wheel's motor gives, N: <paramref name="drive"/> -1 to 1, the load on the wheel, the contact's speed along the wheel.</summary>
+    public static float TaxiPull(float drive, float wheelLoad, float speedAlong)
+    {
+        drive = Math.Clamp(drive, -1f, 1f);
+        if (drive == 0f || wheelLoad <= 0f) return 0f;
+        float with = speedAlong * MathF.Sign(drive);                        // the speed the way the motor is asked to drive
+        float power = MathF.Min(1f, 0.5f * TaxiSpeed / MathF.Max(MathF.Abs(speedAlong), 1e-3f));
+        float fade = Math.Clamp((TaxiSpeed - with) / (0.2f * TaxiSpeed), 0f, 1f);
+        return drive * TaxiTraction * wheelLoad * power * fade;
+    }
+
+    /// <param name="drive">The taxi motors' command, -1 (astern) to 1 (ahead along <see cref="Contact.Forward"/>); nothing while the brake is on.</param>
+    public Output Step(float dt, Contact c, bool gearUp, float brake = 0f, float steerCommandDeg = 0f, float drive = 0f)
     {
         Sequencer.Update(gearUp, dt);
         // A gear that locks down already pressed into the ground (extended under a craft lying on its
@@ -281,6 +302,8 @@ public sealed class GearRuntime
             newSpin = Spin + (-gx * r) / tyre.Inertia * dt;
             if (MathF.Abs(gx) < lim) newSpin = rolling;
             gx += rollingDrag;
+            // The taxi motor's pull, within what the tyre still grips.
+            if (drive != 0f) gx = Math.Clamp(gx + TaxiPull(drive, fzW, vx), -lim, lim);
         }
         else
         {

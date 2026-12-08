@@ -24,10 +24,26 @@ namespace ProcAeroParts.Ksa;
 /// Up place the first; the others follow from it. Five or more would not fit a duct's vertex slot
 /// (DuctBuilder.MaxVertices). A craft file from before this has 0 here, and reads as it did.
 /// </param>
+/// <param name="IntakeSize">
+/// How big each intake is (Rhen, 2026-12-04: "make it so the air intakes adapt to the size of the engine with
+/// the loft ... if it is a 1m engine with a 2m intake it will expand the loft over that distance"). 0: matched to
+/// the engine, as before: one intake the engine's size, or each of n intakes 1/sqrt(n) of it, so that together
+/// they have the engine's face. 1 to 4: each intake that size, 0.5, 1, 2 or 3 m across at its outlet, whatever the
+/// engine; the duct's loft widens or narrows from the engine's face to it over its length. A craft file from
+/// before this has 0 here, and reads as it did.
+/// </param>
 public sealed record DuctShape(double Length = 3.0, double Side = 0.0, double Up = 0.0, double RollDeg = 0.0, int Size = 1, int Intake = 0,
-    bool Twin = false, double Joined = 0.0, int Symmetry = 0)
+    bool Twin = false, double Joined = 0.0, int Symmetry = 0, int IntakeSize = 0)
 {
     public const int MirrorTopBottom = 1, MaxRadial = 4;
+
+    /// <summary>
+    /// The shape whose mesh is this one's mirror image in Y (left for right): the first intake on the other side,
+    /// rolled the other way. What a duct's mirror twin wears (DuctParts.Mirrored). A pair either side is its own
+    /// image and stays as it is: its first duct always leaves the engine's face from the +Y half, so with the sign
+    /// of Side changed the two ducts would cross.
+    /// </summary>
+    public DuctShape MirrorImage() => Symmetry == 0 && Twin ? this : this with { Side = -Side, RollDeg = -RollDeg };
 
     /// <summary>How many intakes, each with its own duct.</summary>
     public int Count => Symmetry == 0 ? (Twin ? 2 : 1) : Symmetry == MirrorTopBottom ? 2 : Symmetry;
@@ -40,6 +56,12 @@ public sealed record DuctShape(double Length = 3.0, double Side = 0.0, double Up
     public static readonly double[] EngineDiameters = { 0.5, 1.0, 2.0, 3.0 };
 
     public double EngineRadius => EngineDiameters[Math.Clamp(Size, 0, 3)] / 2.0;
+
+    /// <summary>Each intake's outlet across, m: the size chosen, or, matched, the share of the engine's face that is its own.</summary>
+    public double IntakeDiameter => IntakeSize >= 1 ? EngineDiameters[Math.Clamp(IntakeSize - 1, 0, 3)] : 2.0 * EngineRadius / Math.Sqrt(Count);
+
+    /// <summary>The intakes' outlets together, m2: the engine's face when matched.</summary>
+    public double IntakeArea => Count * Math.PI * IntakeDiameter * IntakeDiameter / 4.0;
     public string Kind => IntakeKinds[Math.Clamp(Intake, 0, 3)];
 
     public DuctShape Clamped() => this with
@@ -47,6 +69,7 @@ public sealed record DuctShape(double Length = 3.0, double Side = 0.0, double Up
         Length = Math.Clamp(Length, MinLength, MaxLength), Side = Math.Clamp(Side, -MaxOffset, MaxOffset), Up = Math.Clamp(Up, -MaxOffset, MaxOffset),
         RollDeg = Math.Clamp(RollDeg, -180.0, 180.0), Size = Math.Clamp(Size, 0, 3), Intake = Math.Clamp(Intake, 0, 3), Joined = Math.Clamp(Joined, 0.0, 1.0),
         Symmetry = Math.Clamp(Symmetry, 0, MaxRadial), Twin = Twin && Symmetry <= 0,      // one way of saying each arrangement
+        IntakeSize = Math.Clamp(IntakeSize, 0, 4),
     };
 }
 
@@ -73,7 +96,8 @@ public static class DuctCodec
 
     private static readonly Field
         FVersion = new(0, 1, 2), FLength = new(DuctShape.MinLength, 0.02, 10), FSide = new(-5.1, 0.01, 10), FUp = new(-5.1, 0.01, 10),
-        FRoll = new(-180, 1, 9), FSize = new(0, 1, 2), FIntake = new(0, 1, 2), FTwin = new(0, 1, 1), FJoined = new(0, 0.05, 5), FSymmetry = new(0, 1, 3);
+        FRoll = new(-180, 1, 9), FSize = new(0, 1, 2), FIntake = new(0, 1, 2), FTwin = new(0, 1, 1), FJoined = new(0, 0.05, 5), FSymmetry = new(0, 1, 3),
+        FIntakeSize = new(0, 1, 3);
 
     public static (double X, double Y, double Z) Encode(DuctShape shape)
     {
@@ -82,7 +106,7 @@ public static class DuctCodec
         int at = 0;
         void Put(Field f, double v) { bits |= (UInt128)f.Pack(v) << at; at += f.Bits; }
         Put(FVersion, Version); Put(FLength, s.Length); Put(FSide, s.Side); Put(FUp, s.Up); Put(FRoll, s.RollDeg);
-        Put(FSize, s.Size); Put(FIntake, s.Intake); Put(FTwin, s.Twin ? 1 : 0); Put(FJoined, s.Joined); Put(FSymmetry, s.Symmetry);
+        Put(FSize, s.Size); Put(FIntake, s.Intake); Put(FTwin, s.Twin ? 1 : 0); Put(FJoined, s.Joined); Put(FSymmetry, s.Symmetry); Put(FIntakeSize, s.IntakeSize);
         ulong mask = (1UL << BitsPerAxis) - 1;
         return (1.0 + (ulong)(bits & mask) * Unit, 1.0 + (ulong)((bits >> BitsPerAxis) & mask) * Unit, 1.0 + (ulong)((bits >> (2 * BitsPerAxis)) & mask) * Unit);
     }
@@ -98,7 +122,7 @@ public static class DuctCodec
         double Get(Field f) { ulong k = (ulong)(bits >> at) & f.Max; at += f.Bits; return f.Unpack(k); }
         if ((int)Get(FVersion) != Version) return (new DuctShape(), false);
         var s = new DuctShape(Length: Get(FLength), Side: Get(FSide), Up: Get(FUp), RollDeg: Get(FRoll), Size: (int)Get(FSize), Intake: (int)Get(FIntake),
-            Twin: Get(FTwin) != 0.0, Joined: Get(FJoined), Symmetry: (int)Get(FSymmetry));
+            Twin: Get(FTwin) != 0.0, Joined: Get(FJoined), Symmetry: (int)Get(FSymmetry), IntakeSize: (int)Get(FIntakeSize));
         return (s.Clamped(), true);
     }
 
@@ -133,7 +157,8 @@ public sealed record IntakeMesh(Vector3[] Positions, Vector3[] Normals, Vector2[
 ///     outline (read from the intake's mesh at export, so a hand-edited intake is followed), and
 ///     turns about the path by the roll, all of it by the intake end;
 ///   - more than one duct leave the engine as equal slices of its face, walls between them, and may
-///     run joined as one pipe before they part; each feeds an intake 1/sqrt(their number) the size.
+///     run joined as one pipe before they part; each feeds an intake 1/sqrt(their number) the size, or
+///     the size the player chose (DuctShape.IntakeSize), the loft widening or narrowing to it;
 ///     The first is built and the others are copies of it, mirrored or turned about the engine's axis
 ///     (DuctShape.Symmetry);
 ///   - an inside skin at Wall of the outside, so the engine's face shows down the duct.
@@ -222,7 +247,7 @@ public static class DuctBuilder
         double length = s.Length / k, side = s.Side / k, up = s.Up / k;
         int count = s.Count;
         var (copies, sliceTurn) = Arrangement(s);
-        double r = Casing / Math.Sqrt(count);
+        double r = Casing * s.IntakeDiameter / (2.0 * s.EngineRadius);     // each intake's outlet radius, in engine units
         var end = new (double Y, double Z)[Points];
         for (int i = 0; i < Points; i++) end[i] = (outline[i].Y * r / Casing, outline[i].Z * r / Casing);
         var mesh = new DuctMesh();

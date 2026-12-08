@@ -125,7 +125,7 @@ public sealed record TyreModel(float Radius, float LoadedRadius, float RatedLoad
 /// Brakes: torque up to the most that stops the wheel's share of the static load at 0.5 g (with margin 1.2), proportional to the command.
 ///
 /// Every gear has them now (Rhen, 2026-11-25: "the brakes need some work"). Before, the nose gears had none, and
-/// a craft that stands on nose gear all round, as Rhen's spaceplane does, had no wheel brakes at all. Fitted says
+/// a craft that stands on nose gear all round, as his spaceplane does, had no wheel brakes at all. Fitted says
 /// whether the gear is one drawn with brakes; one that is not still brakes, except where it is a craft's
 /// steering gear at the front (GearParts.Step).
 ///

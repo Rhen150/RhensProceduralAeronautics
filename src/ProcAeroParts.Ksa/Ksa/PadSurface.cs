@@ -47,6 +47,15 @@ internal static class PadSurface
     {
         public double3 OriginCcf, Up, East, North;
         public double Reach;
+        /// <summary>
+        /// The box round all the pad's pieces, in the pad's own frame (X up, Y east, Z north), and whether every piece
+        /// of the pad was one this mod can measure (a box or a cylinder). Only then is the box trusted to rule the pad
+        /// out. Reach alone is a ball round the pad's origin: a 2.4 km runway's ball takes in every stand, shed and
+        /// track piece beside it, and LaunchCatapult's site is 160 such objects. A craft parked on that runway tested
+        /// each wheel against dozens of them every step, about 1 ms a frame (measured 2026-12-07).
+        /// </summary>
+        public double3 Min, Max;
+        public bool Whole;
         public required List<Box> Boxes;
         public required StaticObject Object;
     }
@@ -80,18 +89,30 @@ internal static class PadSurface
             {
                 if (location is not LandmarkReference { IsLaunchPad: true } pad || pad.GetStaticObject() is not { } obj) continue;
                 var list = new List<Box>();
-                Add(list, obj.Template.Colliders, double3.Zero, doubleQuat.Identity);
+                bool whole = Add(list, obj.Template.Colliders, double3.Zero, doubleQuat.Identity);
                 foreach (var sub in obj.Template.SubObjectInstances)
                     if (sub.Value is { } value)
-                        Add(list, value.Colliders, sub.Transform?.PositionValue ?? double3.Zero, sub.Transform?.RotationValue ?? doubleQuat.Identity);
+                        whole &= Add(list, value.Colliders, sub.Transform?.PositionValue ?? double3.Zero, sub.Transform?.RotationValue ?? doubleQuat.Identity);
                 if (list.Count == 0) continue;
+                var min = new double3(double.MaxValue, double.MaxValue, double.MaxValue);
+                var max = new double3(double.MinValue, double.MinValue, double.MinValue);
+                foreach (Box b in list)
+                {
+                    // how far the turned box reaches along each of the pad's axes
+                    var e = new double3(
+                        Math.Abs(b.Ax.X) * b.Half.X + Math.Abs(b.Ay.X) * b.Half.Y + Math.Abs(b.Az.X) * b.Half.Z,
+                        Math.Abs(b.Ax.Y) * b.Half.X + Math.Abs(b.Ay.Y) * b.Half.Y + Math.Abs(b.Az.Y) * b.Half.Z,
+                        Math.Abs(b.Ax.Z) * b.Half.X + Math.Abs(b.Ay.Z) * b.Half.Y + Math.Abs(b.Az.Z) * b.Half.Z);
+                    min = new double3(Math.Min(min.X, b.Centre.X - e.X), Math.Min(min.Y, b.Centre.Y - e.Y), Math.Min(min.Z, b.Centre.Z - e.Z));
+                    max = new double3(Math.Max(max.X, b.Centre.X + e.X), Math.Max(max.Y, b.Centre.Y + e.Y), Math.Max(max.Z, b.Centre.Z + e.Z));
+                }
                 pad.GetAxesCcf(out double3 up, out double3 east, out double3 north);
                 double reach = 0.0;
                 foreach (Box b in list) reach = Math.Max(reach, b.Centre.Length() + b.Half.Length());
                 pads.Add(new Pad
                 {
                     OriginCcf = pad.ForwardCcf * (body.MeanRadius + body.GetTerrainHeightFromDirCcf(pad.ForwardCcf)) + up * obj.GroundOffset,
-                    Up = up, East = east, North = north, Reach = reach, Boxes = list, Object = obj,
+                    Up = up, East = east, North = north, Reach = reach, Min = min, Max = max, Whole = whole, Boxes = list, Object = obj,
                 });
                 boxes += list.Count;
             }
@@ -100,20 +121,23 @@ internal static class PadSurface
     }
 
     /// <summary>The pieces of one collider list, placed as StaticObject.AddColliders places them.</summary>
-    private static void Add(List<Box> into, List<ColliderModule.Template> colliders, double3 position, doubleQuat sub2Asmb)
+    /// <summary>False if any piece was of a kind this mod does not measure, and so is not in the list.</summary>
+    private static bool Add(List<Box> into, List<ColliderModule.Template> colliders, double3 position, doubleQuat sub2Asmb)
     {
+        bool whole = true;
         foreach (ColliderModule.Template group in colliders)
             foreach (ColliderTemplate c in group.Colliders)
             {
                 double3 half;
                 if (c is BoxColliderTemplate box) half = 0.5 * new double3((double)box.LengthX, (double)box.LengthY, (double)box.LengthZ);
                 else if (c is CylinderColliderTemplate cyl) half = new double3((double)cyl.Radius, 0.5 * (double)cyl.LengthY, (double)cyl.Radius);
-                else continue;
+                else { whole = false; continue; }
                 doubleQuat turn = QuaternionEx.CreateFromXyzRadians(c.Collider2Asmb.ToDouble3());
                 double3 centre = position + (c.LocationAsmb.ToDouble3() + c.ShapeOffsetCollider.Transform(turn)).Transform(sub2Asmb);
                 into.Add(new Box(centre,
                     double3.UnitX.Transform(turn).Transform(sub2Asmb), double3.UnitY.Transform(turn).Transform(sub2Asmb), double3.UnitZ.Transform(turn).Transform(sub2Asmb), half));
             }
+        return whole;
     }
 
     /// <summary>
@@ -135,6 +159,12 @@ internal static class PadSurface
             if (d.LengthSquared() > (pad.Reach + lift + depth) * (pad.Reach + lift + depth)) continue;
             // The pad's own frame: X up, Y east, Z north. The ray starts the lift above the point and goes down.
             var o = new double3(double3.Dot(d, pad.Up) + lift, double3.Dot(d, pad.East), double3.Dot(d, pad.North));
+            // The ray goes straight down the pad's X from o, lift + depth long. Off to the side of every piece, or
+            // wholly over or under them: nothing to hit, and not inside one. A hand's width to spare.
+            const double Spare = 0.1;
+            if (pad.Whole && (o.Y < pad.Min.Y - Spare || o.Y > pad.Max.Y + Spare || o.Z < pad.Min.Z - Spare || o.Z > pad.Max.Z + Spare
+                              || o.X < pad.Min.X - Spare || o.X - (lift + depth) > pad.Max.X + Spare)) continue;
+            using var perfZone = Perf.Zone(Perf.PadRay);
             if (!_ownBoxes && pad.Object.CollisionShape.Exists)
             {
                 try

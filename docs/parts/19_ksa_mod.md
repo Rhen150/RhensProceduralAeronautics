@@ -78,6 +78,7 @@ goal they don't need lights". Against a stock KSP gear's right-click menu:
 | Brakes on/off, brake strength 0 to 200% | `GearTuning.Brakes`, `BrakeGain` | built, offline tests |
 | Steering on/off, invert | `GearTuning.Steering`, `SteerInvert` | built, offline tests |
 | Steering angle limiter | `GearTuning.SteerLimit` (share of travel) | built, offline tests |
+| Taxi motors (not in KSP's gear; Rhen, 2026-12-05) | `GearRuntime.TaxiPull`, the `drive` argument of `Step`; `GearKeys.Taxi`; the yellow TAXI button on the flight panel's WHEELS tab | in the game since 2026-12-05 |
 | Spring and damper strength | `GearTuning.Spring`, `Damper` (multiples of design) | built, offline tests |
 | Friction control | `GearTuning.Friction` (multiple of mu 0.8) | built, offline tests |
 | State kept in the save | `GearStore`: `My Games/Kitten Space Agency/ProcAeroParts/gear.json`, by vehicle Id and gear ordinal; a gear saved up loads up (`RetractSequencer.Snap`) | built, not yet run |
@@ -416,3 +417,739 @@ new paces: on the glide path within a few metres, 3-4 m/s sink, touch-down and r
 
 Note for anyone flying at Kilimanjaro: the runway's 130 heading points almost at the summit (15 km, 2.2 km higher);
 at a 5-6 degree climb a straight climb-out meets the mountain. Turn right (south-west) after take-off.
+
+## The flight panel and the editor window redrawn (2026-12-04)
+
+Rhen's brief, from the concept boards: the flight panel in SpatialHud's look (white text on a see-through black
+backing, sharp corners, one font) but not depending on SpatialHud, which is a separate mod; as streamlined as
+possible, with optional detail only under the pointer; one menu with tabs; and the editor's list of parts made an
+outliner.
+
+**Flight panel** (`FlightHud.cs`, rewritten). One panel with five tabs: FLY, AUTOPILOT, SURFACES, WHEELS, JETS. A
+tab only shows if the craft has what it is about.
+
+- FLY: the flying mode in one row, MANUAL / RATE / HEADING / AUTOLAND (MANUAL is the assist off; it was "YOU" in the
+  first drafts, and Rhen found that unclear). HEADING adds a row with the heading and climb, typed or nudged; the
+  arrows, TAKE CURRENT and LEVEL appear only under the pointer. AUTOLAND engages at once with one strip in reach and
+  lists the strips (distance and bearing) when there are several.
+- GEAR and BRAKE show near the ground (under 600 m, gear down, brake on) or under the pointer. FLAPS and AIRBRAKE show
+  only if a wing answers them.
+- The limiter bars: PITCH always; ROLL and YAW under the pointer or for 4 s after they carried a load. The stall
+  warning is STALL in red past the main wing's stall angle or at the wings' load limit, amber within 3 degrees or
+  above 85 %.
+- JETS: thrust, the air share in amber below 95 %, NO FUEL in red; under the pointer, the fuel time (propellant mass
+  over the summed fuel flow).
+- Any number can be double-clicked and typed (Enter sets, Escape leaves).
+- Every tab but FLY has a button that takes it out as its own panel; BACK on that panel, or a click on its dimmed
+  tab, puts it back. Drag and drop was left for later. Where each panel stands, its size, backing and whether it is
+  out are kept in `flight_panel.txt`.
+
+**Editor window** (`Panel.cs`, `WingPanelUi.Outline`). The stock ImGui window is drawn in the same look: `Panel.Begin`
+pushes the colours and square corners and `Panel.End` takes them off, so the game's own windows are untouched. Every
+`ImGui.End` that closed the mod's window is now `Panel.End`. The section headings no longer fold.
+
+- The outliner lists every wing, gear leg, jet engine, air intake and duct; a mirror pair is one row ("Wings 1+2").
+  Tabs filter it: ALL, WINGS, GEAR, JETS (with "!" when the air is short or a duct is on no engine), CRAFT.
+- Each row has a dot; the picked one an arrow, white text and a thin box of its own. The pointer on a row lights that
+  part and its twin in the editor's view, through `Part.Highlighted` (the game's own unsaved-craft dialog does the
+  same), and puts it out again when the pointer leaves.
+- A click picks the part: its settings open under the list. While one of the editor's move, turn or scale tools is
+  on, the editor's own selection follows too (`VehicleEditor.Selected`; in PLACE mode the editor keeps none). The
+  other way, a part the editor selects, picks up or is clicked on becomes the outliner's pick (`FollowEditor`).
+- Only the picked part's settings show (`WingPanelUi.Focus`, `IsFocus`, `ShowsParts`): the wing, duct and engine
+  sections each check it. A gear row has its "Start retracted" boxes, one per gear unit on the part, and its
+  mirror row.
+
+**CRAFT tab** (`WingFlight.Check`, `WingLift.StallSpeed`). Mass, wing area, stall and lift-off speed (1.15 x stall,
+where the heading hold lifts the nose) at sea level and at the Kilimanjaro airfield's density (0.82), and three
+checks: balance, a surface for each axis, and air for the jets.
+
+- The stall speed is the flight panel's own figure worked out ahead: the wings' summed area x greatest lift x how
+  square they stand to the craft's top, against the weight. Unit test `TheStallSpeedIsWhereTheWingsCarryTheWeight`
+  reproduces SimplePassenger's 98 m/s on NACA 0005. The same 55 m2 on 2412 comes out near 77 m/s, not the 65-67 m/s
+  written above; that figure came from a craft with other changes and was not rechecked.
+- The balance compares the centre of mass with a neutral point taken as the lift slopes' centre (each wing's
+  quarter chord weighted by its area, lift slope and squareness). It leaves out the body's lift and the main wing's
+  downwash on the tail, and the tab says so: a first look, not a stability analysis.
+- Not done yet from the concept board: the wing drawings from above and in section, and the "with another section it
+  would be" comparison.
+
+Rhen judges the look; the in-game screenshots for that are the next step.
+
+## Intakes of their own size (2026-12-04)
+
+Rhen: "make it so the air intakes adapt to the size of the engine with the loft ... if it is a 1m engine with a 2m
+intake it will expand the loft over that distance". The duct's shape has a new last field, `DuctShape.IntakeSize`:
+0 is "matched" (one intake the engine's size, or n intakes 1/sqrt(n) of it, as before, and what every older craft
+file reads as), 1 to 4 make each intake 0.5, 1, 2 or 3 m across whatever the engine. The loft already blended from
+the engine's face to the intake's outline over the duct's length (`DuctBuilder.Build`, `Smooth(t)`), so only the
+intake end's radius changed: `Casing x IntakeDiameter / engine diameter`, in the engine's units.
+
+- The editor's duct section has an "Intake size, each" row and a line giving the intake's size and area against the
+  engine's face.
+- The duct's air for the jets (`JetParts.IntakeArea`) is now its intakes' outlets together (`DuctShape.IntakeArea`),
+  the engine's face when matched. A 2 m intake on a 1 m engine counts four times its face.
+- Tests: `A_bigger_intake_widens_the_duct_from_the_engine_to_it`; the codec round trip and the slot check include a
+  2 m intake on a 1 m engine and a pair of 1 m intakes on a 3 m engine. `PROCAERO_DUCT_OBJ` writes both out as OBJ.
+
+## The flight panel tidied: no hint line, no overlaps, settings that stay (2026-12-04, later)
+
+Rhen: "there's overlapping text, a lot of them need black backgrounds fully covering the text, some of the UI resets
+randomly and some of the text popups make the flight window larger with the details (i say we just get rid of the
+detail text that pops up)". Most of the overlaps in his picture were SpatialHud's (its own README has those). In this
+mod:
+
+- **The hint line is gone** (`FlightHud`: `_hint`, `_hintPane` and fourteen `Hot(...)` calls). It was drawn under the
+  pane and grew the pane's box while the pointer was on a control. `Hot` is left for the heading row only, where
+  hovering shows the arrows.
+- **A separated tab takes the main pane's black.** `PutOut(k)` places a tab pulled out for the first time beside the
+  main pane and copies its scale and backing; a pane's own backing starts at 0.6, not 0.35.
+- **Nothing runs past the pane's edge.** `Fit(text, size, width)` cuts a long name with "..", the wheel detail line
+  wraps, the surfaces row drops its description when it would meet the numbers, and `Number(..., room: true)` keeps
+  room for the hover arrows so a figure does not jump.
+- **A check that finds overlaps.** `HudPen.Seen` records every text box drawn; `FlightHud.Check` reports any two that
+  overlap and any that pass the pane's edge. The bridge command `panel` (args tab, out, hover, check, clear) draws
+  any tab, with every control as if hovered, and answers the faults. Not yet run in a game.
+- **Settings no longer reset on a wing edit.** `FlightStore.For` keys a craft by its wings' count and shapes, so any
+  change to any wing made a new key at the defaults. A new key now takes the limits, the smooth assist and the
+  surfaces' travel of the last stored design with the same number of wings. Not during a `GearScenario` test: a test
+  craft flies on the defaults.
+- **The autolander's glide angle is kept** in `flight_panel.txt` (`glide`); it was 3 degrees at every start.
+
+## The numbers checked against a flying craft (2026-12-04)
+
+Rhen: "look at the wing and engine aerodynamics and thrust numbers, we need to verify that the numbers are accurate.
+right now things feel a bit slow". Read from his own running craft over the bridge (`telemetry`, `wings`), nothing
+launched: 17.1 t, two 1 m turbofans at full throttle, seven wings (85 m2), level at 5,500 m, 131.7 m/s, Mach 0.41,
+angle of attack 4.9 degrees, gear stowed, speed steady to 0.0005 m/s2.
+
+| | in the game | a real one | verdict |
+|---|---|---|---|
+| wings' drag, all seven | 5.3 kN (drag area 0.87 m2) | the same model as the textbooks: profile 0.007 to 0.0084, induced at span efficiency 0.8 | right |
+| wings' lift | 114 kN of the 168 kN weight | | right; the body carries the rest, see below |
+| lift slope, the 16 m wing (aspect ratio 20.6) | 6.14 a radian | Helmbold: 6.19 | right |
+| greatest lift coefficient | 1.20 at 12 % thick, 0.85 at 5 % | 1.2 to 1.35 for a 12 % wing, 0.9 for a thin one | right |
+| turbofan, standing, sea level | 46 kN at 1 m | 58 kN a m2 of fan: 46 kN | right |
+| turbofan's fuel for thrust | 10 mg/N/s standing, 13.5 here, 16.8 at Mach 0.8 | CFM56-7B: 10 and 17 | right |
+| turbofan's thrust at this height and speed | 26.4 kN, 57 % of standing | 38 % (Mattingly's high-bypass lapse: pressure ratio x (1 - 0.49 sqrt M)); 19 % at Mach 0.8 and 11 km against the model's 32 % | half as much again as a real one |
+| **the body's drag (KSA's own)** | **about 44 kN, drag area 7.3 m2** | **0.5 to 0.6 m2 for a 2 m fuselage and two nacelles: 3 to 4 kN** | **twelve times too much** |
+| the body's lift (KSA's own) | about 50 kN at 4.9 degrees | 3 kN (slender body, 2 x angle x base area) | fifteen times too much |
+
+So "slow" is real and it is the fuselage. The cause is the one `GearDrag` already names for the gear pods: KSA's
+pressure law is a supersonic one and treats every speed under Mach 1.3 as Mach 1.3 (`LocalInclinationLaw`: `mach =
+MathF.Max(mach, 1.3f)`). A nose is charged its Mach 1.3 cone pressure, every rear-facing face a base pressure of
+-0.59, and a cylinder at an angle lifts like a plate. With a real body's drag this craft would have about 2 m2 of drag
+area in all, not 8.6, and would fly near Mach 0.8 on the same thrust.
+
+Nothing was changed. The fix is a decision for Rhen: the body's forces under Mach 1 are the game's, for every
+craft, rockets included. The ways open are (a) to leave the game's law and take the body's parts of a winged craft
+out of it, as the wings, pods and ducts already are, with a drag of the mod's own (skin friction on the wetted area
+and a base term); or (b) to scale the game's body force under Mach 1 for a craft that has this mod's wings. The
+turbofan's thrust at height should be looked at in the same pass: with the body's drag put right, the generous lapse
+would make every craft a good deal faster than a real one.
+
+**More strips.** A wing is flown as 6 strips (`WingFlight.Slices`). Timed offline (`WingLift.At` for every strip of
+this craft's seven wings): 1 microsecond at 6 strips, 2 at 12, 5 at 24, 10 at 48, each time the game asks for the
+forces. So 12 or 24 cost nothing that could be seen. They also change nothing in steady flight: this craft's lift
+is 113.8 kN at 6 strips and 114.0 at 24. What more strips would sharpen is how a stall spreads along a twisted wing
+and the roll damping, both already within a percent or so at 6. What 6 strips do not give, and 24 would not either, is
+the fall of lift toward the tip: every strip uses the whole wing's lift slope. That needs a lifting-line solve, not
+more strips.
+
+## Lift that falls toward the tip, and 24 strips (2026-12-04)
+
+Rhen: "is there a way to make lift fall off towards the wing tip? I assume that also depends on the taper of the wing",
+then "go ahead and make the schrenk's rule with 24 strips".
+
+- **The rule** is `WingLoad.Schrenk` (`src/ProcAeroParts/Physics/WingLift.cs`, game-free): a strip's share of the wing's
+  lift slope is `1/2 (1 + ellipse chord / wing chord)` at its place along the span, scaled so the whole wing lifts
+  what it did. It is carried on the strip's section as `WingSection.Load` and multiplies `WingLift.Slope` under Mach
+  0.85, going out by Mach 1.25 (a supersonic wing's lift goes with its chord). A strip with a share over 1 reaches
+  its greatest lift coefficient sooner, so the stall starts where the planform says: at the root of a rectangular
+  wing (1.14 there, toward 0.5 at the tip), well outboard on a wing tapered to a fifth, and nearly everywhere at once
+  on one tapered to 0.45.
+- **Which panels make one wing** is `WingFlight.Loads`. A panel carries on from another when its root's quarter-chord
+  point is at that one's tip (within 0.2 m and 0.35 of its own root chord) and the two run the same way (dot over
+  0.8). The chain is one wing: the fall is at the last panel's tip only, and every strip in a chain of two or more
+  takes the chain's aspect ratio, `2 L2 / S`. Before this, two 5 m panels end to end flew as two stubby wings. A lone
+  panel keeps its own aspect ratio, so craft built of single panels lift as they did. The chain's root is taken as the
+  middle of the craft, as a panel's aspect ratio always has; the fuselage between a pair of roots is not counted.
+- **Worked out once** for a craft's set of wings (`State.Flown`, under `State.LoadKey`, a mark of the wings' count and
+  shapes), and again when a wing is reshaped, added or lost. Nothing is added to a physics step but the copy of 24
+  section references a wing.
+- **24 strips** (`WingFlight.Slices`, was 6).
+- `Flight.StallAlphaDeg` is now the angle at which the biggest wing's first strip stalls, not its root's.
+- The bridge's `wings` readout has each strip's `load` and the wing's `aspect_ratio`.
+- A tip wider than the root is not a shape a panel can have (`WingPanelShape.MaxTipShare` is 1), so "inverse taper"
+  is not there to be flown yet.
+- Tests (`WingLiftTests`): the shares move lift and make none; a rectangular wing falls from 1.14 to under 0.66; a
+  0.45 taper is even to 5/6 of the span; a 0.2 taper works hardest outboard; less taper puts more lift outboard; two
+  panels end to end are loaded as the one wing they make, with no fall at the joint; a loaded strip stalls sooner and
+  the spread is gone supersonic.
+- Not yet flown in the game. What to look for: `wings` on a craft with a two-panel wing shows the pair's shared
+  aspect ratio and loads that run on across the joint; a rectangular wing drops its nose at the stall and does not
+  roll off; the limiter's figures (`GAvailable`, from area x greatest lift coefficient) now read a few percent high,
+  since the strips no longer all reach their greatest lift at one angle.
+
+## The FLY tab keeps its height (2026-12-04)
+
+Rhen: "for the proc aero menu there is still some menus that change the window height on hover". The gear and brake
+row was drawn near the ground, with the gear down, or under the pointer; the roll and yaw bars while they carried a
+load, for four seconds after, or under the pointer. So the panel grew as the pointer came onto it. All three are now
+always drawn when the craft has gear and wings. Nothing in a panel depends on the pointer but the arrows and chips
+inside a row that is already there (`Number(..., room: true)`, the heading row's LEVEL and CURRENT).
+
+## The heading hold shows what it is doing (2026-12-04)
+
+Rhen: "for heading the pitch adjustment isn't intuitive as to what it's doing". In HEADING mode the pitch keys turn a
+number, the climb wanted (an angle of the craft's path), and the craft follows. Nothing showed whether it was there
+yet, or what the angle was worth. Asked how the control should work (a height to go to, a climb rate, both, or the
+angle shown better), he chose to keep the angle and show it:
+
+- The FLY tab's heading row has a line under it, always there in HEADING mode: `now 265, climbing +1.2 deg, +2.8 m/s`,
+  the heading and path angle the craft has now (`HeadingHold.NowHeadingDeg`, `NowClimbDeg`) and its climb in metres a
+  second. The climb wanted has no unit of its own: with `deg` its arrow met the CURRENT chip by 3 px (found by the
+  `panel` check); the line under it carries the unit.
+- SpatialHud's navball draws a diamond (amber at first, large and pink since later on 2026-12-04) at the heading and climb wanted (its `HoldWanted`, which reads
+  `HeadingHold.Heading`, `HeadingDeg`, `ClimbDeg` and `CommandFor(vehicle)` by name). The keys move the diamond; the
+  flight path mark follows it. **Those four names are now read by another mod: renaming them breaks the diamond,
+  silently.**
+- A number with arrows keeps its place as wide as the longest it gets (`Number(..., widest:)`), the number at the
+  right of it, so the arrow that raises it does not move when the number gains a digit (Rhen: "when going from
+  single digit to multi digit the arrow that you click to increase climb changes position"). Given to the climb
+  (`-30`), the keys' rate (`45`) and the glide angle (`12.0`); the others never change length.
+
+## The flight panel after the mock-up review (2026-12-04)
+
+Rhen asked for mock-ups of every panel "to look like how you think they should look", went through them
+(https://claude.ai/artifact/RnSRgf7rf6xcfi7Trg1Cpk) and then said to build the flight panel from them. Three rules
+came out of the review. They hold for every tab of `FlightHud.cs` and for any panel added later.
+
+1. **Few words.** A label is one or two words. Rhen: "in general the menus are a bit too wordy".
+2. **An explanation shows only under the pointer and never changes a panel's size.** Rhen: "it shouldn't make the
+   menu taller (you can put it between pitch and 1.2g for example)". In the code: `Hint` draws a line of small text
+   in room a row already has, and leaves it out (and notes a fault while the `panel` check runs) when it does not
+   fit. `LimitRow` and `Setting` show it in place of the row's bar and numbers while the pointer is on the row's
+   **name**. A row has no other room for it.
+3. **The standard flight term, never a homemade description.** Rhen is at home with aviation and engineering terms and
+   found the plain-word versions odd ("'the wings can carry 6.1g now' is a very odd way to phrase it"). So: MAX
+   BANK, TURN RATE, G LOAD, GLIDE SLOPE, RECIPROCAL, MAX DEFLECTION, SPRING RATE, DAMPING, FUEL FLOW, ENDURANCE, Q for
+   dynamic pressure, "stall protection", "centerline", "final", "go-around".
+
+What changed, tab by tab:
+
+- **FLY, every mode.** FLYING is MODE.
+- **FLY, HEADING.** Two lines, as before. The first names the targets (HEADING, CLIMB). The second has each target
+  in white with its arrows under the pointer and, beside it in grey, the value flown now as a bare number. The
+  `now 265, climbing +1.2 deg, +2.8 m/s` line is gone (Rhen: "the heading 'now 130' only should say '130' same with
+  climb"); the climb rate in m/s went with it, and SpatialHud's strip shows that. LEVEL is gone: it set the climb to
+  0, which the climb's arrows do (Rhen: "does level off set it to 0? if so it's not really necessary"). CURRENT is
+  SYNC, boxed and always there.
+- **FLY, HEADING, the limits.** The three axis limiters are not drawn in this mode. In their place: TURN LIMITS with
+  GENTLE (30 deg, 1.5 deg/s), NORMAL (55, 3.0: the hold's defaults) and SHARP (60, 6.0), and CUSTOM lit when the two
+  numbers match none (`FlightHud.TurnPresets`); then three rows, BANK, TURN RATE and G LOAD, each "now / limit". A
+  drag on the bar or the limit's number moves `HeadingHold.MaxBankDeg` or `TurnRateDeg`; a double-click types it. The
+  turn rate now is the track's change between frames, smoothed over half a second (`TrackTurn`). **The hold has no
+  g limit of its own**: G LOAD's limit is 1 / cos(max bank), the load of a level turn at that bank. It follows the
+  bank and cannot be set. The tick above the bar is the most available (`Flight.GAvailable`).
+- **FLY, the other modes.** PITCH, ROLL and YAW as `LimitRow`s: name, bar, now / limit, unit, and a LIMIT word that
+  switches the limit (it was a click on the name, with nothing to say so). The limit's number is amber like its tick.
+  YAW still shares the pitch limit's g (`FlightStore.Craft.MaxG`); its explanation says so.
+- **AUTOPILOT.** One setting a row (`Setting`): MAX BANK, MAX TURN RATE, SLEW RATE (the rate the yaw and pitch keys
+  move the targets, `HeadingHold.KeyRate`), GLIDE SLOPE. FROM THE OTHER END is RECIPROCAL. STOP THE LANDING is CANCEL
+  AUTOLAND.
+- **SURFACES.** MAX DEFLECTION; RESET and RESET ALL for the travel cut back; the last line gives Q.
+- **WHEELS.** SPRING RATE, DAMPING, FRICTION, BRAKE FORCE, STEER LIMIT; GEAR DOWN; RESET for the design values. The
+  picked leg's state is two fixed lines. It was one sentence wrapped onto as many lines as its numbers needed, which
+  changed the panel's height with them.
+- **JETS.** FUEL FLOW and INTAKE columns, a TOTAL row, and ENDURANCE (propellant mass over the summed flow) always
+  drawn, reading "no fuel flow" at idle.
+- **The hold's and the autolander's words** (`HeadingHold.Why`, `Easing`, `Takeoff`; `AutoLand.Status`) follow rule 3.
+  Nothing reads them but the panel, the bridge's `hold` answer and the tests' report lines.
+
+The `panel` bridge command has a new argument, `hints`: every row's explanation drawn in place of its values, so
+one picture shows them all and the check notes any that does not fit.
+
+Checked in the game the same day (SimplePassenger_006 in the air, 1920 x 1080 test window, Rhen's own panel
+scale): FLY in HEADING and in RATE, AUTOPILOT, SURFACES, WHEELS and JETS, each with and without `hints`; the check
+noted no fault. **Not checked:** the wheels' two fixed lines (changed after the launch), a craft with flaps and an
+airbrake on the switch row, AUTOLAND flying, dragging and typing the limits by hand, and any panel scale but that one.
+
+Left out of what the mock-ups showed, for room in a 330 px panel: the `<` `>` steppers beside each limit on FLY (a
+drag or a double-click sets it), a thrust bar per engine on JETS, and the climb rate beside the climb.
+
+## Taxi motors (2026-12-05)
+
+Rhen: "can we make the gears driven with a taxi button on the wheel tab? make it yellow and slightly larger
+and prominant". Until then the wheels only rolled, steered and braked, and a craft needed thrust to move.
+
+- **Physics** (`GearRuntime.TaxiPull`): a motor in every wheel. Each pulls with up to 0.15 of the load on its
+  wheel (`TaxiTraction`), at full pull to half of `TaxiSpeed` (20 m/s), then at constant power, faded out over
+  the last fifth. So any craft gains about 1.5 m/s every second on level ground and settles at 18 m/s. The pull
+  is added to the free wheel's grip and kept within the tyre's friction circle. With the brake on there is none.
+  Asked astern while rolling ahead, the motors slow the craft.
+- **Which way** (`GearParts.Step`): toward the craft's nose (`NoseAndTop`), whatever a part's own forward is, so
+  a gear fitted back to front does not pull against the others. Every gear down drives. No pull on a step too
+  long for the springs (a time warp of 4x and up, `Hold`).
+- **Command** (`GearKeys`): with TAXI on, the game's pitch keys drive, as W and S drive a KSP rover: pitch down
+  ahead, pitch up astern. Only under 25 m/s over the ground (`TaxiCutOut`), so a flare held after touchdown asks
+  the motors for nothing. The switch is not kept across sessions. A command wakes a parked craft
+  (`GearPrepareHook`), as thrust does.
+- **Button** (`FlightHud.TaxiButton`): first row of the WHEELS tab, the panel's one filled button: a yellow
+  outline with larger letters while off, solid yellow with dark letters while on. Beside it the speed over the
+  ground while on, and "pitch keys drive the wheels" while the pointer is on it.
+- **Bridge** (`taxi`): `on`, `drive` (-1 to 1, held in place of the keys), `release`, `brake`.
+
+Checked: `GearTaxiTests` (six, offline, at 1/60 s). In the game, JetTest_006 (26.8 t) on the Kilimanjaro runway,
+engine off: from rest to 4.7 m/s in three seconds along its heading, 17.2 then 18.0 m/s later, slowing to 15.4
+with the command astern. The panel's own check found no words over one another. Picture
+`ksa_20261205_091159_5120x1392.png`.
+
+Not checked: the pitch keys themselves (the bridge's held command stood in for them), a craft with gear fitted
+back to front, and a slope.
+
+## The flight recorder, and the roll at the stall (2026-12-05)
+
+Rhen: "the wings seem to cause a spontaneous roll, likely due to stall characteristics", then "investigate
+the roll issue, whether it be control surfaces or assists getting confused or an aerodynamic bug". What was
+found, the measurements and the fixes to choose from are in `docs/OPEN_ISSUES.md`, issue 1. In short: the roll
+is autorotation at the stall, on every wing that is not a delta, and neither RATE nor the plain stick keeps a
+craft below its stall angle. The investigation changed no flight behavior; the fix that followed is the next
+section, "The stall limiters".
+
+What the investigation added to the mod, all of it measuring only:
+
+- **`FlightRecorder`** (`Ksa/FlightRecorder.cs`), stepped from the end of `WingFlight.Prepare` for the
+  controlled craft: a ring of 9,000 physics steps, written as a CSV by the bridge's `record` command or by its
+  own watch for an uncommanded roll (`procaeroparts_roll_*.csv` in the game's logs folder, newest thirty
+  kept). The stall margins are read from the wings as they were flown at the step before: `Prepare` has just
+  made this step's wings afresh, and no air has met them yet (read from the fresh ones, every margin came out
+  the same constant).
+- **`WingFlight.Sum.Roll`, `RollMoment`, `SurfaceRollMoment`**: the wings' moment about the craft's nose at
+  the last derivative, summed in `Apply`, all of it and the surfaces' part.
+- **`WingFlight.AssistMode`, `HoldCaptured`, `HoldError`, `HoldTrim`**: the assist's private state, copied out
+  each step for the recorder.
+- **Bridge**: `record` (`name`) and `jetair` (`supply` 0 to 1, -1 to give the intakes' own back; it sets
+  `JetParts.TestSupply`, as the scenarios do).
+
+Bank in the recorder is right wing down positive, the same sign as the roll rate. `WingFlight.Bank`'s lean is
+the other way (it is the stick that would level the wings).
+
+## The stall limiters (2026-12-05)
+
+Rhen, after the investigation above: "make fixes and test until the problem is gone, unless the problem is
+purely physics and everything is actually accurate." The flights, the table of results and what is left are in
+`docs/OPEN_ISSUES.md`, issue 1. This section is how the fix works and where it lives.
+
+The idea: every uncommanded roll began with the wing past its stall angle, so the craft is kept from getting
+there. Four pieces, all in `WingFlight.Prepare` after the G limiters, all acting on the command whether the
+stability assist is on or off.
+
+### The measure: a strip's "share"
+
+A strip's angle of attack from its zero-lift angle, over the angle at which it stalls (`WingLift.At`'s
+`effective` over `stallAt`). 1 is the stall. `Flight.Alpha.Up` and `Flight.Alpha.Down` are the highest and lowest among
+the main wing's strips, signed toward the craft's top. They are the strips' own figures wherever they stand, not
+clamped at zero: clamped, a push was not seen coming until the wing was already loaded the other way, and the
+Viper stalled inverted at -1.2.
+
+**The share on another mod's display.** `WingFlight.StallShare(Vehicle)` gives the larger of the two shares
+for a display, and not a number when there is nothing to say (no wings, a wheel on the ground, under 10 m/s,
+Mach 2 or more, or wings that could not carry a twentieth of the weight here). SpatialHud's top strip finds it
+by name and colours its speed from it: amber with BUFFET from 0.8, red with STALL from 1 (Rhen, 2026-12-05:
+"yellow for close, red for stall"; `SpatialHud/src/HudGlance.cs`). Keep the method's name, its one argument
+and its double. Its gate is wider than the limiters' own on purpose: a craft hanging at 20 m/s is past what
+the limiter can do and is exactly what the pilot should be told has stalled.
+
+### `AlphaGuard` (`src/ProcAeroParts/Physics/AlphaGuard.cs`): the limiter itself
+
+One class, used twice: `Flight.Alpha` on the pitch stick with the shares above, and `Flight.Slip` on the yaw
+stick with the sideslip angle over `WingFlight.SlipLimitDeg` (10 degrees) as its share and `Hold = SlipHold`
+(0.8, so about 8 degrees). Its own summary holds the full working and the three designs that came before it;
+in short:
+
+- The caller gives `PerStick` (the shares a full stick adds, from the wings' restoring moment against the
+  surfaces') and `Swing` (how fast the craft rocks about that axis when let go, radians a second, from the same
+  restoring moment and the craft's inertia).
+- From those the limiter keeps a model of what the stick has done so far: the stick as let through, slowed as
+  the surfaces are and then as a craft of that swing answers. The share less the model's is what the stick did
+  not do (the trim, the speed going, a roll turning sideslip into angle of attack).
+- The stick is let go as far as the room from that balance to the limit, less what is on its way (the share's
+  rate over a lead of at least 0.4 s and at least 1.2 over the swing).
+- It may push past center (`Push`), and lets go when the share is on its way back.
+- `Trim` (1 to 2) learns a craft that is livelier than its wings say, from small overshoots only.
+
+`tests/ProcAeroParts.Tests/AlphaGuardTests.cs` (34 cases) flies it against a damped spring: a full pull, a craft
+slowing with the stick centered, a stick thrown from stop to stop, slow-swinging craft, a swing misjudged by a
+quarter, a balance moved from outside, and the Blackbird's case (a balance thrown back as the stick lets go).
+
+### Where each piece is switched
+
+- **Angle of attack**: `FlightStore.Craft.LimitAlpha` (default on), the FLY tab's "Limit angle of attack".
+- **Sideslip**: `FlightStore.Craft.LimitSlip` (default on), the FLY tab's "Limit sideslip", with a line under it
+  showing the sideslip, the limit, whether it is cutting and the roll cut.
+- Both run only when `WingBorne` (the wings can carry over 0.3 g and Mach is under 2), over 20 m/s, with no
+  wheel touching, and not while `HeadingHold` or `AutoLand` is flying (both keep their own stall margin and were
+  tuned without this). Otherwise `Rest` is called, which forgets everything but `Trim`.
+- A craft flown by a test's `TestLimit` has both off, so the older G-limiter scenarios measure what they did.
+
+### The engine gimbal (`GimbalCalmHook.SetHold`)
+
+The game's flight computer swings a vectoring nozzle from the yaw key by itself. With the rudder cut and the
+nozzle not, the Viper at 65 m/s still reached 33 degrees of sideslip. `Flight.GimbalFree` goes to 0 in 0.15 s
+while the sideslip limiter is cutting and back to 1 in 0.6 s, and the hook multiplies the gimbal by it. This
+hold applies in Manual too; the hook's older per-craft factor still applies only with the assist on.
+
+### The roll cut for sideslip (`Flight.RollForSlip`)
+
+A roll at an angle of attack builds sideslip (sideslip rate is about roll rate times the sine of the angle of
+attack). When the sideslip, looked 0.3 s ahead, is past `SlipHold` and the roll being asked for is the one
+feeding it, the roll command is scaled down, to nothing at 0.4 of a share over.
+
+### Tuning and reading it
+
+- Bridge `alphalimit`: `on` (true, false, or "craft" for the craft's own setting), `most`, `lead`, `push`,
+  `slip` (the same three values), `slip_deg`, `slip_hold`. It answers both limiters' state, with `swing_rad_s`.
+- `FlightRecorder` columns: `share_up`, `share_down`, `ceiling`, `floor`, `per_stick`, `guard_trim`, `limiting`,
+  `slip_ceiling`, `slip_floor`, `slip_per`, `slip_limiting`.
+- `python tools/flight_csv_show.py <csv>` prints them with the pilot's yaw.
+- The recorder's roll watch also fires on a roll the rudder causes and on the assist unwinding a held bank
+  error. Neither is a stall; check `stalled_l` and `stalled_r` before reading one as a fault.
+
+### Traps paid for
+
+- **A limiter that remembers where the craft balanced goes stale.** Two designs did (see the class summary).
+  One kept pushing rudder against a sideslip that had gone and threw the nose 28 degrees the other way.
+- **Fixed timing does not carry between axes.** The Viper's pitch at 150 m/s swings at about 4 radians a
+  second and its yaw at 65 m/s at 1.2. Everything timed is scaled by `Swing`.
+- **`Trim` must not learn from a departure.** The first version learned 3.9 from a spin the rudder caused.
+- **A memoryless law on sideslip and its rate hunts** (a limit cycle in simulation). Dropped.
+
+## RATE flown on the heading hold's loops, and two faults in the angle-of-attack limiter (2026-12-06)
+
+Rhen, after flying SimplePassenger_016 by hand: "using rate mode it feels like the aircraft doesn't listen to any
+of my inputs and almost has a mind of its own. i think it might need the same roll fix (and pitch fix which is
+new) as the heading."
+
+### What the recording showed
+
+The flight recorder caught that flight by itself (`procaeroparts_roll_20261206_151056.csv` in the game's logs, the
+craft named NewRocket_3 because it was launched from the editor). At lift-off, 104 m/s:
+
+- the pitch-up key was held for 0.2 s as the wheels left and then let go;
+- the angle-of-attack limiter held the command at +0.82 nose-up and let it fall to +0.39 over 1.5 s;
+- 0.9 s in, Rhen pressed the pitch-down key. The assist asked for -1.00. The limiter sent +0.50;
+- the nose rose at 40 degrees a second to 28.7 degrees angle of attack (the wing stalls at 5 to 6), and the craft
+  then rolled at 70 degrees a second with full opposite aileron asked.
+
+So the craft did not listen, and the limiter was why.
+
+### The limiter's two faults (`src/ProcAeroParts/Physics/AlphaGuard.cs`)
+
+1. **`Rest` took a craft on its wheels for one settled on its stick.** The limiter keeps a model of what the stick
+   has done to the wing's share of its stall. While it is off (on the ground) the model was set to the stick as it
+   stood. A pull held on the take-off roll was therefore taken as a craft already flying on that pull. This
+   craft's full elevator is worth eight stall angles (`PerStick` at its cap), so the limiter reckoned the craft
+   balanced 7.6 stall angles nose-down with the stick centred, and at lift-off would not let the stick below
+   +0.86. `Rest(stick, held: true)` now starts the model from nothing done: the surfaces have followed the stick,
+   the craft has not. WingFlight passes `held` with a wheel touching or under 20 m/s, for the rudder's limiter too.
+2. **The model was trusted over the wing.** It held +0.39 of nose-up stick with every strip at 1.8 to 2.8 times
+   its stall angle the right way up. And in the test that followed (SimplePassenger_012 put in the air, which
+   pitches up by itself) it let through a third of the nose-down stick the assist asked for, to guard a stall the
+   other way up that the wing was nowhere near. Now a push is only ever against a share on that side, and a stick
+   is only cut against a share on its side, each as it stands or will stand within the lead.
+
+Tests: `A_pull_held_at_lift_off_is_not_held_on_after_the_stick_is_let_go` and
+`A_wrong_model_never_pulls_a_wing_that_is_loaded_from_below` in `tests/ProcAeroParts.Tests/AlphaGuardTests.cs`.
+All 658 offline tests pass.
+
+### RATE's new law (`src/ProcAeroParts.Ksa/Ksa/RateLaw.cs`)
+
+For a craft flying on its wings RATE is now the heading hold's own loops with the keys in place of its targets.
+The file's header has the reasoning. In short:
+
+| | Before | Now |
+| --- | --- | --- |
+| Pitch key | the whole elevator, then cut by the limiters | a pitch rate, 3 to 12 deg/s, no more than loads the wings to 0.8 of what they carry; the heading hold's rate loop finds the stick |
+| Roll key | the stick (the roll limiter makes a rate of it) | the same |
+| Yaw key | the stick | the same |
+| Keys let go, roll | attitude in space held about the roll axis | the bank against the ground, held where the roll stops |
+| Keys let go, pitch | attitude in space held about the pitch axis | the nose's height over the horizon, with the turn's own pitch rate added in a bank |
+| Keys let go, yaw | attitude in space held about the yaw axis | the rudder holds the sideslip at nothing and follows the turn |
+
+It flies off the ground for 1 s, above 25 m/s, wings able to carry 0.3 g, nose within 70 degrees of level. Anywhere
+else `WingFlight.Assist`'s own law flies as before (the take-off roll, rockets, thin air). It never flies while the
+autolander does. The bridge's `ratelaw` (`on`, `pitch_deg`) switches it for a comparison.
+
+### Flown, 2026-12-06, through the bridge at 2500 m
+
+A throwaway script drove the keys through `python KsaBridge/mcp/server.py cli` (spawn, `hold` on then off to switch the assist on, `stick`, `telemetry`, `record`); the recordings are `procaeroparts_flight_rate_*.csv` in the logs.
+
+| Craft, law | 1 s pull | 0.7 s roll, then hands off | After |
+| --- | --- | --- | --- |
+| SimplePassenger_016, old | +5.3 deg, held | 4.4 deg of bank, drifting to 3.6 in 10 s | bank wandered 1 to 2 deg after each key |
+| SimplePassenger_016, new | +2.9 deg, held within 0.2 | 5.6 deg, held to 0.01 | bank back to 0.0 after the opposite key |
+| SimplePassenger_016, new, 4 s roll | | 29.6 deg held for 14 s, nose held, heading round at 2.2 deg/s | a pull in the turn raised the nose 6.5 deg and it held; rolled out to 1.5 |
+| Showcase_Viper, new, 170 to 310 m/s | +8 deg | 59.3 deg held | nose wandered about 1.5 deg while it gained 80 m/s |
+| Showcase_Concordia_005, new | +3.2 deg | 12.6 deg held | all held |
+
+Not flown: a take-off from the runway (the bridge cannot drive one; the limiter's lift-off fault is covered by the
+offline test only), a landing, the cabin flyers, time warp, anything supersonic.
+
+### What the same flights showed about Rhen's craft, not mended
+
+- **SimplePassenger_016's roll.** A full roll key gives 8 degrees a second at 124 m/s. The ailerons move 8 degrees
+  and the limiter is not cutting them (`roll_authority` 1.0). That is the craft: 34 m of span and small ailerons.
+- **Its pitch.** A full pull gives about 4 degrees a second, which is already 1.9 g at that speed; the wings carry
+  2.9. The elevator is far stronger than the craft is stable (a full stick is worth more than eight stall
+  angles), so nearly all of a pull is cut.
+- **With the assist off it does not fly hands off** when put in the air at 110 m/s and 80 % throttle: it pitches
+  down, faster and faster, through -37 degrees angle of attack in 4 s. With the assist on it trims with +2 degrees
+  of elevator and is steady. SimplePassenger_012 does the opposite (up, 65 degrees a second each second).
+- **Three fins in one place.** `wings` lists four fin panels on both craft: one on one side and three at the same
+  spot on the other (012: three at y = +3.8, 016: three at y = -3.7). The editor's own check on 012 said the same
+  another way ("5 pairs, the furthest copy moved 739.7 cm": 7.4 m is the distance between the two sides). Not
+  looked into. See `docs/OPEN_ISSUES.md`.
+
+## The take-off nosedive in RATE: the limiter on the runway, at lift-off and far under the stall (2026-12-06, later)
+
+Rhen, SimplePassenger_016 from Cape Runway 09R in RATE: "i just pulled up off the runway and everything was good,
+then i tried to pull up a bit more and the elevators clearly didn't listen and i nosedived." And while it was
+being worked on: "to me it reads as if the limiter was stopping me from doing something that needed to be done
+which was to nose up."
+
+His flight left no recording: the recorder wrote by itself only for an uncommanded roll. It now also writes for
+a pull that is not answered (`FlightRecorder.WatchPull`: the pitch stick held up and the nose going down at more
+than 2 degrees a second for 0.7 s, in the air; same file name, `procaeroparts_roll_<time>.csv`, the note says
+which).
+
+### Flown through the bridge to find it
+
+A take-off can be flown through the bridge after all: `spawn` on `site:Cape_Runway_09R` with `throttle=1` and
+`stage=true`, `hold` on then off for RATE, then `stick pitch=1` at the speed wanted. The recordings are
+`procaeroparts_flight_takeoff_1` to `_9.csv` in the game's logs.
+
+- A rotation at 95 to 100 m/s with pulls of 2 to 4 s afterwards flew cleanly, at full and at half throttle, gear
+  down and up (takeoff_1 to _4). Slowed to 50 m/s in a steep climb, the limiter held the wing at its stall and the
+  nose came down by itself at 3.5 degrees a second, 40 degrees in all, and was held again at -6. That is the
+  craft out of speed, not a fault.
+- **A pull held from 63 m/s crashed (takeoff_5).** Three things, in order:
+  1. On the runway the limiter is off, so the pull key was the whole elevator. The craft rotated at 21 degrees a
+     second and left the ground at 7.9 degrees of angle of attack (it stalls at 5.9), going on to 15.6. A wing
+     dropped to 32 degrees of bank.
+  2. The limiter pushed the nose down at 13 degrees a second, and then, with the wing at 0.2 to 0.45 of its stall,
+     14 m up and the pull key held, let 0.06 to 0.15 of the stick through for two and a half seconds.
+  3. RATE's new law took the 32 degrees of bank it found a second after lift-off as the bank to hold, and held
+     it. A wing tip met the runway.
+
+### What was changed
+
+| Where | Before | Now |
+| --- | --- | --- |
+| `AlphaGuard.Ground`, called from `WingFlight` with a wheel on the ground above 20 m/s (not while the heading hold or the autolander flies) | the pull key was the whole elevator | a pull is cut by the measured share and its rise 0.8 s ahead: all of it 0.15 under the limit, none at the limit, a push past it |
+| `AlphaGuard.Limit`, with `Power` (the pitch acceleration of a full stick over the stall angle, set by `WingFlight`) | the stick let through was the one whose settled share is under the limit: `PerStick` is 6 to 8 on this craft, so a tenth of the stick | besides that, one line each side: what is left under the limit 0.8 s ahead, times `min(1.5, 2.5² / Power)`. Over the line the stick is let through for what is left; under it the stick is pushed for what the share is over |
+| `PerStick` and `Swing` in `WingFlight` | from the wings' restoring moment alone | from that plus the pitch damping of a craft whose path is bending (the manoeuvre margin). On this craft it took `PerStick` from the cap of 8 to 6.4: its elevator really is that strong |
+| `RateLaw`, taking over a second after lift-off | held the bank it found | holds wings level until a roll key is pressed |
+
+Rhen's reading was the right one for the second fault, and the line over the limit is the answer to it: far under
+the stall the limiter now lets the stick through. The push under the line is for the first fault only (a wing
+already past the limit, or about to be).
+
+### The same take-off afterwards (takeoff_9)
+
+A pull held for 5 s from 64 m/s: the rotation slowed to 4 degrees a second on the runway, the craft left the
+ground at 0.81 of its stall and peaked at 0.96, the nose rose without a break from 1.4 to 15 degrees (the least
+pitch rate was +0.8 degrees a second), the load stayed at 1.08 g or more, the bank at 0.1 degrees. Two more pulls
+took the nose to 22 and 36 degrees and it was held there. No "pull not answered" was recorded. Before the last
+of the changes (takeoff_8) the nose still dipped 6 degrees for two seconds after lift-off with the pull held.
+
+The key presses of the earlier section flown again on Showcase_Viper, Showcase_Concordia_005 and
+SimplePassenger_016 in the air: all steady, banks and noses held as before. On SimplePassenger_016 a push now
+overshoots to -7.6 degrees a second, where it was -12.
+
+Tests: `A_pull_far_under_the_stall_is_let_through_on_a_craft_that_barely_restores_itself` and
+`The_whole_elevator_on_the_runway_does_not_rotate_the_craft_through_its_stall` in
+`tests/ProcAeroParts.Tests/AlphaGuardTests.cs`. All 666 offline tests pass.
+
+Not known: whether this is what happened in Rhen's own flight. It is the only way found to make this craft dive
+after a take-off, and each of the three faults was real. If it happens again the recorder will have it.
+Not flown: a landing, a take-off on another craft, the heading hold's take-off (it does not use `Ground`).
+
+## The limiter gave the trim and no more: Rhen's crash on approach (2026-12-06, evening)
+
+Rhen, after flying SimplePassenger_016 with the changes above: "it's better but the stall limiter wouldn't let me
+pull up when my nose was pointed down, causing a crash. the stall limiter is much too strong and blocking user
+input when action needs to be taken is what causes it."
+
+His game was still open, so the recorder's ring was written from it over the bridge
+(`command cmd=record args={"name":"owner_crash_1"}`; logs, `procaeroparts_flight_owner_crash_1.csv`, 226 s).
+
+- **The crash, from 229 s.** 66 m/s, 103 m up, a push for 1.5 s took the nose from -2 to -7 degrees. Then the
+  pull key was held for seven seconds. The assist asked for 0.23 to 0.33 of the stick. The limiter let 0.11 to
+  0.15 through. The assist's own trim there was 0.15: that much holds this craft's nose at that speed. So nothing
+  was let through for the pull. The wing crept from 0.65 to 0.87 of its stall in six seconds, the wings carried
+  0.63 g rising to 0.95 (they carry 0.80 in steady flight at that speed; the body and the thrust carry the rest),
+  and the craft met the ground at 8 m/s with the nose at -1 degree.
+- **The whole flight.** A pull key was down for 2233 recorded steps in the air. The limiter was cutting in 1855 of
+  them (83 %): the middle cut was 0.27 asked, 0.13 let through. In 770 of those the wing was under 0.7 of its
+  stall.
+- **What a pull at once would have done.** At the limit the wings carry about 0.15 g more than steady flight
+  there, which bends the path up at 1.3 degrees a second: level in about five seconds and 20 to 25 m, from 84 m.
+  The craft was close to its stall speed, so there was not much to give, and all of it was needed at once.
+
+The cause is in the line added earlier that day (`AlphaGuard.Power`): it was counted from a centred stick. On a
+craft that flies with the stick held back, the line gave the trim. It is now counted from `AlphaGuard.Base`, the
+stick that has been holding the share still (the let-through stick, followed over a second while the share moves
+less than 0.05 a second). The line is also quicker: it looks 0.4 s ahead and closes at 3.5 rad/s (0.8 and 2.5).
+
+Test: `A_pull_from_a_trimmed_dive_goes_to_the_limit_at_once`. All 669 offline tests pass. The offline craft is
+livelier than the real one, so that test only shows the line does no harm; the flight is the test.
+
+Also seen in that recording, not changed:
+
+- `g_avail` read 1.41 while the wings carried 0.95 g at 0.87 of the stall. Either it is a quarter too high, or the
+  share is that of one strip that stalls before the rest. RATE's pitch key takes its rate from it.
+- The limit is 0.88 of the stall angle (`AlphaGuard.Most`). The last 0.12 is lift the pilot never gets. It was
+  left alone: with a limiter that now stops at its limit it could go up, and that is Rhen's call.
+
+Installed and flown the same evening, through the bridge in Rhen's own window (logs,
+`procaeroparts_flight_dive_fix_1.csv`): SimplePassenger_016 at 84 m/s, a push to a share of 0.44, then the pull
+held. The wing was at 0.87 of its stall 2.5 s after the pull began (2.0 s from 0.63, where the crash took 6 s from
+0.65), the wings carried over 1 g after 0.8 s and 1.26 to 1.47 g from 2 s on, and the share was held at 0.89 to
+0.91. The limiter still cut the stick on the way up (0.10 to 0.14 let through of 0.20 to 0.23 asked): a rising
+share keeps `OpenBand` (0.2) in hand, which holds the rise to about a third of a stall angle a second. Taking
+that band down is the next step if the pull is still too slow for Rhen. There were key presses of the
+Rhen's in that recording, so it is not a clean one. A steep slow climb left alone afterwards (`slow_fix_1`): the
+nose was lowered from 31 to -6 degrees as the speed fell to 49 m/s, wings level throughout, and held there.
+
+### One strength for the RATE assist: the ASSIST row (2026-12-06)
+
+After the flights above Rhen had the limiter switched off through the bridge and found the pull no quicker: "it
+doesnt feel any better with it off, something is limiting my pitch rate". The recording
+(`procaeroparts_flight_owner_limit_off.csv`) showed the limiter cutting nothing and the pulls at 2.9 to 3.3 deg/s.
+That was RATE's own pitch key (`RateLaw`), which asked for the rate that loads the wing to four fifths of what it
+can carry, 3 deg/s at the least, and at 60 to 80 m/s on SimplePassenger_016 that is the least. His words for it:
+"what i dont understand is what is making me not allowed to control my aircraft", "i don't want it to be sharp at
+just 100m/s because i'm not landing at 100m/s". And of the limiter: "i think im going to want stall protection off
+by default, possibly even removed. it takes way too much control away from the aircraft."
+
+His design: "a slider that adjusts the strength of rate in reference to degrees per second and stall protection.
+where 0% would basically be manual and 100% would be your super strict 3 deg/s."
+
+Built as `ProcAeroParts.Physics.AssistLevel` (pure, tested in `AssistLevelTests`), one figure from 0 to 1 held in
+`RateLaw.Assist`, set on the FLY tab's ASSIST row (shown in RATE only, under MODE), kept in the flight panel's
+settings file as `assist` in percent, and settable through the bridge (`ratelaw`, args `assist` 0 to 1 and
+`brisk_deg`). It is one setting for every craft, not per craft.
+
+| ASSIST | a held pitch key | the angle-of-attack limiter |
+| --- | --- | --- |
+| 100 % | the rate sized to the wing, 3 to 12 deg/s (as before) | holds the wing to 0.88 of its stall (`AlphaGuard.Most`) |
+| 50 %, the default | 10 deg/s at any speed (`AssistLevel.BriskDeg`) | holds the wing to its stall angle itself |
+| 0 % | the elevator itself; nothing is held on release | none |
+
+Between 100 and 50 the rate and the limit go from one to the other in a line. Under 50 the limiter's cut is
+applied by a falling share (`AssistLevel.Limiter`, in `WingFlight` where the limiter is called), a rising share of
+a held key goes straight to the elevator on top of the trim (`AssistLevel.Direct`, in `RateLaw.Fly`) and the rate
+the rest asks for rises to four times the brisk one. The pitch trim is not learned while part of a key is direct.
+
+**MANUAL now has no angle-of-attack limiter at all**, on the runway or in the air: it is the mode with nothing
+between the keys and the surfaces, which is what 0 % is said to be. The craft's own "Limit angle of attack"
+switch (the classic window) still turns the limiter off for one craft at any strength. A test that forces the
+limiter on (`alphalimit on=true`) gets all of it at `AlphaGuard.Most`, as before. HEADING and AUTOLAND are as they
+were: they never used this limiter.
+
+Flown through the bridge on SimplePassenger_016, in Rhen's window (logs):
+
+- 50 %, 88 m/s, pull held 3 s (`procaeroparts_flight_assist50_2.csv`): 5 deg/s in the first quarter second, then a
+  steady 3.8 to 4.3 deg/s, the wing going from 0.67 to 0.95 of its stall, 1.38 g of the 1.87 g it has. The limiter
+  cut the whole pull (0.11 to 0.16 let through of 0.4 to 0.5 asked). That is the wing: at 88 m/s all of its 1.87 g
+  is 5.6 deg/s. Nose and bank were held on release.
+- 50 %, 125 to 140 m/s in a dive (`assist50_1`, a spoiled run): 10 to 11.6 deg/s, 3.2 g, the limiter cutting only
+  at the start.
+- 25 %, 90 m/s, pull held 2 s (`procaeroparts_flight_assist25_1.csv`): 10 to 15 deg/s for half a second, the wing
+  at 10 degrees against a stall of 5.6, then a wing drop at 67 deg/s to 76 degrees of bank. So under 50 % the
+  craft stalls from a held key at landing speed, as it does in MANUAL: full elevator on this craft is worth six to
+  eight stall angles, and that is the craft's, not the assist's.
+- MANUAL, hands off, from an air start at 85 m/s (`assist50_1`, its first 12 s): with no limiter and no trim the
+  nose went down at up to 34 deg/s, the wing to 37 degrees negative, and the craft was on its back in 5 s. Before
+  this change the limiter's floor caught that. Rhen's six wing drops in MANUAL the same evening
+  (`procaeroparts_flight_owner_manual.csv`) were each a recovery from 20 to 49 degrees angle of attack, one wing
+  flying again before the other.
+
+Not done, and Rhen's to decide: whether MANUAL should keep some stall protection after all, and the travel
+of 016's elevator (SURFACES tab), which is what makes a direct key so violent.
+
+### One icon for each tab on SpatialHud's panel bar (2026-12-06)
+
+Rhen: "lets also add the bar that shows all tabs for all UI to collapse and expand them. it's in the
+artifact". The canvas's row ("Panel icons and menu") begins FLY, AUTOPILOT, SURFACES, WHEELS, JETS; the game had
+one FLIGHT icon for the whole flight panel. `PanelMenuLink` now registers five entries (`procaero:fly` and so
+on), and SpatialHud shows the row all the time (its README, "The panel bar").
+
+What a tab's icon means is in `FlightHud.MenuState(tab)` and `SetMenuState(tab, state)`:
+
+| The tab is | Its icon shows | A click |
+| --- | --- | --- |
+| the one the main panel shows | a line (a dot if the main panel is minimized) | closes the main panel |
+| separated, in its own panel | a line (a dot if minimized) | puts it back in the strip, not picked, so it is off the screen |
+| in the strip, not picked, or the main panel is closed | dim, no line | picks it in the main panel and opens that |
+| not on this craft (WHEELS with no gear, AUTOPILOT with no wing) | no icon | |
+
+A separated tab now stays on the screen when the main panel is closed; it has its own icon to close it by.
+Until this change a closed main panel took the separated tabs with it, as one icon stood for all of them.
+
+Seen in the game on SimplePassenger_016: five icons, FLY underlined, the other four dim. The clicks themselves
+were not tried, as the bridge has no pointer.
+### The heading wanted leads the craft by 90 degrees at most (2026-12-06)
+
+Rhen: "can you make heading limted only to 90 degrees?" In HEADING the yaw keys turn the heading wanted at
+the SLEW RATE, which is faster than the craft turns. A held key ran the heading wanted away from the craft, and
+past 180 degrees ahead the craft reversed its turn. `HeadingHold.Limited` now holds what the keys, the panel's
+arrows and a pull on the number do to within 90 degrees of the heading flown (`LeadMostDeg`), while the hold
+flies. A heading typed into the panel is taken as typed, and so is one set through the bridge. Built; not flown.
+
+## An intake's mirror twin wears the mirror image of its shape (2026-12-06)
+
+Rhen: "air intakes don't respect symetry when using the left to right offset, at least the ones generated
+from engines". A duct's shape (`DuctShape`: length, side, up, roll, and the rest) is in its own frame, and its
+symmetry twin was given the same numbers. That is right for the pair as the game makes it, turned half a turn
+about the parent's long axis. It is wrong for a mirror pair. `WingPanelUi.MirrorOne` stands the twin of any part
+but a wing at the mirrored place with its side axis (Y) flipped back, so the twin faces the same way as the
+leader, and the same Side sent both intakes off to the same side of the craft.
+
+In that twin's frame the mirror image of a point (x, y, z) is (x, -y, z). So the twin's shape is the leader's
+with Side and Roll negated (`DuctShape.MirrorImage`, `DuctParts.Mirrored`). A left and right pair is its own
+image and is left alone: its first duct always leaves the engine's face from the +Y half, and with Side negated
+the two ducts would cross. Up, a top and bottom pair and a ring need nothing else.
+
+Where it is applied:
+
+- `WingPanelUi.MirrorOne`, when both parts are ducts, after the twin is posed. This is the one that holds: it
+  runs every frame for the engine or intake last clicked in the editor.
+- `DuctPanelUi` (a slider moved) and `WingPanelUi.AttachDuct` (the engine section's button), through
+  `DuctParts.TwinShape`. That reads from where the two ducts stand whether they are a mirror pair, and gives the
+  same shape back for a ring or for a pair still turned half a turn.
+
+A craft saved before this keeps its intakes where they were until one of its engines or intakes is clicked in
+the editor. Test: `DuctTests.A_mirror_twins_shape_is_the_leaders_duct_left_for_right` (the twin's duct is the
+leader's, left for right, point for point, in every arrangement). Installed 2026-12-07. Not seen in the game:
+it needs a click in the editor, which the bridge cannot make.
+
+## The `fuel` bridge command (2026-12-06)
+
+`fuel` answers, for every jet engine of the controlled craft, the tanks the game's fuel lines reach from it,
+the part each tank is in and what it holds. Read twice, it shows which tanks are draining. Written to settle
+whether the fuel halves feed an engine: SimplePassenger_016 carries three lower fuel halves and a 6.5 t tank,
+and its one propellant figure (8813 kg, then 8503 kg 515 s later, 0.60 kg/s for two engines at 0.30 each)
+cannot say which tank the fuel came from.
+
+Run 2026-12-07 on a copy of 016 put in the air with its engines lit: both engines reach all four tanks (the
+three `ProcAeroParts_Module_S_kestrel` halves and the tail cone), and all four drain together. Each half went
+from 1776.4 kg to 1762.8 kg while the cone went from 6516.8 to 6503.3. **The fuel halves feed the engines.**
+
+What is known without it: the frames (K, L) carry `BulkFluid` on both stack connectors and both bays, the fuel
+halves (O, P, S, T) on their bay connector and they have a tank (`blender/module_specs.py`, since 2026-12-01;
+the installed `ProcAeroPartsModuleGameData.xml` has all of it). 016's halves are joined to their frames
+connector to connector (its craft file lists the joint on both sides), and the game passes fuel across a joint
+whose two connectors both carry `BulkFluid` (`Part.Connection.HasCapabilities`). The note in
+`25_showcase_aircraft.md` that a frame's stack connectors carry no fluid was from before that change.

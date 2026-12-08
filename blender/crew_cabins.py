@@ -76,7 +76,7 @@ from mathutils.geometry import convex_hull_2d
 
 HERE = os.path.dirname(os.path.abspath(sys._getframe().f_code.co_filename)) if "__file__" not in globals() else os.path.dirname(os.path.abspath(__file__))
 if not os.path.isdir(HERE) or not os.path.exists(os.path.join(HERE, "inline_cockpit.py")):
-    HERE = os.path.join(os.environ.get("PROCAERO_REPO", os.getcwd()), "blender")
+    HERE = os.path.join(os.getcwd(), "blender")  # run from the repository root
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import inline_cockpit as IC                               # noqa: E402
@@ -92,7 +92,7 @@ TRIALS = [
     {"code": "H4", "D": 3.0, "L": 3.3, "split": "level", "pattern": "3 m frame, upper and lower half"},
     # Rhen, 2026-11-27, of H2 and H4 above: "are you not using the ASM_Twist landing gear that we already made?"
     # They carry its moving parts, but changed (leaning, a longer leg, a turned axle). Two trials with the gear in its
-    # pods as made (H2P, H4P: pod_half, kept below, not built) were Rhen's answer to turn down: "i think you misunderstood,
+    # pods as made (H2P, H4P: pod_half, kept below, not built) were his answer to turn down: "i think you misunderstood,
     # i just wanted the gear not the fairings too, they still need to fit inside the half cylinder completly like they
     # did before." So beside H2 and H4 stand the same two cabins with the gear itself exactly as made, inside the half:
     # only scaled, standing upright, its leg and axle as they are.
@@ -464,7 +464,7 @@ def stamp(t):
 def found(t):
     """
     The kept answer for a trial, or None. The search for the lean and the collision tests take
-    minutes; run inside Rhen's open Blender they hold Rhen's window for as long (they did, once).
+    minutes; run inside Rhen's open Blender they hold his window for as long (they did, once).
     So the headless run (render_all) keeps what it found, and a build in the open scene only places it.
     """
     try:

@@ -54,6 +54,308 @@
       </MeshView>
     </Components>
   </SubPart>
+  <Texture Id="ProcAeroParts_wing_kestrel_albedo" Path="Textures/ProcAeroParts_wing_kestrel_albedo.png" Category="Vessel" />
+  <PbrMaterial Id="ProcAeroParts_wing_kestrel_Material">
+    <Diffuse Ref="ProcAeroParts_wing_kestrel_albedo" />
+    <Normal Ref="ProcAeroParts_wing_normal" />
+    <AoRoughMetal Ref="ProcAeroParts_wing_orm" />
+  </PbrMaterial>
+  <SubPart Id="ProcAeroParts_Wing_kestrel_Panel">
+    <Components>
+      <PartModel Key="ProcAeroParts_Wing_kestrel_Panel_Model">
+        <Mesh Ref="ProcAeroParts_Wing_PanelStock" />
+        <Material Ref="ProcAeroParts_wing_kestrel_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="ProcAeroParts_Wing_PanelStock" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="ProcAeroParts_Wing_kestrel_Surface">
+    <Components>
+      <PartModel Key="ProcAeroParts_Wing_kestrel_Surface_Model">
+        <Mesh Ref="ProcAeroParts_Wing_SurfaceStock" />
+        <Material Ref="ProcAeroParts_wing_kestrel_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="ProcAeroParts_Wing_SurfaceStock" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="ProcAeroParts_WingMoving_kestrel_Panel">
+    <Components>
+      <PartModel Key="ProcAeroParts_WingMoving_kestrel_Panel_Model">
+        <Mesh Ref="ProcAeroParts_WingMoving_PanelStock" />
+        <Material Ref="ProcAeroParts_wing_kestrel_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="ProcAeroParts_WingMoving_PanelStock" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="ProcAeroParts_WingMoving_kestrel_Surface">
+    <Components>
+      <PartModel Key="ProcAeroParts_WingMoving_kestrel_Surface_Model">
+        <Mesh Ref="ProcAeroParts_Wing_SurfaceStock" />
+        <Material Ref="ProcAeroParts_wing_kestrel_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="ProcAeroParts_Wing_SurfaceStock" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <Texture Id="ProcAeroParts_wing_harrier_albedo" Path="Textures/ProcAeroParts_wing_harrier_albedo.png" Category="Vessel" />
+  <Texture Id="ProcAeroParts_wing_harrier_orm" Path="Textures/ProcAeroParts_wing_harrier_orm.png" Category="Vessel" />
+  <PbrMaterial Id="ProcAeroParts_wing_harrier_Material">
+    <Diffuse Ref="ProcAeroParts_wing_harrier_albedo" />
+    <Normal Ref="ProcAeroParts_wing_normal" />
+    <AoRoughMetal Ref="ProcAeroParts_wing_harrier_orm" />
+  </PbrMaterial>
+  <SubPart Id="ProcAeroParts_Wing_harrier_Panel">
+    <Components>
+      <PartModel Key="ProcAeroParts_Wing_harrier_Panel_Model">
+        <Mesh Ref="ProcAeroParts_Wing_PanelStock" />
+        <Material Ref="ProcAeroParts_wing_harrier_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="ProcAeroParts_Wing_PanelStock" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="ProcAeroParts_Wing_harrier_Surface">
+    <Components>
+      <PartModel Key="ProcAeroParts_Wing_harrier_Surface_Model">
+        <Mesh Ref="ProcAeroParts_Wing_SurfaceStock" />
+        <Material Ref="ProcAeroParts_wing_harrier_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="ProcAeroParts_Wing_SurfaceStock" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="ProcAeroParts_WingMoving_harrier_Panel">
+    <Components>
+      <PartModel Key="ProcAeroParts_WingMoving_harrier_Panel_Model">
+        <Mesh Ref="ProcAeroParts_WingMoving_PanelStock" />
+        <Material Ref="ProcAeroParts_wing_harrier_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="ProcAeroParts_WingMoving_PanelStock" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="ProcAeroParts_WingMoving_harrier_Surface">
+    <Components>
+      <PartModel Key="ProcAeroParts_WingMoving_harrier_Surface_Model">
+        <Mesh Ref="ProcAeroParts_Wing_SurfaceStock" />
+        <Material Ref="ProcAeroParts_wing_harrier_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="ProcAeroParts_Wing_SurfaceStock" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <Texture Id="ProcAeroParts_wing_albatross_albedo" Path="Textures/ProcAeroParts_wing_albatross_albedo.png" Category="Vessel" />
+  <Texture Id="ProcAeroParts_wing_albatross_orm" Path="Textures/ProcAeroParts_wing_albatross_orm.png" Category="Vessel" />
+  <PbrMaterial Id="ProcAeroParts_wing_albatross_Material">
+    <Diffuse Ref="ProcAeroParts_wing_albatross_albedo" />
+    <Normal Ref="ProcAeroParts_wing_normal" />
+    <AoRoughMetal Ref="ProcAeroParts_wing_albatross_orm" />
+  </PbrMaterial>
+  <SubPart Id="ProcAeroParts_Wing_albatross_Panel">
+    <Components>
+      <PartModel Key="ProcAeroParts_Wing_albatross_Panel_Model">
+        <Mesh Ref="ProcAeroParts_Wing_PanelStock" />
+        <Material Ref="ProcAeroParts_wing_albatross_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="ProcAeroParts_Wing_PanelStock" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="ProcAeroParts_Wing_albatross_Surface">
+    <Components>
+      <PartModel Key="ProcAeroParts_Wing_albatross_Surface_Model">
+        <Mesh Ref="ProcAeroParts_Wing_SurfaceStock" />
+        <Material Ref="ProcAeroParts_wing_albatross_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="ProcAeroParts_Wing_SurfaceStock" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="ProcAeroParts_WingMoving_albatross_Panel">
+    <Components>
+      <PartModel Key="ProcAeroParts_WingMoving_albatross_Panel_Model">
+        <Mesh Ref="ProcAeroParts_WingMoving_PanelStock" />
+        <Material Ref="ProcAeroParts_wing_albatross_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="ProcAeroParts_WingMoving_PanelStock" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="ProcAeroParts_WingMoving_albatross_Surface">
+    <Components>
+      <PartModel Key="ProcAeroParts_WingMoving_albatross_Surface_Model">
+        <Mesh Ref="ProcAeroParts_Wing_SurfaceStock" />
+        <Material Ref="ProcAeroParts_wing_albatross_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="ProcAeroParts_Wing_SurfaceStock" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <Texture Id="ProcAeroParts_wing_heron_albedo" Path="Textures/ProcAeroParts_wing_heron_albedo.png" Category="Vessel" />
+  <PbrMaterial Id="ProcAeroParts_wing_heron_Material">
+    <Diffuse Ref="ProcAeroParts_wing_heron_albedo" />
+    <Normal Ref="ProcAeroParts_wing_normal" />
+    <AoRoughMetal Ref="ProcAeroParts_wing_orm" />
+  </PbrMaterial>
+  <SubPart Id="ProcAeroParts_Wing_heron_Panel">
+    <Components>
+      <PartModel Key="ProcAeroParts_Wing_heron_Panel_Model">
+        <Mesh Ref="ProcAeroParts_Wing_PanelStock" />
+        <Material Ref="ProcAeroParts_wing_heron_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="ProcAeroParts_Wing_PanelStock" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="ProcAeroParts_Wing_heron_Surface">
+    <Components>
+      <PartModel Key="ProcAeroParts_Wing_heron_Surface_Model">
+        <Mesh Ref="ProcAeroParts_Wing_SurfaceStock" />
+        <Material Ref="ProcAeroParts_wing_heron_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="ProcAeroParts_Wing_SurfaceStock" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="ProcAeroParts_WingMoving_heron_Panel">
+    <Components>
+      <PartModel Key="ProcAeroParts_WingMoving_heron_Panel_Model">
+        <Mesh Ref="ProcAeroParts_WingMoving_PanelStock" />
+        <Material Ref="ProcAeroParts_wing_heron_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="ProcAeroParts_WingMoving_PanelStock" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="ProcAeroParts_WingMoving_heron_Surface">
+    <Components>
+      <PartModel Key="ProcAeroParts_WingMoving_heron_Surface_Model">
+        <Mesh Ref="ProcAeroParts_Wing_SurfaceStock" />
+        <Material Ref="ProcAeroParts_wing_heron_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="ProcAeroParts_Wing_SurfaceStock" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <Texture Id="ProcAeroParts_wing_pelican_albedo" Path="Textures/ProcAeroParts_wing_pelican_albedo.png" Category="Vessel" />
+  <PbrMaterial Id="ProcAeroParts_wing_pelican_Material">
+    <Diffuse Ref="ProcAeroParts_wing_pelican_albedo" />
+    <Normal Ref="ProcAeroParts_wing_normal" />
+    <AoRoughMetal Ref="ProcAeroParts_wing_orm" />
+  </PbrMaterial>
+  <SubPart Id="ProcAeroParts_Wing_pelican_Panel">
+    <Components>
+      <PartModel Key="ProcAeroParts_Wing_pelican_Panel_Model">
+        <Mesh Ref="ProcAeroParts_Wing_PanelStock" />
+        <Material Ref="ProcAeroParts_wing_pelican_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="ProcAeroParts_Wing_PanelStock" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="ProcAeroParts_Wing_pelican_Surface">
+    <Components>
+      <PartModel Key="ProcAeroParts_Wing_pelican_Surface_Model">
+        <Mesh Ref="ProcAeroParts_Wing_SurfaceStock" />
+        <Material Ref="ProcAeroParts_wing_pelican_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="ProcAeroParts_Wing_SurfaceStock" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="ProcAeroParts_WingMoving_pelican_Panel">
+    <Components>
+      <PartModel Key="ProcAeroParts_WingMoving_pelican_Panel_Model">
+        <Mesh Ref="ProcAeroParts_WingMoving_PanelStock" />
+        <Material Ref="ProcAeroParts_wing_pelican_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="ProcAeroParts_WingMoving_PanelStock" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="ProcAeroParts_WingMoving_pelican_Surface">
+    <Components>
+      <PartModel Key="ProcAeroParts_WingMoving_pelican_Surface_Model">
+        <Mesh Ref="ProcAeroParts_Wing_SurfaceStock" />
+        <Material Ref="ProcAeroParts_wing_pelican_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="ProcAeroParts_Wing_SurfaceStock" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <Texture Id="ProcAeroParts_wing_kite_albedo" Path="Textures/ProcAeroParts_wing_kite_albedo.png" Category="Vessel" />
+  <PbrMaterial Id="ProcAeroParts_wing_kite_Material">
+    <Diffuse Ref="ProcAeroParts_wing_kite_albedo" />
+    <Normal Ref="ProcAeroParts_wing_normal" />
+    <AoRoughMetal Ref="ProcAeroParts_wing_orm" />
+  </PbrMaterial>
+  <SubPart Id="ProcAeroParts_Wing_kite_Panel">
+    <Components>
+      <PartModel Key="ProcAeroParts_Wing_kite_Panel_Model">
+        <Mesh Ref="ProcAeroParts_Wing_PanelStock" />
+        <Material Ref="ProcAeroParts_wing_kite_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="ProcAeroParts_Wing_PanelStock" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="ProcAeroParts_Wing_kite_Surface">
+    <Components>
+      <PartModel Key="ProcAeroParts_Wing_kite_Surface_Model">
+        <Mesh Ref="ProcAeroParts_Wing_SurfaceStock" />
+        <Material Ref="ProcAeroParts_wing_kite_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="ProcAeroParts_Wing_SurfaceStock" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="ProcAeroParts_WingMoving_kite_Panel">
+    <Components>
+      <PartModel Key="ProcAeroParts_WingMoving_kite_Panel_Model">
+        <Mesh Ref="ProcAeroParts_WingMoving_PanelStock" />
+        <Material Ref="ProcAeroParts_wing_kite_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="ProcAeroParts_WingMoving_PanelStock" />
+      </MeshView>
+    </Components>
+  </SubPart>
+  <SubPart Id="ProcAeroParts_WingMoving_kite_Surface">
+    <Components>
+      <PartModel Key="ProcAeroParts_WingMoving_kite_Surface_Model">
+        <Mesh Ref="ProcAeroParts_Wing_SurfaceStock" />
+        <Material Ref="ProcAeroParts_wing_kite_Material" />
+      </PartModel>
+      <MeshView>
+        <Mesh Ref="ProcAeroParts_Wing_SurfaceStock" />
+      </MeshView>
+    </Components>
+  </SubPart>
   <!-- The wing: span along +Y from the root at the origin, chord along X (leading edge +X), thickness Z.
        Its shape travels in the part's Scale (WingCodec); the mod builds the meshes. The connector at the
        root: Z = -90 degrees, which turns the connector's +X onto the part's -Y. The editor seats a
@@ -67,6 +369,15 @@
       <SubPart Key="ProcAeroParts_Wing_Panel_1" Ref="ProcAeroParts_Wing_Panel" />
       <SubPart Key="ProcAeroParts_Wing_Surface_1" Ref="ProcAeroParts_Wing_Surface" />
     </SubParts>
+    <Variants>
+      <Part Ref="ProcAeroParts_Wing" />
+      <Part Ref="ProcAeroParts_Wing_kestrel" />
+      <Part Ref="ProcAeroParts_Wing_harrier" />
+      <Part Ref="ProcAeroParts_Wing_albatross" />
+      <Part Ref="ProcAeroParts_Wing_heron" />
+      <Part Ref="ProcAeroParts_Wing_pelican" />
+      <Part Ref="ProcAeroParts_Wing_kite" />
+    </Variants>
     <Connectors>
       <Connector Key="_root">
         <Transform><Rotation Z="-1.5708" /></Transform>
@@ -82,10 +393,91 @@
       <SubPart Key="ProcAeroParts_WingMoving_Panel_1" Ref="ProcAeroParts_WingMoving_Panel" />
       <SubPart Key="ProcAeroParts_WingMoving_Surface_1" Ref="ProcAeroParts_WingMoving_Surface" />
     </SubParts>
+    <Variants>
+      <Part Ref="ProcAeroParts_WingMoving" />
+      <Part Ref="ProcAeroParts_WingMoving_kestrel" />
+      <Part Ref="ProcAeroParts_WingMoving_harrier" />
+      <Part Ref="ProcAeroParts_WingMoving_albatross" />
+      <Part Ref="ProcAeroParts_WingMoving_heron" />
+      <Part Ref="ProcAeroParts_WingMoving_pelican" />
+      <Part Ref="ProcAeroParts_WingMoving_kite" />
+    </Variants>
     <Connectors>
       <Connector Key="_root">
         <Transform><Rotation Z="-1.5708" /></Transform>
       </Connector>
     </Connectors>
+  </Part>
+  <Part Id="ProcAeroParts_Wing_kestrel" Parent="ProcAeroParts_Wing">
+    <SubParts>
+      <SubPart Key="ProcAeroParts_Wing_Panel_1" Ref="ProcAeroParts_Wing_kestrel_Panel" />
+      <SubPart Key="ProcAeroParts_Wing_Surface_1" Ref="ProcAeroParts_Wing_kestrel_Surface" />
+    </SubParts>
+  </Part>
+  <Part Id="ProcAeroParts_Wing_harrier" Parent="ProcAeroParts_Wing">
+    <SubParts>
+      <SubPart Key="ProcAeroParts_Wing_Panel_1" Ref="ProcAeroParts_Wing_harrier_Panel" />
+      <SubPart Key="ProcAeroParts_Wing_Surface_1" Ref="ProcAeroParts_Wing_harrier_Surface" />
+    </SubParts>
+  </Part>
+  <Part Id="ProcAeroParts_Wing_albatross" Parent="ProcAeroParts_Wing">
+    <SubParts>
+      <SubPart Key="ProcAeroParts_Wing_Panel_1" Ref="ProcAeroParts_Wing_albatross_Panel" />
+      <SubPart Key="ProcAeroParts_Wing_Surface_1" Ref="ProcAeroParts_Wing_albatross_Surface" />
+    </SubParts>
+  </Part>
+  <Part Id="ProcAeroParts_Wing_heron" Parent="ProcAeroParts_Wing">
+    <SubParts>
+      <SubPart Key="ProcAeroParts_Wing_Panel_1" Ref="ProcAeroParts_Wing_heron_Panel" />
+      <SubPart Key="ProcAeroParts_Wing_Surface_1" Ref="ProcAeroParts_Wing_heron_Surface" />
+    </SubParts>
+  </Part>
+  <Part Id="ProcAeroParts_Wing_pelican" Parent="ProcAeroParts_Wing">
+    <SubParts>
+      <SubPart Key="ProcAeroParts_Wing_Panel_1" Ref="ProcAeroParts_Wing_pelican_Panel" />
+      <SubPart Key="ProcAeroParts_Wing_Surface_1" Ref="ProcAeroParts_Wing_pelican_Surface" />
+    </SubParts>
+  </Part>
+  <Part Id="ProcAeroParts_Wing_kite" Parent="ProcAeroParts_Wing">
+    <SubParts>
+      <SubPart Key="ProcAeroParts_Wing_Panel_1" Ref="ProcAeroParts_Wing_kite_Panel" />
+      <SubPart Key="ProcAeroParts_Wing_Surface_1" Ref="ProcAeroParts_Wing_kite_Surface" />
+    </SubParts>
+  </Part>
+  <Part Id="ProcAeroParts_WingMoving_kestrel" Parent="ProcAeroParts_WingMoving">
+    <SubParts>
+      <SubPart Key="ProcAeroParts_WingMoving_Panel_1" Ref="ProcAeroParts_WingMoving_kestrel_Panel" />
+      <SubPart Key="ProcAeroParts_WingMoving_Surface_1" Ref="ProcAeroParts_WingMoving_kestrel_Surface" />
+    </SubParts>
+  </Part>
+  <Part Id="ProcAeroParts_WingMoving_harrier" Parent="ProcAeroParts_WingMoving">
+    <SubParts>
+      <SubPart Key="ProcAeroParts_WingMoving_Panel_1" Ref="ProcAeroParts_WingMoving_harrier_Panel" />
+      <SubPart Key="ProcAeroParts_WingMoving_Surface_1" Ref="ProcAeroParts_WingMoving_harrier_Surface" />
+    </SubParts>
+  </Part>
+  <Part Id="ProcAeroParts_WingMoving_albatross" Parent="ProcAeroParts_WingMoving">
+    <SubParts>
+      <SubPart Key="ProcAeroParts_WingMoving_Panel_1" Ref="ProcAeroParts_WingMoving_albatross_Panel" />
+      <SubPart Key="ProcAeroParts_WingMoving_Surface_1" Ref="ProcAeroParts_WingMoving_albatross_Surface" />
+    </SubParts>
+  </Part>
+  <Part Id="ProcAeroParts_WingMoving_heron" Parent="ProcAeroParts_WingMoving">
+    <SubParts>
+      <SubPart Key="ProcAeroParts_WingMoving_Panel_1" Ref="ProcAeroParts_WingMoving_heron_Panel" />
+      <SubPart Key="ProcAeroParts_WingMoving_Surface_1" Ref="ProcAeroParts_WingMoving_heron_Surface" />
+    </SubParts>
+  </Part>
+  <Part Id="ProcAeroParts_WingMoving_pelican" Parent="ProcAeroParts_WingMoving">
+    <SubParts>
+      <SubPart Key="ProcAeroParts_WingMoving_Panel_1" Ref="ProcAeroParts_WingMoving_pelican_Panel" />
+      <SubPart Key="ProcAeroParts_WingMoving_Surface_1" Ref="ProcAeroParts_WingMoving_pelican_Surface" />
+    </SubParts>
+  </Part>
+  <Part Id="ProcAeroParts_WingMoving_kite" Parent="ProcAeroParts_WingMoving">
+    <SubParts>
+      <SubPart Key="ProcAeroParts_WingMoving_Panel_1" Ref="ProcAeroParts_WingMoving_kite_Panel" />
+      <SubPart Key="ProcAeroParts_WingMoving_Surface_1" Ref="ProcAeroParts_WingMoving_kite_Surface" />
+    </SubParts>
   </Part>
 </Assets>

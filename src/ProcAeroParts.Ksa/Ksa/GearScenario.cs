@@ -534,6 +534,7 @@ internal static class GearScenario
     private static double _gwLo, _gwHi;
     private static (bool Ok, string Text)? _editAttach;
     private static bool _editMirrorDone, _editMirrorOk = true;
+    private static (bool Ok, string Text)? _editNested;
     /// <summary>The ducts the attach check made: looked at again some seconds on, for the meshes the game then draws for them.</summary>
     private static readonly List<Part> _editMade = new();
 
@@ -726,6 +727,17 @@ internal static class GearScenario
                     if (_mode == "edit" || _mode == "attach")
                     {
                         // Only open the vehicle editor with the craft loaded, for Rhen to work on it.
+                        // "edit" opens it the way the game's own Open in Editor does (VehicleLaunchMenu.OpenInEditor): as a
+                        // new vehicle. With the flag alone the game makes the editor for the craft being flown
+                        // (Program.OnFrameEditor, newVehicle: false), and an editor for an existing craft has no LAUNCH window
+                        // and no crew assignment (VehicleEditor.DrawLaunchUi returns at once). Rhen, 2026-12-06: "when you
+                        // launched it last time i had no access to the launch button or crew assignment."
+                        if (_mode == "edit" && Program.Editor is null)
+                        {
+                            Program.LaunchMenuFlag = false;
+                            Program.Editor = new VehicleEditor(Program.ControlledVehicle, newVehicle: true);
+                            Program.ControlledVehicle = null;
+                        }
                         Program.EditorFlag = true;
                         if (Program.Editor is not { } ed) { if (t > 60.0) Finish(false, "the vehicle editor never opened"); return; }
                         VehicleSaves.Refresh();
@@ -738,13 +750,8 @@ internal static class GearScenario
                         // few seconds before the verdict (the window had never been drawn in a test).
                         Part? duct = null;
                         { ReadOnlySpan<Part> all = loaded.Parts; for (int i = 0; i < all.Length; i++) if (DuctParts.Is(all[i])) { duct = all[i]; break; } }
-                        if (duct is not null)
-                        {
-                            DuctPanelUi.Drawn = 0;
-                            DuctPanelUi.LastError = null;
-                            DuctPanelUi.Select(duct);
-                        }
-                        // and a jet engine's section, for the same few seconds: its first engine, as if its row had been clicked
+                        // a jet engine's row clicked, then the duct's: the outliner shows one part's settings at a time (WingPanelUi.Focus),
+                        // so the engine's section is drawn for a frame and the duct's for the rest
                         {
                             ReadOnlySpan<Part> all = loaded.Parts;
                             for (int i = 0; i < all.Length; i++)
@@ -752,10 +759,17 @@ internal static class GearScenario
                         }
                         if (duct is not null)
                         {
+                            DuctPanelUi.Drawn = 0;
+                            DuctPanelUi.LastError = null;
+                            DuctPanelUi.Select(duct);
+                        }
+                        if (duct is not null)
+                        {
                             _editShot = false;
                             _editAttach = null;
                             _editMirrorDone = false;
                             _editMirrorOk = true;
+                            _editNested = null;
                             _editMade.Clear();
                             Report($"EDIT: editor open with {_craft}, {loaded.Parts.Length} parts; the duct's window asked for");
                             Next(Phase.EditLook, t);
@@ -1110,6 +1124,11 @@ internal static class GearScenario
                     }
                     // The craft's mirrored pairs of wings and gear, as they came out of the file: not one may be moved by the
                     // mod's mirroring when it first looks at them (the mirror plane is read from where the pair stands).
+                    // Not in "edit": that mode opens the editor for Rhen to work in, and this check is not a look. It puts
+                    // every pair through MirrorPair, so when it fails it has moved the copies of the craft he is about to
+                    // edit (2026-12-06, SimplePassenger_012: 5 pairs, one copy moved 7.4 m in Rhen's session). It still
+                    // runs in "attach", which is a test.
+                    if (_mode == "edit") _editMirrorDone = true;
                     if (!_editMirrorDone && t - _phaseStart > 1.0 && Program.Editor?.EditingSpace.Parts is { } loadedCraft)
                     {
                         _editMirrorDone = true;
@@ -1121,6 +1140,13 @@ internal static class GearScenario
                     {
                         _editAttach = AttachCheck(craft);
                         Report($"{(_editAttach.Value.Ok ? "PASS" : "FAIL")} {_editAttach.Value.Text}");
+                    }
+                    // a wing hung with symmetry on a wing that is one of a mirrored pair: four parts, none stacked (2026-12-07)
+                    if (_mode == "attach" && _editAttach is not null && _editNested is null && t - _phaseStart > 2.5 && Program.Editor is { } nestEd && nestEd.EditingSpace.Parts is { } nestCraft)
+                    {
+                        try { _editNested = WingPanelUi.TestNestedMirror(nestEd, nestCraft); }
+                        catch (Exception e) { _editNested = (false, $"nested mirror: {e.GetType().Name}: {e.Message}"); }
+                        Report($"{(_editNested.Value.Ok ? "PASS" : "FAIL")} {_editNested.Value.Text}");
                     }
                     if (t - _phaseStart < 6.0) return;
                     // every part this mod's jet work added, looked up in the game's library by its id
@@ -1138,7 +1164,7 @@ internal static class GearScenario
                         if (!drawn) _editAttach = (false, "a duct put on an engine was not drawn");
                     }
                     if (Queue.Count > 0) Program.EditorFlag = false;
-                    Finish(DuctPanelUi.Drawn > 30 && DuctPanelUi.LastError is null && absent.Count == 0 && (_editAttach?.Ok ?? true) && _editMirrorOk,
+                    Finish(DuctPanelUi.Drawn > 30 && DuctPanelUi.LastError is null && absent.Count == 0 && (_editAttach?.Ok ?? true) && (_editNested?.Ok ?? true) && _editMirrorOk,
                         $"editor: the duct's window drew {DuctPanelUi.Drawn} frames{(DuctPanelUi.LastError is null ? " without an error" : ", error: " + DuctPanelUi.LastError)}, a jet engine's section {WingPanelUi.EngineDrawn}; " +
                         $"{wanted.Count - absent.Count} of {wanted.Count} new parts are in the game's library{(absent.Count > 0 ? ", missing " + string.Join(", ", absent) : "")}");
                     return;

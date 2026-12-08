@@ -102,7 +102,7 @@ internal static class GearPanel
                 i++;
             }
         }
-        ImGui.End();
+        Panel.End();
         GearStore.Flush();
     }
 }

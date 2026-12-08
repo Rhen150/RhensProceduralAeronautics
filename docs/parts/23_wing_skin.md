@@ -116,6 +116,33 @@ The shipped albedo is "plain": the white of the jets' casings above, grey undern
 (`blender/PaintSchemes_v1.png`): kestrel, harrier, albatross, heron, pelican, kite. Which of them
 ship, and as what (KSA has `<Variants>` on a part), waits for Rhen's pick.
 
+### In the game (2026-12-06)
+
+Rhen: "we don't have the other textures set up for the wings". Both wings (the plain one and the
+all-moving one) now come in the six cockpit palettes besides their own plain paint, picked the way a cockpit's
+scheme is: the arrows and dots under the wing's picture in the parts list.
+
+    python tools/wing_skin.py --schemes    # each scheme's albedo into src/ProcAeroParts.Ksa/Textures, and an ORM where it needs its own
+    python tools/gen_wing_assets.py        # the part files; a scheme is listed only when its sheet is there
+
+- Each scheme is a variant part, `ProcAeroParts_Wing_<scheme>` with `Parent="ProcAeroParts_Wing"` (and the same
+  for `ProcAeroParts_WingMoving`). It inherits the connector and everything the game-data file patches onto the
+  wing, and has its own two sub-parts, `ProcAeroParts_Wing_<scheme>_Panel` and `_Surface`, drawn with the
+  scheme's material. How the game treats variants is written up in `tools/paint_variants.py`.
+- **The plain wing stays the head of the list**, so craft built before keep their look. The cockpits' head is
+  heron; the wing's heron is the plain paint with heron's stripe. That choice is Claude's, not reviewed.
+- Harrier and albatross paint the leading edge where the others leave it bare metal, so they have an ORM map of
+  their own (metal 0 there). The rest share the plain wing's ORM. The normal map is shared by all.
+- Code: `WingParts.IsWingId` knows a wing by its name or its name with a scheme after it (`Is`, `IsMoving`, the
+  parts list's picture in `JetThumbnailHook`). A sub-part's name still has to END in `_Panel` or `_Surface`
+  (`PieceOf`). A slot's mesh is drawn through one `PartModel` for each paint it has worn (`Slot.Models`): with
+  one a slot, a slot handed on to a wing in another scheme would have kept the first wing's paint.
+- Eight more 2048 px sheets in the mod's folder (six albedos, two ORMs).
+- Seen in the game 2026-12-07: the craft `WingSchemeTest` in the vehicle library is SimplePassenger_016 with
+  its ten wings in the six schemes (main wing heron, tailplane kestrel, fins harrier and albatross, struts
+  pelican and kite). It loads with all its parts, each wing wears its own paint, and it flies on them. Not
+  seen: the arrows under the wing's picture in the editor's parts list, and the all-moving wing's schemes.
+
 ## Tests (`tests/ProcAeroParts.Tests/WingSkinTests.cs`)
 
 Every vertex lies in a chart; no triangle runs from one chart into another; none is folded to a
@@ -132,4 +159,4 @@ is on the leading edge of a tapered, swept panel.
   was left, and what it would take, is in `docs/parts/24_paint_schemes.md`.
 - The parts list's picture of a wing is a plain slab with every UV at one point; it shows as
   upper-surface paint.
-- No scheme is wired into the game yet.
+- ~~No scheme is wired into the game yet.~~ Wired 2026-12-06, see "In the game" under "Paint schemes".

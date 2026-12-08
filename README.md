@@ -17,8 +17,10 @@ Built for **KSA v2026.11.16.5901** with **StarMap 0.5.4**. KSA changes quickly; 
 
 - **Wings.** One wing part whose span, chords, sweep, dihedral, twist, airfoil (NACA four-digit thickness and
   camber) and built-in control surface are set in the editor, from a window or by dragging handles on the wing.
-  Lift, drag and pitching moment per panel: finite-wing lift slope from aspect ratio, sweep and Mach, induced drag,
-  a gentle stall, compressibility and a supersonic regime. An all-moving variant for tails and canards.
+  Each wing is flown as 24 strips along its span, each meeting the air at its own angle and stalling on its own.
+  Finite-wing lift slope from aspect ratio, sweep and Mach, lift spread along the span by Schrenk's method (so a
+  rectangular wing stalls at the root and a sharply tapered one outboard), induced drag, a gentle stall,
+  compressibility and a supersonic regime. An all-moving variant for tails and canards.
 - **Landing gear.** Eight gear designs in streamlined pods (nose, main, bogie, trailing link, twist knuckle and
   more), each with an oleo strut, tyres, brakes, steering, and doors that open and close as it retracts. Gear can be
   set to start retracted, raised one at a time, and lands on launch pads and runways as well as the ground.
@@ -30,15 +32,21 @@ Built for **KSA v2026.11.16.5901** with **StarMap 0.5.4**. KSA changes quickly; 
 - **The flight panel.** Gear, brakes, flaps and airbrake; a G limiter for pitch, yaw and roll; a stability assist
   that holds the attitude the craft stops at (RATE) or flies a compass heading and climb angle, wings level
   (HEADING, with A/D and W/S turning the heading and climb); an automatic landing; and the jets' thrust and air.
-  The heading hold works in time warp up to 30x on most craft.
+  Angle-of-attack and sideslip limiters keep the craft out of the stall and the spin, and an ASSIST setting for
+  each mode sets how strongly the assist steps in. The heading hold works in time warp up to 30x on most craft.
+- **The Cape airfield** (separate folder, optional). A military-style airfield with eight hangars, an airship
+  hangar and three runways (09R, 09L and 06), each a launch site: a craft launched there starts on its wheels,
+  facing out of the hangar door or down the runway.
 
 ## Installing
 
 1. Install [StarMap](https://github.com/StarMapLoader/StarMap) 0.5.4 or later and start KSA through it once.
-2. Download the release zip and unpack it into `Documents\My Games\Kitten Space Agency\mods\`. You get two folders:
+2. Download the release zip and unpack it into `Documents\My Games\Kitten Space Agency\mods\`. You get three folders:
    - `ProcAeroParts` (the code and most parts)
    - `ProcAeroPartsCockpits` (the cockpits and fuselage modules)
-3. Start KSA through StarMap. Both mods should be listed and enabled in
+   - `RhensCapeAirfield` (the Cape airfield, optional). Leave it out if you have Rhen's Space Launch Catapult
+     installed: that mod already holds the same airfield.
+3. Start KSA through StarMap. The mods should be listed and enabled in
    `Documents\My Games\Kitten Space Agency\manifest.toml`:
 
    ```toml
@@ -49,10 +57,14 @@ Built for **KSA v2026.11.16.5901** with **StarMap 0.5.4**. KSA changes quickly; 
    [[mods]]
    id = "ProcAeroPartsCockpits"
    enabled = true
+
+   [[mods]]
+   id = "RhensCapeAirfield"
+   enabled = true
    ```
 
 4. Optional: two example aircraft are in `tools\testcraft\`: `Showcase_Concordia_005` (a four-engine delta airliner)
-   and `SimplePassenger_007` (a small twin-jet passenger plane that flies off the high Kilimanjaro runway). Copy a folder into
+   and `SimplePassenger_007` (a small twin-jet passenger plane). Copy a folder into
    `Documents\My Games\Kitten Space Agency\Vehicles\` to load it in the vehicle editor.
 
 ## Flying
@@ -61,7 +73,13 @@ Built for **KSA v2026.11.16.5901** with **StarMap 0.5.4**. KSA changes quickly; 
   the craft stops at; **HEADING** flies a heading and climb (clicking HOLD HEADING also switches the assist on).
   Set the numbers with the `<` `>` arrows, by dragging them, or with A/D (heading) and W/S (climb) while it flies;
   **LEVEL** holds the current heading and level flight. It takes over two seconds after the wheels leave the ground,
-  once the craft is 20 % over its stall speed, so it can fly the climb-out.
+  once the craft is 20 % over its stall speed, so it can fly the climb-out. The climb can be set anywhere from -90
+  to +90 degrees.
+- **ASSIST** (under the HOLD switch) sets how strongly the assist steps in, 0 to 100 %. In RATE it governs the pitch
+  rate and the stall limit; in HEADING, how much speed margin over the stall the climb keeps. 0 flies your input
+  or your climb as given.
+- **Limit angle of attack** and **Limit sideslip** on the FLY tab hold the wing under its stall angle and the craft
+  out of a sideslip spin. They are on by default for each craft.
 - **Take-off by the hold:** on the runway, click **HOLD HEADING**, press **T**, and open the throttle past half. The
   hold releases the parking brake, keeps the wings level and the nose on the heading, rotates at 1.15x the stall
   speed, holds the wing 3 degrees under its stall angle, and hands over to the climb. Pull the throttle under half or
@@ -96,7 +114,11 @@ Repository layout:
 
 - At 30x warp some craft's engines stop giving thrust partway through and the craft stalls; 10x is reliable.
 - Very long physics steps (30x) soften the wings' damping so the game's integrator can follow the craft.
-- The automatic landing has been proven on one craft and runway; treat it as experimental.
+- The automatic landing has been proven on one craft and runway; treat it as experimental. It does not know the
+  Cape airfield's runways yet.
+- Craft saved with 0.2.0 that have fins attached with symmetry to a mirrored tailplane pair may have extra fins
+  stacked out of sight. `tools\unstack_mirrored_fins.py` finds and removes them from saved craft (dry run by
+  default, `--write` to repair, the original kept beside it).
 
 ## License
 

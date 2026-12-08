@@ -3,7 +3,7 @@ Flat window patterns for the cockpits, each drawn after a real aircraft's flight
 
 A pattern is a drawing on a flat sheet, made to be wrapped round a nose later. It is NOT a row of
 equal panes fanned round the body, which is what the first windscreens were (build_cockpits.band) and
-what Rhen turned down. What Rhen's own drawing ("ExampleWindow" in blender/Cockpits_review.blend)
+what Rhen turned down. What his own drawing ("ExampleWindow" in blender/Cockpits_review.blend)
 does differently, and what every pattern here keeps to:
 
   * the pattern has an outline of its own. One long edge is a line shared by every pane (the head, or
@@ -43,7 +43,7 @@ import math
 GAP = 0.055          # post width between two panes, as in Rhen's example
 RADIUS = 0.05        # corner radius, as in Rhen's example
 
-# Rhen's example, as its five visible panes' corners (u, w), read off Rhen's mesh. For the picture only.
+# Rhen's example, as its five visible panes' corners (u, w), read off his mesh. For the picture only.
 EXAMPLE = [
     [(-0.1447, 0.2156), (0.1447, 0.2156), (0.1447, -0.1054), (-0.1447, -0.1054)],
     [(0.1995, 0.2156), (0.4180, 0.2156), (0.4180, -0.3160), (0.1995, -0.1205)],

@@ -93,7 +93,7 @@ public static class Atlas
         // lower, and the scale is the largest at which all fit, found by halving. (Maximal
         // rectangles packed a little tighter but took over ten minutes on the assemblies' few
         // thousand charts.) Until 2026-11-22 this was a shelf packer: rows of charts, tallest first.
-        // It left the sheets 33 to 41% full (Rhen: "are you sure the texture space is used
+        // It left the sheets 33 to 41% full (owner: "are you sure the texture space is used
         // efficiently when the UVs are unwrapped?").
         var order = Enumerable.Range(0, charts.Count)
             .OrderByDescending(k => MathF.Max(charts[k].Size.X, charts[k].Size.Y))

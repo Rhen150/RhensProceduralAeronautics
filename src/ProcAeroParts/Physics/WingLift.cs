@@ -18,6 +18,12 @@ namespace ProcAeroParts.Physics;
 public sealed record WingSection(float Area, float MeanChord, float MeanStation, float AspectRatio, float SweepRad, float Thickness,
     float ZeroLiftRad, float MomentCoeff, float MaxLift, float SurfaceShare, float SurfaceEffect, float SurfaceStation, float SurfaceMaxRad)
 {
+    /// <summary>
+    /// For one strip of a wing: how much of the wing's lift slope the strip has, by where it is along the span
+    /// (WingLoad.Schrenk). 1 for a whole panel and for a strip flown without the rule. Under Mach 0.85 only.
+    /// </summary>
+    public float Load { get; init; } = 1f;
+
     public static WingSection From(WingPanelShape shape)
     {
         WingPanelShape s = shape.Clamped();
@@ -44,6 +50,66 @@ public sealed record WingSection(float Area, float MeanChord, float MeanStation,
 }
 
 /// <summary>
+/// How a wing's lift is spread along its span: Schrenk's rule (NACA TM 948, 1940). Game-free.
+///
+/// Without it every strip of a wing has the whole wing's lift slope, so a strip lifts by its area alone and the tip
+/// strip lifts as hard for its size as the root. A real wing's lift falls to nothing at the tip, where the air under it
+/// goes round the end to the top, and how it falls depends on the planform. Schrenk: the load along the span lies
+/// halfway between the wing's own chord and the chord of an ellipse of the same area and span. So
+///
+///     a strip's share = 1/2 (1 + ellipse chord there / the wing's chord there),
+///     ellipse chord = 4 S / (pi L) x sqrt(1 - eta^2),
+///
+/// with S the area and L the length from the root to the tip, and eta the strip's place between them. A rectangular
+/// wing's root strips get 1.14 and its tip strips fall toward 0.5; a wing tapered to about 0.45 is within a few percent
+/// of 1 nearly to the tip, which is why wings are tapered; a wing wider at the tip carries more of its lift outboard
+/// though each square metre out there works less hard. The shares are scaled so that the whole wing lifts what it did:
+/// the rule moves lift along the span and makes none.
+///
+/// What it changes in flight: a strip with a share over 1 reaches its greatest lift coefficient at a smaller angle, so
+/// the stall starts where it does on a real wing of that shape (outboard on a sharply tapered wing, at the root on a
+/// rectangular one); surfaces near the tip have a little less to work with; the roll damping is a little less.
+///
+/// The "wing" is a chain of panels, root to tip: a wing built of an inner and an outer panel is one wing, and its lift
+/// must not fall off at the joint. The chain's root is taken as the middle of the craft (or the wall a fin stands on),
+/// as WingSection.AspectRatio takes a panel's. Schrenk leaves half the chord's load at the very tip, where there is
+/// none; with strips 1/24 of the span that is the last strip's matter only.
+/// </summary>
+public static class WingLoad
+{
+    /// <summary>The strips' shares for a chain of panels, root to tip: [panel][strip], each panel cut into `strips` equal parts of its span.</summary>
+    /// <param name="aspectRatio">The chain's aspect ratio as a pair's: 2 L2 / S. A lone panel's own.</param>
+    public static float[][] Schrenk(IReadOnlyList<WingPanelShape> chain, int strips, out float aspectRatio)
+    {
+        double length = 0.0, area = 0.0;
+        foreach (WingPanelShape p in chain) { WingPanelShape s = p.Clamped(); length += s.Span; area += 0.5 * (s.RootChord + s.TipChord) * s.Span; }
+        aspectRatio = (float)(2.0 * length * length / Math.Max(area, 1e-9));
+        var load = new float[chain.Count][];
+        double start = 0.0, sum = 0.0;
+        for (int i = 0; i < chain.Count; i++)
+        {
+            WingPanelShape s = chain[i].Clamped();
+            load[i] = new float[strips];
+            for (int k = 0; k < strips; k++)
+            {
+                double e0 = (double)k / strips, e1 = (double)(k + 1) / strips, mid = 0.5 * (e0 + e1);
+                double stripArea = 0.5 * (s.ChordAt(e0) + s.ChordAt(e1)) * (e1 - e0) * s.Span;
+                double eta = Math.Min((start + mid * s.Span) / length, 1.0);
+                double ellipse = 4.0 * area / (Math.PI * length) * Math.Sqrt(Math.Max(0.0, 1.0 - eta * eta));
+                double share = 0.5 * (1.0 + ellipse / Math.Max(s.ChordAt(mid), 1e-6));
+                load[i][k] = (float)share;
+                sum += share * stripArea;
+            }
+            start += s.Span;
+        }
+        // the whole wing lifts what it did: the strips' areas times their shares come to the area
+        float scale = (float)(area / Math.Max(sum, 1e-9));
+        foreach (float[] panel in load) for (int k = 0; k < panel.Length; k++) panel[k] *= scale;
+        return load;
+    }
+}
+
+/// <summary>
 /// A wing panel's lift, drag and pitching moment (SPEC 6.3), game-free.
 ///
 /// Below Mach 0.85: the finite wing's lift slope (Helmbold with sweep and Prandtl-Glauert), the
@@ -52,6 +118,7 @@ public sealed record WingSection(float Area, float MeanChord, float MeanStation,
 /// 4 / sqrt(M2 - 1), with wave drag from thickness and lift. A straight blend between.
 /// The control surface is a change in the angle of zero lift, tau times its deflection over the share
 /// of the panel it spans; its lift is reported apart so it can be put where the surface is.
+/// A strip of a wing has a share of the wing's lift slope by its place along the span (WingSection.Load, WingLoad).
 /// Not modelled: leading-edge suction, vortex lift on slender deltas, hinge moments.
 /// </summary>
 public static class WingLift
@@ -60,6 +127,15 @@ public static class WingLift
 
     public const float SpanEfficiency = 0.8f;
     private const float StallEase = 8f * MathF.PI / 180f;
+
+    /// <summary>
+    /// The level-flight stall speed, m/s, of a craft of this mass (kg) in air of this density (kg/m3), whose wings
+    /// together can lift `liftArea`: the sum of each wing's area times its greatest lift coefficient times how square
+    /// it stands to the craft's top (m2). Where q x liftArea equals the weight. NaN with no lift or no air.
+    /// The flight panel's figure is the same: speed / sqrt(GAvailable), GAvailable = q x liftArea / weight.
+    /// </summary>
+    public static double StallSpeed(double massKg, double density, double liftArea) =>
+        liftArea > 0.0 && density > 0.0 ? Math.Sqrt(massKg * 9.80665 / (0.5 * density * liftArea)) : double.NaN;
 
     /// <summary>Lift slope per radian at a Mach number.</summary>
     public static float Slope(WingSection w, float mach)
@@ -70,10 +146,12 @@ public static class WingLift
             return 2f * MathF.PI * w.AspectRatio / (2f + MathF.Sqrt(4f + w.AspectRatio * w.AspectRatio * (beta2 + tan * tan)));
         }
         static float Supersonic(float m) => 4f / MathF.Sqrt(m * m - 1f);
-        if (mach <= 0.85f) return Subsonic(MathF.Max(mach, 0f));
+        // The strip's share of the load along the span (Load) is a subsonic thing, the tip's air going round the tip:
+        // a supersonic wing's lift goes with its chord. So it goes out with the blend.
+        if (mach <= 0.85f) return Subsonic(MathF.Max(mach, 0f)) * w.Load;
         if (mach >= 1.25f) return MathF.Min(Supersonic(mach), Subsonic(0.85f) * 1.2f);
-        float t = (mach - 0.85f) / 0.4f;
-        return Subsonic(0.85f) + (MathF.Min(Supersonic(1.25f), Subsonic(0.85f) * 1.2f) - Subsonic(0.85f)) * t;
+        float t = (mach - 0.85f) / 0.4f, low = Subsonic(0.85f) * w.Load;
+        return low + (MathF.Min(Supersonic(1.25f), Subsonic(0.85f) * 1.2f) - low) * t;
     }
 
     /// <param name="alphaRad">Angle of attack of the chord line, radians.</param>

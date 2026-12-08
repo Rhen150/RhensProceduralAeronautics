@@ -16,7 +16,7 @@ namespace ProcAeroParts.Ksa;
 /// climb angle, wings level. While it flies:
 ///   - A and D turn the heading wanted, S and W raise and lower the climb wanted (the game's yaw and pitch keys,
 ///     whatever they are bound to), the heading at KeyRate degrees a second, which the panel sets, and the climb at a
-///     third of that. Q and E still roll the
+///     third of that. The heading wanted stops 90 degrees ahead of the heading flown (LeadMostDeg). Q and E still roll the
 ///     craft by hand while held; let go, the wings come back level.
 ///   - On the panel each number has arrows that step it (5 degrees of heading, 1 of climb) and can be dragged;
 ///     LEVEL holds the heading flown now and level flight.
@@ -35,8 +35,9 @@ namespace ProcAeroParts.Ksa;
 ///     turn asks for the bank of a clean turn at this speed, at most BankMostDeg and no more than leaves the speed
 ///     15 % over the stall at that bank's load. On the heading the bank asked for is nothing: wings level to the
 ///     ground under the craft.
-///   - Climb. A flight path angle, -30 to +30 degrees (0 is level flight whatever the nose does), eased toward 3
-///     degrees down as the speed nears the stall, and near the ground (under GroundM) kept from going much below
+///   - Climb. A flight path angle, -90 to +90 degrees (0 is level flight whatever the nose does; +-30 until Rhen
+///     asked for 90, 2026-12-07), eased toward a glide as the speed nears the stall by as much as the hold's ASSIST
+///     strength asks (Assist), and near the ground (under GroundM) kept from going much below
 ///     level. Its error asks for a pitch rate (PathRate), with the turn's own pitch rate added in a bank, and the
 ///     pitch rate is held by a loop sized from what this craft's elevators can do here and now (Flight.Control),
 ///     whose integral is the trim: it holds 0.1 degree in level flight on every craft tested.
@@ -53,6 +54,33 @@ internal static class HeadingHold
     /// <summary>The heading wanted, degrees from north, east +; the climb wanted, degrees; how fast the keys turn them, degrees a second.</summary>
     public static double HeadingDeg, ClimbDeg;
     public static float KeyRate = 10f;
+    /// <summary>
+    /// The hold's stall protection, 0 to 1 (the flight panel's ASSIST row in HEADING, key `hold_assist`): how far over
+    /// the stall the climb asked is flown in full and the bank allowed (ProcAeroParts.Physics.AssistLevel.HoldMargins).
+    /// 1 is the margins the hold had until 2026-12-07, 0 flies the climb asked whatever the speed.
+    /// </summary>
+    public static double Assist = ProcAeroParts.Physics.AssistLevel.Default;
+    /// <summary>
+    /// The most the heading wanted may lead the heading flown, degrees either way (Rhen, 2026-12-06: "can you make
+    /// heading limted only to 90 degrees?"). The keys turn the heading wanted at KeyRate, which is faster than the
+    /// craft turns, so a held key ran the heading wanted away from the craft. Past 180 degrees ahead the short way
+    /// round is the other way, and the craft reversed its turn. Held to 90 degrees, a held key keeps the craft
+    /// turning the way the key says, at the turn limits, for as long as it is held.
+    /// </summary>
+    public const double LeadMostDeg = 90.0;
+
+    /// <summary>
+    /// A heading wanted, brought to 0..360 and, while the hold flies, to within <see cref="LeadMostDeg"/> of the
+    /// heading flown. For what turns the heading wanted step by step: the keys, and the panel's arrows and pull.
+    /// A heading typed into the panel is taken as typed.
+    /// </summary>
+    public static double Limited(double wanted)
+    {
+        wanted = (wanted % 360.0 + 360.0) % 360.0;
+        if (!Flying || !double.IsFinite(NowHeadingDeg)) return wanted;
+        double lead = ((wanted - NowHeadingDeg + 540.0) % 360.0) - 180.0;
+        return (NowHeadingDeg + Math.Clamp(lead, -LeadMostDeg, LeadMostDeg) + 360.0) % 360.0;
+    }
     /// <summary>The height over the ground (or a pad's deck) under which the hold does not take the craft, m.</summary>
     public const double MinOnM = 10.0;
     /// <summary>Under this height over the ground the climb flown is kept from going much below level (Ground has why), m.</summary>
@@ -181,7 +209,8 @@ internal static class HeadingHold
 
         // Roll: the bank that turns the track toward the heading wanted (none on it: wings level), then the roll
         // rate that takes the craft to that bank. Q and E roll by hand while held.
-        double room = Math.Min(1.0, 1.15 * stall / Math.Max(speed, 1.0));
+        var (fullMargin, glideMargin) = ProcAeroParts.Physics.AssistLevel.HoldMargins(Assist);
+        double room = Math.Min(1.0, (1.0 + glideMargin) * stall / Math.Max(speed, 1.0));
         // (up to BankMostDeg: at 30, tried first, a craft at 165 m/s turned 2 degrees a second, and a half turn took 90 s)
         double bankMost = Math.Min(BankMostDeg, Math.Max(5.0, Math.Acos(Math.Min(1.0, room * room)) / D)) * D;
         // (A standard rate turn, 3 degrees a second, with the bank that takes: about 32 degrees at 120 m/s and up to
@@ -220,12 +249,15 @@ internal static class HeadingHold
         // craft is not held back), eased to a glide below that, 6 degrees down at 15 % over and 14 at 5 %. (From 50 % over,
         // tried first, held Rhen's SimplePassenger level after its take-off with 30 degrees asked: "it flew straight the
         // whole time", 2026-12-01.)
-        double spare = Math.Clamp((vAhead / stall - 1.15) / 0.2, 0.0, 1.0);
-        double glide = Math.Min(ClimbDeg, -6.0 - 8.0 * Math.Clamp((1.15 * stall - vAhead) / (0.1 * stall), 0.0, 1.0));
+        // (The margins are the hold's ASSIST strength's, HoldMargins: 35 % and 15 % at full strength, as these comments
+        // tell it, half that at the default, none at 0.)
+        double band = fullMargin - glideMargin;
+        double spare = band <= 1e-9 ? 1.0 : Math.Clamp((vAhead / stall - 1.0 - glideMargin) / band, 0.0, 1.0);
+        double glide = Math.Min(ClimbDeg, -6.0 - 8.0 * Math.Clamp(((1.0 + glideMargin) * stall - vAhead) / (0.1 * stall), 0.0, 1.0));
         double climbFlown = spare * ClimbDeg + (1.0 - spare) * glide;
         if (agl < GroundM) climbFlown = Math.Max(climbFlown, -3.0 * Math.Max(agl, 0.0) / GroundM);
         ClimbFlownDeg = climbFlown;
-        Easing = Math.Abs(climbFlown - ClimbDeg) < 0.5 ? "" : spare < 1.0 ? "kept from the stall" : "near the ground";
+        Easing = Math.Abs(climbFlown - ClimbDeg) < 0.5 ? "" : spare < 1.0 ? "stall protection" : "terrain clearance";
         // The climb aimed at moves toward the one to fly at RefRate degrees a second, not in one step, and the path's own
         // rate of change is damped (GammaDamp, the rate filtered over half a second): stepped from an 8 degree climb to
         // level, the Viper and the Skylifter went 1.8 degrees past it and swung for twenty seconds on the first law
@@ -303,7 +335,7 @@ internal static class HeadingHold
         double stickWanted;
         if (_touchingNow && speed < rotate)
         {
-            phase = $"TAKE-OFF ROLL, ROTATE AT {rotate:F0} M/S";
+            phase = $"TAKEOFF ROLL, ROTATE AT {rotate:F0} M/S";
             _trim = 0.0;
             stickWanted = 0.0;
         }
@@ -419,9 +451,9 @@ internal static class HeadingHold
         _takeoff = false;
         Takeoff = "";
         Why = !Heading || TestOff ? "RATE: the assist holds where the craft stops"
-            : v.FlightComputer.AttitudeMode == FlightComputerAttitudeMode.Manual ? "HEADING is set: switch the assist on (T)"
-            : AutoLand.Flying ? "the autolander has the craft"
-            : touching ? (ReferenceEquals(_armedFor, v) || TestArmed ? "on the ground: open the throttle past half and the hold flies the take-off" : "on the ground")
+            : v.FlightComputer.AttitudeMode == FlightComputerAttitudeMode.Manual ? "HEADING armed: turn the assist on (T)"
+            : AutoLand.Flying ? "autoland active"
+            : touching ? (ReferenceEquals(_armedFor, v) || TestArmed ? "armed: throttle above 50% to start the takeoff roll" : "on the ground")
             : speed < 25.0 ? "too slow"
             // It comes on once the wheels have been off the ground AfterTouchS seconds and the craft is MinOnM up, so it can
             // be switched on for the climb-out (Rhen, 2026-12-01: "it wasn't working well for me"; it used to wait for
@@ -430,12 +462,12 @@ internal static class HeadingHold
             // Only a craft the pilot armed it for: clicking HOLD HEADING arms it for the craft flown then. A HEADING left on
             // from earlier, or from another craft, took Rhen's SimplePassenger two seconds after its take-off and felt like
             // "some other input controlling it" (2026-12-01).
-            : !on && !ReferenceEquals(_armedFor, v) && !TestArmed ? "HEADING is not armed for this craft: click HOLD HEADING"
-            : now - _lastTouch < AfterTouchS && !on ? "just off the ground"
+            : !on && !ReferenceEquals(_armedFor, v) && !TestArmed ? "not armed for this craft: click HEADING"
+            : now - _lastTouch < AfterTouchS && !on ? "just airborne"
             // Nor close to the stall: the CabinFlyer, held from 2 s after lift-off at 69 m/s, a few over its stall, fell
             // into a stall and a roll no pitch law could have caught (in-game test, 2026-12-01). The assist (RATE) has the
             // craft until it has 20 % in hand.
-            : !on && fl.GAvailable > 0.05 && speed < OnOverStall * speed / Math.Sqrt(fl.GAvailable) ? $"too slow for the hold ({speed:F0} m/s, on over {OnOverStall * speed / Math.Sqrt(fl.GAvailable):F0})"
+            : !on && fl.GAvailable > 0.05 && speed < OnOverStall * speed / Math.Sqrt(fl.GAvailable) ? $"below engage speed ({speed:F0} m/s, engages above {OnOverStall * speed / Math.Sqrt(fl.GAvailable):F0})"
             : agl < (on ? MinOnM / 3.0 : MinOnM) && (!on || vz < 0.0) ? $"too low ({agl:F0} m)"
             : "";
         if (Why.Length > 0) { _craft = null; return; }
@@ -472,9 +504,10 @@ internal static class HeadingHold
         double3 pilot = WingFlight.PilotKeys(v);
         if (!ImGui.GetIO().WantCaptureKeyboard)
         {
-            HeadingDeg = (HeadingDeg + pilot.Z * KeyRate * dt + 360.0) % 360.0;
+            // (no more than 90 degrees ahead of the heading flown: Limited)
+            if (pilot.Z != 0.0) HeadingDeg = Limited(HeadingDeg + pilot.Z * KeyRate * dt);
             // the climb at a third of the key rate (at least 1 degree a second): at the full rate a tap of the key was 3 degrees
-            ClimbDeg = Math.Clamp(ClimbDeg + pilot.X * Math.Max(1.0, KeyRate / 3.0) * dt, -30.0, 30.0);
+            ClimbDeg = Math.Clamp(ClimbDeg + pilot.X * Math.Max(1.0, KeyRate / 3.0) * dt, -90.0, 90.0);
         }
 
     }

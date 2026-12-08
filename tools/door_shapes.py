@@ -16,7 +16,7 @@ closed (notches, gaps and holes filled), traced, its staircases turned into 45
 degree edges through their outer corners, and every 90 degree corner cut back at 45 degrees as far
 as it can go without reaching the grown opening. Every step only adds area, so the cut always holds
 the whole opening. Then edges are removed greedily, each time the one whose neighbours, extended to
-meet, add the least area (Rhen: "keep the entire hole below 24 edges total ... i would think 12 is a
+meet, add the least area (owner: "keep the entire hole below 24 edges total ... i would think 12 is a
 good target, 24 is max"): the cut is the version with the fewest edges, down to 12, whose area stays
 within 20% of the best version with 24 or fewer. Failing all, the 45 degree octagon. One "<id> DoorCut" mesh (blue) per gear, just below the opening, and "cut_loops"
 in doors.json. Where Rhen has drawn a gear's cut (blender/door_cuts_owner.json, 2026-11-19),

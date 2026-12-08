@@ -33,7 +33,21 @@ namespace ProcAeroParts.Ksa;
 internal static class GimbalCalmHook
 {
     private static readonly ConditionalWeakTable<FlightComputer.VehicleConfigInfo, StrongBox<float>> Factors = new();
+    /// <summary>
+    /// A second factor, the sideslip limiter's (WingFlight.Prepare): 0 while it is cutting the rudder. This one holds in
+    /// Manual as well. A limiter that held the rudder and left the nozzle free held nothing: the game swings the nozzle
+    /// from the same yaw key, and at 65 m/s the Viper's nozzle outweighs its fin (2026-12-05).
+    /// </summary>
+    private static readonly ConditionalWeakTable<FlightComputer.VehicleConfigInfo, StrongBox<float>> Holds = new();
     private static bool _complained;
+
+    /// <summary>Main thread: how much of the gimbals' swing the sideslip limiter leaves on this craft, 0 to 1, in every attitude mode.</summary>
+    public static void SetHold(FlightComputer computer, float factor)
+    {
+        if (computer.VehicleConfig is not { } config) return;
+        if (factor >= 0.999f && !Holds.TryGetValue(config, out _)) return;
+        Holds.GetValue(config, _ => new StrongBox<float>(1f)).Value = Math.Clamp(factor, 0f, 1f);
+    }
 
     /// <summary>Main thread: how much of the gimbals' swing the game's stabilisation keeps on this craft, 0 to 1.</summary>
     public static void Set(FlightComputer computer, float factor)
@@ -48,9 +62,9 @@ internal static class GimbalCalmHook
     {
         try
         {
-            if (__instance.AttitudeMode == FlightComputerAttitudeMode.Manual) return;
-            if (__instance.VehicleConfig is not { } config || !Factors.TryGetValue(config, out StrongBox<float>? box)) return;
-            float factor = box.Value;
+            if (__instance.VehicleConfig is not { } config) return;
+            float factor = __instance.AttitudeMode != FlightComputerAttitudeMode.Manual && Factors.TryGetValue(config, out StrongBox<float>? box) ? box.Value : 1f;
+            if (Holds.TryGetValue(config, out StrongBox<float>? held)) factor *= held.Value;
             if (factor >= 0.999f) return;
             Span<GimbalController> gimbals = CollectionsMarshal.AsSpan(config.Gimbals);
             float2[] trims = __instance.Tvcs.TrimAngles;

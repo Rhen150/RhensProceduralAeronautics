@@ -18,6 +18,8 @@ internal static class JetPrepareHook
     [HarmonyPrefix]
     private static void Before(Vehicle __instance, SimStep simStep)
     {
+        if (!ModCraft.Carries(__instance)) return;
+        using var perfZone = Perf.Zone(Perf.JetPrepare);
         try { JetParts.Step(__instance, simStep.DeltaTime); }
         catch (Exception e)
         {
@@ -131,5 +133,48 @@ internal static class JetTestKeysHook
     {
         if (JetParts.TestAttitude is { } keys && ReferenceEquals(__instance.ReadOnlyVehicle, Program.ControlledVehicle))
             manualControlInputs.ThrusterCommandFlags |= keys;
+    }
+}
+
+/// <summary>
+/// Keeps KSA's G-load throttle limiter off craft whose only lit engines are the mod's jets.
+///
+/// FlightComputer.SolveGLoadThrottleCap caps the pilot's throttle so the engines can never push the craft past
+/// 0.9 of its structural G limit (VehicleStructuralLimits.EffectiveMaxGLoad: 5 g for anything over 5 m across).
+/// It estimates the engines' thrust from their rocket data at the air pressure outside (EngineController.
+/// ComputeActivePerformance). A jet is a stand-in rocket to the game (tools/gen_jet_xml.py), and its real
+/// thrust is set later in RocketNozzle.UpdateState (JetNozzleHook), so that estimate is not the jet's thrust.
+/// On the K15_003 (12.5 t, two turbojets) it held the throttle at the jet's 5% minimum (Rhen, 2026-12-07:
+/// "throttle is limited to 5% for some reason"). A jet's push is limited by its own model, and the wings'
+/// G is the flight assist's job (the G limiter in WingFlight), so the cap is lifted where every lit engine is
+/// a jet. A craft that also has a rocket lit keeps the game's cap.
+/// </summary>
+[HarmonyPatch(typeof(FlightComputer), "SolveGLoadThrottleCap")]
+internal static class JetGLoadCapHook
+{
+    private static bool _told;
+
+    [HarmonyPostfix]
+    private static void After(FlightComputer __instance, ref FlightComputerOutput outputs, ref float __result)
+    {
+        if (__result >= 1f) return;
+        bool jets = false;
+        var engines = outputs.Engines.ModulesAndReadOnlyStates.GetEnumerator();
+        while (engines.MoveNext())
+        {
+            EngineController c = engines.Current.Module;
+            if (!c.IsActive) continue;
+            if (!JetParts.Is(c.Parent)) return;
+            jets = true;
+        }
+        if (!jets) return;
+        if (!_told)
+        {
+            _told = true;
+            Log.Info($"G-load throttle cap lifted for jets: the game would have capped the throttle at {__result:P0} " +
+                     $"(its thrust estimate {__instance.ActiveEnginePerformanceMax.Thrust / 1000f:F0} kN, {__instance.TotalMassPropsBody.Mass:F0} kg, " +
+                     $"limit {__instance.MaxGLoad:F1} g, air {__instance.AmbientPressure:F0} Pa)");
+        }
+        __result = 1f;
     }
 }

@@ -31,7 +31,8 @@ internal static class DuctParts
     {
         public required string Name;
         public required MeshReference Mesh;
-        public PartModel? Model;
+        /// <summary>The slot's mesh in each paint it has been drawn in, by the material's name (as WingParts.Slot.Models).</summary>
+        public readonly Dictionary<string, PartModel> Models = new();
         public WeakReference<Part>? Owner;
         public DuctShape? Uploaded;
         public double3 UploadedScale;
@@ -50,7 +51,47 @@ internal static class DuctParts
     /// <summary>For the panel: the last mesh built, by the part it was built for.</summary>
     private static readonly ConditionalWeakTable<Part, DuctMesh> Built = new();
 
-    public static bool Is(Part? part) => part is { IsSubPart: false } && part.Template.Id == PartId;
+    /// <summary>Whether a part is the duct or one of its paint schemes. Asked for every part model each frame, so it makes no string.</summary>
+    public static bool Is(Part? part) => part is { IsSubPart: false } && IsDuctId(part.Template.Id);
+    private static bool IsDuctId(string id) =>
+        id.StartsWith(PartId, StringComparison.Ordinal) && (id.Length == PartId.Length || (id[PartId.Length] == '_' && PaintSchemes.Of(id).Length == id.Length - PartId.Length - 1));
+
+    /// <summary>
+    /// The duct's part in the paint scheme of the engine it is made for: an engine picked in a scheme gets its intake
+    /// in the same one. The duct is not in the parts list, so it has no arrows of its own to pick a scheme with.
+    /// The plain duct where the scheme has none.
+    /// </summary>
+    public static PartTemplate TemplateFor(Part engine)
+    {
+        string scheme = PaintSchemes.Of(engine.Template.Id);
+        if (scheme.Length > 0 && ModLibrary.TryGet($"{PartId}_{scheme}", out PartTemplate? painted) && painted is not null) return painted;
+        return ModLibrary.Get<PartTemplate>(PartId);
+    }
+
+    /// <summary>The intakes' sheet, which the duct is drawn on: the plain material's name and a scheme's.</summary>
+    private const string PlainMaterial = "ProcAeroParts_Jet_intakes_Material";
+    private static readonly Dictionary<string, DataReference<PbrMaterialReference>?> SchemeMaterials = new();
+
+    /// <summary>
+    /// The material a duct is drawn in: its engine's paint scheme, whatever the duct's own part says. An engine's
+    /// scheme can be changed after its duct was made (the arrows in the parts list, then the engine put on again),
+    /// and a craft saved before the schemes has plain ducts; Rhen's first craft in harrier, 2026-12-07, had two white
+    /// ducts on two dark engines. A duct on no engine keeps its own material, as does one whose scheme is not loaded.
+    /// </summary>
+    private static DataReference<PbrMaterialReference>? MaterialFor(Part duct, DataReference<PbrMaterialReference>? own)
+    {
+        if (own is null || EngineOf(duct) is not { } engine) return own;
+        string scheme = PaintSchemes.Of(engine.Template.Id);
+        string wanted = scheme.Length > 0 ? $"ProcAeroParts_Jet_intakes_{scheme}_Material" : PlainMaterial;
+        if (own.Ref == wanted) return own;
+        if (!SchemeMaterials.TryGetValue(wanted, out DataReference<PbrMaterialReference>? found))
+        {
+            found = ModLibrary.TryGet(wanted, out PbrMaterialReference? value) && value is not null
+                ? new DataReference<PbrMaterialReference> { Ref = wanted, Value = value } : null;
+            SchemeMaterials.Add(wanted, found);
+        }
+        return found ?? own;
+    }
 
     /// <summary>The duct's one connector, at its engine end, and a jet engine's front one: the two that are joined.</summary>
     public const string OutletKey = "_engine", EngineFrontKey = "_stack_front";
@@ -108,6 +149,39 @@ internal static class DuctParts
         duct.UpdateBounds();
     }
 
+    /// <summary>
+    /// The shape of a duct's mirror image, in the frame of a twin that stands as WingPanelUi.MirrorOne puts any part
+    /// but a wing: at the mirrored place, with its side axis (Y) flipped so that it is turned and not reflected. In
+    /// that frame the image of a point (x, y, z) is (x, -y, z), so the first intake goes to the other side and
+    /// rolls the other way. Up and everything else stay. A pair either side, a top and bottom pair and a ring are
+    /// each their own image under this.
+    ///
+    /// Owner, 2026-12-06: "air intakes don't respect symetry when using the left to right offset, at least the ones
+    /// generated from engines". The twin was given the leader's shape as it was. With its Y axis flipped back by the
+    /// mirror it stands the same way round as the leader, so both intakes went off to the same side of the craft.
+    /// </summary>
+    public static DuctShape Mirrored(DuctShape s) => DuctCodec.Snap(s.MirrorImage());
+
+    /// <summary>
+    /// What a symmetry twin of <paramref name="src"/> is to wear when src wears <paramref name="shape"/>: the mirror
+    /// image (Mirrored) when the two stand as a mirror pair, the same shape otherwise (a ring of copies, or a pair
+    /// still turned half a turn as the game made it, where the same shape is already the matching one).
+    /// The plane is read from where the two stand: mirror images lie on a line square to their plane.
+    /// </summary>
+    public static DuctShape TwinShape(Part src, Part dst, DuctShape shape)
+    {
+        double3 d = dst.PositionParentAsmb - src.PositionParentAsmb;
+        double far = d.Length();
+        if (far < 1e-4) return shape;
+        double3 n = d / far;
+        double3 M(double3 v) => v - 2.0 * double3.Dot(v, n) * n;
+        doubleQuat a = src.Asmb2ParentAsmb, b = dst.Asmb2ParentAsmb;
+        bool pair = double3.Dot(double3.UnitX.Transform(b), M(double3.UnitX.Transform(a))) > 0.99
+                    && double3.Dot(double3.UnitY.Transform(b), M(double3.UnitY.Transform(a))) < -0.99
+                    && double3.Dot(double3.UnitZ.Transform(b), M(double3.UnitZ.Transform(a))) > 0.99;
+        return pair ? Mirrored(shape) : shape;
+    }
+
     private static bool Load()
     {
         if (_slots is not null || _failed) return !_failed;
@@ -159,10 +233,24 @@ internal static class DuctParts
     /// <summary>Called for every part model of a part tree before KSA brings its draw batches up to date (WingDrawHook).</summary>
     internal static void BeforeDraw(PartModelModule module)
     {
+        // Every part model of every craft comes through here each frame: nothing may be handed out before the
+        // part is known to be a duct's (WingParts.BeforeDraw has the measurement).
+        Part sub = module.Parent;
+        if (sub.PartParent is not { } duct || !Is(duct)) return;
+        Draw(module, sub, duct);
+    }
+
+    private static bool Queued(Slot slot)
+    {
+        foreach (var p in Pending) if (p.Slot == slot) return true;
+        return false;
+    }
+
+    private static void Draw(PartModelModule module, Part sub, Part duct)
+    {
         try
         {
-            Part sub = module.Parent;
-            if (sub.PartParent is not { } duct || !Is(duct) || !Load()) return;
+            if (!Load()) return;
             DuctShape shape = Read(duct).Shape;
             Slot? slot = SlotOf(sub) ?? Claim(sub);
             if (slot is null) return;
@@ -170,21 +258,27 @@ internal static class DuctParts
             double3 scale = duct.Scale;
             if (!(slot.Ready && slot.Uploaded == shape && slot.UploadedScale.Equals(scale)))
             {
-                if (!Pending.Any(p => p.Slot == slot)) Pending.Enqueue((slot, shape, scale));
+                if (!Queued(slot)) Pending.Enqueue((slot, shape, scale));
                 if (!slot.Ready) ShowStock(module, sub, duct);      // while a new shape is on its way the old one stays, so dragging a slider does not flicker
                 if (!slot.Ready) return;
             }
-            if (!Stock.TryGetValue(module, out _)) Stock.Add(module, module.PartModel);
-            slot.Model ??= PartModel.Get(new PartModelModule.Template
+            if (!Stock.TryGetValue(module, out PartModel? stock)) { stock = module.PartModel; Stock.Add(module, stock); }
+            DataReference<PbrMaterialReference>? material = MaterialFor(duct, stock.Template.Material);
+            string paint = material?.Ref ?? "";
+            if (!slot.Models.TryGetValue(paint, out PartModel? model))
             {
-                Key = slot.Name + "_Model",
-                Mesh = new DataReference<MeshReference> { Ref = slot.Mesh.Id, Value = slot.Mesh },
-                Material = module.PartModel.Template.Material,
-                ShadowCaster = true,
-            });
-            if (module.PartModel != slot.Model)
+                model = PartModel.Get(new PartModelModule.Template
+                {
+                    Key = $"{slot.Name}_Model_{paint}",
+                    Mesh = new DataReference<MeshReference> { Ref = slot.Mesh.Id, Value = slot.Mesh },
+                    Material = material,
+                    ShadowCaster = true,
+                });
+                slot.Models.Add(paint, model);
+            }
+            if (module.PartModel != model)
             {
-                module.PartModel = slot.Model;
+                module.PartModel = model;
                 Span<MeshViewModule> views = sub.Modules.Get<MeshViewModule>();
                 for (int i = 0; i < views.Length; i++) views[i].MeshView = slot.Mesh;
                 duct.UpdateBounds();

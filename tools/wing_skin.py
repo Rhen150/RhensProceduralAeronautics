@@ -2,7 +2,11 @@
 Paints the procedural wing's texture sheet: albedo, normal and AoRoughMetal, plus the two maps a
 paint scheme is recoloured from (which paint each texel wears, and its shading).
 
-    python tools/wing_skin.py [--out <folder>] [--scheme <name>] [--all] [--size 2048]
+    python tools/wing_skin.py [--out <folder>] [--scheme <name>] [--all] [--schemes] [--size 2048]
+
+--schemes is what the game's files need besides the plain sheet: every other scheme's albedo, and an ORM map of
+its own for a scheme whose leading edge is painted where the plain wing's is bare metal (harrier, albatross). Run
+tools/gen_wing_assets.py after it: that script lists a scheme only when its sheet is there.
 
 A wing is rebuilt by the game at whatever size the player asks for, so its sheet is laid out in
 shares, not metres (src/ProcAeroParts/Geometry/WingSkin.cs: keep the numbers below in step; a test
@@ -269,16 +273,18 @@ def colours(s, scheme):
     return col, rough, metal
 
 
-def write(s, scheme, out, stem="ProcAeroParts_wing", data_maps=True):
+def write(s, scheme, out, stem="ProcAeroParts_wing", data_maps=True, orm_too=False):
     filled = s.ids != 255
     col, rough, metal = colours(s, scheme)
     shade = pad(s.shade, filled)
     alb = pad(col, filled) * shade[..., None]
     Image.fromarray((srgb(alb) * 255 + 0.5).astype(np.uint8)).save(os.path.join(out, f"{stem}_albedo.png"))
-    if not data_maps:
+    if not data_maps and not orm_too:
         return
     orm = np.stack([pad(s.ao, filled), np.clip(pad(rough + s.rough_add, filled), 0.05, 1.0), pad(metal, filled)], axis=-1)
     Image.fromarray((np.clip(orm, 0, 1) * 255 + 0.5).astype(np.uint8)).save(os.path.join(out, f"{stem}_orm.png"))
+    if not data_maps:
+        return
     nrm = normal_map(pad(s.height, filled))
     Image.fromarray(((nrm * 0.5 + 0.5) * 255 + 0.5).astype(np.uint8)).save(os.path.join(out, f"{stem}_normal.png"))
 
@@ -288,6 +294,7 @@ def main():
     ap.add_argument("--out", default=None)
     ap.add_argument("--scheme", default="plain")
     ap.add_argument("--all", action="store_true", help="also every scheme's albedo, and the id and shading maps")
+    ap.add_argument("--schemes", action="store_true", help="every other scheme's albedo, and its ORM where that differs from plain's")
     ap.add_argument("--size", type=int, default=2048)
     a = ap.parse_args()
     here = os.path.dirname(os.path.abspath(__file__))
@@ -296,6 +303,14 @@ def main():
     s = paint(a.size)
     write(s, a.scheme, out)
     print(f"wing sheet, scheme {a.scheme}, {a.size} px -> {out}")
+    if a.schemes:
+        for name in SCHEMES:
+            if name == a.scheme:
+                continue
+            # roughness and metal are the same in every scheme but on the leading edge (colours)
+            own = SCHEMES[name][3][1:] != SCHEMES[a.scheme][3][1:]
+            write(s, name, out, stem=f"ProcAeroParts_wing_{name}", data_maps=False, orm_too=own)
+            print("  ", name, "with its own ORM" if own else "")
     if a.all:
         filled = s.ids != 255
         Image.fromarray(pad(s.ids, filled)).save(os.path.join(out, "ProcAeroParts_wing_paintid.png"))

@@ -29,7 +29,7 @@ import bmesh
 from mathutils import Quaternion, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else \
-    os.path.join(os.environ.get("PROCAERO_REPO", os.getcwd()), "blender")
+    os.path.join(os.getcwd(), "blender")  # run from the repository root
 if "ARGS" not in globals():
     ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 
@@ -149,7 +149,7 @@ def piece_mesh(part_id, piece, material):
     # The slot budget, for whoever looks at the mesh later.
     me["pool"] = piece["pool"]
     me["pool_capacity"] = piece["capacity"]
-    # What the generator built: tools/update_unedited.py treats a different count as an edit by Rhen.
+    # What the generator built: tools/update_unedited.py treats a different count as an owner edit.
     me["built_vertices"] = len(verts)
     return me
 
