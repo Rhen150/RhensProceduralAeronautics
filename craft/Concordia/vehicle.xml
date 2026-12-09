@@ -1,0 +1,970 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VehicleSaveData Id="Concordia" ActiveSequence="0">
+  <RootPartRef InstanceOf="ProcAeroParts_Cockpit_C" LocalInstanceId="1" Stage="0">
+    <Transform>
+      <Position X="0" Y="0" Z="16" />
+      <Rotation X="0" Y="-1.5708" Z="3.1416" />
+      <Scale X="1" Y="1" Z="1" />
+    </Transform>
+    <PartConnectorRef Index="0" ConnectedLocalInstanceId="51" />
+    <PartRef InstanceOf="ProcAeroParts_Gear_nose_l" LocalInstanceId="14" Stage="0">
+      <Transform>
+        <Position X="-1.2661" Y="0" Z="16.6" />
+        <Rotation X="0" Y="-1.5708" Z="3.1416" />
+        <Scale X="1" Y="1" Z="1" />
+      </Transform>
+      <PartConnectorRef Index="0" ConnectedLocalInstanceId="1" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_l_Pod_PodDoor0" LocalInstanceId="15" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_l_Pod_PodDoor1" LocalInstanceId="16" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_l_Pod_PodShell" LocalInstanceId="17" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_l_WheelR.WheelOutboard" LocalInstanceId="18" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_l_WheelR.WheelInboard" LocalInstanceId="19" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_l_WheelR.WheelHardware" LocalInstanceId="20" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_l_WheelR.Tyre" LocalInstanceId="21" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_l_WheelL.WheelOutboard" LocalInstanceId="22" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_l_WheelL.WheelInboard" LocalInstanceId="23" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_l_WheelL.WheelHardware" LocalInstanceId="24" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_l_WheelL.Tyre" LocalInstanceId="25" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_l_UpperPin" LocalInstanceId="26" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_l_UpperLink" LocalInstanceId="27" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_l_UpperArm" LocalInstanceId="28" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_l_StrutPin" LocalInstanceId="29" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_l_SteerCollar" LocalInstanceId="30" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_l_OleoPiston" LocalInstanceId="31" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_l_OleoCylinder" LocalInstanceId="32" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_l_LowerPin" LocalInstanceId="33" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_l_LowerLink" LocalInstanceId="34" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_l_LowerArm" LocalInstanceId="35" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_l_KneePin" LocalInstanceId="36" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_l_BasePin" LocalInstanceId="37" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_l_ApexPin" LocalInstanceId="38" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_l_AirframeFitting" LocalInstanceId="39" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_l_Airframe" LocalInstanceId="40" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_l_ActuatorStrutPin" LocalInstanceId="41" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_l_ActuatorRod" LocalInstanceId="42" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_l_ActuatorFramePin" LocalInstanceId="43" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_nose_l_ActuatorBarrel" LocalInstanceId="44" Stage="0" />
+    </PartRef>
+    <PartRef InstanceOf="ProcAeroParts_WingMoving" LocalInstanceId="45" Stage="0">
+      <Transform>
+        <Position X="-0.2226" Y="0.8764" Z="19.2642" />
+        <Rotation X="0.8081" Y="-1.3331" Z="-0.7939" />
+        <Scale X="1.005839454397" Y="1.00008832646" Z="1.000805348288" />
+      </Transform>
+      <PartConnectorRef Index="0" ConnectedLocalInstanceId="1" />
+      <SymmetryRef>
+        <Layer BaseLocalInstanceId="1" Order="2">
+          <PartRef>45</PartRef>
+          <PartRef>48</PartRef>
+        </Layer>
+      </SymmetryRef>
+      <SubPartRef InstanceOf="ProcAeroParts_WingMoving_Panel" LocalInstanceId="46" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_WingMoving_Surface" LocalInstanceId="47" Stage="0" />
+    </PartRef>
+    <PartRef InstanceOf="ProcAeroParts_WingMoving" LocalInstanceId="48" Stage="0">
+      <Transform>
+        <Position X="-0.2226" Y="-0.8764" Z="19.2642" />
+        <Rotation X="2.3335" Y="-1.3331" Z="0.7939" />
+        <Scale X="1.005839454397" Y="1.000021217596" Z="1.000805348288" />
+      </Transform>
+      <PartConnectorRef Index="0" ConnectedLocalInstanceId="1" />
+      <SubPartRef InstanceOf="ProcAeroParts_WingMoving_Panel" LocalInstanceId="49" Stage="0" />
+      <SubPartRef InstanceOf="ProcAeroParts_WingMoving_Surface" LocalInstanceId="50" Stage="0" />
+    </PartRef>
+    <PartRef InstanceOf="CoreFuelTankA_Prefab_LF2W2HC" LocalInstanceId="51" Stage="0">
+      <Transform>
+        <Position X="0" Y="0" Z="15" />
+        <Rotation X="0" Y="1.5708" Z="0" />
+        <Scale X="1" Y="1" Z="1" />
+      </Transform>
+      <PartConnectorRef Index="0" ConnectedLocalInstanceId="56" />
+      <PartConnectorRef Index="1" ConnectedLocalInstanceId="1" />
+      <PartRef InstanceOf="CoreFuelTankA_Prefab_LF2W4HA" LocalInstanceId="56" Stage="0">
+        <Transform>
+          <Position X="0" Y="0" Z="12" />
+          <Rotation X="0" Y="-1.5708" Z="3.1416" />
+          <Scale X="1" Y="1" Z="1" />
+        </Transform>
+        <PartConnectorRef Index="0" ConnectedLocalInstanceId="51" />
+        <PartConnectorRef Index="1" ConnectedLocalInstanceId="61" />
+        <PartRef InstanceOf="CoreFuelTankA_Prefab_LF2W4HA" LocalInstanceId="61" Stage="0">
+          <Transform>
+            <Position X="0" Y="0" Z="8" />
+            <Rotation X="0" Y="-1.5708" Z="3.1416" />
+            <Scale X="1" Y="1" Z="1" />
+          </Transform>
+          <PartConnectorRef Index="0" ConnectedLocalInstanceId="56" />
+          <PartConnectorRef Index="1" ConnectedLocalInstanceId="66" />
+          <PartRef InstanceOf="CoreFuelTankA_Prefab_LF2W4HA" LocalInstanceId="66" Stage="0">
+            <Transform>
+              <Position X="0" Y="0" Z="4" />
+              <Rotation X="0" Y="-1.5708" Z="3.1416" />
+              <Scale X="1" Y="1" Z="1" />
+            </Transform>
+            <PartConnectorRef Index="0" ConnectedLocalInstanceId="61" />
+            <PartConnectorRef Index="3" ConnectedLocalInstanceId="628" />
+            <PartRef InstanceOf="CoreCommandC_Prefab_ProbeCoreMediumA" LocalInstanceId="71" Stage="0">
+              <Transform>
+                <Position X="0" Y="0" Z="4" />
+                <Rotation X="0" Y="-1.5708" Z="3.1416" />
+                <Scale X="1" Y="1" Z="1" />
+              </Transform>
+              <PartConnectorRef Index="0" ConnectedLocalInstanceId="66" />
+              <SubPartRef InstanceOf="CoreSurfacesB_Subpart_TrussCFoilA" LocalInstanceId="74" Stage="0" />
+              <SubPartRef InstanceOf="CoreElectricalA_Subpart_RadialBatteryACaseA" LocalInstanceId="75" Stage="0" />
+              <SubPartRef InstanceOf="CoreElectricalA_Subpart_RadialBatteryACaseA" LocalInstanceId="76" Stage="0" />
+              <BatteryData InstanceOf="Battery" LocalInstanceId="72">
+                <Charge J="5000" />
+              </BatteryData>
+              <PowerConsumerData InstanceOf="PowerConsumer" LocalInstanceId="73" Active="true" />
+            </PartRef>
+            <PartRef InstanceOf="ProcAeroParts_Jet_Turbojet" LocalInstanceId="77" Stage="0">
+              <Transform>
+                <Position X="-0.8117" Y="2.7" Z="1.7363" />
+                <Rotation X="0" Y="-1.5708" Z="3.1416" />
+                <Scale X="1" Y="1" Z="1" />
+              </Transform>
+              <PartConnectorRef Index="0" ConnectedLocalInstanceId="66" />
+              <PartRef InstanceOf="ProcAeroParts_Duct" LocalInstanceId="212" Stage="0">
+                <Transform>
+                  <Position X="-0.8117" Y="2.7" Z="1.7363" />
+                  <Rotation X="0" Y="-1.5708" Z="3.1416" />
+                  <Scale X="1.002141184401" Y="1.000000002394" Z="1" />
+                </Transform>
+                <PartConnectorRef Index="0" ConnectedLocalInstanceId="77" />
+                <SubPartRef InstanceOf="ProcAeroParts_Duct_Skin" LocalInstanceId="213" Stage="0" />
+              </PartRef>
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_Core" LocalInstanceId="79" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_Nozzle" LocalInstanceId="80" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleCarrier" LocalInstanceId="81" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleRing" LocalInstanceId="82" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="83" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="84" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="85" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="86" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="87" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="88" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="89" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="90" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="91" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="92" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="93" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="94" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="95" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="96" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="97" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="98" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="99" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="100" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="101" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="102" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="103" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="104" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="105" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="106" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="107" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="108" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="109" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="110" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="111" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="112" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="113" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="114" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="115" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="116" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="117" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="118" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="119" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="120" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="121" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="122" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="123" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="124" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="125" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="126" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="127" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="128" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="129" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="130" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="131" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="132" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="133" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="134" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="135" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="136" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="137" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="138" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="139" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="140" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="141" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="142" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="143" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="144" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="145" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="146" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="147" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="148" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="149" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="150" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="151" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="152" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="153" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="154" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="155" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="156" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="157" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="158" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="159" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="160" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="161" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="162" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="163" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="164" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="165" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="166" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="167" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="168" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="169" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="170" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="171" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="172" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="173" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="174" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="175" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="176" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="177" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="178" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut1Barrel" LocalInstanceId="179" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut1Rod" LocalInstanceId="180" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut2Barrel" LocalInstanceId="181" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut2Rod" LocalInstanceId="182" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut3Barrel" LocalInstanceId="183" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut3Rod" LocalInstanceId="184" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut4Barrel" LocalInstanceId="185" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut4Rod" LocalInstanceId="186" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut5Barrel" LocalInstanceId="187" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut5Rod" LocalInstanceId="188" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut6Barrel" LocalInstanceId="189" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut6Rod" LocalInstanceId="190" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut7Barrel" LocalInstanceId="191" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut7Rod" LocalInstanceId="192" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut8Barrel" LocalInstanceId="193" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut8Rod" LocalInstanceId="194" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_Casing" LocalInstanceId="195" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="196" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="197" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="198" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="199" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="200" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="201" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="202" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="203" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="204" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="205" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="206" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="207" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="208" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="209" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="210" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="211" Stage="0" />
+              <EngineController InstanceOf="PAJ-10 Turbojet" LocalInstanceId="78" ActiveInStage="false" Sequence="1" />
+            </PartRef>
+            <PartRef InstanceOf="ProcAeroParts_Jet_Turbojet" LocalInstanceId="214" Stage="0">
+              <Transform>
+                <Position X="-0.7684" Y="-2.7" Z="1.7363" />
+                <Rotation X="0" Y="-1.5708" Z="3.1416" />
+                <Scale X="1" Y="1" Z="1" />
+              </Transform>
+              <PartConnectorRef Index="0" ConnectedLocalInstanceId="66" />
+              <PartRef InstanceOf="ProcAeroParts_Duct" LocalInstanceId="349" Stage="0">
+                <Transform>
+                  <Position X="-0.7684" Y="-2.7" Z="1.7363" />
+                  <Rotation X="0" Y="-1.5708" Z="3.1416" />
+                  <Scale X="1.002141184401" Y="1.000000002394" Z="1" />
+                </Transform>
+                <PartConnectorRef Index="0" ConnectedLocalInstanceId="214" />
+                <SubPartRef InstanceOf="ProcAeroParts_Duct_Skin" LocalInstanceId="350" Stage="0" />
+              </PartRef>
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_Core" LocalInstanceId="216" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_Nozzle" LocalInstanceId="217" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleCarrier" LocalInstanceId="218" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleRing" LocalInstanceId="219" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="220" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="221" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="222" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="223" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="224" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="225" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="226" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="227" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="228" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="229" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="230" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="231" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="232" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="233" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="234" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="235" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="236" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="237" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="238" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="239" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="240" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="241" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="242" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="243" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="244" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="245" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="246" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="247" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="248" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="249" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="250" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="251" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="252" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="253" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="254" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="255" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="256" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="257" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="258" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="259" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="260" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="261" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="262" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="263" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="264" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="265" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="266" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="267" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="268" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="269" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="270" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="271" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="272" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="273" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="274" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="275" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="276" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="277" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="278" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="279" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="280" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="281" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="282" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="283" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="284" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="285" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="286" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="287" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="288" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="289" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="290" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="291" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="292" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="293" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="294" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="295" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="296" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="297" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="298" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="299" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="300" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="301" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="302" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="303" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="304" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="305" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="306" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="307" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="308" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="309" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="310" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="311" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="312" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="313" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="314" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="315" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut1Barrel" LocalInstanceId="316" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut1Rod" LocalInstanceId="317" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut2Barrel" LocalInstanceId="318" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut2Rod" LocalInstanceId="319" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut3Barrel" LocalInstanceId="320" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut3Rod" LocalInstanceId="321" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut4Barrel" LocalInstanceId="322" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut4Rod" LocalInstanceId="323" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut5Barrel" LocalInstanceId="324" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut5Rod" LocalInstanceId="325" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut6Barrel" LocalInstanceId="326" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut6Rod" LocalInstanceId="327" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut7Barrel" LocalInstanceId="328" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut7Rod" LocalInstanceId="329" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut8Barrel" LocalInstanceId="330" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut8Rod" LocalInstanceId="331" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_Casing" LocalInstanceId="332" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="333" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="334" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="335" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="336" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="337" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="338" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="339" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="340" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="341" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="342" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="343" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="344" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="345" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="346" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="347" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="348" Stage="0" />
+              <EngineController InstanceOf="PAJ-10 Turbojet" LocalInstanceId="215" ActiveInStage="false" Sequence="1" />
+            </PartRef>
+            <PartRef InstanceOf="ProcAeroParts_Jet_Turbojet" LocalInstanceId="351" Stage="0">
+              <Transform>
+                <Position X="-0.8152" Y="3.9" Z="1.7363" />
+                <Rotation X="0" Y="-1.5708" Z="3.1416" />
+                <Scale X="1" Y="1" Z="1" />
+              </Transform>
+              <PartConnectorRef Index="0" ConnectedLocalInstanceId="66" />
+              <PartRef InstanceOf="ProcAeroParts_Duct" LocalInstanceId="486" Stage="0">
+                <Transform>
+                  <Position X="-0.8152" Y="3.9" Z="1.7363" />
+                  <Rotation X="0" Y="-1.5708" Z="3.1416" />
+                  <Scale X="1.002141184401" Y="1.000000002394" Z="1" />
+                </Transform>
+                <PartConnectorRef Index="0" ConnectedLocalInstanceId="351" />
+                <SubPartRef InstanceOf="ProcAeroParts_Duct_Skin" LocalInstanceId="487" Stage="0" />
+              </PartRef>
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_Core" LocalInstanceId="353" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_Nozzle" LocalInstanceId="354" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleCarrier" LocalInstanceId="355" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleRing" LocalInstanceId="356" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="357" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="358" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="359" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="360" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="361" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="362" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="363" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="364" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="365" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="366" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="367" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="368" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="369" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="370" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="371" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="372" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="373" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="374" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="375" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="376" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="377" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="378" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="379" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="380" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="381" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="382" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="383" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="384" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="385" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="386" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="387" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="388" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="389" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="390" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="391" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="392" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="393" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="394" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="395" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="396" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="397" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="398" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="399" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="400" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="401" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="402" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="403" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="404" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="405" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="406" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="407" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="408" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="409" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="410" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="411" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="412" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="413" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="414" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="415" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="416" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="417" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="418" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="419" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="420" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="421" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="422" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="423" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="424" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="425" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="426" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="427" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="428" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="429" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="430" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="431" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="432" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="433" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="434" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="435" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="436" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="437" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="438" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="439" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="440" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="441" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="442" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="443" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="444" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="445" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="446" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="447" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="448" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="449" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="450" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="451" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="452" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut1Barrel" LocalInstanceId="453" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut1Rod" LocalInstanceId="454" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut2Barrel" LocalInstanceId="455" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut2Rod" LocalInstanceId="456" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut3Barrel" LocalInstanceId="457" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut3Rod" LocalInstanceId="458" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut4Barrel" LocalInstanceId="459" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut4Rod" LocalInstanceId="460" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut5Barrel" LocalInstanceId="461" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut5Rod" LocalInstanceId="462" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut6Barrel" LocalInstanceId="463" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut6Rod" LocalInstanceId="464" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut7Barrel" LocalInstanceId="465" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut7Rod" LocalInstanceId="466" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut8Barrel" LocalInstanceId="467" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut8Rod" LocalInstanceId="468" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_Casing" LocalInstanceId="469" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="470" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="471" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="472" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="473" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="474" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="475" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="476" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="477" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="478" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="479" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="480" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="481" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="482" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="483" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="484" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="485" Stage="0" />
+              <EngineController InstanceOf="PAJ-10 Turbojet" LocalInstanceId="352" ActiveInStage="false" Sequence="1" />
+            </PartRef>
+            <PartRef InstanceOf="ProcAeroParts_Jet_Turbojet" LocalInstanceId="488" Stage="0">
+              <Transform>
+                <Position X="-0.7972" Y="-3.9" Z="1.7363" />
+                <Rotation X="0" Y="-1.5708" Z="3.1416" />
+                <Scale X="1" Y="1" Z="1" />
+              </Transform>
+              <PartConnectorRef Index="0" ConnectedLocalInstanceId="66" />
+              <PartRef InstanceOf="ProcAeroParts_Duct" LocalInstanceId="623" Stage="0">
+                <Transform>
+                  <Position X="-0.7972" Y="-3.9" Z="1.7363" />
+                  <Rotation X="0" Y="-1.5708" Z="3.1416" />
+                  <Scale X="1.002141184401" Y="1.000000002394" Z="1" />
+                </Transform>
+                <PartConnectorRef Index="0" ConnectedLocalInstanceId="488" />
+                <SubPartRef InstanceOf="ProcAeroParts_Duct_Skin" LocalInstanceId="624" Stage="0" />
+              </PartRef>
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_Core" LocalInstanceId="490" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_Nozzle" LocalInstanceId="491" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleCarrier" LocalInstanceId="492" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleRing" LocalInstanceId="493" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="494" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="495" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="496" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="497" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="498" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="499" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="500" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="501" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="502" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="503" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="504" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="505" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="506" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="507" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="508" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="509" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="510" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="511" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="512" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="513" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="514" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="515" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="516" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="517" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="518" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="519" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="520" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="521" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="522" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="523" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="524" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="525" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="526" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="527" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="528" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="529" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="530" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="531" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="532" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="533" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="534" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="535" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="536" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="537" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="538" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="539" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="540" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="541" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="542" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="543" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="544" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="545" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="546" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="547" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="548" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="549" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="550" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="551" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="552" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="553" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleLink" LocalInstanceId="554" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealOuter" LocalInstanceId="555" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealThroat" LocalInstanceId="556" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleSealExit" LocalInstanceId="557" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="558" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="559" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="560" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="561" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="562" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="563" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="564" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="565" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="566" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="567" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="568" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="569" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="570" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="571" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="572" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="573" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="574" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="575" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="576" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="577" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="578" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="579" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="580" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="581" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="582" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="583" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="584" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="585" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="586" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="587" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleThroatFlap" LocalInstanceId="588" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleExitFlap" LocalInstanceId="589" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut1Barrel" LocalInstanceId="590" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut1Rod" LocalInstanceId="591" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut2Barrel" LocalInstanceId="592" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut2Rod" LocalInstanceId="593" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut3Barrel" LocalInstanceId="594" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut3Rod" LocalInstanceId="595" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut4Barrel" LocalInstanceId="596" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut4Rod" LocalInstanceId="597" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut5Barrel" LocalInstanceId="598" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut5Rod" LocalInstanceId="599" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut6Barrel" LocalInstanceId="600" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut6Rod" LocalInstanceId="601" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut7Barrel" LocalInstanceId="602" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut7Rod" LocalInstanceId="603" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut8Barrel" LocalInstanceId="604" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzleStrut8Rod" LocalInstanceId="605" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_Casing" LocalInstanceId="606" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="607" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="608" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="609" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="610" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="611" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="612" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="613" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="614" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="615" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="616" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="617" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="618" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="619" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="620" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="621" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_turbojet_NozzlePetal" LocalInstanceId="622" Stage="0" />
+              <EngineController InstanceOf="PAJ-10 Turbojet" LocalInstanceId="489" ActiveInStage="false" Sequence="1" />
+            </PartRef>
+            <PartRef InstanceOf="ProcAeroParts_Wing" LocalInstanceId="625" Stage="0">
+              <Transform>
+                <Position X="1" Y="0" Z="0.5431" />
+                <Rotation X="0" Y="-1.5708" Z="-1.5708" />
+                <Scale X="1.000775684717" Y="1.000692306261" Z="1.000805348653" />
+              </Transform>
+              <PartConnectorRef Index="0" ConnectedLocalInstanceId="66" />
+              <SubPartRef InstanceOf="ProcAeroParts_Wing_Panel" LocalInstanceId="626" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Wing_Surface" LocalInstanceId="627" Stage="0" />
+            </PartRef>
+            <PartRef InstanceOf="ProcAeroParts_Jet_CombinedLarge" LocalInstanceId="628" Stage="0">
+              <Transform>
+                <Position X="0.0196" Y="0" Z="2.08" />
+                <Rotation X="0" Y="-1.5708" Z="3.1416" />
+                <Scale X="1" Y="1" Z="1" />
+              </Transform>
+              <PartConnectorRef Index="0" ConnectedLocalInstanceId="66" />
+              <PartRef InstanceOf="ProcAeroParts_Duct" LocalInstanceId="661" Stage="0">
+                <Transform>
+                  <Position X="0.0196" Y="0" Z="2.08" />
+                  <Rotation X="0" Y="-1.5708" Z="3.1416" />
+                  <Scale X="1.002141563125" Y="1.00000003849" Z="1" />
+                </Transform>
+                <PartConnectorRef Index="0" ConnectedLocalInstanceId="628" />
+                <SubPartRef InstanceOf="ProcAeroParts_Duct_Skin" LocalInstanceId="662" Stage="0" />
+              </PartRef>
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_combined_large_Core" LocalInstanceId="630" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_combined_large_Nozzle" LocalInstanceId="631" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_combined_large_BurnerShutter" LocalInstanceId="632" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_combined_large_BurnerShutter" LocalInstanceId="633" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_combined_large_BurnerShutter" LocalInstanceId="634" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_combined_large_BurnerShutter" LocalInstanceId="635" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_combined_large_BurnerShutter" LocalInstanceId="636" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_combined_large_BurnerShutter" LocalInstanceId="637" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_combined_large_BurnerShutter" LocalInstanceId="638" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_combined_large_BurnerShutter" LocalInstanceId="639" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_combined_large_BurnerShutter" LocalInstanceId="640" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_combined_large_BurnerShutter" LocalInstanceId="641" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_combined_large_BurnerShutter" LocalInstanceId="642" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_combined_large_BurnerShutter" LocalInstanceId="643" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_combined_large_BurnerShutter" LocalInstanceId="644" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_combined_large_BurnerShutter" LocalInstanceId="645" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_combined_large_BurnerShutter" LocalInstanceId="646" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_combined_large_BurnerShutter" LocalInstanceId="647" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_combined_large_Bell1" LocalInstanceId="648" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_combined_large_Bell1Ram1" LocalInstanceId="649" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_combined_large_Bell1Ram2" LocalInstanceId="650" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_combined_large_Bell2" LocalInstanceId="651" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_combined_large_Bell2Ram1" LocalInstanceId="652" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_combined_large_Bell2Ram2" LocalInstanceId="653" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_combined_large_Bell3" LocalInstanceId="654" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_combined_large_Bell3Ram1" LocalInstanceId="655" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_combined_large_Bell3Ram2" LocalInstanceId="656" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_combined_large_Bell4" LocalInstanceId="657" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_combined_large_Bell4Ram1" LocalInstanceId="658" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_combined_large_Bell4Ram2" LocalInstanceId="659" Stage="0" />
+              <SubPartRef InstanceOf="ProcAeroParts_Jet_combined_large_Casing" LocalInstanceId="660" Stage="0" />
+              <EngineController InstanceOf="PAJ-20 Dual mode" LocalInstanceId="629" ActiveInStage="false" Sequence="1" />
+            </PartRef>
+            <SubPartRef InstanceOf="CoreFuelTankA_Subpart_EndcapLF2WA" LocalInstanceId="68" Stage="0" />
+            <SubPartRef InstanceOf="CoreFuelTankA_Subpart_Skin2W4HA" LocalInstanceId="69" Stage="0" />
+            <SubPartRef InstanceOf="CoreFuelTankA_Subpart_EndcapLF2WA" LocalInstanceId="70" Stage="0" />
+            <TankData InstanceOf="Tank" LocalInstanceId="67">
+              <RoleAffinity>Engine</RoleAffinity>
+              <Mole SubstancePhaseId="H2(l)">
+                <Mass Kg="2043.7996" />
+                <MassFraction Value="0.1538" />
+              </Mole>
+              <Mole SubstancePhaseId="O2(l)">
+                <Mass Kg="11240.8975" />
+                <MassFraction Value="0.8462" />
+              </Mole>
+            </TankData>
+          </PartRef>
+          <PartRef InstanceOf="ProcAeroParts_Wing" LocalInstanceId="663" Stage="0">
+            <Transform>
+              <Position X="-0.3415" Y="1.0000050177920912" Z="6.5392" />
+              <Rotation X="3.1416" Y="-1.5543" Z="3.1416" />
+              <Scale X="1.000147326309" Y="1.000759414876" Z="1.000805348016" />
+            </Transform>
+            <PartConnectorRef Index="0" ConnectedLocalInstanceId="61" />
+            <SymmetryRef>
+              <Layer BaseLocalInstanceId="61" Order="2">
+                <PartRef>663</PartRef>
+                <PartRef>666</PartRef>
+              </Layer>
+            </SymmetryRef>
+            <SubPartRef InstanceOf="ProcAeroParts_Wing_Panel" LocalInstanceId="664" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_Wing_Surface" LocalInstanceId="665" Stage="0" />
+          </PartRef>
+          <PartRef InstanceOf="ProcAeroParts_Wing" LocalInstanceId="666" Stage="0">
+            <Transform>
+              <Position X="-0.3415" Y="-1" Z="6.5392" />
+              <Rotation X="0" Y="-1.5543" Z="-3.1416" />
+              <Scale X="1.000147326309" Y="1.000692306012" Z="1.000805348016" />
+            </Transform>
+            <PartConnectorRef Index="0" ConnectedLocalInstanceId="61" />
+            <SubPartRef InstanceOf="ProcAeroParts_Wing_Panel" LocalInstanceId="667" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_Wing_Surface" LocalInstanceId="668" Stage="0" />
+          </PartRef>
+          <PartRef InstanceOf="ProcAeroParts_Gear_nose_l" LocalInstanceId="669" Stage="0">
+            <Transform>
+              <Position X="-1" Y="1.7" Z="3.3119" />
+              <Rotation X="0" Y="-1.5708" Z="3.1416" />
+              <Scale X="1" Y="1" Z="1" />
+            </Transform>
+            <PartConnectorRef Index="0" ConnectedLocalInstanceId="61" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_Pod_PodDoor0" LocalInstanceId="670" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_Pod_PodDoor1" LocalInstanceId="671" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_Pod_PodShell" LocalInstanceId="672" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_WheelR.WheelOutboard" LocalInstanceId="673" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_WheelR.WheelInboard" LocalInstanceId="674" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_WheelR.WheelHardware" LocalInstanceId="675" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_WheelR.Tyre" LocalInstanceId="676" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_WheelL.WheelOutboard" LocalInstanceId="677" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_WheelL.WheelInboard" LocalInstanceId="678" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_WheelL.WheelHardware" LocalInstanceId="679" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_WheelL.Tyre" LocalInstanceId="680" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_UpperPin" LocalInstanceId="681" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_UpperLink" LocalInstanceId="682" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_UpperArm" LocalInstanceId="683" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_StrutPin" LocalInstanceId="684" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_SteerCollar" LocalInstanceId="685" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_OleoPiston" LocalInstanceId="686" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_OleoCylinder" LocalInstanceId="687" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_LowerPin" LocalInstanceId="688" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_LowerLink" LocalInstanceId="689" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_LowerArm" LocalInstanceId="690" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_KneePin" LocalInstanceId="691" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_BasePin" LocalInstanceId="692" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_ApexPin" LocalInstanceId="693" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_AirframeFitting" LocalInstanceId="694" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_Airframe" LocalInstanceId="695" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_ActuatorStrutPin" LocalInstanceId="696" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_ActuatorRod" LocalInstanceId="697" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_ActuatorFramePin" LocalInstanceId="698" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_ActuatorBarrel" LocalInstanceId="699" Stage="0" />
+          </PartRef>
+          <PartRef InstanceOf="ProcAeroParts_Gear_nose_l" LocalInstanceId="700" Stage="0">
+            <Transform>
+              <Position X="-1" Y="-1.7" Z="3.3186" />
+              <Rotation X="0" Y="-1.5708" Z="3.1416" />
+              <Scale X="1" Y="1" Z="1" />
+            </Transform>
+            <PartConnectorRef Index="0" ConnectedLocalInstanceId="61" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_Pod_PodDoor0" LocalInstanceId="701" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_Pod_PodDoor1" LocalInstanceId="702" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_Pod_PodShell" LocalInstanceId="703" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_WheelR.WheelOutboard" LocalInstanceId="704" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_WheelR.WheelInboard" LocalInstanceId="705" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_WheelR.WheelHardware" LocalInstanceId="706" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_WheelR.Tyre" LocalInstanceId="707" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_WheelL.WheelOutboard" LocalInstanceId="708" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_WheelL.WheelInboard" LocalInstanceId="709" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_WheelL.WheelHardware" LocalInstanceId="710" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_WheelL.Tyre" LocalInstanceId="711" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_UpperPin" LocalInstanceId="712" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_UpperLink" LocalInstanceId="713" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_UpperArm" LocalInstanceId="714" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_StrutPin" LocalInstanceId="715" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_SteerCollar" LocalInstanceId="716" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_OleoPiston" LocalInstanceId="717" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_OleoCylinder" LocalInstanceId="718" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_LowerPin" LocalInstanceId="719" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_LowerLink" LocalInstanceId="720" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_LowerArm" LocalInstanceId="721" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_KneePin" LocalInstanceId="722" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_BasePin" LocalInstanceId="723" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_ApexPin" LocalInstanceId="724" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_AirframeFitting" LocalInstanceId="725" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_Airframe" LocalInstanceId="726" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_ActuatorStrutPin" LocalInstanceId="727" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_ActuatorRod" LocalInstanceId="728" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_ActuatorFramePin" LocalInstanceId="729" Stage="0" />
+            <SubPartRef InstanceOf="ProcAeroParts_nose_l_ActuatorBarrel" LocalInstanceId="730" Stage="0" />
+          </PartRef>
+          <SubPartRef InstanceOf="CoreFuelTankA_Subpart_EndcapLF2WA" LocalInstanceId="63" Stage="0" />
+          <SubPartRef InstanceOf="CoreFuelTankA_Subpart_Skin2W4HA" LocalInstanceId="64" Stage="0" />
+          <SubPartRef InstanceOf="CoreFuelTankA_Subpart_EndcapLF2WA" LocalInstanceId="65" Stage="0" />
+          <TankData InstanceOf="Tank" LocalInstanceId="62">
+            <RoleAffinity>Engine</RoleAffinity>
+            <Mole SubstancePhaseId="H2(l)">
+              <Mass Kg="2043.7996" />
+              <MassFraction Value="0.1538" />
+            </Mole>
+            <Mole SubstancePhaseId="O2(l)">
+              <Mass Kg="11240.8975" />
+              <MassFraction Value="0.8462" />
+            </Mole>
+          </TankData>
+        </PartRef>
+        <SubPartRef InstanceOf="CoreFuelTankA_Subpart_EndcapLF2WA" LocalInstanceId="58" Stage="0" />
+        <SubPartRef InstanceOf="CoreFuelTankA_Subpart_Skin2W4HA" LocalInstanceId="59" Stage="0" />
+        <SubPartRef InstanceOf="CoreFuelTankA_Subpart_EndcapLF2WA" LocalInstanceId="60" Stage="0" />
+        <TankData InstanceOf="Tank" LocalInstanceId="57">
+          <RoleAffinity>Engine</RoleAffinity>
+          <Mole SubstancePhaseId="H2(l)">
+            <Mass Kg="2043.7996" />
+            <MassFraction Value="0.1538" />
+          </Mole>
+          <Mole SubstancePhaseId="O2(l)">
+            <Mass Kg="11240.8975" />
+            <MassFraction Value="0.8462" />
+          </Mole>
+        </TankData>
+      </PartRef>
+      <SubPartRef InstanceOf="CoreFuelTankA_Subpart_EndcapLF2WA" LocalInstanceId="53" Stage="0" />
+      <SubPartRef InstanceOf="CoreFuelTankA_Subpart_Skin2W2HC" LocalInstanceId="54" Stage="0" />
+      <SubPartRef InstanceOf="CoreFuelTankA_Subpart_EndcapLF2WA" LocalInstanceId="55" Stage="0" />
+      <TankData InstanceOf="Tank" LocalInstanceId="52" Manual="true">
+        <RoleAffinity>Engine</RoleAffinity>
+        <Mole SubstancePhaseId="Kerosene(l)">
+          <Mass Kg="19156.791" />
+          <MassFraction Value="1" />
+        </Mole>
+      </TankData>
+    </PartRef>
+    <SubPartRef InstanceOf="ProcAeroParts_Cockpit_C_Glass" LocalInstanceId="7" Stage="0" />
+    <SubPartRef InstanceOf="ProcAeroParts_Cockpit_C_Hatch" LocalInstanceId="8" Stage="0" />
+    <SubPartRef InstanceOf="ProcAeroParts_Cockpit_C_HatchGlass" LocalInstanceId="9" Stage="0" />
+    <SubPartRef InstanceOf="ProcAeroParts_Cockpit_C_HatchIn" LocalInstanceId="10" Stage="0" />
+    <SubPartRef InstanceOf="ProcAeroParts_Cockpit_C_Interior" LocalInstanceId="11" Stage="0" />
+    <SubPartRef InstanceOf="ProcAeroParts_Cockpit_C_Shell" LocalInstanceId="12" Stage="0" />
+    <SubPartRef InstanceOf="ProcAeroParts_Cockpit_C_ShellIn" LocalInstanceId="13" Stage="0" />
+    <TankData InstanceOf="OxygenBottle" LocalInstanceId="2">
+      <RoleAffinity>Air</RoleAffinity>
+      <Mole SubstancePhaseId="O2(g)">
+        <Mass Kg="6.2604" />
+        <MassFraction Value="1" />
+      </Mole>
+    </TankData>
+    <TankData InstanceOf="WaterTank" LocalInstanceId="3">
+      <RoleAffinity>Water</RoleAffinity>
+      <Mole SubstancePhaseId="H2O(l)">
+        <Mass Kg="37.8467" />
+        <MassFraction Value="1" />
+      </Mole>
+    </TankData>
+    <BatteryData InstanceOf="Battery" LocalInstanceId="4">
+      <Charge J="40000" />
+    </BatteryData>
+    <PowerConsumerData InstanceOf="PowerConsumer" LocalInstanceId="5" Active="false" />
+    <HabitatData InstanceOf="Cabin" LocalInstanceId="6" Meals="36" Canisters="8" MealsOwed="0" WaterOwed="0" CanisterUsedKittenDays="0" />
+  </RootPartRef>
+  <LaunchGameTime />
+</VehicleSaveData>

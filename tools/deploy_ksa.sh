@@ -31,6 +31,8 @@ rm -rf "$DEST"
 mkdir -p "$DEST"
 cp "$OUT/ProcAeroParts.dll" "$OUT/mod.toml" "$OUT"/ProcAeroParts*.xml "$OUT/parts.json" "$OUT/pods.json" "$OUT/jets.json" "$OUT/jet_intakes.json" "$DEST/"
 cp -r "$OUT/Meshes" "$OUT/Textures" "$DEST/"
+# The sample aircraft that ship with the mod (craft/, SampleAircraft.cs copies them into the player's library).
+cp -r "$REPO/craft" "$DEST/SampleAircraft"
 
 # The in-game test craft (tools/make_testcraft.py) into the vehicle library.
 for craft in "$REPO"/tools/testcraft/*/; do

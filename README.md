@@ -60,9 +60,9 @@ Launch Facilities by default. By hand:
    enabled = true
    ```
 
-4. Optional: two example aircraft are in `tools\testcraft\`: `Showcase_Concordia_005` (a four-engine delta airliner)
-   and `SimplePassenger_007` (a small twin-jet passenger plane). Copy a folder into
-   `Documents\My Games\Kitten Space Agency\Vehicles\` to load it in the vehicle editor.
+4. Four sample aircraft come with the mod: Concordia, K15, K20_Harpia and Albatross. On its first start the mod
+   puts them in your vehicle library, so they are in the vehicle editor's Load list. To get only the aircraft, see
+   [`craft/`](craft/).
 
 ## Flying
 

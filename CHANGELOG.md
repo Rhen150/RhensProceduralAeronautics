@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.3 (2026-12-09)
+
+- **Four sample aircraft come with the mod:** Concordia, K15, K20_Harpia and Albatross. On its first start the
+  mod copies them into your vehicle library, once each: a craft you delete stays deleted, and a craft of yours
+  with the same name is never overwritten. They are also in the repository's `craft/` folder, and as
+  `SampleAircraft.zip` on each release for players who only want the aircraft.
+
 ## 0.5.2 (2026-12-08)
 
 - **No more crash when resizing the window with many mods.** KSA holds at most 1024 textures on the graphics card,

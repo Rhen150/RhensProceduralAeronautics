@@ -36,6 +36,8 @@ public sealed class ProcAeroPartsMod
             GearScenario.Load();
             // the KsaBridge commands (hold, gear, stick, scenario), if KsaBridge is installed; found by name, no hard dependency
             BridgeCommands.TryRegister();
+            try { SampleAircraft.Install(); }
+            catch (Exception e) { Log.Error($"sample aircraft: {e}"); }
         }
         catch (Exception e)
         {
