@@ -89,6 +89,8 @@ public sealed class ProcAeroPartsMod
         catch (Exception e) { AutoLand.Disengage($"it failed: {e.Message}"); Log.Error($"autoland: {e}"); }
         WingParts.AfterFrame();
         DuctParts.AfterFrame();
+        try { TextureOnDemand.Tick(); }
+        catch (Exception e) { Log.Error($"textures: {e.Message}"); }
     }
 
     [StarMapUnload]

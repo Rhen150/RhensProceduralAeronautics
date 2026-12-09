@@ -458,7 +458,6 @@
       <Part Ref="ProcAeroParts_Gear_nose_albatross" />
       <Part Ref="ProcAeroParts_Gear_nose_heron" />
       <Part Ref="ProcAeroParts_Gear_nose_pelican" />
-      <Part Ref="ProcAeroParts_Gear_nose_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="PodCollider">
@@ -936,7 +935,6 @@
       <Part Ref="ProcAeroParts_Gear_nose_l_albatross" />
       <Part Ref="ProcAeroParts_Gear_nose_l_heron" />
       <Part Ref="ProcAeroParts_Gear_nose_l_pelican" />
-      <Part Ref="ProcAeroParts_Gear_nose_l_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="PodCollider">
@@ -1344,7 +1342,6 @@
       <Part Ref="ProcAeroParts_Gear_twist_albatross" />
       <Part Ref="ProcAeroParts_Gear_twist_heron" />
       <Part Ref="ProcAeroParts_Gear_twist_pelican" />
-      <Part Ref="ProcAeroParts_Gear_twist_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="PodCollider">
@@ -1892,7 +1889,6 @@
       <Part Ref="ProcAeroParts_Gear_trail_albatross" />
       <Part Ref="ProcAeroParts_Gear_trail_heron" />
       <Part Ref="ProcAeroParts_Gear_trail_pelican" />
-      <Part Ref="ProcAeroParts_Gear_trail_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="PodCollider">
@@ -2734,7 +2730,6 @@
       <Part Ref="ProcAeroParts_Gear_bogie_albatross" />
       <Part Ref="ProcAeroParts_Gear_bogie_heron" />
       <Part Ref="ProcAeroParts_Gear_bogie_pelican" />
-      <Part Ref="ProcAeroParts_Gear_bogie_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="PodCollider">
@@ -3878,7 +3873,6 @@
       <Part Ref="ProcAeroParts_Gear_bogie6_albatross" />
       <Part Ref="ProcAeroParts_Gear_bogie6_heron" />
       <Part Ref="ProcAeroParts_Gear_bogie6_pelican" />
-      <Part Ref="ProcAeroParts_Gear_bogie6_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="PodCollider">
@@ -5022,7 +5016,6 @@
       <Part Ref="ProcAeroParts_Gear_c5_main_albatross" />
       <Part Ref="ProcAeroParts_Gear_c5_main_heron" />
       <Part Ref="ProcAeroParts_Gear_c5_main_pelican" />
-      <Part Ref="ProcAeroParts_Gear_c5_main_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="PodCollider">
@@ -5612,7 +5605,6 @@
       <Part Ref="ProcAeroParts_Gear_c5_nose_albatross" />
       <Part Ref="ProcAeroParts_Gear_c5_nose_heron" />
       <Part Ref="ProcAeroParts_Gear_c5_nose_pelican" />
-      <Part Ref="ProcAeroParts_Gear_c5_nose_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="PodCollider">
@@ -6299,9 +6291,8 @@
       </SubPart>
     </SubParts>
   </Part>
-  <Texture Id="ProcAeroParts_shell_asm_nose_kite_albedo" Path="Textures/ProcAeroParts_shell_asm_nose_kite_albedo.png" Category="Vessel" />
   <PbrMaterial Id="ProcAeroParts_shell_asm_nose_kite_Material">
-    <Diffuse Ref="ProcAeroParts_shell_asm_nose_kite_albedo" />
+    <Diffuse Ref="ProcAeroParts_shell_asm_nose_albedo" />
     <Normal Ref="ProcAeroParts_shell_asm_nose_normal" />
     <AoRoughMetal Ref="ProcAeroParts_shell_asm_nose_orm" />
   </PbrMaterial>
@@ -6338,7 +6329,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Gear_nose_kite" Parent="ProcAeroParts_Gear_nose">
+  <Part Id="ProcAeroParts_Gear_nose_kite" Parent="ProcAeroParts_Gear_nose"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="ProcAeroParts_nose_Pod_PodDoor0_1" Ref="ProcAeroParts_nose_Pod_PodDoor0_kite">
         <Transform><Position X="0.0000" Y="0.0000" Z="0.0000" /></Transform>
@@ -7097,9 +7088,8 @@
       </SubPart>
     </SubParts>
   </Part>
-  <Texture Id="ProcAeroParts_shell_asm_nose_l_kite_albedo" Path="Textures/ProcAeroParts_shell_asm_nose_l_kite_albedo.png" Category="Vessel" />
   <PbrMaterial Id="ProcAeroParts_shell_asm_nose_l_kite_Material">
-    <Diffuse Ref="ProcAeroParts_shell_asm_nose_l_kite_albedo" />
+    <Diffuse Ref="ProcAeroParts_shell_asm_nose_l_albedo" />
     <Normal Ref="ProcAeroParts_shell_asm_nose_l_normal" />
     <AoRoughMetal Ref="ProcAeroParts_shell_asm_nose_l_orm" />
   </PbrMaterial>
@@ -7136,7 +7126,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Gear_nose_l_kite" Parent="ProcAeroParts_Gear_nose_l">
+  <Part Id="ProcAeroParts_Gear_nose_l_kite" Parent="ProcAeroParts_Gear_nose_l"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="ProcAeroParts_nose_l_Pod_PodDoor0_1" Ref="ProcAeroParts_nose_l_Pod_PodDoor0_kite">
         <Transform><Position X="0.0000" Y="0.0000" Z="0.0000" /></Transform>
@@ -7820,9 +7810,8 @@
       </SubPart>
     </SubParts>
   </Part>
-  <Texture Id="ProcAeroParts_shell_asm_twist_kite_albedo" Path="Textures/ProcAeroParts_shell_asm_twist_kite_albedo.png" Category="Vessel" />
   <PbrMaterial Id="ProcAeroParts_shell_asm_twist_kite_Material">
-    <Diffuse Ref="ProcAeroParts_shell_asm_twist_kite_albedo" />
+    <Diffuse Ref="ProcAeroParts_shell_asm_twist_albedo" />
     <Normal Ref="ProcAeroParts_shell_asm_twist_normal" />
     <AoRoughMetal Ref="ProcAeroParts_shell_asm_twist_orm" />
   </PbrMaterial>
@@ -7859,7 +7848,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Gear_twist_kite" Parent="ProcAeroParts_Gear_twist">
+  <Part Id="ProcAeroParts_Gear_twist_kite" Parent="ProcAeroParts_Gear_twist"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="ProcAeroParts_twist_Pod_PodDoor0_1" Ref="ProcAeroParts_twist_Pod_PodDoor0_kite">
         <Transform><Position X="0.0000" Y="0.0000" Z="0.0000" /></Transform>
@@ -8678,9 +8667,8 @@
       </SubPart>
     </SubParts>
   </Part>
-  <Texture Id="ProcAeroParts_shell_asm_trail_kite_albedo" Path="Textures/ProcAeroParts_shell_asm_trail_kite_albedo.png" Category="Vessel" />
   <PbrMaterial Id="ProcAeroParts_shell_asm_trail_kite_Material">
-    <Diffuse Ref="ProcAeroParts_shell_asm_trail_kite_albedo" />
+    <Diffuse Ref="ProcAeroParts_shell_asm_trail_albedo" />
     <Normal Ref="ProcAeroParts_shell_asm_trail_normal" />
     <AoRoughMetal Ref="ProcAeroParts_shell_asm_trail_orm" />
   </PbrMaterial>
@@ -8717,7 +8705,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Gear_trail_kite" Parent="ProcAeroParts_Gear_trail">
+  <Part Id="ProcAeroParts_Gear_trail_kite" Parent="ProcAeroParts_Gear_trail"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="ProcAeroParts_trail_Pod_PodDoor0_1" Ref="ProcAeroParts_trail_Pod_PodDoor0_kite">
         <Transform><Position X="0.0000" Y="0.0000" Z="0.0000" /></Transform>
@@ -9881,9 +9869,8 @@
       </SubPart>
     </SubParts>
   </Part>
-  <Texture Id="ProcAeroParts_shell_asm_bogie_kite_albedo" Path="Textures/ProcAeroParts_shell_asm_bogie_kite_albedo.png" Category="Vessel" />
   <PbrMaterial Id="ProcAeroParts_shell_asm_bogie_kite_Material">
-    <Diffuse Ref="ProcAeroParts_shell_asm_bogie_kite_albedo" />
+    <Diffuse Ref="ProcAeroParts_shell_asm_bogie_albedo" />
     <Normal Ref="ProcAeroParts_shell_asm_bogie_normal" />
     <AoRoughMetal Ref="ProcAeroParts_shell_asm_bogie_orm" />
   </PbrMaterial>
@@ -9920,7 +9907,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Gear_bogie_kite" Parent="ProcAeroParts_Gear_bogie">
+  <Part Id="ProcAeroParts_Gear_bogie_kite" Parent="ProcAeroParts_Gear_bogie"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="ProcAeroParts_bogie_Pod_PodDoor0_1" Ref="ProcAeroParts_bogie_Pod_PodDoor0_kite">
         <Transform><Position X="0.0000" Y="0.0000" Z="0.0000" /></Transform>
@@ -11572,9 +11559,8 @@
       </SubPart>
     </SubParts>
   </Part>
-  <Texture Id="ProcAeroParts_shell_asm_bogie6_outside_kite_albedo" Path="Textures/ProcAeroParts_shell_asm_bogie6_outside_kite_albedo.png" Category="Vessel" />
   <PbrMaterial Id="ProcAeroParts_shell_asm_bogie6_outside_kite_Material">
-    <Diffuse Ref="ProcAeroParts_shell_asm_bogie6_outside_kite_albedo" />
+    <Diffuse Ref="ProcAeroParts_shell_asm_bogie6_outside_albedo" />
     <Normal Ref="ProcAeroParts_shell_asm_bogie6_outside_normal" />
     <AoRoughMetal Ref="ProcAeroParts_shell_asm_bogie6_outside_orm" />
   </PbrMaterial>
@@ -11633,7 +11619,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Gear_bogie6_kite" Parent="ProcAeroParts_Gear_bogie6">
+  <Part Id="ProcAeroParts_Gear_bogie6_kite" Parent="ProcAeroParts_Gear_bogie6"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="ProcAeroParts_bogie6_Pod_PodDoor0_1" Ref="ProcAeroParts_bogie6_Pod_PodDoor0_kite">
         <Transform><Position X="0.0000" Y="0.0000" Z="0.0000" /></Transform>
@@ -13348,9 +13334,8 @@
       </SubPart>
     </SubParts>
   </Part>
-  <Texture Id="ProcAeroParts_shell_asm_c5_main_outside_kite_albedo" Path="Textures/ProcAeroParts_shell_asm_c5_main_outside_kite_albedo.png" Category="Vessel" />
   <PbrMaterial Id="ProcAeroParts_shell_asm_c5_main_outside_kite_Material">
-    <Diffuse Ref="ProcAeroParts_shell_asm_c5_main_outside_kite_albedo" />
+    <Diffuse Ref="ProcAeroParts_shell_asm_c5_main_outside_albedo" />
     <Normal Ref="ProcAeroParts_shell_asm_c5_main_outside_normal" />
     <AoRoughMetal Ref="ProcAeroParts_shell_asm_c5_main_outside_orm" />
   </PbrMaterial>
@@ -13409,7 +13394,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Gear_c5_main_kite" Parent="ProcAeroParts_Gear_c5_main">
+  <Part Id="ProcAeroParts_Gear_c5_main_kite" Parent="ProcAeroParts_Gear_c5_main"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="ProcAeroParts_c5_main_Pod_PodDoor0_1" Ref="ProcAeroParts_c5_main_Pod_PodDoor0_kite">
         <Transform><Position X="0.0000" Y="0.0000" Z="0.0000" /></Transform>
@@ -14429,9 +14414,8 @@
       </SubPart>
     </SubParts>
   </Part>
-  <Texture Id="ProcAeroParts_shell_asm_c5_nose_kite_albedo" Path="Textures/ProcAeroParts_shell_asm_c5_nose_kite_albedo.png" Category="Vessel" />
   <PbrMaterial Id="ProcAeroParts_shell_asm_c5_nose_kite_Material">
-    <Diffuse Ref="ProcAeroParts_shell_asm_c5_nose_kite_albedo" />
+    <Diffuse Ref="ProcAeroParts_shell_asm_c5_nose_albedo" />
     <Normal Ref="ProcAeroParts_shell_asm_c5_nose_normal" />
     <AoRoughMetal Ref="ProcAeroParts_shell_asm_c5_nose_orm" />
   </PbrMaterial>
@@ -14468,7 +14452,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Gear_c5_nose_kite" Parent="ProcAeroParts_Gear_c5_nose">
+  <Part Id="ProcAeroParts_Gear_c5_nose_kite" Parent="ProcAeroParts_Gear_c5_nose"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="ProcAeroParts_c5_nose_Pod_PodDoor0_1" Ref="ProcAeroParts_c5_nose_Pod_PodDoor0_kite">
         <Transform><Position X="0.0000" Y="0.0000" Z="0.0000" /></Transform>

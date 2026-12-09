@@ -38,6 +38,11 @@ SCHEMES = {
     # grey" is "harrier" (near black, 0.105, 0.115, 0.125). A new scheme comes from him.
 }
 
+# Retired schemes (Rhen, 2026-12-08: "kestral, albatross, harrier, heron, pelican are all the ones i'd like to keep").
+# Still generated, so craft saved in them load, then taken out of the editor and off the graphics card by
+# tools/retire_scheme.py (run by tools/deploy_cockpits_ksa.sh, and by hand after regenerating the main mod's XML).
+RETIRED = {"kite"}
+
 # Which of a scheme's colours a family's paint takes. A gear fairing hangs under the craft: belly colour.
 FAMILY_PAINT = {"fairing": "belly", "engine": "paint", "intake": "paint"}
 

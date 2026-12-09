@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.5.2 (2026-12-08)
+
+- **No more crash when resizing the window with many mods.** KSA holds at most 1024 textures on the graphics card,
+  for the game and every mod together, and loads every mod texture at start. With this mod, its cockpits and
+  Launch Facilities, the table was 969 full, and resizing the window ran it out and closed the game. The mod's
+  textures now go on the graphics card only while a part wearing them is drawn, and come off again after two
+  minutes unseen. The table now sits near 600 of 1024. A part seen for the first time can cause a very short pause.
+- **The kite paint scheme is retired.** The five schemes left are kestrel, harrier, albatross, heron and pelican.
+  Craft saved in kite still load, in the default kestrel paint.
+- Bridge command `textures` reports how full the texture table is (for testing with KsaBridge).
+
 ## 0.5.1 (2026-12-08)
 
 - **All the mod's parts in one place.** The editor's parts list has a category of its own, **PROC AERO**, holding

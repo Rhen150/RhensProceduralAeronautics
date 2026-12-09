@@ -306,9 +306,8 @@
       </MeshView>
     </Components>
   </SubPart>
-  <Texture Id="ProcAeroParts_wing_kite_albedo" Path="Textures/ProcAeroParts_wing_kite_albedo.png" Category="Vessel" />
   <PbrMaterial Id="ProcAeroParts_wing_kite_Material">
-    <Diffuse Ref="ProcAeroParts_wing_kite_albedo" />
+    <Diffuse Ref="ProcAeroParts_wing_albedo" />
     <Normal Ref="ProcAeroParts_wing_normal" />
     <AoRoughMetal Ref="ProcAeroParts_wing_orm" />
   </PbrMaterial>
@@ -376,7 +375,6 @@
       <Part Ref="ProcAeroParts_Wing_albatross" />
       <Part Ref="ProcAeroParts_Wing_heron" />
       <Part Ref="ProcAeroParts_Wing_pelican" />
-      <Part Ref="ProcAeroParts_Wing_kite" />
     </Variants>
     <Connectors>
       <Connector Key="_root">
@@ -400,7 +398,6 @@
       <Part Ref="ProcAeroParts_WingMoving_albatross" />
       <Part Ref="ProcAeroParts_WingMoving_heron" />
       <Part Ref="ProcAeroParts_WingMoving_pelican" />
-      <Part Ref="ProcAeroParts_WingMoving_kite" />
     </Variants>
     <Connectors>
       <Connector Key="_root">
@@ -438,7 +435,7 @@
       <SubPart Key="ProcAeroParts_Wing_Surface_1" Ref="ProcAeroParts_Wing_pelican_Surface" />
     </SubParts>
   </Part>
-  <Part Id="ProcAeroParts_Wing_kite" Parent="ProcAeroParts_Wing">
+  <Part Id="ProcAeroParts_Wing_kite" Parent="ProcAeroParts_Wing"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="ProcAeroParts_Wing_Panel_1" Ref="ProcAeroParts_Wing_kite_Panel" />
       <SubPart Key="ProcAeroParts_Wing_Surface_1" Ref="ProcAeroParts_Wing_kite_Surface" />
@@ -474,7 +471,7 @@
       <SubPart Key="ProcAeroParts_WingMoving_Surface_1" Ref="ProcAeroParts_WingMoving_pelican_Surface" />
     </SubParts>
   </Part>
-  <Part Id="ProcAeroParts_WingMoving_kite" Parent="ProcAeroParts_WingMoving">
+  <Part Id="ProcAeroParts_WingMoving_kite" Parent="ProcAeroParts_WingMoving"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="ProcAeroParts_WingMoving_Panel_1" Ref="ProcAeroParts_WingMoving_kite_Panel" />
       <SubPart Key="ProcAeroParts_WingMoving_Surface_1" Ref="ProcAeroParts_WingMoving_kite_Surface" />

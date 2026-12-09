@@ -119,6 +119,8 @@ PYEOF
     # The other five schemes as variants the editor can step through (tools/paint_variants.py has how; Rhen,
     # 2026-11-30: "can you fix the paint scheme switching"). The installed scheme stays the one a new part comes in.
     python "$REPO/tools/paint_variants.py" "$DEST" "$REPO/blender/paint_schemes" "$SCHEME" "$STAGE/Textures" "$MSTAGE/Textures"
+    # kite is retired (Rhen, 2026-12-08): its parts stay for old saves, in the default paint, out of the editor
+    python "$REPO/tools/retire_scheme.py" kite "$DEST"
 fi
 
 # the test craft (tools/make_cockpit_testcraft.py) into the vehicle library

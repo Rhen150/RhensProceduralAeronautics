@@ -28,7 +28,6 @@
       <Part Ref="ProcAeroParts_Duct_albatross" />
       <Part Ref="ProcAeroParts_Duct_heron" />
       <Part Ref="ProcAeroParts_Duct_pelican" />
-      <Part Ref="ProcAeroParts_Duct_kite" />
     </Variants>
     <Connectors>
       <Connector Key="_engine">
@@ -128,7 +127,7 @@
       </MeshView>
     </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Duct_kite" Parent="ProcAeroParts_Duct">
+  <Part Id="ProcAeroParts_Duct_kite" Parent="ProcAeroParts_Duct"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="ProcAeroParts_Duct_Skin_1" Ref="ProcAeroParts_Duct_Skin_kite" />
     </SubParts>

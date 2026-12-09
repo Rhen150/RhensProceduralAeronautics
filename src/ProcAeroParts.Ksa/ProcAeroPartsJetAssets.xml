@@ -1016,7 +1016,6 @@
       <Part Ref="ProcAeroParts_Jet_Turbojet_albatross" />
       <Part Ref="ProcAeroParts_Jet_Turbojet_heron" />
       <Part Ref="ProcAeroParts_Jet_Turbojet_pelican" />
-      <Part Ref="ProcAeroParts_Jet_Turbojet_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="CasingCollider">
@@ -1134,7 +1133,6 @@
       <Part Ref="ProcAeroParts_Jet_Turbofan_albatross" />
       <Part Ref="ProcAeroParts_Jet_Turbofan_heron" />
       <Part Ref="ProcAeroParts_Jet_Turbofan_pelican" />
-      <Part Ref="ProcAeroParts_Jet_Turbofan_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="CasingCollider">
@@ -1473,7 +1471,6 @@
       <Part Ref="ProcAeroParts_Jet_Combined_albatross" />
       <Part Ref="ProcAeroParts_Jet_Combined_heron" />
       <Part Ref="ProcAeroParts_Jet_Combined_pelican" />
-      <Part Ref="ProcAeroParts_Jet_Combined_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="CasingCollider">
@@ -2269,7 +2266,6 @@
       <Part Ref="ProcAeroParts_Jet_Large_albatross" />
       <Part Ref="ProcAeroParts_Jet_Large_heron" />
       <Part Ref="ProcAeroParts_Jet_Large_pelican" />
-      <Part Ref="ProcAeroParts_Jet_Large_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="CasingCollider">
@@ -2488,7 +2484,6 @@
       <Part Ref="ProcAeroParts_Jet_CombinedSmall_albatross" />
       <Part Ref="ProcAeroParts_Jet_CombinedSmall_heron" />
       <Part Ref="ProcAeroParts_Jet_CombinedSmall_pelican" />
-      <Part Ref="ProcAeroParts_Jet_CombinedSmall_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="CasingCollider">
@@ -2841,7 +2836,6 @@
       <Part Ref="ProcAeroParts_Jet_CombinedLarge_albatross" />
       <Part Ref="ProcAeroParts_Jet_CombinedLarge_heron" />
       <Part Ref="ProcAeroParts_Jet_CombinedLarge_pelican" />
-      <Part Ref="ProcAeroParts_Jet_CombinedLarge_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="CasingCollider">
@@ -2988,7 +2982,6 @@
       <Part Ref="ProcAeroParts_Jet_Hybrid_albatross" />
       <Part Ref="ProcAeroParts_Jet_Hybrid_heron" />
       <Part Ref="ProcAeroParts_Jet_Hybrid_pelican" />
-      <Part Ref="ProcAeroParts_Jet_Hybrid_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="CasingCollider">
@@ -3115,7 +3108,6 @@
       <Part Ref="ProcAeroParts_Jet_HybridSmall_albatross" />
       <Part Ref="ProcAeroParts_Jet_HybridSmall_heron" />
       <Part Ref="ProcAeroParts_Jet_HybridSmall_pelican" />
-      <Part Ref="ProcAeroParts_Jet_HybridSmall_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="CasingCollider">
@@ -3242,7 +3234,6 @@
       <Part Ref="ProcAeroParts_Jet_HybridLarge_albatross" />
       <Part Ref="ProcAeroParts_Jet_HybridLarge_heron" />
       <Part Ref="ProcAeroParts_Jet_HybridLarge_pelican" />
-      <Part Ref="ProcAeroParts_Jet_HybridLarge_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="CasingCollider">
@@ -4010,7 +4001,6 @@
       <Part Ref="ProcAeroParts_Jet_Large3m_albatross" />
       <Part Ref="ProcAeroParts_Jet_Large3m_heron" />
       <Part Ref="ProcAeroParts_Jet_Large3m_pelican" />
-      <Part Ref="ProcAeroParts_Jet_Large3m_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="CasingCollider">
@@ -4489,7 +4479,6 @@
       <Part Ref="ProcAeroParts_Jet_CombinedHuge_albatross" />
       <Part Ref="ProcAeroParts_Jet_CombinedHuge_heron" />
       <Part Ref="ProcAeroParts_Jet_CombinedHuge_pelican" />
-      <Part Ref="ProcAeroParts_Jet_CombinedHuge_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="CasingCollider">
@@ -4640,7 +4629,6 @@
       <Part Ref="ProcAeroParts_Jet_HybridHuge_albatross" />
       <Part Ref="ProcAeroParts_Jet_HybridHuge_heron" />
       <Part Ref="ProcAeroParts_Jet_HybridHuge_pelican" />
-      <Part Ref="ProcAeroParts_Jet_HybridHuge_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="CasingCollider">
@@ -5415,7 +5403,6 @@
       <Part Ref="ProcAeroParts_Jet_TurbojetSmall_albatross" />
       <Part Ref="ProcAeroParts_Jet_TurbojetSmall_heron" />
       <Part Ref="ProcAeroParts_Jet_TurbojetSmall_pelican" />
-      <Part Ref="ProcAeroParts_Jet_TurbojetSmall_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="CasingCollider">
@@ -6190,7 +6177,6 @@
       <Part Ref="ProcAeroParts_Jet_TurbojetLarge_albatross" />
       <Part Ref="ProcAeroParts_Jet_TurbojetLarge_heron" />
       <Part Ref="ProcAeroParts_Jet_TurbojetLarge_pelican" />
-      <Part Ref="ProcAeroParts_Jet_TurbojetLarge_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="CasingCollider">
@@ -6965,7 +6951,6 @@
       <Part Ref="ProcAeroParts_Jet_TurbojetHuge_albatross" />
       <Part Ref="ProcAeroParts_Jet_TurbojetHuge_heron" />
       <Part Ref="ProcAeroParts_Jet_TurbojetHuge_pelican" />
-      <Part Ref="ProcAeroParts_Jet_TurbojetHuge_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="CasingCollider">
@@ -7075,7 +7060,6 @@
       <Part Ref="ProcAeroParts_Jet_TurbofanSmall_albatross" />
       <Part Ref="ProcAeroParts_Jet_TurbofanSmall_heron" />
       <Part Ref="ProcAeroParts_Jet_TurbofanSmall_pelican" />
-      <Part Ref="ProcAeroParts_Jet_TurbofanSmall_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="CasingCollider">
@@ -7179,7 +7163,6 @@
       <Part Ref="ProcAeroParts_Jet_TurbofanLarge_albatross" />
       <Part Ref="ProcAeroParts_Jet_TurbofanLarge_heron" />
       <Part Ref="ProcAeroParts_Jet_TurbofanLarge_pelican" />
-      <Part Ref="ProcAeroParts_Jet_TurbofanLarge_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="CasingCollider">
@@ -7283,7 +7266,6 @@
       <Part Ref="ProcAeroParts_Jet_TurbofanHuge_albatross" />
       <Part Ref="ProcAeroParts_Jet_TurbofanHuge_heron" />
       <Part Ref="ProcAeroParts_Jet_TurbofanHuge_pelican" />
-      <Part Ref="ProcAeroParts_Jet_TurbofanHuge_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="CasingCollider">
@@ -8045,7 +8027,6 @@
       <Part Ref="ProcAeroParts_Jet_Large05m_albatross" />
       <Part Ref="ProcAeroParts_Jet_Large05m_heron" />
       <Part Ref="ProcAeroParts_Jet_Large05m_pelican" />
-      <Part Ref="ProcAeroParts_Jet_Large05m_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="CasingCollider">
@@ -8813,7 +8794,6 @@
       <Part Ref="ProcAeroParts_Jet_Large1m_albatross" />
       <Part Ref="ProcAeroParts_Jet_Large1m_heron" />
       <Part Ref="ProcAeroParts_Jet_Large1m_pelican" />
-      <Part Ref="ProcAeroParts_Jet_Large1m_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="CasingCollider">
@@ -8901,7 +8881,6 @@
       <Part Ref="ProcAeroParts_Intake_Pitot_0p5m_albatross" />
       <Part Ref="ProcAeroParts_Intake_Pitot_0p5m_heron" />
       <Part Ref="ProcAeroParts_Intake_Pitot_0p5m_pelican" />
-      <Part Ref="ProcAeroParts_Intake_Pitot_0p5m_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="IntakeCollider">
@@ -8951,7 +8930,6 @@
       <Part Ref="ProcAeroParts_Intake_Pitot_1p0m_albatross" />
       <Part Ref="ProcAeroParts_Intake_Pitot_1p0m_heron" />
       <Part Ref="ProcAeroParts_Intake_Pitot_1p0m_pelican" />
-      <Part Ref="ProcAeroParts_Intake_Pitot_1p0m_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="IntakeCollider">
@@ -9001,7 +8979,6 @@
       <Part Ref="ProcAeroParts_Intake_Pitot_2p0m_albatross" />
       <Part Ref="ProcAeroParts_Intake_Pitot_2p0m_heron" />
       <Part Ref="ProcAeroParts_Intake_Pitot_2p0m_pelican" />
-      <Part Ref="ProcAeroParts_Intake_Pitot_2p0m_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="IntakeCollider">
@@ -9051,7 +9028,6 @@
       <Part Ref="ProcAeroParts_Intake_Pitot_3p0m_albatross" />
       <Part Ref="ProcAeroParts_Intake_Pitot_3p0m_heron" />
       <Part Ref="ProcAeroParts_Intake_Pitot_3p0m_pelican" />
-      <Part Ref="ProcAeroParts_Intake_Pitot_3p0m_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="IntakeCollider">
@@ -9101,7 +9077,6 @@
       <Part Ref="ProcAeroParts_Intake_Cone_0p5m_albatross" />
       <Part Ref="ProcAeroParts_Intake_Cone_0p5m_heron" />
       <Part Ref="ProcAeroParts_Intake_Cone_0p5m_pelican" />
-      <Part Ref="ProcAeroParts_Intake_Cone_0p5m_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="IntakeCollider">
@@ -9151,7 +9126,6 @@
       <Part Ref="ProcAeroParts_Intake_Cone_1p0m_albatross" />
       <Part Ref="ProcAeroParts_Intake_Cone_1p0m_heron" />
       <Part Ref="ProcAeroParts_Intake_Cone_1p0m_pelican" />
-      <Part Ref="ProcAeroParts_Intake_Cone_1p0m_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="IntakeCollider">
@@ -9201,7 +9175,6 @@
       <Part Ref="ProcAeroParts_Intake_Cone_2p0m_albatross" />
       <Part Ref="ProcAeroParts_Intake_Cone_2p0m_heron" />
       <Part Ref="ProcAeroParts_Intake_Cone_2p0m_pelican" />
-      <Part Ref="ProcAeroParts_Intake_Cone_2p0m_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="IntakeCollider">
@@ -9251,7 +9224,6 @@
       <Part Ref="ProcAeroParts_Intake_Cone_3p0m_albatross" />
       <Part Ref="ProcAeroParts_Intake_Cone_3p0m_heron" />
       <Part Ref="ProcAeroParts_Intake_Cone_3p0m_pelican" />
-      <Part Ref="ProcAeroParts_Intake_Cone_3p0m_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="IntakeCollider">
@@ -9301,7 +9273,6 @@
       <Part Ref="ProcAeroParts_Intake_Ramp_0p5m_albatross" />
       <Part Ref="ProcAeroParts_Intake_Ramp_0p5m_heron" />
       <Part Ref="ProcAeroParts_Intake_Ramp_0p5m_pelican" />
-      <Part Ref="ProcAeroParts_Intake_Ramp_0p5m_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="IntakeCollider">
@@ -9351,7 +9322,6 @@
       <Part Ref="ProcAeroParts_Intake_Ramp_1p0m_albatross" />
       <Part Ref="ProcAeroParts_Intake_Ramp_1p0m_heron" />
       <Part Ref="ProcAeroParts_Intake_Ramp_1p0m_pelican" />
-      <Part Ref="ProcAeroParts_Intake_Ramp_1p0m_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="IntakeCollider">
@@ -9401,7 +9371,6 @@
       <Part Ref="ProcAeroParts_Intake_Ramp_2p0m_albatross" />
       <Part Ref="ProcAeroParts_Intake_Ramp_2p0m_heron" />
       <Part Ref="ProcAeroParts_Intake_Ramp_2p0m_pelican" />
-      <Part Ref="ProcAeroParts_Intake_Ramp_2p0m_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="IntakeCollider">
@@ -9451,7 +9420,6 @@
       <Part Ref="ProcAeroParts_Intake_Ramp_3p0m_albatross" />
       <Part Ref="ProcAeroParts_Intake_Ramp_3p0m_heron" />
       <Part Ref="ProcAeroParts_Intake_Ramp_3p0m_pelican" />
-      <Part Ref="ProcAeroParts_Intake_Ramp_3p0m_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="IntakeCollider">
@@ -9501,7 +9469,6 @@
       <Part Ref="ProcAeroParts_Intake_Chin_0p5m_albatross" />
       <Part Ref="ProcAeroParts_Intake_Chin_0p5m_heron" />
       <Part Ref="ProcAeroParts_Intake_Chin_0p5m_pelican" />
-      <Part Ref="ProcAeroParts_Intake_Chin_0p5m_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="IntakeCollider">
@@ -9551,7 +9518,6 @@
       <Part Ref="ProcAeroParts_Intake_Chin_1p0m_albatross" />
       <Part Ref="ProcAeroParts_Intake_Chin_1p0m_heron" />
       <Part Ref="ProcAeroParts_Intake_Chin_1p0m_pelican" />
-      <Part Ref="ProcAeroParts_Intake_Chin_1p0m_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="IntakeCollider">
@@ -9601,7 +9567,6 @@
       <Part Ref="ProcAeroParts_Intake_Chin_2p0m_albatross" />
       <Part Ref="ProcAeroParts_Intake_Chin_2p0m_heron" />
       <Part Ref="ProcAeroParts_Intake_Chin_2p0m_pelican" />
-      <Part Ref="ProcAeroParts_Intake_Chin_2p0m_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="IntakeCollider">
@@ -9651,7 +9616,6 @@
       <Part Ref="ProcAeroParts_Intake_Chin_3p0m_albatross" />
       <Part Ref="ProcAeroParts_Intake_Chin_3p0m_heron" />
       <Part Ref="ProcAeroParts_Intake_Chin_3p0m_pelican" />
-      <Part Ref="ProcAeroParts_Intake_Chin_3p0m_kite" />
     </Variants>
     <Components><!--part_schemes-->
       <Collider Key="IntakeCollider">
@@ -11770,9 +11734,8 @@
       </SubPart>
     </SubParts>
   </Part>
-  <Texture Id="ProcAeroParts_Jet_turbojet_kite_albedo" Path="Textures/ProcAeroParts_Jet_turbojet_kite_albedo.png" Category="Vessel" />
   <PbrMaterial Id="ProcAeroParts_Jet_turbojet_kite_Material">
-    <Diffuse Ref="ProcAeroParts_Jet_turbojet_kite_albedo" />
+    <Diffuse Ref="ProcAeroParts_Jet_turbojet_albedo" />
     <Normal Ref="ProcAeroParts_Jet_turbojet_normal" />
     <AoRoughMetal Ref="ProcAeroParts_Jet_turbojet_orm" />
   </PbrMaterial>
@@ -11787,7 +11750,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Jet_Turbojet_kite" Parent="ProcAeroParts_Jet_Turbojet">
+  <Part Id="ProcAeroParts_Jet_Turbojet_kite" Parent="ProcAeroParts_Jet_Turbojet"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="Core_1" Ref="ProcAeroParts_Jet_turbojet_Core">
         <Transform><Position X="0.00000" Y="0.00000" Z="0.00000" /></Transform>
@@ -14271,7 +14234,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Jet_TurbojetSmall_kite" Parent="ProcAeroParts_Jet_TurbojetSmall">
+  <Part Id="ProcAeroParts_Jet_TurbojetSmall_kite" Parent="ProcAeroParts_Jet_TurbojetSmall"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="Core_1" Ref="ProcAeroParts_Jet_turbojet_small_Core">
         <Transform><Position X="0.00000" Y="0.00000" Z="0.00000" /></Transform>
@@ -16755,7 +16718,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Jet_TurbojetLarge_kite" Parent="ProcAeroParts_Jet_TurbojetLarge">
+  <Part Id="ProcAeroParts_Jet_TurbojetLarge_kite" Parent="ProcAeroParts_Jet_TurbojetLarge"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="Core_1" Ref="ProcAeroParts_Jet_turbojet_large_Core">
         <Transform><Position X="0.00000" Y="0.00000" Z="0.00000" /></Transform>
@@ -19239,7 +19202,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Jet_TurbojetHuge_kite" Parent="ProcAeroParts_Jet_TurbojetHuge">
+  <Part Id="ProcAeroParts_Jet_TurbojetHuge_kite" Parent="ProcAeroParts_Jet_TurbojetHuge"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="Core_1" Ref="ProcAeroParts_Jet_turbojet_huge_Core">
         <Transform><Position X="0.00000" Y="0.00000" Z="0.00000" /></Transform>
@@ -19792,9 +19755,8 @@
       </SubPart>
     </SubParts>
   </Part>
-  <Texture Id="ProcAeroParts_Jet_turbofan_kite_albedo" Path="Textures/ProcAeroParts_Jet_turbofan_kite_albedo.png" Category="Vessel" />
   <PbrMaterial Id="ProcAeroParts_Jet_turbofan_kite_Material">
-    <Diffuse Ref="ProcAeroParts_Jet_turbofan_kite_albedo" />
+    <Diffuse Ref="ProcAeroParts_Jet_turbofan_albedo" />
     <Normal Ref="ProcAeroParts_Jet_turbofan_normal" />
     <AoRoughMetal Ref="ProcAeroParts_Jet_turbofan_orm" />
   </PbrMaterial>
@@ -19809,7 +19771,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Jet_Turbofan_kite" Parent="ProcAeroParts_Jet_Turbofan">
+  <Part Id="ProcAeroParts_Jet_Turbofan_kite" Parent="ProcAeroParts_Jet_Turbofan"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="Core_1" Ref="ProcAeroParts_Jet_turbofan_Core">
         <Transform><Position X="0.00000" Y="0.00000" Z="0.00000" /></Transform>
@@ -19953,7 +19915,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Jet_TurbofanSmall_kite" Parent="ProcAeroParts_Jet_TurbofanSmall">
+  <Part Id="ProcAeroParts_Jet_TurbofanSmall_kite" Parent="ProcAeroParts_Jet_TurbofanSmall"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="Core_1" Ref="ProcAeroParts_Jet_turbofan_small_Core">
         <Transform><Position X="0.00000" Y="0.00000" Z="0.00000" /></Transform>
@@ -20097,7 +20059,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Jet_TurbofanLarge_kite" Parent="ProcAeroParts_Jet_TurbofanLarge">
+  <Part Id="ProcAeroParts_Jet_TurbofanLarge_kite" Parent="ProcAeroParts_Jet_TurbofanLarge"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="Core_1" Ref="ProcAeroParts_Jet_turbofan_large_Core">
         <Transform><Position X="0.00000" Y="0.00000" Z="0.00000" /></Transform>
@@ -20241,7 +20203,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Jet_TurbofanHuge_kite" Parent="ProcAeroParts_Jet_TurbofanHuge">
+  <Part Id="ProcAeroParts_Jet_TurbofanHuge_kite" Parent="ProcAeroParts_Jet_TurbofanHuge"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="Core_1" Ref="ProcAeroParts_Jet_turbofan_huge_Core">
         <Transform><Position X="0.00000" Y="0.00000" Z="0.00000" /></Transform>
@@ -20824,9 +20786,8 @@
       </SubPart>
     </SubParts>
   </Part>
-  <Texture Id="ProcAeroParts_Jet_combined_kite_albedo" Path="Textures/ProcAeroParts_Jet_combined_kite_albedo.png" Category="Vessel" />
   <PbrMaterial Id="ProcAeroParts_Jet_combined_kite_Material">
-    <Diffuse Ref="ProcAeroParts_Jet_combined_kite_albedo" />
+    <Diffuse Ref="ProcAeroParts_Jet_combined_albedo" />
     <Normal Ref="ProcAeroParts_Jet_combined_normal" />
     <AoRoughMetal Ref="ProcAeroParts_Jet_combined_orm" />
   </PbrMaterial>
@@ -20841,7 +20802,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Jet_Combined_kite" Parent="ProcAeroParts_Jet_Combined">
+  <Part Id="ProcAeroParts_Jet_Combined_kite" Parent="ProcAeroParts_Jet_Combined"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="Core_1" Ref="ProcAeroParts_Jet_combined_Core">
         <Transform><Position X="0.00000" Y="0.00000" Z="0.00000" /></Transform>
@@ -21373,9 +21334,8 @@
       </SubPart>
     </SubParts>
   </Part>
-  <Texture Id="ProcAeroParts_Jet_combined_small_kite_albedo" Path="Textures/ProcAeroParts_Jet_combined_small_kite_albedo.png" Category="Vessel" />
   <PbrMaterial Id="ProcAeroParts_Jet_combined_small_kite_Material">
-    <Diffuse Ref="ProcAeroParts_Jet_combined_small_kite_albedo" />
+    <Diffuse Ref="ProcAeroParts_Jet_combined_small_albedo" />
     <Normal Ref="ProcAeroParts_Jet_combined_small_normal" />
     <AoRoughMetal Ref="ProcAeroParts_Jet_combined_small_orm" />
   </PbrMaterial>
@@ -21390,7 +21350,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Jet_CombinedSmall_kite" Parent="ProcAeroParts_Jet_CombinedSmall">
+  <Part Id="ProcAeroParts_Jet_CombinedSmall_kite" Parent="ProcAeroParts_Jet_CombinedSmall"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="Core_1" Ref="ProcAeroParts_Jet_combined_small_Core">
         <Transform><Position X="0.00000" Y="0.00000" Z="0.00000" /></Transform>
@@ -22030,9 +21990,8 @@
       </SubPart>
     </SubParts>
   </Part>
-  <Texture Id="ProcAeroParts_Jet_combined_large_outside_kite_albedo" Path="Textures/ProcAeroParts_Jet_combined_large_outside_kite_albedo.png" Category="Vessel" />
   <PbrMaterial Id="ProcAeroParts_Jet_combined_large_outside_kite_Material">
-    <Diffuse Ref="ProcAeroParts_Jet_combined_large_outside_kite_albedo" />
+    <Diffuse Ref="ProcAeroParts_Jet_combined_large_outside_albedo" />
     <Normal Ref="ProcAeroParts_Jet_combined_large_outside_normal" />
     <AoRoughMetal Ref="ProcAeroParts_Jet_combined_large_outside_orm" />
   </PbrMaterial>
@@ -22047,7 +22006,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Jet_CombinedLarge_kite" Parent="ProcAeroParts_Jet_CombinedLarge">
+  <Part Id="ProcAeroParts_Jet_CombinedLarge_kite" Parent="ProcAeroParts_Jet_CombinedLarge"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="Core_1" Ref="ProcAeroParts_Jet_combined_large_Core">
         <Transform><Position X="0.00000" Y="0.00000" Z="0.00000" /></Transform>
@@ -22849,9 +22808,8 @@
       </SubPart>
     </SubParts>
   </Part>
-  <Texture Id="ProcAeroParts_Jet_combined_huge_outside_kite_albedo" Path="Textures/ProcAeroParts_Jet_combined_huge_outside_kite_albedo.png" Category="Vessel" />
   <PbrMaterial Id="ProcAeroParts_Jet_combined_huge_outside_kite_Material">
-    <Diffuse Ref="ProcAeroParts_Jet_combined_huge_outside_kite_albedo" />
+    <Diffuse Ref="ProcAeroParts_Jet_combined_huge_outside_albedo" />
     <Normal Ref="ProcAeroParts_Jet_combined_huge_outside_normal" />
     <AoRoughMetal Ref="ProcAeroParts_Jet_combined_huge_outside_orm" />
   </PbrMaterial>
@@ -22866,7 +22824,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Jet_CombinedHuge_kite" Parent="ProcAeroParts_Jet_CombinedHuge">
+  <Part Id="ProcAeroParts_Jet_CombinedHuge_kite" Parent="ProcAeroParts_Jet_CombinedHuge"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="Core_1" Ref="ProcAeroParts_Jet_combined_huge_Core">
         <Transform><Position X="0.00000" Y="0.00000" Z="0.00000" /></Transform>
@@ -25330,9 +25288,8 @@
       </SubPart>
     </SubParts>
   </Part>
-  <Texture Id="ProcAeroParts_Jet_bigjet_outside_kite_albedo" Path="Textures/ProcAeroParts_Jet_bigjet_outside_kite_albedo.png" Category="Vessel" />
   <PbrMaterial Id="ProcAeroParts_Jet_bigjet_outside_kite_Material">
-    <Diffuse Ref="ProcAeroParts_Jet_bigjet_outside_kite_albedo" />
+    <Diffuse Ref="ProcAeroParts_Jet_bigjet_outside_albedo" />
     <Normal Ref="ProcAeroParts_Jet_bigjet_outside_normal" />
     <AoRoughMetal Ref="ProcAeroParts_Jet_bigjet_outside_orm" />
   </PbrMaterial>
@@ -25347,7 +25304,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Jet_Large_kite" Parent="ProcAeroParts_Jet_Large">
+  <Part Id="ProcAeroParts_Jet_Large_kite" Parent="ProcAeroParts_Jet_Large"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="Core_1" Ref="ProcAeroParts_Jet_bigjet_Core">
         <Transform><Position X="0.00000" Y="0.00000" Z="0.00000" /></Transform>
@@ -28119,7 +28076,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Jet_Large3m_kite" Parent="ProcAeroParts_Jet_Large3m">
+  <Part Id="ProcAeroParts_Jet_Large3m_kite" Parent="ProcAeroParts_Jet_Large3m"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="Core_1" Ref="ProcAeroParts_Jet_bigjet_huge_Core">
         <Transform><Position X="0.00000" Y="0.00000" Z="0.00000" /></Transform>
@@ -30891,7 +30848,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Jet_Large05m_kite" Parent="ProcAeroParts_Jet_Large05m">
+  <Part Id="ProcAeroParts_Jet_Large05m_kite" Parent="ProcAeroParts_Jet_Large05m"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="Core_1" Ref="ProcAeroParts_Jet_bigjet_small_Core">
         <Transform><Position X="0.00000" Y="0.00000" Z="0.00000" /></Transform>
@@ -33663,7 +33620,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Jet_Large1m_kite" Parent="ProcAeroParts_Jet_Large1m">
+  <Part Id="ProcAeroParts_Jet_Large1m_kite" Parent="ProcAeroParts_Jet_Large1m"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="Core_1" Ref="ProcAeroParts_Jet_bigjet_mid_Core">
         <Transform><Position X="0.00000" Y="0.00000" Z="0.00000" /></Transform>
@@ -34294,9 +34251,8 @@
       </SubPart>
     </SubParts>
   </Part>
-  <Texture Id="ProcAeroParts_Jet_hybrid_kite_albedo" Path="Textures/ProcAeroParts_Jet_hybrid_kite_albedo.png" Category="Vessel" />
   <PbrMaterial Id="ProcAeroParts_Jet_hybrid_kite_Material">
-    <Diffuse Ref="ProcAeroParts_Jet_hybrid_kite_albedo" />
+    <Diffuse Ref="ProcAeroParts_Jet_hybrid_albedo" />
     <Normal Ref="ProcAeroParts_Jet_hybrid_normal" />
     <AoRoughMetal Ref="ProcAeroParts_Jet_hybrid_orm" />
   </PbrMaterial>
@@ -34311,7 +34267,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Jet_Hybrid_kite" Parent="ProcAeroParts_Jet_Hybrid">
+  <Part Id="ProcAeroParts_Jet_Hybrid_kite" Parent="ProcAeroParts_Jet_Hybrid"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="Core_1" Ref="ProcAeroParts_Jet_hybrid_Core">
         <Transform><Position X="0.00000" Y="0.00000" Z="0.00000" /></Transform>
@@ -34491,7 +34447,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Jet_HybridSmall_kite" Parent="ProcAeroParts_Jet_HybridSmall">
+  <Part Id="ProcAeroParts_Jet_HybridSmall_kite" Parent="ProcAeroParts_Jet_HybridSmall"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="Core_1" Ref="ProcAeroParts_Jet_hybrid_small_Core">
         <Transform><Position X="0.00000" Y="0.00000" Z="0.00000" /></Transform>
@@ -34671,7 +34627,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Jet_HybridLarge_kite" Parent="ProcAeroParts_Jet_HybridLarge">
+  <Part Id="ProcAeroParts_Jet_HybridLarge_kite" Parent="ProcAeroParts_Jet_HybridLarge"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="Core_1" Ref="ProcAeroParts_Jet_hybrid_large_Core">
         <Transform><Position X="0.00000" Y="0.00000" Z="0.00000" /></Transform>
@@ -34851,7 +34807,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Jet_HybridHuge_kite" Parent="ProcAeroParts_Jet_HybridHuge">
+  <Part Id="ProcAeroParts_Jet_HybridHuge_kite" Parent="ProcAeroParts_Jet_HybridHuge"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="Core_1" Ref="ProcAeroParts_Jet_hybrid_huge_Core">
         <Transform><Position X="0.00000" Y="0.00000" Z="0.00000" /></Transform>
@@ -34990,9 +34946,8 @@
       </SubPart>
     </SubParts>
   </Part>
-  <Texture Id="ProcAeroParts_Jet_intakes_kite_albedo" Path="Textures/ProcAeroParts_Jet_intakes_kite_albedo.png" Category="Vessel" />
   <PbrMaterial Id="ProcAeroParts_Jet_intakes_kite_Material">
-    <Diffuse Ref="ProcAeroParts_Jet_intakes_kite_albedo" />
+    <Diffuse Ref="ProcAeroParts_Jet_intakes_albedo" />
     <Normal Ref="ProcAeroParts_Jet_intakes_normal" />
     <AoRoughMetal Ref="ProcAeroParts_Jet_intakes_orm" />
   </PbrMaterial>
@@ -35007,7 +34962,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Intake_Pitot_0p5m_kite" Parent="ProcAeroParts_Intake_Pitot_0p5m">
+  <Part Id="ProcAeroParts_Intake_Pitot_0p5m_kite" Parent="ProcAeroParts_Intake_Pitot_0p5m"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="ProcAeroParts_Jet_Intake_Pitot_0p5m_1" Ref="ProcAeroParts_Jet_Intake_Pitot_0p5m_kite">
         <Transform><Position X="0.00000" Y="0.00000" Z="0.00000" /></Transform>
@@ -35115,7 +35070,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Intake_Pitot_1p0m_kite" Parent="ProcAeroParts_Intake_Pitot_1p0m">
+  <Part Id="ProcAeroParts_Intake_Pitot_1p0m_kite" Parent="ProcAeroParts_Intake_Pitot_1p0m"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="ProcAeroParts_Jet_Intake_Pitot_1p0m_1" Ref="ProcAeroParts_Jet_Intake_Pitot_1p0m_kite">
         <Transform><Position X="0.00000" Y="0.00000" Z="0.00000" /></Transform>
@@ -35223,7 +35178,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Intake_Pitot_2p0m_kite" Parent="ProcAeroParts_Intake_Pitot_2p0m">
+  <Part Id="ProcAeroParts_Intake_Pitot_2p0m_kite" Parent="ProcAeroParts_Intake_Pitot_2p0m"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="ProcAeroParts_Jet_Intake_Pitot_2p0m_1" Ref="ProcAeroParts_Jet_Intake_Pitot_2p0m_kite">
         <Transform><Position X="0.00000" Y="0.00000" Z="0.00000" /></Transform>
@@ -35331,7 +35286,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Intake_Pitot_3p0m_kite" Parent="ProcAeroParts_Intake_Pitot_3p0m">
+  <Part Id="ProcAeroParts_Intake_Pitot_3p0m_kite" Parent="ProcAeroParts_Intake_Pitot_3p0m"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="ProcAeroParts_Jet_Intake_Pitot_3p0m_1" Ref="ProcAeroParts_Jet_Intake_Pitot_3p0m_kite">
         <Transform><Position X="0.00000" Y="0.00000" Z="0.00000" /></Transform>
@@ -35439,7 +35394,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Intake_Cone_0p5m_kite" Parent="ProcAeroParts_Intake_Cone_0p5m">
+  <Part Id="ProcAeroParts_Intake_Cone_0p5m_kite" Parent="ProcAeroParts_Intake_Cone_0p5m"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="ProcAeroParts_Jet_Intake_Cone_0p5m_1" Ref="ProcAeroParts_Jet_Intake_Cone_0p5m_kite">
         <Transform><Position X="0.00000" Y="0.00000" Z="0.00000" /></Transform>
@@ -35547,7 +35502,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Intake_Cone_1p0m_kite" Parent="ProcAeroParts_Intake_Cone_1p0m">
+  <Part Id="ProcAeroParts_Intake_Cone_1p0m_kite" Parent="ProcAeroParts_Intake_Cone_1p0m"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="ProcAeroParts_Jet_Intake_Cone_1p0m_1" Ref="ProcAeroParts_Jet_Intake_Cone_1p0m_kite">
         <Transform><Position X="0.00000" Y="0.00000" Z="0.00000" /></Transform>
@@ -35655,7 +35610,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Intake_Cone_2p0m_kite" Parent="ProcAeroParts_Intake_Cone_2p0m">
+  <Part Id="ProcAeroParts_Intake_Cone_2p0m_kite" Parent="ProcAeroParts_Intake_Cone_2p0m"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="ProcAeroParts_Jet_Intake_Cone_2p0m_1" Ref="ProcAeroParts_Jet_Intake_Cone_2p0m_kite">
         <Transform><Position X="0.00000" Y="0.00000" Z="0.00000" /></Transform>
@@ -35763,7 +35718,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Intake_Cone_3p0m_kite" Parent="ProcAeroParts_Intake_Cone_3p0m">
+  <Part Id="ProcAeroParts_Intake_Cone_3p0m_kite" Parent="ProcAeroParts_Intake_Cone_3p0m"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="ProcAeroParts_Jet_Intake_Cone_3p0m_1" Ref="ProcAeroParts_Jet_Intake_Cone_3p0m_kite">
         <Transform><Position X="0.00000" Y="0.00000" Z="0.00000" /></Transform>
@@ -35871,7 +35826,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Intake_Ramp_0p5m_kite" Parent="ProcAeroParts_Intake_Ramp_0p5m">
+  <Part Id="ProcAeroParts_Intake_Ramp_0p5m_kite" Parent="ProcAeroParts_Intake_Ramp_0p5m"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="ProcAeroParts_Jet_Intake_Ramp_0p5m_1" Ref="ProcAeroParts_Jet_Intake_Ramp_0p5m_kite">
         <Transform><Position X="0.00000" Y="0.00000" Z="0.00000" /></Transform>
@@ -35979,7 +35934,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Intake_Ramp_1p0m_kite" Parent="ProcAeroParts_Intake_Ramp_1p0m">
+  <Part Id="ProcAeroParts_Intake_Ramp_1p0m_kite" Parent="ProcAeroParts_Intake_Ramp_1p0m"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="ProcAeroParts_Jet_Intake_Ramp_1p0m_1" Ref="ProcAeroParts_Jet_Intake_Ramp_1p0m_kite">
         <Transform><Position X="0.00000" Y="0.00000" Z="0.00000" /></Transform>
@@ -36087,7 +36042,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Intake_Ramp_2p0m_kite" Parent="ProcAeroParts_Intake_Ramp_2p0m">
+  <Part Id="ProcAeroParts_Intake_Ramp_2p0m_kite" Parent="ProcAeroParts_Intake_Ramp_2p0m"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="ProcAeroParts_Jet_Intake_Ramp_2p0m_1" Ref="ProcAeroParts_Jet_Intake_Ramp_2p0m_kite">
         <Transform><Position X="0.00000" Y="0.00000" Z="0.00000" /></Transform>
@@ -36195,7 +36150,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Intake_Ramp_3p0m_kite" Parent="ProcAeroParts_Intake_Ramp_3p0m">
+  <Part Id="ProcAeroParts_Intake_Ramp_3p0m_kite" Parent="ProcAeroParts_Intake_Ramp_3p0m"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="ProcAeroParts_Jet_Intake_Ramp_3p0m_1" Ref="ProcAeroParts_Jet_Intake_Ramp_3p0m_kite">
         <Transform><Position X="0.00000" Y="0.00000" Z="0.00000" /></Transform>
@@ -36303,7 +36258,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Intake_Chin_0p5m_kite" Parent="ProcAeroParts_Intake_Chin_0p5m">
+  <Part Id="ProcAeroParts_Intake_Chin_0p5m_kite" Parent="ProcAeroParts_Intake_Chin_0p5m"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="ProcAeroParts_Jet_Intake_Chin_0p5m_1" Ref="ProcAeroParts_Jet_Intake_Chin_0p5m_kite">
         <Transform><Position X="0.00000" Y="0.00000" Z="0.00000" /></Transform>
@@ -36411,7 +36366,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Intake_Chin_1p0m_kite" Parent="ProcAeroParts_Intake_Chin_1p0m">
+  <Part Id="ProcAeroParts_Intake_Chin_1p0m_kite" Parent="ProcAeroParts_Intake_Chin_1p0m"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="ProcAeroParts_Jet_Intake_Chin_1p0m_1" Ref="ProcAeroParts_Jet_Intake_Chin_1p0m_kite">
         <Transform><Position X="0.00000" Y="0.00000" Z="0.00000" /></Transform>
@@ -36519,7 +36474,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Intake_Chin_2p0m_kite" Parent="ProcAeroParts_Intake_Chin_2p0m">
+  <Part Id="ProcAeroParts_Intake_Chin_2p0m_kite" Parent="ProcAeroParts_Intake_Chin_2p0m"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="ProcAeroParts_Jet_Intake_Chin_2p0m_1" Ref="ProcAeroParts_Jet_Intake_Chin_2p0m_kite">
         <Transform><Position X="0.00000" Y="0.00000" Z="0.00000" /></Transform>
@@ -36627,7 +36582,7 @@
       </MeshView>
       </Components>
   </SubPart>
-  <Part Id="ProcAeroParts_Intake_Chin_3p0m_kite" Parent="ProcAeroParts_Intake_Chin_3p0m">
+  <Part Id="ProcAeroParts_Intake_Chin_3p0m_kite" Parent="ProcAeroParts_Intake_Chin_3p0m"><EditorTags><EditorTag Ref="Hidden" /></EditorTags>
     <SubParts>
       <SubPart Key="ProcAeroParts_Jet_Intake_Chin_3p0m_1" Ref="ProcAeroParts_Jet_Intake_Chin_3p0m_kite">
         <Transform><Position X="0.00000" Y="0.00000" Z="0.00000" /></Transform>
