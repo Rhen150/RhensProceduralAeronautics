@@ -168,7 +168,7 @@ internal static class FlightHud
     /// <summary>The box a double-click opened over a number, or null.</summary>
     private static (Vector2 At, double Value, Action<double> Set, int Frames)? _typing;
 
-    private static readonly Rgb Ink = new(0xff, 0xff, 0xff), Dim = new(0xb0, 0xb6, 0xc0), Amber = new(0xff, 0xc8, 0x57),
+    private static readonly Rgb Ink = new(0xff, 0xff, 0xff), Dim = new(0xc8, 0xcd, 0xd6), Amber = new(0xff, 0xc8, 0x57),
         Blue = new(0x5a, 0xa9, 0xff), Yellow = new(0xff, 0xd8, 0x4a), Warn = new(0xff, 0x5d, 0x4d);
     private const float DimA = 0.75f;
 
@@ -460,8 +460,10 @@ internal static class FlightHud
                 y += 18f * s;
                 float sw = Chip("take", new Vector2(right, y), "SYNC", Ink, true, HeadingHold.TakeCurrent, 1f);
                 bool onSync = Over(new Vector2(right - sw, y - 8f * s), new Vector2(right, y + 8f * s));
+                // LOCK, above SYNC: T leaves the targets as set (HeadingHold.Lock)
+                float kw = Check("hold-lock", new Vector2(right, labels), "LOCK", HeadingHold.Lock, () => { HeadingHold.Lock = !HeadingHold.Lock; Save(); });
                 Hint(hot, x0 + lw1 + 8f * s, cx - 8f * s, labels, "grey: current");
-                Hint(hot, cx + lw2 + 8f * s, right, labels, onSync ? "match current" : "flight path angle");
+                Hint(hot, cx + lw2 + 8f * s, right - kw - 8f * s, labels, onSync ? "match current" : "flight path angle");
                 float hx = x0;
                 hx += Number("hdg", hx, y, "", string.Create(CultureInfo.InvariantCulture, $"{HeadingHold.HeadingDeg:000}"), "", hot,
                     d => HeadingHold.HeadingDeg = HeadingHold.Limited(Math.Round(HeadingHold.HeadingDeg / 5.0) * 5.0 + d * 5.0),
@@ -1288,6 +1290,21 @@ internal static class FlightHud
     }
 
     /// <summary>A word that does something when clicked; boxed when it is a button rather than a switch. Returns its width.</summary>
+    /// <summary>A checkbox and its name, right-aligned at <paramref name="at"/>: a square, filled when on. Its width.</summary>
+    private static float Check(string id, Vector2 at, string text, bool on, Action click)
+    {
+        float size = 10.5f * s, box = MathF.Round(9f * s), gap = 5f * s;
+        float w = P.TextWidth(text, size) + box + gap, left = at.X - w;
+        Vector2 bMin = new(left, MathF.Round(at.Y - box * 0.5f)), bMax = bMin + new Vector2(box, box);
+        Vector2 min = new(left - 2f * s, at.Y - 8f * s), max = new(at.X, at.Y + 8f * s);
+        bool hot = _mouse.X >= min.X && _mouse.X <= max.X && _mouse.Y >= min.Y && _mouse.Y <= max.Y;
+        P.Rect(bMin, bMax, on || hot ? Ink : Dim, on || hot ? 1f : DimA);
+        if (on) P.RectFilled(bMin + new Vector2(2f * s), bMax - new Vector2(2f * s), Ink, 1f);
+        P.Text(new Vector2(left + box + gap, at.Y), text, on || hot ? Ink : Dim, on || hot ? 1f : DimA, size);
+        Hits.Add(new Hit(id, min, max, click, null));
+        return w;
+    }
+
     private static float Chip(string id, Vector2 at, string text, Rgb col, bool boxed, Action click, float align = 0f)
     {
         float size = (boxed ? 11f : 12f) * s;
@@ -1422,6 +1439,7 @@ internal static class FlightHud
                     case "backing": if (F(out float bk)) Panes[0].Backing = Math.Clamp(bk, 0f, 1f); break;
                     case "panel": Panes[0].State = val == "minimized" ? 1 : val == "closed" ? 2 : 0; break;
                     case "hold": HeadingHold.Heading = val.Equals("heading", StringComparison.OrdinalIgnoreCase); break;
+                    case "hold_lock": HeadingHold.Lock = yes; break;
                     case "key_rate": if (F(out float kr)) HeadingHold.KeyRate = Math.Clamp(kr, 1f, 45f); break;
                     case "rate_deg": if (double.TryParse(val, NumberStyles.Float, CultureInfo.InvariantCulture, out double rd)) ProcAeroParts.Physics.AssistLevel.RateDeg = Math.Clamp(rd, ProcAeroParts.Physics.AssistLevel.RateMinDeg, ProcAeroParts.Physics.AssistLevel.RateMaxDeg); break;
                     case "stall_protection": if (double.TryParse(val, NumberStyles.Float, CultureInfo.InvariantCulture, out double sp)) { ProcAeroParts.Physics.AssistLevel.Protection = Math.Clamp(sp / 100.0, 0.0, 1.0); sawProtection = true; } break;
@@ -1471,6 +1489,8 @@ internal static class FlightHud
                 string.Create(CultureInfo.InvariantCulture, $"backing = {Panes[0].Backing:0.##}"),
                 "# hold: what the assist (T) holds, rate or heading (HeadingHold); key_rate: degrees a second the keys turn the heading and climb",
                 $"hold = {(HeadingHold.Heading ? "heading" : "rate")}",
+                "# hold_lock: the HEADING lock; true keeps the heading and climb set when T is pressed, false takes the craft's",
+                $"hold_lock = {(HeadingHold.Lock ? "true" : "false")}",
                 string.Create(CultureInfo.InvariantCulture, $"key_rate = {HeadingHold.KeyRate:0.#}"),
                 "# rate_deg: the pitch rate a full pitch key asks for in RATE, 3 to 100 degrees a second",
                 string.Create(CultureInfo.InvariantCulture, $"rate_deg = {ProcAeroParts.Physics.AssistLevel.RateDeg:0.#}"),

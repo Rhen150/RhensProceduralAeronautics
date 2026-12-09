@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.4 (2026-12-09)
+
+- **T takes the current heading and climb.** Each press of T (flight assist on) sets HEADING's heading and climb
+  to the ones the craft is flying, so the hold no longer pulls a fast craft back to an old target. The climb is
+  no longer limited to 15 degrees either way when it is taken.
+- **LOCK** on the flight panel, above SYNC: with it on, T leaves the heading and climb as set.
+- A press of T with HEADING selected now engages HEADING for the craft flown. It no longer asks for HEADING to be
+  clicked again for each craft.
+- Brighter text in every panel, to match the flight panel.
+
 ## 0.5.3 (2026-12-09)
 
 - **Four sample aircraft come with the mod:** Concordia, K15, K20_Harpia and Albatross. On its first start the

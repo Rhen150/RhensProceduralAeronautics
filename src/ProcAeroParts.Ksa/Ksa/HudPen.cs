@@ -117,8 +117,14 @@ internal sealed class HudPen
     public float TextWidth(string s, float size) => s.Length == 0 ? 0f : ImGui.CalcTextSize(s).X * size * TextScale / FontBase;
 
     /// <summary>One line of text, centred vertically on <paramref name="at"/>; align 0 left, 0.5 centre, 1 right. Returns its width.</summary>
+    /// <summary>How much brighter every text is drawn than its caller asks (see Text).</summary>
+    public const float TextLift = 1.3f;
+
     public float Text(Vector2 at, string s, Rgb col, float alpha, float size, float align = 0f)
     {
+        // Every text a third brighter than asked, capped at full: Rhen, 2026-12-09, "can you brighten up all the text in
+        // all of the UIs?". Multiplied, not lifted, so a text faded to nothing stays nothing.
+        alpha = MathF.Min(1f, alpha * TextLift);
         if (s.Length == 0 || alpha <= 0.01f || !Ok(at)) return 0f;
         float w = TextWidth(s, size);
         size *= TextScale;

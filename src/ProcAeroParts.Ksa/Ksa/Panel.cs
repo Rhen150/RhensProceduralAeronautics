@@ -27,7 +27,7 @@ internal static class Panel
     /// <summary>Whether the pointer was over the window in the last frame: a click there is not a click on the part behind it.</summary>
     public static bool Over { get; private set; }
 
-    public static readonly ImColor8 White = new(255, 255, 255, 255), Dim = new(255, 255, 255, 160), Faint = new(255, 255, 255, 70),
+    public static readonly ImColor8 White = new(255, 255, 255, 255), Dim = new(255, 255, 255, 205), Faint = new(255, 255, 255, 105),
         Amber = new(255, 200, 87, 255), Red = new(255, 93, 77, 255);
 
     /// <summary>Once a frame, before any panel draws.</summary>

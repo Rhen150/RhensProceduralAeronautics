@@ -95,9 +95,30 @@ internal static class HeadingHold
     public static void TakeCurrent()
     {
         HeadingDeg = Math.Round(NowHeadingDeg) % 360.0;
-        ClimbDeg = Math.Round(Math.Clamp(NowClimbDeg, -15.0, 15.0));
-        if (AglM < GroundM) ClimbDeg = Math.Max(ClimbDeg, 5.0);
+        ClimbDeg = CurrentClimb(AglM < GroundM);
     }
+
+    /// <summary>
+    /// The climb the craft flies now, as a climb wanted: rounded, and near the ground at least 5 degrees. Not held to 15
+    /// degrees either way any more (it was from 2026-11-30, when a hold taken in a 30 degree climb-out flew 30 degrees
+    /// down to the stall; the climb law has eased the climb to the stall protection's margins since 2026-12-01). Held
+    /// to 15, a craft taken off the LaunchCatapult at Mach 1.9 in its 30 degree climb was pushed hard down to 15 (Rhen,
+    /// 2026-12-09: "it seems to not realize it's going mach 2 and does full stick").
+    /// </summary>
+    private static double CurrentClimb(bool low)
+    {
+        double c = Math.Round(Math.Clamp(NowClimbDeg, -90.0, 90.0));
+        return low ? Math.Max(c, 5.0) : c;
+    }
+
+    /// <summary>
+    /// The flight panel's LOCK: T keeps the heading and climb wanted as they are, and does not take the craft's (Rhen,
+    /// 2026-12-09: "there should be a checkbox to 'lock heading' which means the auto sync with T doesn't reset it").
+    /// SYNC still takes them.
+    /// </summary>
+    public static bool Lock;
+    /// <summary>T was pressed on the ground: the climb taken then (5 degrees) is no climb the craft flies.</summary>
+    private static bool _capturedLow;
 
     /// <summary>The pilot switched HEADING on while flying this craft (the panel's HOLD switch): it may take this craft.</summary>
     public static void Arm(Vehicle? v) => _armedFor = v;
@@ -405,12 +426,23 @@ internal static class HeadingHold
         // takes the craft, not what it finds at lift-off (Rhen, 2026-12-01: "when T is pressed it should set a new
         // heading, not default to 000. so when pressing T on the runway it should be using that heading. same with climb").
         bool assistOn = v.FlightComputer.AttitudeMode != FlightComputerAttitudeMode.Manual;
+        // Every press of T does it (Rhen, 2026-12-09: "every time the user presses T to activate it it should automatically
+        // sync to its current heading"), unless the panel's LOCK is on.
         if (assistOn && (!_assistWas || !ReferenceEquals(v, _capturedFor)))
         {
             _capturedFor = v;
-            HeadingDeg = Math.Round(NowHeadingDeg) % 360.0;
-            ClimbDeg = Math.Round(Math.Clamp(NowClimbDeg, -15.0, 15.0));
-            if (agl < GroundM || touching) ClimbDeg = Math.Max(ClimbDeg, 5.0);
+            _capturedLow = touching;
+            // A press of T with HEADING chosen arms it for the craft flown (Rhen, 2026-12-09: "heading was activated but it
+            // says 'not activated for this craft, click heading'"). The panel lit HEADING from the saved setting while the hold
+            // waited for a click for each new craft. That rule (2026-12-01) kept a HEADING left on from an earlier craft from
+            // taking a new one with that craft's old targets; T now takes this craft's own heading and climb, so the reason
+            // is gone. Only a press: switching to another craft with the assist already on arms nothing.
+            if (Heading && !_assistWas) _armedFor = v;
+            if (!Lock)
+            {
+                HeadingDeg = Math.Round(NowHeadingDeg) % 360.0;
+                ClimbDeg = CurrentClimb(agl < GroundM || touching);
+            }
         }
         if (!assistOn) _capturedFor = null;
         _assistWas = assistOn;
@@ -475,15 +507,14 @@ internal static class HeadingHold
         else if (!was || !ReferenceEquals(v, _craft))
         {
             _craft = v;
-            // the heading and climb taken when T was pressed stand; otherwise the ones the craft has now
-            if (!ReferenceEquals(_capturedFor, v))
+            // The heading and climb taken when T was pressed stand, and with LOCK on whatever was set stands. Otherwise
+            // the ones the craft has now: also when T was pressed on the ground and the take-off was not the hold's (a
+            // craft on the LaunchCatapult's sled with the assist on is taken in its climb-out, not at 5 degrees).
+            if (!Lock && (!ReferenceEquals(_capturedFor, v) || _capturedLow))
             {
-                HeadingDeg = NowHeadingDeg;
-                // the climb it has, but no steeper than 15 degrees either way: taken in a steep climb-out it held 30 degrees
-                // until the craft was under its stall (in-game test, 2026-11-30: 128 m/s down to 68, stall 75)
-                ClimbDeg = Math.Round(Math.Clamp(NowClimbDeg, -15.0, 15.0));
+                HeadingDeg = Math.Round(NowHeadingDeg) % 360.0;
                 // near the ground it climbs: switched on in the climb-out, at least 5 degrees
-                if (agl < GroundM) ClimbDeg = Math.Max(ClimbDeg, 5.0);
+                ClimbDeg = CurrentClimb(agl < GroundM);
             }
             // From the assist's learned trim, the steady stick that held this craft. Not the stick it gave at that instant:
             // just after the rotation that was a hard push (the cabin flyer, -0.52), taken as the trim it dived the craft
